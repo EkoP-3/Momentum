@@ -37,7 +37,7 @@ def config(frames):
         "music": os.path.join(A, "music.mp3"),
         "music_vol": 0.20,
         "caption_y": 930,
-        "caption_y_at": [(5.0, 8.1, 690)],  # Kubo yakın çekim: taşı kapatma
+        "caption_y_at": [(5.0, 8.1, 690), (17.4, 22.3, 760)],  # Kubo yakın çekim: taşı kapatma
         "caption_size": 74,
         "titles": [
             {"text": "YOUR PET = YOUR SOUL 🪨", "start": 0.0, "end": 4.9, "y": 200, "size": 58},
@@ -46,11 +46,11 @@ def config(frames):
         ],
         "hide_captions": [{"start": 49.7, "end": 52.6}],
         "bubbles": [
-            {"text": "nah lil bro is HIM 💀", "start": 14.3, "end": 16.9, "x": 360, "y": 470},
-            {"text": "huss huss huss 🤫", "start": 22.5, "end": 24.0, "x": 300, "y": 430, "tilt": 5},
-            {"text": "bro got a ROCK 😭", "start": 24.1, "end": 25.4, "x": 400, "y": 470},
+            {"text": "nah lil bro is HIM 💀", "start": 14.3, "end": 16.9, "x": 360, "y": 300},
+            {"text": "huss huss huss 🤫", "start": 22.5, "end": 24.0, "x": 300, "y": 290, "tilt": 5},
+            {"text": "bro got a ROCK 😭", "start": 24.1, "end": 25.4, "x": 400, "y": 300},
             {"text": "👀", "start": 40.2, "end": 43.3, "x": 600, "y": 330, "size": 60, "tilt": 0},
-            {"text": "fam ain't no way 💀", "start": 44.9, "end": 46.9, "x": 360, "y": 470},
+            {"text": "fam ain't no way 💀", "start": 44.9, "end": 46.9, "x": 360, "y": 300},
         ],
         "punch": [7.2, 16.32, 32.48, 35.68, 44.8],
         "flash": [(35.68, 0.35)],
