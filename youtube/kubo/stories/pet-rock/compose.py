@@ -41,7 +41,7 @@ def config(frames):
         "duck_ratio": 3,      # konuşurken hafif kısılır, kaybolmaz
         "caption_y": 930,
         "caption_y_at": [(5.0, 8.1, 690), (17.4, 22.3, 760), (33.1, 36.9, 640), (43.3, 44.6, 720)],  # Kubo yakın çekim: taşı kapatma
-        "caption_size": 66,
+        "caption_size": 52,
         "caption_phrases": [  # altyazı ekranları: anlam bütünlüğüne göre elle bölündü
             "In this world,", "on your tenth birthday,", "you get a pet", "that matches your soul.",
             "And I got...", "a rock.", "Brave kids get wolves.", "Smart kids get owls.",
