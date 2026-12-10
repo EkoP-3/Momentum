@@ -54,6 +54,8 @@ def _link(o):
         bpy.context.scene.collection.objects.link(o)
 
 def parent_keep(o, parent):
+    if hasattr(parent, "parts"): parent = parent.obj
+    if hasattr(o, "parts"): o = o.obj
     bpy.context.view_layer.update()
     o.parent = parent
     o.matrix_parent_inverse = parent.matrix_world.inverted()
@@ -383,9 +385,19 @@ def _group(name, loc, rot_z=0, scale=1.0):
     g = empty(name, (0, 0, 0))
     return g
 
-def _finish(g, loc, rot_z, scale):
+class Rig:
+    """Wraps a group empty; extra named parts as attributes, everything else delegates to the object."""
+    def __init__(self, obj, **parts):
+        object.__setattr__(self, "obj", obj); object.__setattr__(self, "parts", parts)
+    def __getattr__(self, k):
+        parts = object.__getattribute__(self, "parts")
+        return parts[k] if k in parts else getattr(object.__getattribute__(self, "obj"), k)
+    def __setattr__(self, k, v):
+        setattr(object.__getattribute__(self, "obj"), k, v)
+
+def _finish(g, loc, rot_z, scale, **parts):
     g.location = loc; g.rotation_euler[2] = R(rot_z); g.scale = (scale,) * 3
-    return g
+    return Rig(g, **parts)
 
 def wolf(loc, rot_z=0, scale=1.0, color=(0.55, 0.57, 0.62)):
     g = empty("wolf")
@@ -403,8 +415,7 @@ def wolf(loc, rot_z=0, scale=1.0, color=(0.55, 0.57, 0.62)):
         for y in (-0.6, 1.0):
             box("leg", (0.3, 0.3, 0.9), (x, y, 0.45), dm, 0.05, g)
     box("tail", (0.25, 1.0, 0.25), (0, 1.6, 1.7), fm, 0.06, g, rot=(R(-35), 0, 0))
-    g.head = hd
-    return _finish(g, loc, rot_z, scale)
+    return _finish(g, loc, rot_z, scale, head=hd)
 
 def owl(loc, rot_z=0, scale=1.0):
     g = empty("owl")
@@ -421,36 +432,46 @@ def owl(loc, rot_z=0, scale=1.0):
     return _finish(g, loc, rot_z, scale)
 
 def dragon(loc, rot_z=0, scale=1.0):
-    """Golden blocky dragon. Returns group with .head, .jaw_glow, .wingL/.wingR for animation."""
+    """Golden blocky dragon facing -Y. Parts: neck (pivot: whole neck+head), head, glow, wingL/wingR, tail."""
     g = empty("dragon")
-    gm = mat("dgold", (1.0, 0.7, 0.12), 0.3, emit=0.15, metal=0.6)
-    dm = mat("dgold2", (0.85, 0.5, 0.08), 0.35, metal=0.5)
-    wm = mat("dwing", (0.95, 0.45, 0.1), 0.5)
-    box("body", (2.4, 4.0, 2.2), (0, 0.5, 3.0), gm, 0.3, g)
-    box("belly", (1.6, 3.2, 0.2), (0, 0.5, 1.95), dm, 0.08, g)
-    neck = empty("dneck", (0, -1.3, 3.6), g)
-    box("neck", (1.2, 1.2, 2.4), (0, -1.8, 4.6), gm, 0.2, neck, rot=(R(-25), 0, 0))
-    hd = empty("dhead", (0, -2.4, 5.8), neck)
-    box("head", (1.6, 1.8, 1.3), (0, -2.6, 6.0), gm, 0.25, hd)
-    box("snout", (1.2, 1.3, 0.8), (0, -3.6, 5.8), gm, 0.2, hd)
-    em = mat("deye", (1.0, 0.15, 0.05), 0.3, emit=3.0)
+    gm = mat("dgold", (1.0, 0.68, 0.1), 0.3, emit=0.1, metal=0.6)
+    dm = mat("dgold2", (0.75, 0.38, 0.05), 0.35, metal=0.5)
+    wm = mat("dwing", (0.9, 0.3, 0.06), 0.5)
+    km = mat("black", (0.02, 0.02, 0.02), 0.3)
+    box("body", (2.8, 4.6, 2.4), (0, 0.6, 3.2), gm, 0.35, g)
+    box("belly", (2.0, 3.8, 0.2), (0, 0.4, 2.0), dm, 0.08, g)
+    for i, y in enumerate((-1.0, 0.2, 1.4, 2.6)):
+        box("spike", (0.35, 0.6, 0.7 - i * 0.08), (0, y, 4.55), dm, 0.05, g, rot=(R(-20), 0, 0))
+    neck = empty("dneck", (0, -1.5, 3.9), g)
+    box("neck", (1.5, 1.5, 2.6), (0, -2.4, 4.8), gm, 0.25, neck, rot=(R(42), 0, 0))
+    hd = empty("dhead", (0, -3.4, 5.6), neck)
+    box("head", (2.1, 2.3, 1.6), (0, -4.0, 5.9), gm, 0.3, hd)
+    box("snout", (1.6, 1.6, 0.9), (0, -5.5, 5.6), gm, 0.2, hd)
+    box("jaw", (1.5, 1.9, 0.45), (0, -5.2, 4.95), dm, 0.1, hd)
+    em = mat("deye", (1.0, 0.25, 0.05), 0.3, emit=8.0)
     for sx in (-0.5, 0.5):
-        box("eye", (0.3, 0.1, 0.2), (sx, -3.46, 6.35), em, 0.03, hd)
-        box("horn", (0.25, 0.8, 0.25), (sx * 0.9, -2.0, 6.9), dm, 0.05, hd, rot=(R(-40), 0, 0))
-    glow = box("mouthglow", (0.8, 0.3, 0.3), (0, -4.28, 5.55), mat("fire", (1.0, 0.45, 0.05), 0.5, emit=0.0), 0.08, hd)
+        box("eye", (0.42, 0.1, 0.3), (sx, -6.33, 5.82), em, 0.03, hd)
+        box("brow", (0.6, 0.14, 0.14), (sx, -6.36, 6.08), dm, 0.03, hd, rot=(0, R(-18 if sx < 0 else 18), 0))
+        box("nostril", (0.14, 0.06, 0.1), (sx * 0.4, -6.33, 5.42), km, 0.02, hd)
+        box("horn", (0.32, 1.5, 0.32), (sx * 0.95, -2.9, 7.0), dm, 0.06, hd, rot=(R(-35), 0, 0))
+    for x in (-0.5, 0.0, 0.5):
+        box("tooth", (0.14, 0.12, 0.22), (x, -6.25, 5.08), mat("white", (0.97, 0.97, 0.97), 0.3), 0.02, hd)
+    glow = box("mouthglow", (1.1, 0.4, 0.4), (0, -6.4, 5.2), mat("fire", (1.0, 0.45, 0.05), 0.5, emit=0.0), 0.12, hd)
     wings = []
     for s in (-1, 1):
-        pv = empty("wingpivot", (s * 1.2, 0.2, 3.8), g)
-        box("wing", (3.2, 2.4, 0.18), (s * 2.8, 0.4, 4.2), wm, 0.05, pv)
+        pv = empty("wingpivot", (s * 1.35, -0.4, 4.2), g)
+        box("wingbone", (4.6, 0.35, 0.35), (s * 3.6, -0.6, 5.6), dm, 0.08, pv, rot=(0, R(-28 * s), 0))
+        box("wing", (4.4, 2.8, 0.14), (s * 3.5, 0.9, 5.3), wm, 0.05, pv, rot=(0, R(-28 * s), 0))
         wings.append(pv)
-    for x in (-0.8, 0.8):
-        for y in (-0.9, 2.0):
-            box("dleg", (0.7, 0.7, 2.0), (x, y, 1.0), dm, 0.1, g)
-    tail = empty("dtail", (0, 2.5, 2.8), g)
-    box("tail1", (1.0, 2.2, 0.8), (0, 3.4, 2.5), gm, 0.15, tail, rot=(R(15), 0, 0))
-    box("tail2", (0.6, 1.8, 0.5), (0, 5.2, 2.0), gm, 0.1, tail, rot=(R(15), 0, 0))
-    g.neck, g.head, g.glow, g.wingL, g.wingR, g.tail = neck, hd, glow, wings[0], wings[1], tail
-    return _finish(g, loc, rot_z, scale)
+    for x in (-0.95, 0.95):
+        for y in (-1.0, 2.2):
+            box("dleg", (0.95, 0.95, 2.2), (x, y, 1.1), dm, 0.12, g)
+            box("claw", (1.0, 0.5, 0.25), (x, y - 0.6, 0.13), km, 0.05, g)
+    tail = empty("dtail", (0, 2.8, 3.0), g)
+    box("tail1", (1.2, 2.6, 1.0), (0, 4.0, 2.6), gm, 0.2, tail, rot=(R(18), 0, 0))
+    box("tail2", (0.8, 2.2, 0.7), (0, 6.2, 2.0), gm, 0.15, tail, rot=(R(10), 0, 0))
+    box("tailtip", (0.9, 0.9, 0.9), (0, 7.5, 2.0), dm, 0.1, tail, rot=(R(45), 0, 0))
+    return _finish(g, loc, rot_z, scale, neck=neck, head=hd, glow=glow, wingL=wings[0], wingR=wings[1], tail=tail)
 
 def flap(dr, f0, f1, period=10, amp=35):
     for i, f in enumerate(range(f0, f1 + 1, period // 2)):
@@ -470,7 +491,7 @@ def rock(loc, scale=1.0, cracks=False):
     r.data.materials.append(mat("rockm", (0.42, 0.42, 0.44), 0.9))
     bv = r.modifiers.new("b", "BEVEL"); bv.width = 0.04; bv.segments = 2
     parent_keep(r, g)
-    g.crack_mat = None
+    crack_m = None
     if cracks:
         cm = bpy.data.materials.new("crack"); cm.use_nodes = True
         b = cm.node_tree.nodes["Principled BSDF"]
@@ -479,8 +500,8 @@ def rock(loc, scale=1.0, cracks=False):
         b.inputs["Emission Strength"].default_value = 0.0
         for (x, z, rot) in [(-0.15, 0.5, 30), (0.12, 0.42, -50), (0.0, 0.62, 80), (0.22, 0.58, 10)]:
             box("crack", (0.32, 0.04, 0.04), (x, -0.47, z), cm, 0, g, rot=(0, R(rot), 0))
-        g.crack_mat = cm
-    return _finish(g, loc, 0, scale)
+        crack_m = cm
+    return _finish(g, loc, 0, scale, crack_mat=crack_m)
 
 def crack_glow(rk, frame, strength):
     b = rk.crack_mat.node_tree.nodes["Principled BSDF"]
