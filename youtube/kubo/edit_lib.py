@@ -284,7 +284,8 @@ def compose_frame(i):
                     parts.append((clean_word(w[0]) + " ", col))
                 parts[-1] = (parts[-1][0].rstrip(), parts[-1][1])
                 im = block_img(parts, cfg.get("caption_size", 74))
-                paste_center(base, im, W / 2, cfg.get("caption_y", 900), ease_pop(t - c["start"], 0.14, 1.1, 0.85))
+                cy = next((y for a, b, y in cfg.get("caption_y_at", []) if a <= t < b), cfg.get("caption_y", 900))
+                paste_center(base, im, W / 2, cy, ease_pop(t - c["start"], 0.14, 1.1, 0.85))
                 break
 
     # meme balonları

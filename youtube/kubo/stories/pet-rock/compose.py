@@ -37,6 +37,7 @@ def config(frames):
         "music": os.path.join(A, "music.mp3"),
         "music_vol": 0.20,
         "caption_y": 930,
+        "caption_y_at": [(5.0, 8.1, 690)],  # Kubo yakın çekim: taşı kapatma
         "caption_size": 74,
         "titles": [
             {"text": "YOUR PET = YOUR SOUL 🪨", "start": 0.0, "end": 4.9, "y": 200, "size": 58},
