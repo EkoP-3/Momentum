@@ -14,7 +14,8 @@ import sys
 from functools import lru_cache
 from multiprocessing import Pool
 
-from PIL import Image, ImageDraw, ImageFont
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 W, H = 720, 1280
 FONT = "/usr/share/fonts/opentype/inter/Inter-Black.otf"
@@ -124,6 +125,24 @@ def wrap_parts(parts, size, max_w):
             for l in lines]
 
 
+def depth_img(im, depth=6, shade=(28, 22, 40), shadow=0.45):
+    """Yazıya Roblox bloğu gibi aşağı doğru kalınlık ve zemine düşen yumuşak gölge ekler."""
+    a = im.getchannel("A")
+    m = 14
+    out = Image.new("RGBA", (im.width + m * 2, im.height + depth + m * 2), (0, 0, 0, 0))
+    sh = Image.new("RGBA", out.size, (0, 0, 0, 0))
+    blk = Image.new("RGBA", im.size, (0, 0, 0, 255))
+    blk.putalpha(a.point(lambda v: int(v * shadow)))
+    sh.alpha_composite(blk, (m + 5, m + depth + 7))
+    out.alpha_composite(sh.filter(ImageFilter.GaussianBlur(6)))
+    side = Image.new("RGBA", im.size, shade + (255,))
+    side.putalpha(a)
+    for k in range(depth, 0, -1):
+        out.alpha_composite(side, (m, m + k))
+    out.alpha_composite(im, (m, m))
+    return out
+
+
 def block_img(parts, size, max_w=W - 80, line_gap=-6):
     lines = [text_img(l, size) for l in wrap_parts(parts, size, max_w)]
     w = max(l.width for l in lines)
@@ -133,7 +152,7 @@ def block_img(parts, size, max_w=W - 80, line_gap=-6):
     for l in lines:
         out.alpha_composite(l, ((w - l.width) // 2, y))
         y += l.height + line_gap
-    return out
+    return depth_img(out, depth=max(4, size // 12))
 
 
 def bubble_img(text, size=44, tilt=-4):
@@ -152,7 +171,7 @@ def bubble_img(text, size=44, tilt=-4):
     d.line([(tx, 8 + ph - 3), (tx - 6, 8 + ph + tail), (tx + 34, 8 + ph - 3)], fill=BLACK, width=6)
     d.rectangle((tx + 4, 8 + ph - 8, tx + 30, 8 + ph - 1), fill=WHITE)
     im.alpha_composite(inner, (8 + 28, 8 + 17))
-    return im.rotate(tilt, resample=Image.BICUBIC, expand=True)
+    return depth_img(im.rotate(tilt, resample=Image.BICUBIC, expand=True), depth=0, shadow=0.35)
 
 
 # ---------------------------------------------------------------- altyazı
@@ -191,7 +210,9 @@ def ease_pop(t, dur=0.18, over=1.18, start=0.6):
     return over - (over - 1) * (x - 0.6) / 0.4
 
 
-def paste_center(frame, im, cx, cy, scale=1.0):
+def paste_center(frame, im, cx, cy, scale=1.0, rot=0.0):
+    if rot:
+        im = im.rotate(rot, resample=Image.BICUBIC, expand=True)
     if scale != 1.0:
         im = im.resize((max(1, int(im.width * scale)), max(1, int(im.height * scale))), Image.LANCZOS)
     frame.alpha_composite(im, (int(cx - im.width / 2), int(cy - im.height / 2)))
@@ -243,6 +264,20 @@ def _shake(t):
     return 0, 0
 
 
+def _light_match(ov, base, amt):
+    """Yazı katmanını sahnenin ışığına uydurur: karanlık sahnede kararır, gün batımında ısınır."""
+    small = np.asarray(base.convert("RGB").resize((24, 42), Image.BILINEAR), dtype=np.float32) / 255
+    mean = small.reshape(-1, 3).mean(0)
+    lum = float(mean @ np.array([0.299, 0.587, 0.114]))
+    gain = 0.78 + 0.22 * min(1.0, lum / 0.5)
+    tint = mean / max(1e-3, mean.max())
+    arr = np.asarray(ov, dtype=np.float32)
+    rgb = arr[..., :3] / 255
+    rgb = rgb * gain * ((1 - amt) + amt * tint)
+    arr[..., :3] = np.clip(rgb * 255, 0, 255)
+    return Image.fromarray(arr.astype(np.uint8), "RGBA")
+
+
 def compose_frame(i):
     cfg = _CFG
     t = i * cfg.get("speed", 1.0) / cfg["fps"]  # kaynak zaman çizelgesi
@@ -254,6 +289,44 @@ def compose_frame(i):
     else:
         base = Image.new("RGBA", (W, H), (40, 40, 48, 255))
         ImageDraw.Draw(base).text((40, H // 2), "RENDER BEKLENİYOR", font=_font(48), fill=WHITE)
+    ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    sway = 1.2 * math.sin(t * 1.7)  # yazılar sahnede asılı gibi hafifçe salınır
+
+    # üst başlık (kanca / soru)
+    for o in cfg.get("titles", []):
+        if o["start"] <= t < o["end"]:
+            im = block_img([(o["text"], o.get("color", WHITE))], o.get("size", 62))
+            paste_center(ov, im, W / 2, o.get("y", 190) + 3 * math.sin(t * 2.1),
+                         ease_pop(t - o["start"], 0.22), sway * 0.6)
+
+    # altyazı
+    if not any(o["start"] <= t < o["end"] for o in cfg.get("hide_captions", [])):
+        for k, c in enumerate(_CHUNKS):
+            if c["start"] <= t < c["end"]:
+                parts = []
+                for w in c["words"]:
+                    active = w[1] <= t
+                    col = YELLOW if (active and (t < w[2] + 0.05 or w is c["words"][-1])) else WHITE
+                    parts.append((clean_word(w[0]) + " ", col))
+                parts[-1] = (parts[-1][0].rstrip(), parts[-1][1])
+                im = block_img(parts, cfg.get("caption_size", 74))
+                cy = next((y for a, b, y in cfg.get("caption_y_at", []) if a <= t < b), cfg.get("caption_y", 900))
+                tilt = (2.0 if k % 2 else -2.0) + sway
+                paste_center(ov, im, W / 2, cy, ease_pop(t - c["start"], 0.14, 1.1, 0.85), tilt)
+                break
+
+    # meme balonları
+    for b in cfg.get("bubbles", []):
+        if b["start"] <= t < b["end"]:
+            im = bubble_img(b["text"], b.get("size", 44), b.get("tilt", -4))
+            sc = ease_pop(t - b["start"], 0.2, 1.2)
+            bob = 4 * math.sin((t - b["start"]) * 5)
+            paste_center(ov, im, b.get("x", W / 2), b.get("y", 520) + bob, sc)
+
+    ov = _light_match(ov, base, cfg.get("text_tint", 0.18))
+    base.alpha_composite(ov)
+
+    # kamera hareketi yazılarla birlikte: zoom ve sarsıntı ikisine birden
     base = _zoom(base, t)
     dx, dy = _shake(t)
     if dx or dy:
@@ -266,34 +339,6 @@ def compose_frame(i):
         if at <= t < at + dur:
             a = int(230 * (1 - (t - at) / dur))
             base.alpha_composite(Image.new("RGBA", (W, H), (255, 255, 255, a)))
-
-    # üst başlık (kanca / soru)
-    for o in cfg.get("titles", []):
-        if o["start"] <= t < o["end"]:
-            im = block_img([(o["text"], o.get("color", WHITE))], o.get("size", 62))
-            paste_center(base, im, W / 2, o.get("y", 190), ease_pop(t - o["start"], 0.22))
-
-    # altyazı
-    if not any(o["start"] <= t < o["end"] for o in cfg.get("hide_captions", [])):
-        for c in _CHUNKS:
-            if c["start"] <= t < c["end"]:
-                parts = []
-                for w in c["words"]:
-                    active = w[1] <= t
-                    col = YELLOW if (active and (t < w[2] + 0.05 or w is c["words"][-1])) else WHITE
-                    parts.append((clean_word(w[0]) + " ", col))
-                parts[-1] = (parts[-1][0].rstrip(), parts[-1][1])
-                im = block_img(parts, cfg.get("caption_size", 74))
-                cy = next((y for a, b, y in cfg.get("caption_y_at", []) if a <= t < b), cfg.get("caption_y", 900))
-                paste_center(base, im, W / 2, cy, ease_pop(t - c["start"], 0.14, 1.1, 0.85))
-                break
-
-    # meme balonları
-    for b in cfg.get("bubbles", []):
-        if b["start"] <= t < b["end"]:
-            im = bubble_img(b["text"], b.get("size", 44), b.get("tilt", -4))
-            sc = ease_pop(t - b["start"], 0.2, 1.2)
-            paste_center(base, im, b.get("x", W / 2), b.get("y", 520), sc)
 
     return base.convert("RGB")
 

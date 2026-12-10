@@ -39,7 +39,7 @@ def config(frames):
         "music_vol": 0.20,
         "caption_y": 930,
         "caption_y_at": [(5.0, 8.1, 690), (17.4, 22.3, 760), (33.1, 36.9, 640), (43.3, 44.6, 720)],  # Kubo yakın çekim: taşı kapatma
-        "caption_size": 74,
+        "caption_size": 66,
         "titles": [
             {"text": "YOUR PET = YOUR SOUL 🪨", "start": 0.0, "end": 4.9, "y": 200, "size": 58},
             {"text": "Which pet would match YOUR soul? 👇", "start": 49.7, "end": 52.6,
