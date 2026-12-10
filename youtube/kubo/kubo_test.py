@@ -133,28 +133,49 @@ for sx in (-1, 1):
     pad = bpy.context.object; pad.data.materials.append(M_PHONEB)
     pad.parent = head; pad.matrix_parent_inverse = head.matrix_world.inverted()
 
-# face features (front of head is -Y)
-FY = -0.605
-def face_box(name, size, loc):
-    return box(name, (size[0], 0.02, size[1]), (loc[0], FY, loc[1]), M_FACE, bevel=min(size) * 0.45, parent=head)
+# ---------- face decal (atlas of expressions, projected on head front) ----------
+import json
+FACE_DIR = os.environ.get("FACE_DIR", os.path.join(os.path.dirname(os.path.abspath(__file__)), "faces"))
+ATLAS = json.load(open(os.path.join(FACE_DIR, "atlas.json")))
+COLS, ROWS, FACES = ATLAS["cols"], ATLAS["rows"], ATLAS["faces"]
+M_HEAD = M_SKIN.copy(); M_HEAD.name = "head"
+head.data.materials.clear(); head.data.materials.append(M_HEAD)
+nt = M_HEAD.node_tree; N = nt.nodes.new; L = nt.links.new
+bsdf = nt.nodes["Principled BSDF"]
+tco = N("ShaderNodeTexCoord"); sep = N("ShaderNodeSeparateXYZ"); L(tco.outputs["Object"], sep.inputs[0])
+nsep = N("ShaderNodeSeparateXYZ"); L(tco.outputs["Normal"], nsep.inputs[0])
+def mnode(op, a, b=None):
+    m = N("ShaderNodeMath"); m.operation = op
+    for i, v in enumerate((a, b)):
+        if v is None: continue
+        if isinstance(v, (int, float)): m.inputs[i].default_value = v
+        else: L(v, m.inputs[i])
+    return m.outputs[0]
+FW = 1.18  # width of head front covered by a face cell
+u = mnode("MULTIPLY_ADD", sep.outputs["X"], None); u.node.inputs[1].default_value = 1 / FW; u.node.inputs[2].default_value = 0.5
+v = mnode("MULTIPLY_ADD", sep.outputs["Z"], None); v.node.inputs[1].default_value = 1 / FW; v.node.inputs[2].default_value = 0.5
+offU = N("ShaderNodeValue"); offU.name = "offU"; offV = N("ShaderNodeValue"); offV.name = "offV"
+au = mnode("ADD", mnode("DIVIDE", u, float(COLS)), offU.outputs[0])
+av = mnode("ADD", mnode("DIVIDE", v, float(ROWS)), offV.outputs[0])
+vec = N("ShaderNodeCombineXYZ"); L(au, vec.inputs[0]); L(av, vec.inputs[1])
+img = N("ShaderNodeTexImage"); img.image = bpy.data.images.load(os.path.join(FACE_DIR, "atlas.png"))
+img.extension = "CLIP"; img.interpolation = "Cubic"; L(vec.outputs[0], img.inputs[0])
+inside = mnode("MULTIPLY", mnode("MULTIPLY", mnode("GREATER_THAN", u, 0.0), mnode("LESS_THAN", u, 1.0)),
+              mnode("MULTIPLY", mnode("GREATER_THAN", v, 0.0), mnode("LESS_THAN", v, 1.0)))
+front = mnode("LESS_THAN", nsep.outputs["Y"], -0.25)
+fac = mnode("MULTIPLY", mnode("MULTIPLY", inside, front), img.outputs["Alpha"])
+mix = N("ShaderNodeMix"); mix.data_type = "RGBA"
+L(fac, mix.inputs[0]); mix.inputs[6].default_value = bsdf.inputs["Base Color"].default_value[:]
+L(img.outputs["Color"], mix.inputs[7]); L(mix.outputs[2], bsdf.inputs["Base Color"])
 
-# eyes: normal / wide
-eyeL = face_box("eyeL", (0.13, 0.2), (-0.24, 4.75)); eyeR = face_box("eyeR", (0.13, 0.2), (0.24, 4.75))
-eyeLw = face_box("eyeLw", (0.2, 0.3), (-0.25, 4.78)); eyeRw = face_box("eyeRw", (0.2, 0.3), (0.25, 4.78))
-# eyebrow (smirk)
-brow = face_box("brow", (0.26, 0.05), (0.25, 4.98)); brow.rotation_euler[1] = math.radians(-15)
-# mouths: smile (torus arc), O, smirk
-bpy.ops.mesh.primitive_torus_add(major_radius=0.2, minor_radius=0.035, location=(0, FY, 4.52), rotation=(math.radians(90), 0, 0))
-smile = bpy.context.object; smile.data.materials.append(M_FACE)
-smile.scale = (1.2, 1, 0.8)
-# cut upper half of smile via boolean with box
-cutter = box("cut", (0.8, 0.4, 0.4), (0, FY, 4.65), M_FACE, bevel=0)
-bo = smile.modifiers.new("cut", "BOOLEAN"); bo.object = cutter; bo.operation = "DIFFERENCE"
-cutter.hide_render = True; cutter.display_type = "WIRE"
-smile.parent = head; smile.matrix_parent_inverse = head.matrix_world.inverted()
-cutter.parent = head; cutter.matrix_parent_inverse = head.matrix_world.inverted()
-mouthO = face_box("mouthO", (0.2, 0.26), (0, 4.38))
-smirk = face_box("smirk", (0.3, 0.05), (0.06, 4.4)); smirk.rotation_euler[1] = math.radians(12)
+def set_face(name, frame=None):
+    i = FACES.index(name)
+    col, row = i % COLS, i // COLS
+    offU.outputs[0].default_value = col / COLS
+    offV.outputs[0].default_value = (ROWS - 1 - row) / ROWS
+    if frame is not None:
+        for n in (offU, offV):
+            n.outputs[0].keyframe_insert("default_value", frame=frame)
 
 # arms & legs with pivots
 shL = empty("shL", (-1.5, 0, 3.8), parent=torso); shR = empty("shR", (1.5, 0, 3.8), parent=torso)
@@ -207,16 +228,9 @@ for t in [0, 0.75, 1.5, 2.25, 3.0, 3.75, 4.5, 5.25, 6.0]:
     i = int(t / 0.75)
     torso.scale = (1, 1, 1.0 + (0.015 if i % 2 else 0)); torso.keyframe_insert("scale", frame=S(t))
 
-# expressions
-END = S(6.0) + 1
-s_surprise, e_surprise, s_smirk = S(3.15), S(4.5), S(4.5)
-show(eyeL, [(1, s_surprise), (e_surprise, END)]); show(eyeR, [(1, s_surprise)])
-show(eyeRw, [(s_surprise, e_surprise)]); show(eyeLw, [(s_surprise, e_surprise)])
-# smirk: right eye squint (small) -> reuse eyeR scaled? use eyeR hidden + brow
-eyeRs = face_box("eyeRs", (0.18, 0.07), (0.24, 4.74)); show(eyeRs, [(e_surprise, END)])
-show(brow, [(e_surprise, END)])
-show(smile, [(1, s_surprise)]); show(mouthO, [(s_surprise, e_surprise)]); show(smirk, [(e_surprise, END)])
-
+# expressions (face name, start second)
+for t, f in [(0, "joy"), (2.0, "cute"), (3.15, "shock"), (4.5, "smug")]:
+    set_face(f, S(t))
 # make hide_render keys constant
 for o in bpy.data.objects:
     ad = o.animation_data
@@ -225,11 +239,23 @@ for o in bpy.data.objects:
             for strip in layer.strips:
                 for cb in strip.channelbags:
                     for fc in cb.fcurves:
-                        if fc.data_path == "hide_render":
+                        if fc.data_path == "hide_render" or "offU" in fc.data_path or "offV" in fc.data_path:
                             for kp in fc.keyframe_points: kp.interpolation = "CONSTANT"
         for fc in getattr(ad.action, "fcurves", []) or []:
             if fc.data_path == "hide_render":
                 for kp in fc.keyframe_points: kp.interpolation = "CONSTANT"
+
+def constant_keys(idblock):
+    ad = idblock.animation_data
+    if not (ad and ad.action): return
+    for layer in getattr(ad.action, "layers", []):
+        for strip in layer.strips:
+            for cb in strip.channelbags:
+                for fc in cb.fcurves:
+                    for kp in fc.keyframe_points: kp.interpolation = "CONSTANT"
+    for fc in getattr(ad.action, "fcurves", []) or []:
+        for kp in fc.keyframe_points: kp.interpolation = "CONSTANT"
+constant_keys(M_HEAD.node_tree)
 
 # ---------- camera & lights ----------
 cam_data = bpy.data.cameras.new("cam"); cam_data.lens = 40
@@ -265,7 +291,17 @@ r.image_settings.file_format = "PNG"
 r.filepath = os.path.join(OUT, "f_")
 scene.view_settings.view_transform = "Standard"
 
-if FRAMES == "all":
+if os.environ.get("SHOWCASE"):
+    # close-up stills of every face on the head
+    M_HEAD.node_tree.animation_data_clear(); cam.animation_data_clear(); target.animation_data_clear()
+    scene.frame_set(S(4.2))
+    target.location = (0, 0, 4.55); cam.location = (1.4, -7.0, 5.2); cam_data.lens = 70
+    r.resolution_x, r.resolution_y = 600, 600
+    for f in FACES:
+        set_face(f)
+        r.filepath = os.path.join(OUT, f"face_{f}.png")
+        bpy.ops.render.render(write_still=True)
+elif FRAMES == "all":
     bpy.ops.render.render(animation=True)
 else:
     for f in [int(x) for x in FRAMES.split(",")]:
