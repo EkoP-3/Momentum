@@ -1,0 +1,346 @@
+"""Kubo kurgu motoru: Blender karelerinin üstüne altyazı, meme balonu, zoom/flaş
+efekti bindirir ve ses miksini yapar. Hikâyeye özel ayarlar her bölümün
+compose.py dosyasında durur; bu dosya genel motordur.
+
+Kullanım (bir compose.py içinden):
+    import edit_lib as E
+    E.render(cfg)   # cfg: aşağıdaki STORY_CONFIG biçiminde sözlük
+"""
+import json
+import math
+import os
+import subprocess
+import sys
+from functools import lru_cache
+from multiprocessing import Pool
+
+from PIL import Image, ImageDraw, ImageFont
+
+W, H = 720, 1280
+FONT = "/usr/share/fonts/opentype/inter/Inter-Black.otf"
+EMOJI_FONT = "/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf"
+YELLOW = (255, 221, 0)
+WHITE = (255, 255, 255)
+BLACK = (0, 0, 0)
+
+
+# ---------------------------------------------------------------- metin
+def _is_emoji(ch):
+    o = ord(ch)
+    return (o >= 0x1F000 or 0x2600 <= o <= 0x27BF or o in (0xFE0F, 0x200D))
+
+
+def _runs(text):
+    runs, cur, cur_e = [], "", None
+    for ch in text:
+        e = _is_emoji(ch)
+        if cur and e != cur_e:
+            runs.append((cur, cur_e))
+            cur = ""
+        cur += ch
+        cur_e = e
+    if cur:
+        runs.append((cur, cur_e))
+    return runs
+
+
+@lru_cache(maxsize=64)
+def _font(size):
+    return ImageFont.truetype(FONT, size)
+
+
+@lru_cache(maxsize=1)
+def _efont():
+    return ImageFont.truetype(EMOJI_FONT, 109)
+
+
+@lru_cache(maxsize=256)
+def _emoji_img(e, h):
+    f = _efont()
+    im = Image.new("RGBA", (300, 160), (0, 0, 0, 0))
+    ImageDraw.Draw(im).text((10, 10), e, font=f, embedded_color=True)
+    bb = im.getbbox() or (0, 0, 1, 1)
+    im = im.crop(bb)
+    s = h / im.height
+    return im.resize((max(1, int(im.width * s)), h), Image.LANCZOS)
+
+
+def text_img(parts, size, stroke=None, pad=None):
+    """parts: [(metin, renk)] listesi. Emoji karakterleri otomatik renkli çizilir.
+    Kalın siyah kontürlü, şeffaf arka planlı RGBA görsel döner."""
+    stroke = stroke if stroke is not None else max(3, size // 9)
+    pad = pad if pad is not None else stroke + 4
+    f = _font(size)
+    asc, desc = f.getmetrics()
+    lh = asc + desc
+    pieces, x = [], 0
+    for txt, col in parts:
+        for run, emo in _runs(txt):
+            if emo:
+                run = run.replace("️", "")
+                for e in run:
+                    if e == "‍":
+                        continue
+                    im = _emoji_img(e, int(size * 1.05))
+                    pieces.append(("img", im, x))
+                    x += im.width + size // 10
+            else:
+                w = f.getlength(run)
+                pieces.append(("txt", run, x, col))
+                x += w
+    width = int(x) + pad * 2
+    out = Image.new("RGBA", (max(1, width), lh + pad * 2), (0, 0, 0, 0))
+    d = ImageDraw.Draw(out)
+    for p in pieces:
+        if p[0] == "txt":
+            d.text((pad + p[2], pad), p[1], font=f, fill=p[3],
+                   stroke_width=stroke, stroke_fill=BLACK)
+    for p in pieces:
+        if p[0] == "img":
+            im = p[1]
+            out.alpha_composite(im, (int(pad + p[2]), max(0, int(pad + asc - 0.36 * size - im.height / 2))))
+    return out
+
+
+def wrap_parts(parts, size, max_w):
+    """Kelime renklerini koruyarak satırlara böl."""
+    f = _font(size)
+    words = []
+    for txt, col in parts:
+        for w in txt.split(" "):
+            if w:
+                words.append((w, col))
+    lines, cur, cur_w = [], [], 0
+    for w, col in words:
+        ww = f.getlength(w + " ")
+        if cur and cur_w + ww > max_w:
+            lines.append(cur)
+            cur, cur_w = [], 0
+        cur.append((w, col))
+        cur_w += ww
+    if cur:
+        lines.append(cur)
+    return [[(w + (" " if i < len(l) - 1 else ""), c) for i, (w, c) in enumerate(l)]
+            for l in lines]
+
+
+def block_img(parts, size, max_w=W - 80, line_gap=-6):
+    lines = [text_img(l, size) for l in wrap_parts(parts, size, max_w)]
+    w = max(l.width for l in lines)
+    h = sum(l.height for l in lines) + line_gap * (len(lines) - 1)
+    out = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    y = 0
+    for l in lines:
+        out.alpha_composite(l, ((w - l.width) // 2, y))
+        y += l.height + line_gap
+    return out
+
+
+def bubble_img(text, size=44, tilt=-4):
+    """Beyaz konuşma balonu, siyah kenar, kuyruklu."""
+    f = _font(size)
+    inner = text_img([(text, BLACK)], size, stroke=0, pad=0)
+    pw, ph = inner.width + 56, inner.height + 34
+    tail = 28
+    im = Image.new("RGBA", (pw + 16, ph + tail + 16), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    box = (8, 8, 8 + pw, 8 + ph)
+    d.rounded_rectangle(box, radius=26, fill=WHITE, outline=BLACK, width=6)
+    tx = 8 + pw * 0.28
+    d.polygon([(tx, 8 + ph - 6), (tx + 34, 8 + ph - 6), (tx - 6, 8 + ph + tail)],
+              fill=WHITE, outline=BLACK)
+    d.line([(tx, 8 + ph - 3), (tx - 6, 8 + ph + tail), (tx + 34, 8 + ph - 3)], fill=BLACK, width=6)
+    d.rectangle((tx + 4, 8 + ph - 8, tx + 30, 8 + ph - 1), fill=WHITE)
+    im.alpha_composite(inner, (8 + 28, 8 + 17))
+    return im.rotate(tilt, resample=Image.BICUBIC, expand=True)
+
+
+# ---------------------------------------------------------------- altyazı
+def caption_chunks(words, max_words=3):
+    """words: [[kelime, başla, bitir]]. Noktalamada ve en çok 3 kelimede böler."""
+    chunks, cur = [], []
+    for w in words:
+        cur.append(w)
+        end_punct = w[0].rstrip("\"'").endswith((".", ",", "?", "!", "..."))
+        if len(cur) >= max_words or end_punct:
+            chunks.append(cur)
+            cur = []
+    if cur:
+        chunks.append(cur)
+    out = []
+    for i, c in enumerate(chunks):
+        start = c[0][1]
+        nxt = chunks[i + 1][0][1] if i + 1 < len(chunks) else c[-1][2] + 0.6
+        end = min(nxt, c[-1][2] + 0.5)
+        out.append({"words": c, "start": start, "end": end})
+    return out
+
+
+def clean_word(w):
+    return w.replace("...", "").upper()
+
+
+# ---------------------------------------------------------------- kare işleme
+def ease_pop(t, dur=0.18, over=1.18, start=0.6):
+    """start→over→1 ölçek animasyonu."""
+    if t >= dur:
+        return 1.0
+    x = t / dur
+    if x < 0.6:
+        return start + (over - start) * math.sin(x / 0.6 * math.pi / 2)
+    return over - (over - 1) * (x - 0.6) / 0.4
+
+
+def paste_center(frame, im, cx, cy, scale=1.0):
+    if scale != 1.0:
+        im = im.resize((max(1, int(im.width * scale)), max(1, int(im.height * scale))), Image.LANCZOS)
+    frame.alpha_composite(im, (int(cx - im.width / 2), int(cy - im.height / 2)))
+
+
+_CFG = None
+_CHUNKS = None
+
+
+def _init(cfg):
+    global _CFG, _CHUNKS
+    _CFG = cfg
+    words = json.load(open(cfg["words"]))
+    _CHUNKS = caption_chunks(words)
+
+
+def _frame_path(i):
+    """Global kare no → render karesi (eksikse en yakın önceki)."""
+    t = i / _CFG["fps"]
+    for sid, s, e, n in _CFG["shots"]:
+        if s <= t < e or sid == _CFG["shots"][-1][0]:
+            k = min(n, int((t - s) * _CFG["fps"]) + 1)
+            for kk in range(k, 0, -1):
+                p = os.path.join(_CFG["frames"], f"{sid}_{kk:04d}.png")
+                if os.path.exists(p):
+                    return p
+            return None
+    return None
+
+
+def _zoom(frame, t):
+    z = 1.0
+    for at in _CFG.get("punch", []):
+        dt = t - at
+        if 0 <= dt < 0.35:
+            z = max(z, 1.0 + 0.09 * (1 - dt / 0.35) ** 2)
+    if z > 1.0:
+        w, h = frame.size
+        nw, nh = int(w * z), int(h * z)
+        frame = frame.resize((nw, nh), Image.BICUBIC).crop(((nw - w) // 2, (nh - h) // 2, (nw - w) // 2 + w, (nh - h) // 2 + h))
+    return frame
+
+
+def _shake(t):
+    for at, dur, amp in _CFG.get("shake", []):
+        if at <= t < at + dur:
+            k = 1 - (t - at) / dur
+            return int(amp * k * math.sin(t * 90)), int(amp * k * math.cos(t * 77))
+    return 0, 0
+
+
+def compose_frame(i):
+    cfg = _CFG
+    t = i / cfg["fps"]
+    p = _frame_path(i)
+    if p:
+        base = Image.open(p).convert("RGBA")
+        if base.size != (W, H):
+            base = base.resize((W, H), Image.LANCZOS)
+    else:
+        base = Image.new("RGBA", (W, H), (40, 40, 48, 255))
+        ImageDraw.Draw(base).text((40, H // 2), "RENDER BEKLENİYOR", font=_font(48), fill=WHITE)
+    base = _zoom(base, t)
+    dx, dy = _shake(t)
+    if dx or dy:
+        b2 = Image.new("RGBA", (W, H), (0, 0, 0, 255))
+        b2.paste(base, (dx, dy))
+        base = b2
+
+    # flaş
+    for at, dur in cfg.get("flash", []):
+        if at <= t < at + dur:
+            a = int(230 * (1 - (t - at) / dur))
+            base.alpha_composite(Image.new("RGBA", (W, H), (255, 255, 255, a)))
+
+    # üst başlık (kanca / soru)
+    for o in cfg.get("titles", []):
+        if o["start"] <= t < o["end"]:
+            im = block_img([(o["text"], o.get("color", WHITE))], o.get("size", 62))
+            paste_center(base, im, W / 2, o.get("y", 190), ease_pop(t - o["start"], 0.22))
+
+    # altyazı
+    if not any(o["start"] <= t < o["end"] for o in cfg.get("hide_captions", [])):
+        for c in _CHUNKS:
+            if c["start"] <= t < c["end"]:
+                parts = []
+                for w in c["words"]:
+                    active = w[1] <= t
+                    col = YELLOW if (active and (t < w[2] + 0.05 or w is c["words"][-1])) else WHITE
+                    parts.append((clean_word(w[0]) + " ", col))
+                parts[-1] = (parts[-1][0].rstrip(), parts[-1][1])
+                im = block_img(parts, cfg.get("caption_size", 74))
+                paste_center(base, im, W / 2, cfg.get("caption_y", 900), ease_pop(t - c["start"], 0.14, 1.1, 0.85))
+                break
+
+    # meme balonları
+    for b in cfg.get("bubbles", []):
+        if b["start"] <= t < b["end"]:
+            im = bubble_img(b["text"], b.get("size", 44), b.get("tilt", -4))
+            sc = ease_pop(t - b["start"], 0.2, 1.2)
+            paste_center(base, im, b.get("x", W / 2), b.get("y", 520), sc)
+
+    return base.convert("RGB")
+
+
+def _work(args):
+    i, out = args
+    compose_frame(i).save(os.path.join(out, f"c_{i:05d}.jpg"), quality=92)
+    return i
+
+
+# ---------------------------------------------------------------- ses
+def mix_audio(cfg, out_wav):
+    ins = ["-i", cfg["narration"], "-i", cfg["music"]]
+    filt = []
+    sfx_labels = []
+    for k, (path, at, vol) in enumerate(cfg.get("sfx", [])):
+        ins += ["-i", path]
+        idx = k + 2
+        ms = int(at * 1000)
+        filt.append(f"[{idx}:a]volume={vol},adelay={ms}|{ms},apad[s{k}]")
+        sfx_labels.append(f"[s{k}]")
+    dur = cfg["duration"]
+    mv = cfg.get("music_vol", 0.22)
+    filt.append(f"[0:a]asplit=2[nar][key]")
+    filt.append(f"[1:a]volume={mv},afade=t=out:st={dur-1.5}:d=1.5[mus]")
+    filt.append("[mus][key]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=400[duck]")
+    n = 2 + len(sfx_labels)
+    filt.append(f"[nar][duck]{''.join(sfx_labels)}amix=inputs={n}:normalize=0:duration=first,"
+                f"apad,atrim=0:{dur},loudnorm=I=-14:TP=-1.5:LRA=11[out]")
+    cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error"] + ins + [
+        "-filter_complex", ";".join(filt), "-map", "[out]", "-ar", "48000", out_wav]
+    subprocess.run(cmd, check=True)
+
+
+# ---------------------------------------------------------------- ana akış
+def render(cfg, out_mp4, workdir, only=None, procs=4):
+    os.makedirs(workdir, exist_ok=True)
+    total = int(round(cfg["duration"] * cfg["fps"]))
+    idx = only if only is not None else range(total)
+    with Pool(procs, initializer=_init, initargs=(cfg,)) as pool:
+        for _ in pool.imap_unordered(_work, [(i, workdir) for i in idx], chunksize=8):
+            pass
+    if only is not None:
+        return
+    wav = os.path.join(workdir, "mix.wav")
+    mix_audio(cfg, wav)
+    subprocess.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+                    "-framerate", str(cfg["fps"]), "-i", os.path.join(workdir, "c_%05d.jpg"),
+                    "-i", wav, "-c:v", "libx264", "-preset", "medium", "-crf", "19",
+                    "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-shortest",
+                    "-movflags", "+faststart", out_mp4], check=True)
