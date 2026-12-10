@@ -36,8 +36,8 @@ def config(frames):
         "words": os.path.join(HERE, "words.json"),
         "narration": os.path.join(HERE, "narration.mp3"),
         "music": os.path.join(A, "music_numbers.m4a"),  # kullanıcının parçası (depoya eklenmez)
-        "music_start": 3.0,   # parçanın başındaki sessizliği atla
-        "music_vol": 0.16,    # anlatımın altında, ama duyulur
+        "music_start": 0.0,   # enstrümantal versiyon, baştan başlar
+        "music_vol": 0.23,    # anlatımın altında, ama duyulur
         "duck_ratio": 3,      # konuşurken hafif kısılır, kaybolmaz
         "caption_y": 930,
         "caption_y_at": [(5.0, 8.1, 690), (17.4, 22.3, 760), (33.1, 36.9, 640), (43.3, 44.6, 720)],  # Kubo yakın çekim: taşı kapatma
