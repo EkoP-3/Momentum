@@ -29,7 +29,8 @@ def shot_list():
 def config(frames):
     return {
         "fps": 24,
-        "duration": 52.6,
+        "duration": 52.6,  # kaynak (anlatım) süresi; tüm zamanlar bu çizelgede
+        "speed": 1.2,      # çıktı = 52.6 / 1.2 ≈ 43.8 sn
         "frames": frames,
         "shots": SHOTS,
         "words": os.path.join(HERE, "words.json"),
@@ -80,6 +81,6 @@ if __name__ == "__main__":
     cfg = config(frames)
     if out == "preview":
         secs = [float(x) for x in sys.argv[4].split(",")]
-        E.render(cfg, None, work, only=[int(s * cfg["fps"]) for s in secs])
+        E.render(cfg, None, work, only=[int(s * cfg["fps"] / cfg["speed"]) for s in secs])
     else:
         E.render(cfg, out, work)

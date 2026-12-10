@@ -210,7 +210,7 @@ def _init(cfg):
 
 def _frame_path(i):
     """Global kare no → render karesi (eksikse en yakın önceki)."""
-    t = i / _CFG["fps"]
+    t = i * _CFG.get("speed", 1.0) / _CFG["fps"]
     for sid, s, e, n in _CFG["shots"]:
         if s <= t < e or sid == _CFG["shots"][-1][0]:
             k = min(n, int((t - s) * _CFG["fps"]) + 1)
@@ -245,7 +245,7 @@ def _shake(t):
 
 def compose_frame(i):
     cfg = _CFG
-    t = i / cfg["fps"]
+    t = i * cfg.get("speed", 1.0) / cfg["fps"]  # kaynak zaman çizelgesi
     p = _frame_path(i)
     if p:
         base = Image.open(p).convert("RGBA")
@@ -321,8 +321,10 @@ def mix_audio(cfg, out_wav):
     filt.append(f"[1:a]volume={mv},afade=t=out:st={dur-1.5}:d=1.5[mus]")
     filt.append("[mus][key]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=400[duck]")
     n = 2 + len(sfx_labels)
+    sp = cfg.get("speed", 1.0)
+    tempo = f"atempo={sp}," if sp != 1.0 else ""
     filt.append(f"[nar][duck]{''.join(sfx_labels)}amix=inputs={n}:normalize=0:duration=first,"
-                f"apad,atrim=0:{dur},loudnorm=I=-14:TP=-1.5:LRA=11[out]")
+                f"apad,atrim=0:{dur},{tempo}atrim=0:{dur / sp:.3f},loudnorm=I=-14:TP=-1.5:LRA=11[out]")
     cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error"] + ins + [
         "-filter_complex", ";".join(filt), "-map", "[out]", "-ar", "48000", out_wav]
     subprocess.run(cmd, check=True)
@@ -331,7 +333,7 @@ def mix_audio(cfg, out_wav):
 # ---------------------------------------------------------------- ana akış
 def render(cfg, out_mp4, workdir, only=None, procs=4):
     os.makedirs(workdir, exist_ok=True)
-    total = int(round(cfg["duration"] * cfg["fps"]))
+    total = int(round(cfg["duration"] / cfg.get("speed", 1.0) * cfg["fps"]))
     idx = only if only is not None else range(total)
     with Pool(procs, initializer=_init, initargs=(cfg,)) as pool:
         for _ in pool.imap_unordered(_work, [(i, workdir) for i in idx], chunksize=8):

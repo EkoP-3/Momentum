@@ -136,10 +136,51 @@ def lights(mood="day"):
         sky = (0.45, 0.68, 0.95)
     bg.inputs["Color"].default_value = (*sky, 1)
     bg.inputs["Strength"].default_value = 0.45
-    # camera-visible sky slightly brighter than lighting contribution
+    # kameranın gördüğü gökyüzü: backdrop görselinin üst rengiyle eşleşsin (ışığı değiştirmez)
+    nt = world.node_tree
+    cam_sky = {"day": (0.03, 0.35, 0.92), "sunset": (0.85, 0.42, 0.3), "dark": (0.02, 0.03, 0.09)}.get(mood, (0.03, 0.35, 0.92))
+    bg2 = nt.nodes.new("ShaderNodeBackground"); bg2.inputs["Color"].default_value = (*cam_sky, 1)
+    lp = nt.nodes.new("ShaderNodeLightPath"); mix = nt.nodes.new("ShaderNodeMixShader")
+    out = nt.nodes["World Output"]
+    nt.links.new(lp.outputs["Is Camera Ray"], mix.inputs[0])
+    nt.links.new(bg.outputs[0], mix.inputs[1]); nt.links.new(bg2.outputs[0], mix.inputs[2])
+    nt.links.new(mix.outputs[0], out.inputs["Surface"])
+    backdrop(mood)
     return sun, fill
 
-def ground(color=(0.06, 0.36, 0.05), size=120):
+SET_DIR = os.path.join(HERE, "sets")
+
+def backdrop(mood="day", radius=80.0, tiles=4, stretch=1.25, bottom=-8.0):
+    """Uzak manzara: Higgsfield görseli, şehri saran silindire aynalı döşenir. Sadece kamerada görünür."""
+    path = os.path.join(SET_DIR, "backdrop_day.jpg")
+    if not os.path.exists(path):
+        return None
+    img = bpy.data.images.load(path, check_existing=True)
+    aspect = img.size[0] / img.size[1]
+    h = (2 * math.pi * radius / tiles) / aspect * stretch
+    bpy.ops.mesh.primitive_cylinder_add(vertices=160, radius=radius, depth=h, location=(0, 2, bottom + h / 2),
+                                        end_fill_type="NOTHING")
+    o = bpy.context.object; o.name = "backdrop"
+    m = bpy.data.materials.new("backdrop"); m.use_nodes = True
+    nt = m.node_tree; nt.nodes.clear()
+    uv = nt.nodes.new("ShaderNodeTexCoord")
+    mp = nt.nodes.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (tiles, 1, 1)
+    tex = nt.nodes.new("ShaderNodeTexImage"); tex.image = img; tex.extension = "MIRROR"
+    tint = {"day": ((1, 1, 1), 1.0), "sunset": ((1.0, 0.66, 0.5), 0.85), "dark": ((0.35, 0.4, 0.7), 0.3)}.get(mood, ((1, 1, 1), 1.0))
+    mul = nt.nodes.new("ShaderNodeMix"); mul.data_type = "RGBA"; mul.blend_type = "MULTIPLY"
+    mul.inputs["Factor"].default_value = 1.0; mul.inputs[7].default_value = (*tint[0], 1)
+    em = nt.nodes.new("ShaderNodeEmission"); em.inputs["Strength"].default_value = tint[1]
+    outn = nt.nodes.new("ShaderNodeOutputMaterial")
+    nt.links.new(uv.outputs["UV"], mp.inputs["Vector"]); nt.links.new(mp.outputs["Vector"], tex.inputs["Vector"])
+    nt.links.new(tex.outputs["Color"], mul.inputs[6]); nt.links.new(mul.outputs[2], em.inputs["Color"])
+    nt.links.new(em.outputs[0], outn.inputs["Surface"])
+    o.data.materials.append(m)
+    for a in ("visible_diffuse", "visible_glossy", "visible_transmission", "visible_shadow", "visible_volume_scatter"):
+        if hasattr(o, a):
+            setattr(o, a, False)
+    return o
+
+def ground(color=(0.06, 0.36, 0.05), size=180):
     m = bpy.data.materials.new("grass"); m.use_nodes = True
     nt = m.node_tree; b = nt.nodes["Principled BSDF"]; b.inputs["Roughness"].default_value = 0.7
     br = nt.nodes.new("ShaderNodeTexBrick"); br.offset = 0; br.squash = 1
@@ -157,6 +198,25 @@ def ground(color=(0.06, 0.36, 0.05), size=120):
     bpy.ops.mesh.primitive_plane_add(size=size, location=(0, 0, 0))
     g = bpy.context.object; g.name = "ground"; g.data.materials.append(m)
     return g
+
+def paving(color, scale=1.6):
+    """Taş döşeme: hafif renk oynaması + derz çizgileri."""
+    m = bpy.data.materials.new("paving"); m.use_nodes = True
+    nt = m.node_tree; b = nt.nodes["Principled BSDF"]; b.inputs["Roughness"].default_value = 0.85
+    br = nt.nodes.new("ShaderNodeTexBrick"); br.offset = 0.5
+    br.inputs["Scale"].default_value = scale
+    br.inputs["Mortar Size"].default_value = 0.03; br.inputs["Mortar Smooth"].default_value = 0.4
+    br.inputs["Brick Width"].default_value = 1.2; br.inputs["Row Height"].default_value = 0.6
+    br.inputs["Bias"].default_value = 0.0
+    br.inputs["Color1"].default_value = (*color, 1)
+    br.inputs["Color2"].default_value = (color[0] * 0.86, color[1] * 0.85, color[2] * 0.82, 1)
+    br.inputs["Mortar"].default_value = (color[0] * 0.55, color[1] * 0.55, color[2] * 0.55, 1)
+    tc = nt.nodes.new("ShaderNodeTexCoord"); nt.links.new(tc.outputs["Object"], br.inputs["Vector"])
+    bu = nt.nodes.new("ShaderNodeBump"); bu.inputs["Strength"].default_value = 0.35; bu.invert = True
+    nt.links.new(br.outputs["Fac"], bu.inputs["Height"])
+    nt.links.new(br.outputs["Color"], b.inputs["Base Color"])
+    nt.links.new(bu.outputs["Normal"], b.inputs["Normal"])
+    return m
 
 def house(loc, rot_z=0, wall=(0.92, 0.86, 0.72), roof=(0.65, 0.18, 0.12), w=6, d=5, h=5):
     root = empty("house", loc)
@@ -185,11 +245,10 @@ def lamp(loc):
     cyl("post", 0.12, 4, (loc[0], loc[1], 2), mat("post", (0.15, 0.15, 0.17), 0.4))
     box("lampbox", (0.5, 0.5, 0.6), (loc[0], loc[1], 4.2), mat("lamp", (1.0, 0.85, 0.5), 0.3, emit=1.5), 0.05)
 
-def town(mood="day"):
+def town(mood="day", dress=True):
     """Town square: plaza tiles, ring of houses, trees, lamps."""
     ground()
-    plaza = mat("plaza", (0.62, 0.6, 0.56), 0.85)
-    box("plaza", (22, 22, 0.1), (0, 2, 0.05), plaza, 0.02)
+    box("plaza", (22, 22, 0.1), (0, 2, 0.05), paving((0.62, 0.6, 0.56)), 0.02)
     palette = [((0.92, 0.86, 0.72), (0.65, 0.18, 0.12)), ((0.7, 0.82, 0.95), (0.2, 0.25, 0.45)),
                ((0.95, 0.75, 0.75), (0.45, 0.15, 0.2)), ((0.85, 0.92, 0.7), (0.3, 0.35, 0.15)),
                ((0.95, 0.9, 0.55), (0.5, 0.3, 0.1))]
@@ -201,6 +260,91 @@ def town(mood="day"):
         tree((x, y, 0), s)
     for x, y in [(-9, -4), (9, -4), (-9, 9), (9, 9)]:
         lamp((x, y))
+    if dress:
+        dressing()
+
+def bush(loc, s=1.0, color=(0.12, 0.5, 0.1)):
+    m = mat("bush", color, 0.85)
+    box("bush", (1.6 * s, 1.2 * s, 1.0 * s), (loc[0], loc[1], 0.5 * s), m, 0.3)
+    box("bush", (1.0 * s, 0.9 * s, 0.6 * s), (loc[0] + 0.2 * s, loc[1], 1.1 * s), m, 0.25)
+
+def flowers(loc, n=4, rng=None):
+    rng = rng or random.Random(int(loc[0] * 7 + loc[1] * 13))
+    box("bed", (n * 0.7 + 0.3, 0.8, 0.35), (loc[0], loc[1], 0.17), mat("bed", (0.4, 0.25, 0.12), 0.9), 0.05)
+    cols = [(1.0, 0.25, 0.3), (1.0, 0.85, 0.2), (0.95, 0.5, 0.9), (1.0, 1.0, 1.0), (0.3, 0.55, 1.0)]
+    for i in range(n):
+        x = loc[0] - (n - 1) * 0.35 + i * 0.7
+        box("stem", (0.08, 0.08, 0.45), (x, loc[1], 0.55), mat("stem", (0.1, 0.45, 0.1), 0.8), 0)
+        box("petal", (0.32, 0.32, 0.22), (x, loc[1], 0.85), mat("petal", rng.choice(cols), 0.6), 0.06)
+
+def fence(p0, p1, h=1.0):
+    wm = mat("fence", (0.95, 0.93, 0.88), 0.7)
+    dx, dy = p1[0] - p0[0], p1[1] - p0[1]
+    L = math.hypot(dx, dy); ang = math.atan2(dy, dx)
+    n = max(2, int(L / 0.7))
+    for i in range(n + 1):
+        t = i / n
+        box("picket", (0.18, 0.18, h), (p0[0] + dx * t, p0[1] + dy * t, h / 2), wm, 0.03)
+    cx, cy = (p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2
+    for z in (h * 0.35, h * 0.75):
+        box("rail", (L, 0.1, 0.12), (cx, cy, z), wm, 0.02, rot=(0, 0, ang))
+
+def bunting(p0, p1, z=3.9, sag=0.6):
+    cols = [(1.0, 0.25, 0.25), (1.0, 0.8, 0.15), (0.25, 0.6, 1.0), (0.3, 0.85, 0.35), (0.95, 0.45, 0.9)]
+    dx, dy = p1[0] - p0[0], p1[1] - p0[1]; L = math.hypot(dx, dy); ang = math.atan2(dy, dx)
+    n = int(L / 0.9)
+    for i in range(1, n):
+        t = i / n
+        zz = z - sag * 4 * t * (1 - t)
+        box("flag", (0.5, 0.05, 0.5), (p0[0] + dx * t, p0[1] + dy * t, zz - 0.25), mat("flag", cols[i % len(cols)], 0.6), 0.02,
+            rot=(0, R(45), ang))
+    cyl("string", 0.03, L, ((p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2, z - sag * 0.6), mat("string", (0.2, 0.2, 0.2), 0.8),
+        rot=(0, R(90), ang), verts=6)
+
+def stall(loc, rot_z=0, color=(0.95, 0.3, 0.3)):
+    x, y = loc[0], loc[1]
+    root = empty("stall", (x, y, 0))
+    wood = mat("wood", (0.55, 0.36, 0.2), 0.8)
+    box("counter", (3.2, 1.2, 1.1), (x, y, 0.55), wood, 0.06, root)
+    for sx in (-1.5, 1.5):
+        for sy in (-0.5, 0.5):
+            box("post", (0.18, 0.18, 2.8), (x + sx, y + sy, 1.4), wood, 0.03, root)
+    for i in range(6):
+        c = color if i % 2 == 0 else (1, 1, 1)
+        box("awning", (0.56, 1.8, 0.14), (x - 1.4 + i * 0.56, y - 0.2, 2.85), mat("awn", c, 0.6), 0.02, root, rot=(R(-12), 0, 0))
+    fruit = [(1.0, 0.85, 0.1), (0.9, 0.15, 0.15), (0.3, 0.75, 0.2), (1.0, 0.55, 0.1)]
+    for i in range(5):
+        box("fruit", (0.35, 0.35, 0.35), (x - 1.1 + i * 0.55, y - 0.2, 1.28), mat("fruit", fruit[i % 4], 0.5), 0.1, root)
+    root.rotation_euler[2] = R(rot_z)
+    return root
+
+def dressing():
+    """Arka plan doluluğu: ikinci halka evler, ağaçlar, çalılar, çit, bayraklar, tezgâhlar, uzak figüranlar."""
+    rng = random.Random(7)
+    palette = [((0.92, 0.86, 0.72), (0.65, 0.18, 0.12)), ((0.7, 0.82, 0.95), (0.2, 0.25, 0.45)),
+               ((0.95, 0.75, 0.75), (0.45, 0.15, 0.2)), ((0.85, 0.92, 0.7), (0.3, 0.35, 0.15)),
+               ((0.95, 0.9, 0.55), (0.5, 0.3, 0.1)), ((0.8, 0.7, 0.95), (0.35, 0.2, 0.55))]
+    for i, a in enumerate(range(-30, 215, 20)):
+        r = 33 + (i % 3) * 5
+        x, y = r * math.cos(R(a)), 2 + r * math.sin(R(a))
+        wall, roof = palette[(i + 2) % len(palette)]
+        house((x, y, 0), a - 90 + rng.uniform(-8, 8), wall, roof, w=6 + i % 3, d=5, h=5 + (i % 4))
+    for i in range(26):
+        a = R(rng.uniform(-40, 220)); r = rng.uniform(26, 52)
+        tree((r * math.cos(a), 2 + r * math.sin(a), 0), rng.uniform(0.9, 1.6))
+    for x in (-8, -4, 4, 8):
+        bush((x, 14.2), rng.uniform(0.8, 1.1))
+    for y in (-6, 0, 6):
+        bush((-12.4, y), 0.9); bush((12.4, y), 0.9)
+    for x, y in ((-16, 12.5), (-6, 15.5), (6, 15.5), (16, 12.5), (-18, 1.0), (18, 1.0)):
+        flowers((x, y), 4, rng)
+    fence((-19.5, 11.5), (-12.5, 13.5)); fence((12.5, 13.5), (19.5, 11.5))
+    bunting((-9, 9), (9, 9))
+    bunting((-9, 9), (-9, -4), z=3.9, sag=0.5); bunting((9, 9), (9, -4), z=3.9, sag=0.5)
+    stall((-15.5, 5.5), 70, (0.95, 0.3, 0.3)); stall((15.5, 5.5), -70, (0.25, 0.55, 1.0))
+    for i, (x, y, rz) in enumerate(((-14.2, 4.0, -110), (14.4, 3.6, 110), (-7.5, 16.0, 180), (8.5, 16.4, 160), (-17, -4, -80))):
+        k = random_kid(60 + i, (x, y, 0), rot=rz, face=["joy", "grin", "cute", "smug", "joy"][i])
+        k.preset(1, "idle")
 
 # ------------------------------------------------------------------ faces
 _ATLAS = None

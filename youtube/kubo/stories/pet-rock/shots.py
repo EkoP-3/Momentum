@@ -223,6 +223,23 @@ def s17(n):
     K.camera([(1, (0.6, -6.5, 4.7)), (n, (0.4, -5.2, 4.6))], [(1, (0, 0, 4.4)), (n, (0, 0, 4.5))], lens=40)
 
 # ---------------------------------------------------------------- runner
+def needed_frames(sid, speed):
+    """edit_lib._frame_path ile aynı eşleme: çıktı karesi i -> kaynak zaman i*speed/FPS."""
+    start, end, _ = SHOTS[sid]
+    n = int(round((end - start) * FPS))
+    last = list(SHOTS)[-1] == sid
+    total_src = max(e for s, e, _ in SHOTS.values())
+    out = set()
+    i = 0
+    while True:
+        t = i * speed / FPS
+        if t >= total_src:
+            break
+        if start <= t < end or (last and t >= start):
+            out.add(min(n, int((t - start) * FPS) + 1))
+        i += 1
+    return sorted(out)
+
 def build(sid):
     start, end, fn = SHOTS[sid]
     n = int(round((end - start) * FPS))
@@ -233,6 +250,10 @@ def build(sid):
 
 if __name__ == "__main__":
     args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    if args and args[0] == "count":
+        sp = float(args[1])
+        print(sum(len(needed_frames(k, sp)) for k in SHOTS))
+        sys.exit(0)
     if not args or args[0] == "list":
         for k, (s, e, _) in SHOTS.items():
             print(k, s, e, int(round((e - s) * FPS)))
@@ -245,6 +266,15 @@ if __name__ == "__main__":
     if which == "all":
         r.filepath = os.path.join(out, f"{sid}_")
         bpy.ops.render.render(animation=True)
+    elif which.startswith("need"):
+        # need:1.2 -> kurguda hızlandırılmış videonun gerçekten kullanacağı kareler (eksik olanlar)
+        for f in needed_frames(sid, float(which.split(":")[1])):
+            p = os.path.join(out, f"{sid}_{f:04d}.png")
+            if os.path.exists(p):
+                continue
+            sc.frame_set(f)
+            r.filepath = p
+            bpy.ops.render.render(write_still=True)
     else:
         for f in [int(x) if x != "mid" else n // 2 for x in which.split(",")]:
             sc.frame_set(f)
