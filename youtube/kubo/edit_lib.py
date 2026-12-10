@@ -351,25 +351,31 @@ def _work(args):
 
 # ---------------------------------------------------------------- ses
 def mix_audio(cfg, out_wav):
-    ins = ["-i", cfg["narration"], "-i", cfg["music"]]
-    filt = []
-    sfx_labels = []
+    """Anlatım + efektler hızlandırılır (atempo); müzik hızlandırılmadan, çıktı
+    süresine göre altına serilir ve anlatım sırasında hafifçe kısılır."""
+    sp = cfg.get("speed", 1.0)
+    dur = cfg["duration"]
+    out_dur = dur / sp
+    ms0 = cfg.get("music_start", 0.0)
+    ins = ["-i", cfg["narration"], "-ss", str(ms0), "-i", cfg["music"]]
+    filt, sfx_labels = [], []
     for k, (path, at, vol) in enumerate(cfg.get("sfx", [])):
         ins += ["-i", path]
-        idx = k + 2
         ms = int(at * 1000)
-        filt.append(f"[{idx}:a]volume={vol},adelay={ms}|{ms},apad[s{k}]")
+        filt.append(f"[{k + 2}:a]volume={vol},adelay={ms}|{ms},apad[s{k}]")
         sfx_labels.append(f"[s{k}]")
-    dur = cfg["duration"]
+    tempo = f",atempo={sp}" if sp != 1.0 else ""
+    n = 1 + len(sfx_labels)
+    filt.append(f"[0:a]apad[n0]")
+    filt.append(f"[n0]{''.join(sfx_labels)}amix=inputs={n}:normalize=0:duration=first,"
+                f"atrim=0:{dur}{tempo},atrim=0:{out_dur:.3f},asplit=2[voice][key]")
     mv = cfg.get("music_vol", 0.22)
-    filt.append(f"[0:a]asplit=2[nar][key]")
-    filt.append(f"[1:a]volume={mv},afade=t=out:st={dur-1.5}:d=1.5[mus]")
-    filt.append("[mus][key]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=400[duck]")
-    n = 2 + len(sfx_labels)
-    sp = cfg.get("speed", 1.0)
-    tempo = f"atempo={sp}," if sp != 1.0 else ""
-    filt.append(f"[nar][duck]{''.join(sfx_labels)}amix=inputs={n}:normalize=0:duration=first,"
-                f"apad,atrim=0:{dur},{tempo}atrim=0:{dur / sp:.3f},loudnorm=I=-14:TP=-1.5:LRA=11[out]")
+    filt.append(f"[1:a]aresample=48000,volume={mv},atrim=0:{out_dur:.3f},"
+                f"afade=t=in:d=0.4,afade=t=out:st={out_dur - 1.8:.3f}:d=1.8[mus]")
+    filt.append(f"[mus][key]sidechaincompress=threshold=0.04:ratio={cfg.get('duck_ratio', 6)}"
+                f":attack=30:release=350[duck]")
+    filt.append(f"[voice][duck]amix=inputs=2:normalize=0:duration=first,"
+                f"loudnorm=I=-14:TP=-1.5:LRA=11[out]")
     cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error"] + ins + [
         "-filter_complex", ";".join(filt), "-map", "[out]", "-ar", "48000", out_wav]
     subprocess.run(cmd, check=True)
