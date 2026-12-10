@@ -42,18 +42,34 @@ def config(frames):
         "caption_y": 930,
         "caption_y_at": [(5.0, 8.1, 690), (17.4, 22.3, 760), (33.1, 36.9, 640), (43.3, 44.6, 720)],  # Kubo yakın çekim: taşı kapatma
         "caption_size": 66,
+        "caption_phrases": [  # altyazı ekranları: anlam bütünlüğüne göre elle bölündü
+            "In this world,", "on your tenth birthday,", "you get a pet", "that matches your soul.",
+            "And I got...", "a rock.", "Brave kids get wolves.", "Smart kids get owls.",
+            "Lil bro next door", "got a golden dragon...", "and the whole town knelt.",
+            "Me?", "A gray rock.", "It didn't move.", "It didn't eat.", "And the gossip",
+            "in this town?", "Insane.", "Then dragon boy", "made everyone bow to him.",
+            "Everyone...", "except me.", "He told his dragon", "to burn me.",
+            "I closed my eyes...", "and my rock", "cracked open.", "Out came the tiniest thing",
+            "I've ever seen.", "It looked at the dragon.", "The dragon looked at it.",
+            "And the dragon...", "ran.", "Nobody knows what it is.", "But it only",
+            "listens to me.", "Which pet would", "match YOUR soul?",
+        ],
         "titles": [
             {"text": "YOUR PET = YOUR SOUL 🪨", "start": 0.0, "end": 4.9, "y": 200, "size": 58},
             {"text": "Which pet would match YOUR soul? 👇", "start": 49.7, "end": 52.6,
              "y": 230, "size": 60, "color": E.YELLOW},
         ],
         "hide_captions": [{"start": 49.7, "end": 52.6}],
-        "bubbles": [
-            {"text": "nah lil bro is HIM 💀", "start": 14.3, "end": 16.9, "x": 360, "y": 300},
-            {"text": "huss huss huss 🤫", "start": 22.5, "end": 24.0, "x": 300, "y": 290, "tilt": 5},
-            {"text": "bro got a ROCK 😭", "start": 24.1, "end": 25.4, "x": 400, "y": 300},
-            {"text": "👀", "start": 40.2, "end": 43.3, "x": 600, "y": 330, "size": 60, "tilt": 0},
-            {"text": "fam ain't no way 💀", "start": 44.9, "end": 46.9, "x": 360, "y": 300},
+        "bubbles": [  # kaynak saniye; hız 1,2x olduğu için ekranda süre /1,2
+            # ejderha çıkınca kalabalık (s05-s06), kesme öncesi kapanır
+            {"text": "nah lil bro is HIM 💀", "start": 14.2, "end": 17.3, "x": 360, "y": 300},
+            # dedikodu çekimi (s08): iki kişi karşılıklı konuşur, ikisi birlikte kalır
+            {"text": "huss huss huss 🤫", "start": 22.4, "end": 25.3, "x": 250, "y": 215, "tilt": 4},
+            {"text": "bro got a ROCK 😭", "start": 23.4, "end": 25.3, "x": 460, "y": 335, "tilt": -4},
+            # yaratık ve ejderha bakışması (s13-s14)
+            {"text": "👀", "start": 40.2, "end": 43.2, "x": 600, "y": 330, "size": 60, "tilt": 0},
+            # ejderha kaçarken (s15), Kubo çekimine taşmaz
+            {"text": "fam ain't no way 💀", "start": 43.7, "end": 45.75, "x": 360, "y": 300},
         ],
         "punch": [7.2, 16.32, 32.48, 35.68, 44.8],
         "flash": [(35.68, 0.35)],

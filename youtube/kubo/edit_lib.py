@@ -111,16 +111,16 @@ def wrap_parts(parts, size, max_w):
         for w in txt.split(" "):
             if w:
                 words.append((w, col))
-    lines, cur, cur_w = [], [], 0
-    for w, col in words:
-        ww = f.getlength(w + " ")
-        if cur and cur_w + ww > max_w:
-            lines.append(cur)
-            cur, cur_w = [], 0
-        cur.append((w, col))
-        cur_w += ww
-    if cur:
-        lines.append(cur)
+    sp = f.getlength(" ")
+    ws = [f.getlength(w) for w, _ in words]
+    total = sum(ws) + sp * (len(words) - 1)
+    if total <= max_w or len(words) < 2:
+        lines = [words]
+    else:  # en dengeli iki satır: uzun satırı en kısa yapan kesme noktası
+        best = min(range(1, len(words)),
+                   key=lambda k: max(sum(ws[:k]) + sp * (k - 1),
+                                     sum(ws[k:]) + sp * (len(words) - k - 1)))
+        lines = [words[:best], words[best:]]
     return [[(w + (" " if i < len(l) - 1 else ""), c) for i, (w, c) in enumerate(l)]
             for l in lines]
 
@@ -175,17 +175,40 @@ def bubble_img(text, size=44, tilt=-4):
 
 
 # ---------------------------------------------------------------- altyazı
-def caption_chunks(words, max_words=3):
-    """words: [[kelime, başla, bitir]]. Noktalamada ve en çok 3 kelimede böler."""
+WEAK = {"a", "an", "the", "my", "your", "his", "her", "to", "at", "in", "on", "of",
+        "and", "it", "i", "i've", "but", "that", "what"}
+
+
+def caption_chunks(words, max_words=3, phrases=None):
+    """words: [[kelime, başla, bitir]]. Noktalamada böler; bir parça "the", "my"
+    gibi bağlaç/edatla bitmez, cümle bir sonraki parçada yarım kalmaz."""
+    def punct(x):
+        return x[0].rstrip("\"'").endswith((".", ",", "?", "!", "..."))
+
+    if phrases:  # elle verilmiş anlam grupları (her biri bir ekran)
+        chunks, k = [], 0
+        for ph in phrases:
+            n = len(ph.split())
+            chunks.append(words[k:k + n])
+            k += n
+        assert k == len(words), f"caption_phrases {k} kelime, anlatım {len(words)}"
+        return _chunk_times(chunks)
     chunks, cur = [], []
-    for w in words:
+    for k, w in enumerate(words):
         cur.append(w)
-        end_punct = w[0].rstrip("\"'").endswith((".", ",", "?", "!", "..."))
-        if len(cur) >= max_words or end_punct:
+        nxt = words[k + 1] if k + 1 < len(words) else None
+        weak = w[0].lower().strip(".,?!\"'") in WEAK
+        # cümlenin son kelimesi tek başına kalmasın: "wolves." önceki parçaya katılır
+        tail = nxt is not None and punct(nxt) and len(cur) <= max_words
+        if punct(w) or (len(cur) >= max_words and not weak and not tail) or len(cur) >= max_words + 2:
             chunks.append(cur)
             cur = []
     if cur:
         chunks.append(cur)
+    return _chunk_times(chunks)
+
+
+def _chunk_times(chunks):
     out = []
     for i, c in enumerate(chunks):
         start = c[0][1]
@@ -226,7 +249,7 @@ def _init(cfg):
     global _CFG, _CHUNKS
     _CFG = cfg
     words = json.load(open(cfg["words"]))
-    _CHUNKS = caption_chunks(words)
+    _CHUNKS = caption_chunks(words, phrases=cfg.get("caption_phrases"))
 
 
 def _frame_path(i):
@@ -290,14 +313,12 @@ def compose_frame(i):
         base = Image.new("RGBA", (W, H), (40, 40, 48, 255))
         ImageDraw.Draw(base).text((40, H // 2), "RENDER BEKLENİYOR", font=_font(48), fill=WHITE)
     ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    sway = 1.2 * math.sin(t * 1.7)  # yazılar sahnede asılı gibi hafifçe salınır
 
     # üst başlık (kanca / soru)
     for o in cfg.get("titles", []):
         if o["start"] <= t < o["end"]:
             im = block_img([(o["text"], o.get("color", WHITE))], o.get("size", 62))
-            paste_center(ov, im, W / 2, o.get("y", 190) + 3 * math.sin(t * 2.1),
-                         ease_pop(t - o["start"], 0.22), sway * 0.6)
+            paste_center(ov, im, W / 2, o.get("y", 190), ease_pop(t - o["start"], 0.22))
 
     # altyazı
     if not any(o["start"] <= t < o["end"] for o in cfg.get("hide_captions", [])):
@@ -311,8 +332,7 @@ def compose_frame(i):
                 parts[-1] = (parts[-1][0].rstrip(), parts[-1][1])
                 im = block_img(parts, cfg.get("caption_size", 74))
                 cy = next((y for a, b, y in cfg.get("caption_y_at", []) if a <= t < b), cfg.get("caption_y", 900))
-                tilt = (2.0 if k % 2 else -2.0) + sway
-                paste_center(ov, im, W / 2, cy, ease_pop(t - c["start"], 0.14, 1.1, 0.85), tilt)
+                paste_center(ov, im, W / 2, cy, ease_pop(t - c["start"], 0.14, 1.1, 0.85))
                 break
 
     # meme balonları
@@ -320,7 +340,10 @@ def compose_frame(i):
         if b["start"] <= t < b["end"]:
             im = bubble_img(b["text"], b.get("size", 44), b.get("tilt", -4))
             sc = ease_pop(t - b["start"], 0.2, 1.2)
-            bob = 4 * math.sin((t - b["start"]) * 5)
+            left = b["end"] - t
+            if left < 0.15:  # kapanırken küçülerek kaybolur
+                sc *= max(0.05, left / 0.15)
+            bob = 2 * math.sin((t - b["start"]) * 4)
             paste_center(ov, im, b.get("x", W / 2), b.get("y", 520) + bob, sc)
 
     ov = _light_match(ov, base, cfg.get("text_tint", 0.18))
