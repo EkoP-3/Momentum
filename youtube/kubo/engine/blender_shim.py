@@ -28,5 +28,13 @@ for a, b in spans:
         if done:
             break
     else:
-        sys.stdout.write(r.stdout[-3000:]); sys.stderr.write(r.stderr[-3000:]); sys.exit(1)
+        # the chunk keeps crashing: fall back to one frame per process, 3 tries each
+        for f in range(a, b + 1):
+            out = os.path.join(rest[1], "%04d.png" % f)
+            for attempt in range(3):
+                if os.path.exists(out):
+                    break
+                subprocess.run([PY, script, "--"] + rest + ["--frames", "%d-%d" % (f, f)], capture_output=True, text=True)
+            if not os.path.exists(out):
+                sys.stdout.write(r.stdout[-3000:]); sys.stderr.write(r.stderr[-3000:]); sys.exit(1)
 print("RENDERED", 1, n, "->", rest[1])
