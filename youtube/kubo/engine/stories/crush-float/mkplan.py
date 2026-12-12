@@ -97,7 +97,8 @@ beat("Everyone lined up outside.", "school_front",
       "nora": [3.5, 1.2, 0], "kai": [7.0, 1.2, 0]},
      [{"who": "teacher", "do": "point", "xy": [0, 1.2], "face": "worried", "at": "w1"}],
      life=[0, 2],
-     shots=[{"at": "w0", "on": ["teacher", "kubo", "milo", "mia", "nora", "kai"], "size": "group", "height": "chest", "az": 0, "world_az": True}])
+     shots=[{"at": "w0", "on": ["kubo", "milo", "mia", "nora", "kai"], "size": "group", "height": "chest", "az": -55, "world_az": True},
+            {"at": "w2", "on": ["teacher", "kubo"], "size": "group", "height": "chest", "az": 30, "world_az": True}])
 # 9 Dex over the flagpole (pole at -22, -29, top 18 studs)
 beat("Dex was showing off, floating above the flagpole.", "school_front",
      {"dex": [-22, -28.6, 15]},
@@ -170,13 +171,13 @@ beat('I flew up, grabbed Dex by the hoodie, and Mia yelled it again. "KUBO!"', "
       {"who": "mia", "do": "face", "face": "scream", "at": "w13"},
       {"who": "mia", "do": "pose", "pose": "both_arms_up", "at": "w13"}],
      flying={"kubo": 2.8, "dex": 15.2}, floating=["dex"], life=[0, 0], contacts=[["kubo", "dex", "w2", 9.0]],
-     shots=[{"at": "w0", "on": "kubo", "size": "medium", "height": "ground", "az": 0, "follow": True},
+     shots=[{"at": "w0", "on": ["kubo", "dex"], "size": "group", "height": "ground", "az": 0, "world_az": True},
             {"at": "w3", "on": ["kubo", "dex"], "size": "group", "height": "chest", "az": 0, "world_az": True},
             {"at": "w9", "on": "mia", "size": "medium", "height": "chest", "az": 0},
             {"at": "w13", "on": "mia", "size": "close", "height": "chest", "az": 0, "punch": "w13+0.05"}])
 # 16 into the bushes
 beat("We dropped right into the bushes.", "school_front",
-     {"kubo": [-1.6, -1.6, 0], "dex": [1.6, -1.6, 0]},
+     {"kubo": [-1.6, -3.6, 0], "dex": [1.6, -3.6, 0]},
      [{"who": "kubo", "do": "drop", "height": 12, "time": 0.6, "face": "dizzy", "at": "w4"},
       {"who": "dex", "do": "drop", "height": 12, "time": 0.6, "face": "dizzy", "at": "w4+0.08"}],
      props=[{"prop": "bush", "name": "bushes", "pos": [0, -1.6, 0]}], contacts=[["kubo", "dex", "w3", 9.0]],
