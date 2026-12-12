@@ -3,8 +3,8 @@ B = []
 def beat(text, set_, place, do, **kw):
     b = dict(text=text, set=set_, place=place, do=do); b.update(kw); B.append(b)
 
-cast = {"kubo": "kubo", "mia": "mia", "milo": "milo", "dex": "dex", "teacher": "teacher",
-        "kai": "kai", "nora": "nora", "ivy": "ivy"}
+cast = {"kubo": "kubo", "mia": "mia", "milo": "milo", "dex": "kai", "teacher": "teacher",
+        "kai": "theo", "nora": "nora", "ivy": "ivy"}   # role -> avatar (Dex wears the yellow-hoodie "kai" look)
 
 # 0 hook: Mia says his name, Dex lifts off the hallway floor (motion from frame 1)
 beat("In this town, when your crush says your name, you float.", "school_hall",
@@ -14,8 +14,8 @@ beat("In this town, when your crush says your name, you float.", "school_hall",
       {"who": "dex", "do": "pose", "pose": "both_arms_up", "face": "love", "at": "w9"}],
      flying={"kai": 6.5}, floating=["kai"], life=[4, 2],
      shots=[{"at": "w0", "on": "dex", "size": "medium", "height": "ground", "az": 15, "follow": True},
-            {"at": "w5", "on": "mia", "size": "close", "height": "chest", "az": 10},
-            {"at": "w9", "on": "dex", "size": "wide", "height": "ground", "az": -25, "punch": "w10"}])
+            {"at": "w5", "on": "mia", "size": "medium", "height": "chest", "az": 10},
+            {"at": "w9", "on": "dex", "size": "medium", "height": "ground", "az": -25, "punch": "w10"}])
 # 1
 beat("I've never left the floor.", "school_hall",
      {"kubo": [0, 0.5, 0], "kai": [-6, -3, 25]},
@@ -36,12 +36,12 @@ beat("Dex floats to class every morning.", "school_hall",
 beat("Our teacher got stuck on the ceiling for a week.", "school_hall",
      {"teacher": [0, 0, 0], "milo": [-3.5, 2.5, -15], "nora": [3.2, 2.8, 15]},
      [{"who": "teacher", "do": "pose", "pose": "both_arms_up", "face": "worried", "at": 0},
-      {"who": "milo", "do": "point", "xy": [0, 0], "face": "shock", "at": "w2"},
+      {"who": "milo", "do": "pose", "pose": "hands_on_head", "face": "shock", "at": "w2"},
       {"who": "nora", "do": "look", "nod": -30, "at": "w1"},
       {"who": "nora", "do": "face", "face": "laugh", "at": "w6"}],
-     flying={"teacher": 6.3}, floating=["teacher"], life=[2, 1],
-     signs=[{"text": "DAY 7", "pos": [4.6, 0.5, 8.6], "show": "w8"}],
-     shots=[{"at": "w0", "on": "teacher", "size": "medium", "height": "ground", "az": 0},
+     flying={"teacher": 6.75}, stuck=["teacher"], life=[3, 0],
+     signs=[{"text": "DAY 7", "pos": [2.6, 0.5, 9.8], "show": "w8"}],
+     shots=[{"at": "w0", "on": "teacher", "size": "medium", "height": "ground", "az": 25},
             {"at": "w5", "on": ["milo", "nora", "teacher"], "size": "group", "height": "ground", "az": 0, "world_az": True}])
 # 4 Kubo walking to school, hopping on every word
 beat("And me? Feet on the ground. Every. Single. Day.", "school_front",
@@ -104,8 +104,9 @@ beat("Dex was showing off, floating above the flagpole.", "school_front",
      [{"who": "dex", "do": "pose", "pose": "flex_r", "face": "smug", "at": "w1"},
       {"who": "dex", "do": "pose", "pose": "both_arms_up", "face": "grin", "at": "w5"}],
      flying={"dex": 18.6}, floating=["dex"], life=[0, 0],
+     frames=[{"name": "flagpole", "pos": [-22, -29, 0], "size": [5, 1, 18]}],
      shots=[{"at": "w0", "on": "dex", "size": "medium", "height": "chest", "az": 0},
-            {"at": "w4", "on": "dex", "size": 0.62, "height": "ground", "az": 0}])
+            {"at": "w4", "on": ["dex", "prop:flagpole"], "size": "group", "height": "ground", "az": 0, "world_az": True}])
 # 10 wind
 beat("Then the wind took him. Higher. And higher.", "school_front",
      {"dex": [-22, -28.6, 15], "kubo": [-1.6, 1.2, 180], "mia": [1.6, 1.2, 180]},

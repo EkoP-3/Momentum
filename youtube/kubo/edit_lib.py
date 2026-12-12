@@ -255,6 +255,12 @@ def _init(cfg):
 def _frame_path(i):
     """Global kare no → render karesi (eksikse en yakın önceki)."""
     t = i * _CFG.get("speed", 1.0) / _CFG["fps"]
+    if _CFG.get("frame_fmt"):  # town-story-engine: tek klasörde 0001.png, 0002.png ...
+        for k in range(int(t * _CFG["fps"]) + 1, 0, -1):
+            p = _CFG["frame_fmt"] % k
+            if os.path.exists(p):
+                return p
+        return None
     for sid, s, e, n in _CFG["shots"]:
         if s <= t < e or sid == _CFG["shots"][-1][0]:
             k = min(n, int((t - s) * _CFG["fps"]) + 1)

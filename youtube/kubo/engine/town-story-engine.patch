@@ -162,7 +162,7 @@ index 2b04b22..fcc1341 100644
              cu.font = bpy.data.fonts.load(path, check_existing=True)
              break
 diff --git a/bounce/tools/plan_story.py b/bounce/tools/plan_story.py
-index 5d795e3..056ba00 100644
+index 5d795e3..2833593 100644
 --- a/bounce/tools/plan_story.py
 +++ b/bounce/tools/plan_story.py
 @@ -26,7 +26,7 @@ plan.json
@@ -184,16 +184,18 @@ index 5d795e3..056ba00 100644
  
  
  def fly_to(a, t, h, dur=0.5):
-@@ -475,6 +476,8 @@ def build_beat(plan, i):
+@@ -475,6 +476,10 @@ def build_beat(plan, i):
              actors[name].bug_start = float(st)
              bug_to(actors[name], 0.0, float(st), 0.0)
      for name, h in (b.get("flying") or {}).items():     # "flying": {"fogg": 5} = starts the beat in the air
 +        if name in actors and name in (b.get("floating") or []):  # "floating": ["dex"] = slow crush bob
 +            actors[name].fly_bob = (0.45, 0.35)
++        if name in actors and name in (b.get("stuck") or []):     # "stuck": ["teacher"] = pinned, no bob
++            actors[name].fly_bob = (0.0, 0.0)
          if name in actors:
              actors[name].fly_start = float(h)
              fly_to(actors[name], 0.0, float(h), 0.0)
-@@ -745,8 +748,26 @@ def build_beat(plan, i):
+@@ -745,8 +750,26 @@ def build_beat(plan, i):
          elif verb == "fly":                          # {"h": 5 (studs), "dur"}: hover with a buzz bob
              fly_to(a, t, d.get("h", 5.0), d.get("dur", 0.6))
              S.effect(t, "sfx", name="whoosh", gain=0.5)
@@ -220,3 +222,25 @@ index 5d795e3..056ba00 100644
          elif verb == "hide":
              a.show(t, False)
          elif verb == "vanish":                       # gone forever: poof of sparkles and the person disappears
+diff --git a/bounce/tools/story_render.py b/bounce/tools/story_render.py
+index 8d512e4..04c81e9 100644
+--- a/bounce/tools/story_render.py
++++ b/bounce/tools/story_render.py
+@@ -34,6 +34,7 @@ ap.add_argument("--ambience", action="store_true", help="add per-set ambience be
+ ap.add_argument("--jobs", type=int, default=3, help="segments rendered at the same time")
+ ap.add_argument("--grade", default="vivid", help="colour grade preset from grade.py, or none")
+ ap.add_argument("--music-db", default="21", help="music bed level under the voice, dB")
++ap.add_argument("--no-captions", action="store_true", help="leave captions out (an external edit adds its own)")
+ args = ap.parse_args()
+ clip = os.path.abspath(args.clip)
+ 
+@@ -116,7 +117,8 @@ for k, w in enumerate(words):
+     if text:
+         caps.append([t0, t1, text, "word"])
+ data = dict(fps=FPS, captions=caps, effects=[])
+-post.captions(fdir, data)
++if not args.no_captions:
++    post.captions(fdir, data)
+ 
+ # ------------------------------------------------------------------ 4. audio + encode
+ subprocess.run([sys.executable, os.path.join(ROOT, "audio_tools", "mix.py"), "%.3f" % tm["duration"]], cwd=clip,
