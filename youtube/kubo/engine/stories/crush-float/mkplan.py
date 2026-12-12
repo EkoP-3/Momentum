@@ -107,7 +107,7 @@ beat("Dex was showing off, floating above the flagpole.", "school_front",
      flying={"dex": 18.6}, floating=["dex"], life=[0, 0],
      frames=[{"name": "flagpole", "pos": [-22, -29, 0], "size": [5, 1, 18]}],
      shots=[{"at": "w0", "on": "dex", "size": "medium", "height": "chest", "az": 0},
-            {"at": "w4", "on": ["dex", "prop:flagpole"], "size": "group", "height": "ground", "az": 0, "world_az": True}])
+            {"at": "w4", "on": ["dex", "prop:flagpole"], "size": 0.9, "height": "ground", "az": 0, "world_az": True}])
 # 10 wind
 beat("Then the wind took him. Higher. And higher.", "school_front",
      {"dex": [-22, -28.6, 15], "kubo": [-1.6, 1.2, 180], "mia": [1.6, 1.2, 180]},
