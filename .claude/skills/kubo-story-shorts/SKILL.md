@@ -97,6 +97,21 @@ Hikâyeyi bozmadan, ~her 15–20 saniyede bir küçük nefes:
 
 ## 7. Üretim akışı (her video)
 
+> **Güncel akış (2026-12, crush-float'tan beri):** sahneler town-story-engine ile
+> üretilir; kurulum ve adımlar `youtube/kubo/engine/README.md`. Kurallar:
+> - Süre 40–50 sn. Anlatım hızı saniyede ~4 kelime (yavaş anlatım izleyiciyi
+>   kaybettirdi): `make_video.py voice <ad> --target <sn>`; ses perdesi değişmez.
+> - **Kaliteden ödün yok (kullanıcı kararı):** final render 720x1280, samples 12.
+>   Bu ortamda ekran kartı yok; render ~18–20 sn/kare, 45 sn'lik video ~5–6 saat.
+>   Render'ı `render_next.sh` tarzı, sahne sahne devam edebilen kısa arka plan
+>   görevleriyle yürüt (tek görev 2 saati geçemez; makine boşta kalırsa işlem ölür).
+> - Render'dan önce `check` 0 sorun + sahne başına önizleme kareleri: oranlar,
+>   kadraj, karakterlerin yönü (yaw -90 = +x'e bakar), anlatılan nesne ekranda mı.
+> - Motorun tek kelimelik altyazıları kapalı (`--no-captions`), müziği kapalı
+>   (`--music-db 200`); altyazı/balon/müzik `youtube/kubo/edit_lib.py` ile.
+>
+> Aşağıdaki maddeler ilk (el yapımı Blender) akıştandır; hikâye kuralları geçerli.
+
 1. **Konu:** 3 özgün kanca öner → kullanıcı seçer.
 2. **Senaryo:** bölüm 3 formülüyle İngilizce metin (420–450 kelime) + mizah
    noktaları işaretli. Kullanıcı onaylar.
