@@ -1,0 +1,29 @@
+#!/bin/bash
+# Kurulum: town-story-engine'i (MIT) indirir, Kubo yamalarını ve avatarını ekler, Blender köprüsünü kurar.
+# Kullanım: bash youtube/kubo/engine/setup.sh [hedef_klasör]
+set -e
+HERE="$(cd "$(dirname "$0")" && pwd)"
+DEST="${1:-$HOME/town-story-engine}"
+VENV="${VENV:-$HOME/kubo-venv}"
+COMMIT=709befbdfc002d8065014fffa1e86fe174f5b930
+if [ ! -d "$DEST/.git" ]; then
+  GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/CocajolaOffical/town-story-engine "$DEST"
+fi
+cd "$DEST"
+git checkout -q "$COMMIT"
+git apply --check "$HERE/town-story-engine.patch" 2>/dev/null && git apply "$HERE/town-story-engine.patch"
+mkdir -p assets/avatars_classic avatars_classic
+cp -r "$HERE/avatar/kubo" assets/avatars_classic/
+cp "$HERE/avatar/kubo.json" avatars_classic/kubo.json
+[ -x "$VENV/bin/python" ] || python3 -m venv "$VENV"
+"$VENV/bin/pip" install -q bpy scipy opencv-python-headless soundfile pillow numpy
+mkdir -p "$HOME/blender_shim"
+sed "s#^PY = .*#PY = \"$VENV/bin/python\"#; 1s#.*#\#!$VENV/bin/python#" "$HERE/blender_shim.py" > "$HOME/blender_shim/blender"
+chmod +x "$HOME/blender_shim/blender"
+"$VENV/bin/python" - "$HOME/blender_shim/blender" <<'PY'
+import json, os, sys
+s = json.load(open("settings.example.json"))
+s["blender"] = sys.argv[1]; s["render_jobs"] = 1
+json.dump(s, open("settings.json", "w"), indent=2)
+PY
+echo "hazır: $DEST  (render: --jobs 1; Blender köprüsü $HOME/blender_shim/blender)"

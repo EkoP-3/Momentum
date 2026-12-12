@@ -1,0 +1,222 @@
+diff --git a/bounce/core/propinfo.py b/bounce/core/propinfo.py
+index 505fd48..e8fa622 100644
+--- a/bounce/core/propinfo.py
++++ b/bounce/core/propinfo.py
+@@ -58,6 +58,7 @@ PROPS = {
+     "slide":        dict(size=(3.0, 11.0, 6.4)),
+     "jungle_gym":   dict(size=(6.4, 3.4, 5.0)),
+     "exam_bed":     dict(size=(2.7, 6.1, 3.2)),
++    "bush":         dict(size=(6.0, 3.2, 2.6)),
+     "medical_cabinet": dict(size=(4.1, 1.7, 5.2)),
+     # the maze (2026-11-20)
+     "maze_door":    dict(size=(7.4, 2.0, 36.0)),
+diff --git a/bounce/moves/crowd.py b/bounce/moves/crowd.py
+index 48c947f..94fa64e 100644
+--- a/bounce/moves/crowd.py
++++ b/bounce/moves/crowd.py
+@@ -9,6 +9,7 @@ Times are scene-local seconds. Extras are named x0, x1 ... (never collide with s
+ along the lane so some are in frame on the first frame, walk at their own pace, and keep walking past the end of
+ the segment (lanes are long). Main actors stay inside info["stage"]; lanes sit outside the acting line.
+ """
++import math
+ import random
+ 
+ import setinfo
+@@ -41,29 +42,36 @@ def walkers(S, t0, t1, n=6, seed=1, lanes=None, avatars=None, gait="walk", avoid
+     rng = random.Random(seed)
+     out = []
+     dur = t1 - t0
++    lane_dir = [rng.random() < 0.5 for _ in lanes]   # one direction per lane: walkers never meet head-on
++    starts = {}                                      # lane -> start points used (keep 4.5 studs apart)
+     for i in range(n):
+-        x0, y0, x1, y1 = lanes[i % len(lanes)]
++        li = i % len(lanes)
++        x0, y0, x1, y1 = lanes[li]
+         front = (y0 + y1) / 2 > 0.5            # lane between the actors and the default camera
+-        if rng.random() < 0.5:
++        if lane_dir[li]:
+             x0, y0, x1, y1 = x1, y1, x0, y0
+-        for _ in range(40):
++        for _ in range(80):
+             u = rng.uniform(0.15, 0.85)
+             sx, sy = x0 + (x1 - x0) * u, y0 + (y1 - y0) * u
+             if keep_out and keep_out[0] <= sx <= keep_out[2] and keep_out[1] <= sy <= keep_out[3]:
+                 continue
+             if front and abs(sx) < 11.0:
+                 continue
++            if any(abs(sx - px) + abs(sy - py) < 4.5 for px, py in starts.get(li, [])):
++                continue
+             break
++        starts.setdefault(li, []).append((sx, sy))
+         if front and (x1 - x0) * sx < 0:       # front-lane extras always walk AWAY from the action
+             x0, y0, x1, y1 = x1, y1, x0, y0
++            sy += 0.9 if sy >= 0 else -0.9      # ... on their own side of the lane
+         yaw = W._heading(sx, sy, x1, y1) if hasattr(W, "_heading") else 0.0
+         a = S.actor(_name(S), avatar=_pick(rng, avatars, avoid), x=sx, y=sy, yaw=yaw)
+         # walk far enough to stay moving through the whole segment
+-        L = max(8.0, speed * (dur + 1.0) * rng.uniform(0.85, 1.15))
++        L = max(8.0, speed * (dur + 1.0))
+         dx, dy = x1 - sx, y1 - sy
+         d = max(1e-6, (dx * dx + dy * dy) ** 0.5)
+         ex, ey = sx + dx / d * L, sy + dy / d * L
+-        W.walk(a, t0 + rng.uniform(0.0, 0.25), ex, ey, scene=S, gait=gait, stop_at_end=False)
++        W.walk(a, t0 + 0.1, ex, ey, scene=S, gait=gait, stop_at_end=False)
+         if rng.random() < 0.5:
+             a.face(t0, rng.choice(("happy", "neutral", "smug", "blank")))
+         a.extra = True
+@@ -77,6 +85,20 @@ def groups(S, t0, t1, n=3, seed=2, spots=None, avatars=None, avoid=("red", "mia"
+     spots = list(spots or info["spots"])
+     rng = random.Random(seed)
+     rng.shuffle(spots)
++
++    def _lane_d(x, y, ln):
++        x0, y0, x1, y1 = ln
++        dx, dy = x1 - x0, y1 - y0
++        u = max(0.0, min(1.0, ((x - x0) * dx + (y - y0) * dy) / max(1e-9, dx * dx + dy * dy)))
++        return math.hypot(x - x0 - u * dx, y - y0 - u * dy)
++    keep = []                       # spots off the walking lanes and apart from each other: nobody clips
++    for sp in spots:
++        if any(_lane_d(sp[0], sp[1], ln) < 2.3 for ln in info.get("lanes", [])):
++            continue
++        if any(math.hypot(sp[0] - k[0], sp[1] - k[1]) < 3.4 for k in keep):
++            continue
++        keep.append(sp)
++    spots = keep
+     out = []
+     for i, (x, y, yaw) in enumerate(spots[:n]):
+         a = S.actor(_name(S), avatar=_pick(rng, avatars, avoid), x=x, y=y, yaw=yaw)
+diff --git a/bounce/render/blender_render.py b/bounce/render/blender_render.py
+index 22d0662..b67eeb6 100644
+--- a/bounce/render/blender_render.py
++++ b/bounce/render/blender_render.py
+@@ -407,11 +407,15 @@ for name, rig in rigs.items():
+ face_imgs = {}
+ 
+ 
+-def face_image(fname):
+-    if fname not in face_imgs:
+-        p = os.path.join(FACES, fname + ".png")
+-        face_imgs[fname] = bpy.data.images.load(p, check_existing=True) if os.path.exists(p) else None
+-    return face_imgs[fname]
++def face_image(fname, actor=None):
++    """Karakterin kendi yüz seti varsa (assets/avatars_classic/<avatar>/faces/) onu, yoksa ortak seti kullanır."""
++    avatar = data["actors"].get(actor) if actor else None
++    key = (avatar, fname)
++    if key not in face_imgs:
++        own = os.path.join(ROOT, "assets", "avatars_classic", avatar, "faces", fname + ".png") if avatar else ""
++        p = own if own and os.path.exists(own) else os.path.join(FACES, fname + ".png")
++        face_imgs[key] = bpy.data.images.load(p, check_existing=True) if os.path.exists(p) else None
++    return face_imgs[key]
+ 
+ 
+ # ------------------------------------------------------------------ compositor: bloom + grade
+@@ -597,7 +601,7 @@ def _apply_frame(scn, *_):
+         fn = st.get("face")
+         if name in face_nodes:
+             node, orig = face_nodes[name]
+-            node.image = (face_image(fn) if fn else None) or orig   # None = the avatar's own face
++            node.image = (face_image(fn, name) if fn else None) or orig   # None = the avatar's own face
+     bsets.update_effects(scn.frame_current, data, fr)
+     bsets.update_cutaways(fr["cam"]["pos"], fr["cam"].get("target"))
+     bsets.apply_shot_hides(fr.get("cut", 0), (scn.frame_current - 1) / data["fps"])   # per shot, never mid-shot
+diff --git a/bounce/render/proplib.py b/bounce/render/proplib.py
+index 87e808e..ec1273b 100644
+--- a/bounce/render/proplib.py
++++ b/bounce/render/proplib.py
+@@ -606,11 +606,23 @@ def finish_ribbon(k):
+         k.box((0.45, 0.22, 0.45), (x * 1.1, 0.02, 4.3), "#111827" if x % 2 else "#ffffff", rough=0.6, bevel=0.0)
+ 
+ 
++def bush(k):
++    """Blocky Roblox-style hedge bush, about 6 x 3.2 x 2.6 studs: big enough to catch two falling kids."""
++    greens = ("#2f9e44", "#37b24d", "#40c057", "#2b8a3e")
++    k.box((6.0, 3.0, 1.6), (0, 0, 0.8), greens[3], rough=0.9, bevel=0.12)
++    lumps = [(-2.2, 0.2, 1.7, 1.9), (-0.7, -0.3, 2.0, 2.2), (0.9, 0.3, 1.9, 2.1), (2.3, -0.2, 1.6, 1.8),
++             (-1.4, 0.9, 1.5, 1.6), (1.5, -0.9, 1.6, 1.7), (0.1, 0.6, 2.2, 1.7)]
++    for i, (x, y, z, s) in enumerate(lumps):
++        k.box((s, s * 0.95, s * 0.9), (x, y, z), greens[i % 3], rot=(0, 0, (i * 17) % 30 - 15), rough=0.9, bevel=0.14)
++    for i, (x, y) in enumerate(((-1.8, 1.45), (0.4, 1.5), (2.0, 1.4), (-0.6, -1.5), (1.2, -1.45))):
++        k.box((0.32, 0.32, 0.32), (x, y, 1.9 + (i % 2) * 0.4), ("#f472b6", "#fde047")[i % 2], rough=0.6, bevel=0.05)
++
++
+ BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
+     "controller mug knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
+     "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike "
+     "swing_set bleachers stairs marker pool_noodle oven_mitt mailbag microphone soccer_ball cereal_bowl wedding_arch "
+-    "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed medical_cabinet maze_door maze_slab door_leaf "
++    "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed bush medical_cabinet maze_door maze_slab door_leaf "
+     "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon").split()}
+ 
+ 
+diff --git a/bounce/render/sets_school.py b/bounce/render/sets_school.py
+index 2b04b22..fcc1341 100644
+--- a/bounce/render/sets_school.py
++++ b/bounce/render/sets_school.py
+@@ -77,6 +77,8 @@ def text(body, loc, size, color, rot=(math.radians(90), 0, math.radians(180)), e
+     cu.align_y = "CENTER"
+     for path in (r"C:\Windows\Fonts\ARLRDBD.TTF", r"C:\Windows\Fonts\arialbd.ttf",
+                  S.os.path.join(S.ROOT, "assets", "fonts", "Montserrat-800.ttf")):
++        if not S.os.path.exists(path):              # Linux/Mac: the Windows fonts are not there
++            continue
+         try:
+             cu.font = bpy.data.fonts.load(path, check_existing=True)
+             break
+diff --git a/bounce/tools/plan_story.py b/bounce/tools/plan_story.py
+index 5d795e3..056ba00 100644
+--- a/bounce/tools/plan_story.py
++++ b/bounce/tools/plan_story.py
+@@ -26,7 +26,7 @@ plan.json
+ }
+ 
+ "at": "wN" = start of the beat's N-th word (0-based), "wN+0.3" / "wN-0.2" offsets, or seconds from the beat start.
+-Verbs: walk run scurry carry (to [x,y], "stop": false keeps walking), fall (face, direction), fall_back,
++Verbs: float (h, dur: slow crush float), glide (to [x,y], dur: through the air), land, walk run scurry carry (to [x,y], "stop": false keeps walking), fall (face, direction), fall_back,
+ drop (height: falls out of the sky, impact at "at"), sink (to/by, slam), pop (out of the floor), slide (dist, after a fall), backwards (dist, dur), get_up,
+ help_up (target), jump (dx, dy, height), hop, pose (pose, face), look (turn, nod), nod, shock, wave (side),
+ point (xy), face (face), turn (yaw), alive (until), hide, show, sfx (name, gain), hold (item), sit (on), stand,
+@@ -403,7 +403,8 @@ def _fly_layer(a):
+                 break
+         if h <= 0.01:
+             return {}
+-        return {"root.z": h + 0.25 * math.sin(t * 2 * math.pi * 1.6) * min(1.0, h / 1.5)}
++        fq, amp = getattr(actor, "fly_bob", (1.6, 0.25))   # float: slow dreamy bob; fly: bug buzz
++        return {"root.z": h + amp * math.sin(t * 2 * math.pi * fq) * min(1.0, h / 1.5)}
+ 
+ 
+ def fly_to(a, t, h, dur=0.5):
+@@ -475,6 +476,8 @@ def build_beat(plan, i):
+             actors[name].bug_start = float(st)
+             bug_to(actors[name], 0.0, float(st), 0.0)
+     for name, h in (b.get("flying") or {}).items():     # "flying": {"fogg": 5} = starts the beat in the air
++        if name in actors and name in (b.get("floating") or []):  # "floating": ["dex"] = slow crush bob
++            actors[name].fly_bob = (0.45, 0.35)
+         if name in actors:
+             actors[name].fly_start = float(h)
+             fly_to(actors[name], 0.0, float(h), 0.0)
+@@ -745,8 +748,26 @@ def build_beat(plan, i):
+         elif verb == "fly":                          # {"h": 5 (studs), "dur"}: hover with a buzz bob
+             fly_to(a, t, d.get("h", 5.0), d.get("dur", 0.6))
+             S.effect(t, "sfx", name="whoosh", gain=0.5)
++        elif verb == "float":                        # crush float: slow rise, dreamy bob, limbs dangle, sparkles
++            a.fly_bob = (d.get("bob_hz", 0.45), d.get("bob", 0.35))
++            fly_to(a, t, d.get("h", 4.0), d.get("dur", 1.3))
++            a.move(t, 0.8, {"arms.raise": 28.0, "arms.swing": -8.0, "legs.swing": 6.0, "legs.raise": 4.0,
++                            "torso.pitch": -6.0, "head.nod": -8.0}, ease="smooth")
++            if d.get("face", "love"):
++                a.face(t, d.get("face", "love"))
++            px, py = a.value("root.x", t), a.value("root.y", t)
++            S.effect(t + 0.1, "sparkle", pos=(px, py, 1.0), n=5, area=1.4)
++            S.effect(t, "sfx", name=d.get("sound", "sparkle"), gain=0.6)
++        elif verb == "glide":                        # move through the air to [x, y] (no walk cycle)
++            gd = d.get("dur", 1.0)
++            a.move(t, gd, {"root.x": d["to"][0], "root.y": d["to"][1]}, ease="smooth")
++            a.move(t, 0.3, {"torso.pitch": 14.0, "arms.swing": -40.0, "arms.raise": 10.0}, ease="out")
++            a.move(t + gd - 0.3, 0.4, {"torso.pitch": -4.0, "arms.swing": 0.0}, ease="smooth")
++            S.effect(t, "sfx", name="whoosh", gain=0.6)
+         elif verb == "land":
+             fly_to(a, t, 0.0, d.get("dur", 0.45))
++            a.move(t, 0.4, {"arms.raise": 0.0, "arms.swing": 0.0, "legs.swing": 0.0, "legs.raise": 0.0,
++                            "torso.pitch": 0.0, "head.nod": 0.0}, ease="smooth")
+         elif verb == "hide":
+             a.show(t, False)
+         elif verb == "vanish":                       # gone forever: poof of sparkles and the person disappears

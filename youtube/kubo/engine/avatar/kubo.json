@@ -1,0 +1,17 @@
+{
+  "name": "kubo",
+  "role": "main kid, narrator (orange hoodie, green headphones)",
+  "height": 1.0,
+  "body_colors": {
+    "head": "#EDBF99",
+    "torso": "#EDBF99",
+    "left_arm": "#EDBF99",
+    "right_arm": "#EDBF99",
+    "left_leg": "#EDBF99",
+    "right_leg": "#EDBF99"
+  },
+  "face": "assets/generated/faces_classic/neutral.png",
+  "accessories": [],
+  "shirt": 18454240818,
+  "pants": 6432414011
+}
