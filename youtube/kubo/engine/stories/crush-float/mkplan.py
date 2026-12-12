@@ -131,13 +131,16 @@ beat("His crush was home sick.", "bedroom",
      shots=[{"at": "w0", "on": "ivy", "size": "medium", "height": "high", "az": 0}])
 # 12
 beat("Nobody could bring him down.", "school_front",
-     {"teacher": [-5, 0.2, 10], "milo": [-2.2, 1.2, 0], "kai": [2.2, 1.2, 0], "nora": [5, 0.2, -10]},
+     {"teacher": [-6.3, -2.6, 15], "milo": [-2.2, 1.6, 0], "kai": [2.2, 1.6, 0], "nora": [6.3, -2.6, -15]},
      [{"who": "teacher", "do": "pose", "pose": "shrug", "face": "worried", "at": "w0"},
-      {"who": "milo", "do": "hop", "at": "w1"},
+      {"who": "milo", "do": "look", "nod": -25, "at": "w0"},
+      {"who": "milo", "do": "pose", "pose": "both_arms_up", "face": "shock", "at": "w1"},
+      {"who": "kai", "do": "look", "nod": -25, "at": "w0"},
       {"who": "kai", "do": "pose", "pose": "hands_on_head", "face": "shock", "at": "w2"},
-      {"who": "nora", "do": "look", "nod": -30, "at": "w0"}],
-     life=[0, 2],
-     shots=[{"at": "w0", "on": ["teacher", "milo", "kai", "nora"], "size": "group", "height": "ground", "az": 0, "world_az": True}])
+      {"who": "nora", "do": "look", "nod": -30, "at": "w0"},
+      {"who": "nora", "do": "face", "face": "worried", "at": "w0"}],
+     life=[0, 0],
+     shots=[{"at": "w0", "on": ["milo", "kai"], "size": "group", "height": "chest", "az": -12, "world_az": True}])
 # 13 Kubo runs to Mia
 beat('So I ran to Mia and told her my name. "Kubo," she said.', "school_front",
      {"kubo": [-11, 1.2, -90], "mia": [1.9, 1.2, 55]},
