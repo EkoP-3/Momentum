@@ -106,7 +106,7 @@ index 48c947f..94fa64e 100644
      for i, (x, y, yaw) in enumerate(spots[:n]):
          a = S.actor(_name(S), avatar=_pick(rng, avatars, avoid), x=x, y=y, yaw=yaw)
 diff --git a/bounce/render/blender_render.py b/bounce/render/blender_render.py
-index 22d0662..70ed243 100644
+index 22d0662..0fc8cce 100644
 --- a/bounce/render/blender_render.py
 +++ b/bounce/render/blender_render.py
 @@ -115,7 +115,67 @@ bsets.finish(LOOK)
@@ -198,15 +198,17 @@ index 22d0662..70ed243 100644
  
  # hand props (phone / camera) on the right hand, shown in their windows; belly shell for heavy characters
  HELD = {}
-@@ -374,6 +448,8 @@ def _make_hole(aname):
+@@ -374,7 +448,9 @@ def _make_hole(aname):
  
  
  for aname in rigs:
+-    if any(fr["actors"].get(aname, {}).get("loc", (0, 0, 0))[2] < -0.08 for fr in frames):
 +    if aname in SHADOWS:                                  # a shadow lies flat on the floor, it never digs a pit
 +        continue
-     if any(fr["actors"].get(aname, {}).get("loc", (0, 0, 0))[2] < -0.08 for fr in frames):
++    if any(fr["actors"].get(aname, {}).get("loc", (0, 0, 0))[2] < -0.5 for fr in frames):   # was -0.08: landings dipped
          _make_hole(aname)
  
+ GROUND = {}      # (round x, round y) -> top of the floor there (sidewalks and paths sit above z = 0)
 @@ -407,11 +483,15 @@ for name, rig in rigs.items():
  face_imgs = {}
  

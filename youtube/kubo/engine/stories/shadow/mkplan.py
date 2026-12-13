@@ -47,8 +47,7 @@ beat("Our teacher's shadow sleeps through every class.", "school_hall",
       {"who": "teacher", "do": "face", "face": "happy", "at": 0},
       {"who": "theo", "do": "look", "nod": 25, "at": "w3"}],
      life=[0, 0],
-     shots=[{"at": "w0", "on": ["teacher", "teacher_sh"], "size": "group", "height": "high", "az": 10},
-            {"at": "w4", "on": "teacher_sh", "size": "medium", "height": "high", "az": 35}])
+     shots=[{"at": "w0", "on": ["teacher", "teacher_sh"], "size": "group", "height": "high", "az": 10}])
 # 3 Milo's shadow runs off down the hall to the cafeteria
 beat("Milo's shadow runs to the cafeteria at nine A.M.", "school_hall",
      {"milo": [-6, 0.8, 0], "milo_sh": [-3.4, 0.8, -90]},
@@ -60,9 +59,9 @@ beat("Milo's shadow runs to the cafeteria at nine A.M.", "school_hall",
             {"at": "w2", "on": "milo_sh", "size": "medium", "height": "chest", "az": 60, "follow": True}])
 # 4 Mia's shadow points love at Dex
 beat("Mia's shadow keeps drawing hearts around Dex.", "school_hall",
-     {"mia": [-3.5, 0.6, 20], "mia_sh": [-0.5, -0.9, -60], "dex": [3.6, 0.6, -20]},
+     {"mia": [-2.6, 0.6, 20], "mia_sh": [-0.2, -0.9, -60], "dex": [3.2, 0.9, -20]},
      [{"who": "mia", "do": "face", "face": "smug", "at": 0},
-      {"who": "mia_sh", "do": "point", "xy": [3.6, 0.6], "at": "w1"},
+      {"who": "mia_sh", "do": "point", "xy": [3.2, 0.9], "at": "w1"},
       {"who": "mia_sh", "do": "pose", "pose": "hands_on_face", "at": "w4"},
       {"who": "dex", "do": "face", "face": "smug", "at": "w5"},
       {"who": "mia", "do": "face", "face": "love", "at": "w5"}],
@@ -95,7 +94,9 @@ beat("And Brick? His shadow shoves people. Every. Single. Day.", "school_hall",
       {"do": "sfx", "name": "punch_light", "gain": 0.6, "at": "w8"}],
      life=[0, 0],
      shots=[{"at": "w0", "on": "brick", "size": "medium", "height": "chest", "az": 15},
-            {"at": "w3", "on": ["brick_sh", "theo", "zoe", "ben"], "size": "group", "height": "high", "az": 0, "world_az": True}])
+            {"at": "w5", "on": ["brick_sh", "theo"], "size": "group", "height": "chest", "az": 0, "world_az": True},
+            {"at": "w7-0.2", "on": ["brick_sh", "ben"], "size": "group", "height": "high", "az": 50, "world_az": True},
+            {"at": "w8-0.2", "on": ["brick_sh", "zoe"], "size": "group", "height": "chest", "az": 0, "world_az": True}])
 # 7 Kubo jumps and waves, his shadow stays flat
 p, a = lying("kubo_sh", 0, 0.8)
 beat("Me? My shadow just stands there.", "school_hall",
@@ -137,15 +138,14 @@ beat("But my grandma told me a shadow that never moves is saving itself for some
       {"who": "kubo", "do": "face", "face": "sus", "at": "w14"}],
      life=[0, 0],
      shots=[{"at": "w0", "on": ["grandma", "kubo"], "size": "group", "height": "chest", "az": 0, "world_az": True},
-            {"at": "w6", "on": "kubo_sh", "size": "medium", "height": "high", "az": 20},
-            {"at": "w12", "on": "grandma", "size": "close", "height": "chest", "az": 20}])
+            {"at": "w12", "on": "grandma", "size": "medium", "height": "chest", "az": -20, "world_az": True}])
 # 11 Friday establishing
 beat("Then came Friday.", "school_front",
      {"kubo": [-3, 1.2, -90], "milo": [-4.5, -2.6, -90]},
      [{"who": "kubo", "do": "walk", "to": [4, 1.2], "at": 0},
       {"who": "milo", "do": "walk", "to": [2.5, -2.6], "at": 0}],
-     life=[4, 2], signs=[{"text": "FRIDAY", "pos": [0, -8, 9.5], "show": "w2"}],
-     shots=[{"at": "w0", "on": ["kubo", "milo"], "size": "wide", "height": "ground", "az": -60, "world_az": True}])
+     life=[4, 2],
+     shots=[{"at": "w0", "on": ["kubo", "milo"], "size": "wide", "height": "ground", "az": -30, "world_az": True}])
 # 12 Brick's shadow is bored of shoving kids
 beat("Brick's shadow got bored of shoving kids.", "school_hall",
      {"brick_sh": [0, 0, 0], "theo": [-4.6, 0.5, 60], "zoe": [4.8, 0.4, -70]},
@@ -154,7 +154,7 @@ beat("Brick's shadow got bored of shoving kids.", "school_hall",
       {"who": "brick_sh", "do": "pose", "pose": "shrug", "at": "w2"},
       {"who": "brick_sh", "do": "pose", "pose": "think", "at": "w5"}],
      life=[0, 0],
-     shots=[{"at": "w0", "on": ["brick_sh", "theo", "zoe"], "size": "group", "height": "high", "az": 0, "world_az": True}])
+     shots=[{"at": "w0", "on": "brick_sh", "size": "medium", "height": "high", "az": 0}])
 # 13 so it starts shoving everything: runs down the hall
 beat("So it started shoving everything.", "school_hall",
      {"brick_sh": [-10, 0.5, -90], "kubo": [9.0, -3.0, -60]},
@@ -190,7 +190,7 @@ beat("Teachers tried to grab it, but you can't grab a shadow.", "school_hall",
       {"who": "brick_sh", "do": "pose", "pose": "hips", "at": "w8"}],
      life=[0, 2],
      shots=[{"at": "w0", "on": ["teacher", "brick_sh"], "size": "group", "height": "chest", "az": -35, "world_az": True},
-            {"at": "w5", "on": "teacher", "size": "medium", "height": "ground", "az": -40}])
+            {"at": "w5", "on": ["teacher", "brick_sh"], "size": "group", "height": "high", "az": 0, "world_az": True}])
 # 16 Brick yells stop, the shadow keeps going
 beat('Brick yelled, "Stop!" But you can\'t stop what you secretly want.', "school_hall",
      {"brick": [-2.2, 1.0, 30], "brick_sh": [3.0, -1.5, -30]},
@@ -207,7 +207,8 @@ beat("Then it went for Milo.", "school_hall",
       {"who": "milo", "do": "face", "face": "shock", "at": "w4"},
       {"who": "milo", "do": "backwards", "dist": 1.5, "dur": 0.8, "at": "w4"}],
      life=[0, 0],
-     shots=[{"at": "w0", "on": ["brick_sh", "milo"], "size": "group", "height": "chest", "az": 45, "world_az": True}])
+     shots=[{"at": "w0", "on": "brick_sh", "size": "medium", "height": "chest", "az": 40, "follow": True},
+            {"at": "w4", "on": "milo", "size": "close", "height": "chest", "az": 0}])
 # 18 huge, dark, right over him
 beat("Huge. Dark. Right over him.", "school_hall",
      {"milo": [0.5, 2.0, 170], "brick_big": [-1.2, -4.5, 10]},
@@ -257,8 +258,8 @@ beat("Brick's shadow kicked. It twisted. Mine didn't let go.", "school_hall",
       {"do": "sfx", "name": "punch_light", "gain": 0.5, "at": "w4"}],
      contacts=[["kubo_sh", "brick_sh", 0, 9.0]],
      life=[0, 0],
-     shots=[{"at": "w0", "on": ["brick_sh", "kubo_sh"], "size": "group", "height": "high", "az": 10},
-            {"at": "w4", "on": ["brick_sh", "kubo_sh"], "size": "group", "height": "ground", "az": -30}])
+     shots=[{"at": "w0", "on": ["brick_sh", "kubo_sh"], "size": "medium", "height": "chest", "az": 20},
+            {"at": "w4", "on": ["brick_sh", "kubo_sh"], "size": "medium", "height": "ground", "az": -35}])
 # 23 the whole school went quiet
 beat("The whole school went quiet.", "school_hall",
      {"kubo": [-3.8, 1.5, 10], "milo": [0, 1.8, 0], "mia": [3.8, 1.5, -10], "teacher": [-7.6, 0.5, 20]},
