@@ -88,8 +88,9 @@ beat("Then came the fire drill.", "school_hall",
      {"kubo": [-6, 1.0, -90], "milo": [-9, -1.5, -90]},
      [{"who": "kubo", "do": "run", "to": [6, 1.0], "at": "w0"},
       {"who": "milo", "do": "run", "to": [3, -1.5], "at": "w0"},
-      {"who": "kubo", "do": "face", "face": "shock", "at": "w0"}],
-     life=[6, 0], sfx=[["fire_alarm", "w3", 0.6]],
+      {"who": "kubo", "do": "face", "face": "shock", "at": "w0"},
+      {"do": "sfx", "name": "fire_alarm", "gain": 0.3, "dur": 2.5, "at": "w3"}],
+     life=[6, 0], sfx=[],
      shots=[{"at": "w0", "on": "kubo", "size": "medium", "height": "chest", "az": 40, "follow": True}])
 # 8 lined up outside
 beat("Everyone lined up outside.", "school_front",
