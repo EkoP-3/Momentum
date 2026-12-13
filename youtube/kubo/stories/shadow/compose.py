@@ -32,6 +32,8 @@ def config(clip):
         "music_vol": 0.23,
         "duck_ratio": 3,
         "caption_y": 930,
+        # 46-48.3 sn: gölgeler yerde boğuşuyor, altyazı onları kapatmasın diye yukarıda
+        "caption_y_at": [(46.0, 48.4, 470)],
         "caption_size": 52,
         "caption_phrases": [
             "In this town,", "your shadow does", "whatever you secretly want.", "Mine has never moved.",

@@ -159,6 +159,16 @@ def bubble_img(text, size=44, tilt=-4):
     """Beyaz konuşma balonu, siyah kenar, kuyruklu."""
     f = _font(size)
     inner = text_img([(text, BLACK)], size, stroke=0, pad=0)
+    if inner.width > W - 150 and " " in text:
+        # çok uzun balon: iki dengeli satıra böl, ekrandan taşmasın
+        ws = text.split()
+        best = min(range(1, len(ws)), key=lambda k: abs(len(" ".join(ws[:k])) - len(" ".join(ws[k:]))))
+        rows = [text_img([(" ".join(ws[:best]), BLACK)], size, stroke=0, pad=0),
+                text_img([(" ".join(ws[best:]), BLACK)], size, stroke=0, pad=0)]
+        inner = Image.new("RGBA", (max(r.width for r in rows), sum(r.height for r in rows) - 8), (0, 0, 0, 0))
+        y = 0
+        for r in rows:
+            inner.alpha_composite(r, ((inner.width - r.width) // 2, y)); y += r.height - 8
     pw, ph = inner.width + 56, inner.height + 34
     tail = 28
     im = Image.new("RGBA", (pw + 16, ph + tail + 16), (0, 0, 0, 0))
