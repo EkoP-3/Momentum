@@ -106,10 +106,17 @@ index 48c947f..94fa64e 100644
      for i, (x, y, yaw) in enumerate(spots[:n]):
          a = S.actor(_name(S), avatar=_pick(rng, avatars, avoid), x=x, y=y, yaw=yaw)
 diff --git a/bounce/render/blender_render.py b/bounce/render/blender_render.py
-index 22d0662..c3b2196 100644
+index 22d0662..1d6598c 100644
 --- a/bounce/render/blender_render.py
 +++ b/bounce/render/blender_render.py
-@@ -115,7 +115,67 @@ bsets.finish(LOOK)
+@@ -110,12 +110,73 @@ cam.rotation_mode = "QUATERNION"
+ # ------------------------------------------------------------------ set
+ SET = bsets.build(SET_NAME, scene, LOOK)
+ for p in data.get("props", []):
+-    bsets.prop(p, data["fps"])
++    if p.get("kind") != "counter":                  # counters need the rigs: built after the actors
++        bsets.prop(p, data["fps"])
+ bsets.finish(LOOK)
  
  # ------------------------------------------------------------------ actors
  rigs = {}
@@ -177,7 +184,7 @@ index 22d0662..c3b2196 100644
      cdir = os.path.join(ROOT, "assets", "avatars_classic", avatar)      # real catalogue shirts/pants
      adir = cdir if os.path.isdir(cdir) and not os.environ.get("PAINTED") else os.path.join(ROOT, "assets", "avatars", avatar)
      rig = rbx_import.import_avatar(adir, name)
-@@ -124,6 +184,20 @@ for name, avatar in data["actors"].items():
+@@ -124,6 +185,109 @@ for name, avatar in data["actors"].items():
      for ob in rig["collection"].objects:
          if ob.type == "MESH":
              ob.visible_shadow = True
@@ -195,10 +202,99 @@ index 22d0662..c3b2196 100644
 +                for slot in ob.material_slots:
 +                    slot.link = "OBJECT"
 +                    slot.material = body_m          # faceless: the head is plain shadow too
++
++# crush counters: a heart + number badge floating over a head, always facing the camera, pops on every change
++COUNTERS = []
++
++
++def _counter_font(bold_heart=False):
++    for path in (("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",) if bold_heart else ()) + (
++            os.path.join(ROOT, "assets", "fonts", "Montserrat-800.ttf"),
++            "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"):
++        if os.path.exists(path):
++            return bpy.data.fonts.load(path, check_existing=True)
++    return None
++
++
++def _counter_text(body, size, color, x, z, font, emit=3.0):
++    cu = bpy.data.curves.new("cnt_txt", "FONT")
++    cu.body = body
++    cu.size = size
++    cu.extrude = 0.03
++    cu.align_x = "CENTER"
++    cu.align_y = "CENTER"
++    if font:
++        cu.font = font
++    ob = bpy.data.objects.new("cnt_txt", cu)
++    scene.collection.objects.link(ob)
++    ob.location = (x, 0.0, z)
++    ob.data.materials.append(bsets.emit_mat("cnt_" + body, color, emit))
++    return ob
++
++
++def _counter(p):
++    rig = rigs.get(p["over"])
++    if rig is None:
++        return
++    sz = p.get("size", 1.0)
++    root = bpy.data.objects.new("counter_" + p["over"], None)
++    scene.collection.objects.link(root)
++    root.location = (0.0, 0.0, p.get("dz", 2.1) * sz ** 0.5)
++    c = root.constraints.new("COPY_LOCATION")
++    c.target = rig["parts"]["Head"]
++    c.use_offset = True
++    c = root.constraints.new("COPY_ROTATION")       # billboard: same orientation as the camera, faces it
++    c.target = cam
++    nchar = max(len(str(k[1])) for k in p["keys"])
++    w = (1.55 + 0.62 * nchar) * sz
++    h = 1.15 * sz
++    pan = bsets.box("cnt_panel", (0, 0, -0.06), (w, h, 0.1), bsets.emit_mat("cnt_panel", "#1f1029", 1.0), bevel=0.3 * sz)
++    pan.parent = root
++    rim = bsets.box("cnt_rim", (0, 0, -0.1), (w + 0.18 * sz, h + 0.18 * sz, 0.06),
++                    bsets.emit_mat("cnt_rim", "#ff4d8d", 2.2), bevel=0.36 * sz)
++    rim.parent = root
++    heart = _counter_text("\u2665", 0.95 * sz, "#ff4d8d", -w / 2 + 0.72 * sz, 0.0, _counter_font(True), 3.5)
++    heart.parent = root
++    font = _counter_font()
++    nums = []
++    for k in p["keys"]:
++        col = k[2] if len(k) > 2 else "#ffffff"
++        t = _counter_text(str(k[1]), 0.92 * sz, col, 0.42 * sz, 0.0, font, 3.0 if col == "#ffffff" else 1.3)
++        t.parent = root
++        nums.append((k[0], t))
++    objs = [root, pan, rim, heart] + [t for _, t in nums]
++    for o in objs:
++        if hasattr(o, "visible_shadow"):
++            o.visible_shadow = False
++    COUNTERS.append(dict(over=p["over"], root=root, frame=[pan, rim, heart], nums=nums, sz=1.0))
++
++
++for _p in data.get("props", []):
++    if _p.get("kind") == "counter":
++        _counter(_p)
++
++
++def _counter_update(t_now, fr):
++    for cn in COUNTERS:
++        vis = fr["actors"].get(cn["over"], {}).get("vis", True)
++        cur, t_cur = None, -1.0
++        for t0, ob in cn["nums"]:
++            if t0 <= t_now + 1e-6:
++                cur, t_cur = ob, t0
++        show = vis and cur is not None
++        for o in cn["frame"]:
++            o.hide_render = not show
++        for _, ob in cn["nums"]:
++            ob.hide_render = not (show and ob is cur)
++        dt = t_now - t_cur                          # pop on every change (not on the first value of a beat)
++        first = cur is cn["nums"][0][1] and t_cur <= 0.05
++        sc = 1.0 if (first or dt > 0.3) else (0.6 + 0.9 * dt / 0.12 if dt < 0.12 else 1.5 - 0.5 * (dt - 0.12) / 0.18)
++        cn["root"].scale = (sc, sc, sc)
++
  
  # hand props (phone / camera) on the right hand, shown in their windows; belly shell for heavy characters
  HELD = {}
-@@ -374,7 +448,9 @@ def _make_hole(aname):
+@@ -374,7 +538,9 @@ def _make_hole(aname):
  
  
  for aname in rigs:
@@ -209,7 +305,7 @@ index 22d0662..c3b2196 100644
          _make_hole(aname)
  
  GROUND = {}      # (round x, round y) -> top of the floor there (sidewalks and paths sit above z = 0)
-@@ -407,11 +483,15 @@ for name, rig in rigs.items():
+@@ -407,11 +573,15 @@ for name, rig in rigs.items():
  face_imgs = {}
  
  
@@ -230,7 +326,7 @@ index 22d0662..c3b2196 100644
  
  
  # ------------------------------------------------------------------ compositor: bloom + grade
-@@ -551,6 +631,10 @@ for i, fr in enumerate(frames):
+@@ -551,6 +721,10 @@ for i, fr in enumerate(frames):
          rig = rigs[name]
          r = rig["root"]
          r.location = st["loc"]
@@ -241,12 +337,13 @@ index 22d0662..c3b2196 100644
          r.rotation_euler = (0, 0, st["yaw"])
          r.keyframe_insert("location", frame=f)
          r.keyframe_insert("rotation_euler", frame=f)
-@@ -597,7 +681,7 @@ def _apply_frame(scn, *_):
+@@ -597,7 +771,8 @@ def _apply_frame(scn, *_):
          fn = st.get("face")
          if name in face_nodes:
              node, orig = face_nodes[name]
 -            node.image = (face_image(fn) if fn else None) or orig   # None = the avatar's own face
 +            node.image = (face_image(fn, name) if fn else None) or orig   # None = the avatar's own face
++    _counter_update((scn.frame_current - 1) / data["fps"], fr)
      bsets.update_effects(scn.frame_current, data, fr)
      bsets.update_cutaways(fr["cam"]["pos"], fr["cam"].get("target"))
      bsets.apply_shot_hides(fr.get("cut", 0), (scn.frame_current - 1) / data["fps"])   # per shot, never mid-shot
@@ -293,7 +390,7 @@ index 2b04b22..fcc1341 100644
              cu.font = bpy.data.fonts.load(path, check_existing=True)
              break
 diff --git a/bounce/tools/plan_story.py b/bounce/tools/plan_story.py
-index 5d795e3..c37e019 100644
+index 5d795e3..435e4c8 100644
 --- a/bounce/tools/plan_story.py
 +++ b/bounce/tools/plan_story.py
 @@ -26,7 +26,7 @@ plan.json
@@ -364,6 +461,20 @@ index 5d795e3..c37e019 100644
          elif verb == "hide":
              a.show(t, False)
          elif verb == "vanish":                       # gone forever: poof of sparkles and the person disappears
+@@ -802,6 +827,13 @@ def build_beat(plan, i):
+         S.props.append(dict(kind="sign", text=sg["text"], pos=pos, vis=vis, show=show, color=sg.get("color", "#facc15"),
+                             size=sg.get("size", 1.0), name="sign"))
+         S.effect(show, "sfx", name=sg.get("sfx", "ding"), gain=0.5)
++    for cn in b.get("counters", []):                 # crush counter over a head: {"over": "kubo", "keys": [["w0", "0"],
++        keys = [[round(at(k[0]), 3), str(k[1])] + list(k[2:3]) for k in cn["keys"]]  # ["w9", "1", "#4ade80"]]}
++        S.props.append(dict(kind="counter", over=cn["over"], keys=sorted(keys, key=lambda k: k[0]),
++                            size=cn.get("size", 1.0), dz=cn.get("dz", 2.1), name="counter_" + cn["over"]))
++        for k in keys[1:]:
++            if cn.get("ding", True):
++                S.effect(k[0], "sfx", name="ding", gain=0.35)
+     for pr in b.get("props", []):
+         if pr.get("prop"):                           # prop library: {"prop": "cookie_jar", "on": "dining_table", "x"}
+             if pr.get("on"):
 diff --git a/bounce/tools/story_render.py b/bounce/tools/story_render.py
 index 8d512e4..04c81e9 100644
 --- a/bounce/tools/story_render.py
