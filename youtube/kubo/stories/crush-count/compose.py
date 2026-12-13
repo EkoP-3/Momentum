@@ -61,14 +61,14 @@ def config(clip):
             # öğretmen + hademe (b03)
             {"text": "they think we don't know 👀", "start": 10.0, "end": 11.4, "x": 360, "y": 280, "tilt": 3},
             # Brick şapkasıyla (b05)
-            {"text": "bro's hiding his number 💀", "start": 14.5, "end": 15.8, "x": 360, "y": 280},
+            {"text": "bro's hiding his number 💀", "start": 14.5, "end": 15.8, "x": 360, "y": 200},
             # Dex'in rakamı düşerken (b12)
             {"text": "fam is LOSING it 💀", "start": 32.6, "end": 34.2, "x": 360, "y": 260, "tilt": -3},
             # ding (b15)
             {"text": "WAIT WHAT 😳", "start": 40.3, "end": 41.7, "x": 380, "y": 270, "tilt": 3},
             # dedikodu (b17)
             {"text": "huss huss huss 🤫", "start": 43.4, "end": 44.7, "x": 300, "y": 260, "tilt": 4},
-            {"text": "the GOSSIP in this town 🗣️", "start": 44.8, "end": 46.0, "x": 400, "y": 300, "tilt": -3},
+            {"text": "the GOSSIP in this town 🗣️", "start": 44.8, "end": 46.0, "x": 400, "y": 215, "tilt": -3},
             # ikisi birbirine bakarken (b20)
             {"text": "lil bro went from 0 to 1 💀", "start": 51.6, "end": 53.3, "x": 360, "y": 280},
         ],
