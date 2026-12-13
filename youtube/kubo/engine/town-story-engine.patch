@@ -106,7 +106,7 @@ index 48c947f..94fa64e 100644
      for i, (x, y, yaw) in enumerate(spots[:n]):
          a = S.actor(_name(S), avatar=_pick(rng, avatars, avoid), x=x, y=y, yaw=yaw)
 diff --git a/bounce/render/blender_render.py b/bounce/render/blender_render.py
-index 22d0662..c5d0e80 100644
+index 22d0662..70ed243 100644
 --- a/bounce/render/blender_render.py
 +++ b/bounce/render/blender_render.py
 @@ -115,7 +115,67 @@ bsets.finish(LOOK)
@@ -189,16 +189,25 @@ index 22d0662..c5d0e80 100644
 +                if n.type == "TEX_IMAGE" and face is None:
 +                    face = n.image
 +        body_m, head_m = _shadow_mats(name, face)
-+        for ob in rig["collection"].objects:
++        for ob in set(rig["collection"].all_objects) | set(rig["root"].children_recursive):
 +            if ob.type == "MESH":
 +                ob.visible_shadow = False
 +                for slot in ob.material_slots:
 +                    slot.link = "OBJECT"
-+                    slot.material = head_m if ob is rig["parts"]["Head"] else body_m
++                    slot.material = body_m          # faceless: the head is plain shadow too
  
  # hand props (phone / camera) on the right hand, shown in their windows; belly shell for heavy characters
  HELD = {}
-@@ -407,11 +481,15 @@ for name, rig in rigs.items():
+@@ -374,6 +448,8 @@ def _make_hole(aname):
+ 
+ 
+ for aname in rigs:
++    if aname in SHADOWS:                                  # a shadow lies flat on the floor, it never digs a pit
++        continue
+     if any(fr["actors"].get(aname, {}).get("loc", (0, 0, 0))[2] < -0.08 for fr in frames):
+         _make_hole(aname)
+ 
+@@ -407,11 +483,15 @@ for name, rig in rigs.items():
  face_imgs = {}
  
  
@@ -219,7 +228,7 @@ index 22d0662..c5d0e80 100644
  
  
  # ------------------------------------------------------------------ compositor: bloom + grade
-@@ -551,6 +629,10 @@ for i, fr in enumerate(frames):
+@@ -551,6 +631,10 @@ for i, fr in enumerate(frames):
          rig = rigs[name]
          r = rig["root"]
          r.location = st["loc"]
@@ -230,7 +239,7 @@ index 22d0662..c5d0e80 100644
          r.rotation_euler = (0, 0, st["yaw"])
          r.keyframe_insert("location", frame=f)
          r.keyframe_insert("rotation_euler", frame=f)
-@@ -597,7 +679,7 @@ def _apply_frame(scn, *_):
+@@ -597,7 +681,7 @@ def _apply_frame(scn, *_):
          fn = st.get("face")
          if name in face_nodes:
              node, orig = face_nodes[name]
@@ -282,7 +291,7 @@ index 2b04b22..fcc1341 100644
              cu.font = bpy.data.fonts.load(path, check_existing=True)
              break
 diff --git a/bounce/tools/plan_story.py b/bounce/tools/plan_story.py
-index 5d795e3..2833593 100644
+index 5d795e3..c37e019 100644
 --- a/bounce/tools/plan_story.py
 +++ b/bounce/tools/plan_story.py
 @@ -26,7 +26,7 @@ plan.json
@@ -315,7 +324,18 @@ index 5d795e3..2833593 100644
          if name in actors:
              actors[name].fly_start = float(h)
              fly_to(actors[name], 0.0, float(h), 0.0)
-@@ -745,8 +750,26 @@ def build_beat(plan, i):
+@@ -637,7 +642,9 @@ def build_beat(plan, i):
+             else:
+                 lx, ly = d.get("x", a.value("root.x", t)), d.get("y", a.value("root.y", t))
+                 lz, lyaw = d.get("z", 0.0), d.get("yaw", 0.0)
+-            done = U.lie(a, t, lx, ly, lz, lyaw, face="sleep" if verb == "sleep" else d.get("face"))
++            ld = d.get("dur", 0.45)
++            done = U.lie(a, t - 0.2 if ld < 0.05 else t, lx, ly, lz, lyaw, dur=ld,   # dur ~0: already lying at t
++                         face="sleep" if verb == "sleep" else d.get("face"))
+             if verb == "sleep":
+                 U.sleep_layer(a, done, dur)
+         elif verb == "eat":                          # pair with "hold" of a cookie / pizza_slice
+@@ -745,8 +752,26 @@ def build_beat(plan, i):
          elif verb == "fly":                          # {"h": 5 (studs), "dur"}: hover with a buzz bob
              fly_to(a, t, d.get("h", 5.0), d.get("dur", 0.6))
              S.effect(t, "sfx", name="whoosh", gain=0.5)
