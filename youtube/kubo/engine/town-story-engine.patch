@@ -106,7 +106,7 @@ index 48c947f..94fa64e 100644
      for i, (x, y, yaw) in enumerate(spots[:n]):
          a = S.actor(_name(S), avatar=_pick(rng, avatars, avoid), x=x, y=y, yaw=yaw)
 diff --git a/bounce/render/blender_render.py b/bounce/render/blender_render.py
-index 22d0662..0fc8cce 100644
+index 22d0662..c3b2196 100644
 --- a/bounce/render/blender_render.py
 +++ b/bounce/render/blender_render.py
 @@ -115,7 +115,67 @@ bsets.finish(LOOK)
@@ -205,7 +205,7 @@ index 22d0662..0fc8cce 100644
 -    if any(fr["actors"].get(aname, {}).get("loc", (0, 0, 0))[2] < -0.08 for fr in frames):
 +    if aname in SHADOWS:                                  # a shadow lies flat on the floor, it never digs a pit
 +        continue
-+    if any(fr["actors"].get(aname, {}).get("loc", (0, 0, 0))[2] < -0.5 for fr in frames):   # was -0.08: landings dipped
++    if any(fr["actors"].get(aname, {}).get("loc", (0, 0, 0))[2] < -1.2 for fr in frames):   # was -0.08: jump landings and falls dip ~1 stud
          _make_hole(aname)
  
  GROUND = {}      # (round x, round y) -> top of the floor there (sidewalks and paths sit above z = 0)

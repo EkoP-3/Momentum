@@ -203,12 +203,12 @@ beat('Brick yelled, "Stop!" But you can\'t stop what you secretly want.', "schoo
 # 17 it goes for Milo
 beat("Then it went for Milo.", "school_hall",
      {"brick_sh": [-8, -0.5, -90], "milo": [3.5, 0.6, 90]},
-     [{"who": "brick_sh", "do": "walk", "to": [0, 0.0], "at": 0},
+     [{"who": "brick_sh", "do": "walk", "to": [-1.2, 0.0], "at": 0},
       {"who": "milo", "do": "face", "face": "shock", "at": "w4"},
       {"who": "milo", "do": "backwards", "dist": 1.5, "dur": 0.8, "at": "w4"}],
      life=[0, 0],
      shots=[{"at": "w0", "on": "brick_sh", "size": "medium", "height": "chest", "az": 40, "follow": True},
-            {"at": "w4", "on": "milo", "size": "close", "height": "chest", "az": 0}])
+            {"at": "w4", "on": "milo", "size": "close", "height": "chest", "az": 55}])
 # 18 huge, dark, right over him
 beat("Huge. Dark. Right over him.", "school_hall",
      {"milo": [0.5, 2.0, 170], "brick_big": [-1.2, -4.5, 10]},
