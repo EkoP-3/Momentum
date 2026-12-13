@@ -390,7 +390,7 @@ index 2b04b22..fcc1341 100644
              cu.font = bpy.data.fonts.load(path, check_existing=True)
              break
 diff --git a/bounce/tools/plan_story.py b/bounce/tools/plan_story.py
-index 5d795e3..435e4c8 100644
+index 5d795e3..018f7dc 100644
 --- a/bounce/tools/plan_story.py
 +++ b/bounce/tools/plan_story.py
 @@ -26,7 +26,7 @@ plan.json
@@ -461,12 +461,13 @@ index 5d795e3..435e4c8 100644
          elif verb == "hide":
              a.show(t, False)
          elif verb == "vanish":                       # gone forever: poof of sparkles and the person disappears
-@@ -802,6 +827,13 @@ def build_beat(plan, i):
+@@ -802,6 +827,14 @@ def build_beat(plan, i):
          S.props.append(dict(kind="sign", text=sg["text"], pos=pos, vis=vis, show=show, color=sg.get("color", "#facc15"),
                              size=sg.get("size", 1.0), name="sign"))
          S.effect(show, "sfx", name=sg.get("sfx", "ding"), gain=0.5)
 +    for cn in b.get("counters", []):                 # crush counter over a head: {"over": "kubo", "keys": [["w0", "0"],
 +        keys = [[round(at(k[0]), 3), str(k[1])] + list(k[2:3]) for k in cn["keys"]]  # ["w9", "1", "#4ade80"]]}
++        keys = [[0.0 if k[0] < 0.06 else k[0]] + k[1:] for k in keys]   # "already showing" = from the first frame
 +        S.props.append(dict(kind="counter", over=cn["over"], keys=sorted(keys, key=lambda k: k[0]),
 +                            size=cn.get("size", 1.0), dz=cn.get("dz", 2.1), name="counter_" + cn["over"]))
 +        for k in keys[1:]:
