@@ -107,6 +107,10 @@ Hikâyeyi bozmadan, ~her 15–20 saniyede bir küçük nefes:
 >   görevleriyle yürüt (tek görev 2 saati geçemez; makine boşta kalırsa işlem ölür).
 > - Render'dan önce `check` 0 sorun + sahne başına önizleme kareleri: oranlar,
 >   kadraj, karakterlerin yönü (yaw -90 = +x'e bakar), anlatılan nesne ekranda mı.
+> - **Sonraki bölümde dene (kullanıcı onayladı):** render'ı 2 ayrı bulut oturumuna böl
+>   (create_session; her biri `engine/setup.sh` ile kurar, sahnelerin yarısını render eder,
+>   çıktıyı ayrı bir dala gönderir). Bu oturumdaki yardımcı agent'lar aynı 4 çekirdeği
+>   paylaştığı için hızlandırmaz.
 > - Motorun tek kelimelik altyazıları kapalı (`--no-captions`), müziği kapalı
 >   (`--music-db 200`); altyazı/balon/müzik `youtube/kubo/edit_lib.py` ile.
 >
