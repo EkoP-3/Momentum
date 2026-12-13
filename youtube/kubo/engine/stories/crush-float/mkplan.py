@@ -206,11 +206,11 @@ beat("And Mia? She hasn't stopped saying my name.", "school_hall",
             {"at": "w3", "on": ["kubo", "mia"], "size": "group", "height": "ground", "az": 0, "world_az": True}])
 # 19 ending: Kubo glides down the hall above everyone
 beat("I haven't touched the floor since.", "school_hall",
-     {"kubo": [-10, 0.5, -90], "dex": [-4, -3.5, 20], "milo": [3, 3.2, -160]},
+     {"kubo": [-10, 0.5, -90], "dex": [-4, -3.5, 20], "milo": [3, -3.8, 20]},
      [{"who": "kubo", "do": "glide", "to": [6, 0.5], "dur": 1.3, "at": "w0"},
       {"who": "kubo", "do": "face", "face": "joy", "at": "w0"},
       {"who": "dex", "do": "wave", "face": "grin", "at": "w2"}],
-     flying={"kubo": 3.0}, floating=["kubo"], life=[4, 1],
+     flying={"kubo": 3.0}, floating=["kubo"], life=[0, 0],
      shots=[{"at": "w0", "on": "kubo", "size": "medium", "height": "ground", "az": 50, "follow": True}])
 
 json.dump({"cast": cast, "beats": B}, open(sys.argv[1], "w"), indent=1)
