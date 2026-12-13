@@ -1,3 +1,23 @@
+diff --git a/bounce/core/anim.py b/bounce/core/anim.py
+index c747333..115ad64 100644
+--- a/bounce/core/anim.py
++++ b/bounce/core/anim.py
+@@ -354,9 +354,13 @@ class Actor:
+         yw = w["yaw"]
+         c, s_ = math.cos(yw), math.sin(yw)
+         lx, ly, lz = w["loc"]
+-        wp = [(lx + px * c - py * s_, ly + px * s_ + py * c, lz + pz) for px, py, pz in pts]
++        k = 1.0                                   # "<avatar>@shadow:k" = a giant living shadow (renderer scales it)
++        av = str(self.avatar or "")
++        if "@shadow:" in av:
++            k = float(av.split("@shadow:")[1])
++        wp = [(lx + k * (px * c - py * s_), ly + k * (px * s_ + py * c), k * (lz + pz)) for px, py, pz in pts]
+         hx, hy, hz = head
+-        hw = (lx + hx * c - hy * s_, ly + hx * s_ + hy * c, lz + hz)
++        hw = (lx + k * (hx * c - hy * s_), ly + k * (hx * s_ + hy * c), k * (lz + hz))
+         mn = tuple(min(q[i] for q in wp) for i in range(3))
+         mx = tuple(max(q[i] for q in wp) for i in range(3))
+         return dict(min=mn, max=mx, head=hw, top=max(mx[2], hw[2] + 0.6 + hair))
 diff --git a/bounce/core/propinfo.py b/bounce/core/propinfo.py
 index 505fd48..e8fa622 100644
 --- a/bounce/core/propinfo.py
@@ -86,10 +106,99 @@ index 48c947f..94fa64e 100644
      for i, (x, y, yaw) in enumerate(spots[:n]):
          a = S.actor(_name(S), avatar=_pick(rng, avatars, avoid), x=x, y=y, yaw=yaw)
 diff --git a/bounce/render/blender_render.py b/bounce/render/blender_render.py
-index 22d0662..b67eeb6 100644
+index 22d0662..c5d0e80 100644
 --- a/bounce/render/blender_render.py
 +++ b/bounce/render/blender_render.py
-@@ -407,11 +407,15 @@ for name, rig in rigs.items():
+@@ -115,7 +115,67 @@ bsets.finish(LOOK)
+ 
+ # ------------------------------------------------------------------ actors
+ rigs = {}
++SHADOWS = {}                      # actor -> scale, for "<avatar>@shadow[:scale]" casts (living shadow doubles)
++
++
++def _shadow_mats(name, face_img):
++    """Dark, see-through body + a head whose face features glow white (eyes/mouth of a living shadow)."""
++    def base(nt):
++        bs = nt.nodes.new("ShaderNodeBsdfPrincipled")
++        bs.inputs["Base Color"].default_value = (0.012, 0.012, 0.022, 1)
++        bs.inputs["Roughness"].default_value = 1.0
++        bs.inputs["Alpha"].default_value = 1.0
++        return bs
++    def rim(nt, shader):                       # faint violet edge so a shadow reads against dark floors
++        lw = nt.nodes.new("ShaderNodeLayerWeight")
++        lw.inputs["Blend"].default_value = 0.5
++        em = nt.nodes.new("ShaderNodeEmission")
++        em.inputs["Color"].default_value = (0.35, 0.22, 0.9, 1)
++        em.inputs["Strength"].default_value = 0.8
++        pw = nt.nodes.new("ShaderNodeMath")        # only the grazing edges glow
++        pw.operation = "POWER"
++        pw.inputs[1].default_value = 6.0
++        nt.links.new(lw.outputs["Facing"], pw.inputs[0])
++        add = nt.nodes.new("ShaderNodeMixShader")
++        nt.links.new(pw.outputs[0], add.inputs[0])
++        nt.links.new(shader, add.inputs[1])
++        nt.links.new(em.outputs[0], add.inputs[2])
++        return add.outputs[0]
++    body = bpy.data.materials.new(name + "_shadow")
++    body.use_nodes = True
++    nt = body.node_tree
++    nt.nodes.clear()
++    out = nt.nodes.new("ShaderNodeOutputMaterial")
++    nt.links.new(rim(nt, base(nt).outputs[0]), out.inputs[0])
++    head = bpy.data.materials.new(name + "_shadow_head")
++    head.use_nodes = True
++    nt = head.node_tree
++    nt.nodes.clear()
++    out = nt.nodes.new("ShaderNodeOutputMaterial")
++    tex = nt.nodes.new("ShaderNodeTexImage")
++    tex.image = face_img
++    em = nt.nodes.new("ShaderNodeEmission")
++    em.inputs["Color"].default_value = (1.0, 1.0, 1.0, 1)
++    em.inputs["Strength"].default_value = 2.2
++    mix = nt.nodes.new("ShaderNodeMixShader")
++    nt.links.new(tex.outputs["Alpha"], mix.inputs[0])
++    nt.links.new(rim(nt, base(nt).outputs[0]), mix.inputs[1])
++    nt.links.new(em.outputs[0], mix.inputs[2])
++    nt.links.new(mix.outputs[0], out.inputs[0])
++    for m in (body, head):
++        for attr, val in (("surface_render_method", "DITHERED"), ("blend_method", "HASHED")):
++            try:
++                setattr(m, attr, val)
++            except Exception:
++                pass
++    return body, head
++
++
+ for name, avatar in data["actors"].items():
++    shadow = None
++    if "@shadow" in avatar:
++        avatar, _, sc = avatar.partition("@shadow")
++        shadow = float(sc[1:]) if sc.startswith(":") else 1.0
+     cdir = os.path.join(ROOT, "assets", "avatars_classic", avatar)      # real catalogue shirts/pants
+     adir = cdir if os.path.isdir(cdir) and not os.environ.get("PAINTED") else os.path.join(ROOT, "assets", "avatars", avatar)
+     rig = rbx_import.import_avatar(adir, name)
+@@ -124,6 +184,20 @@ for name, avatar in data["actors"].items():
+     for ob in rig["collection"].objects:
+         if ob.type == "MESH":
+             ob.visible_shadow = True
++    if shadow:
++        SHADOWS[name] = shadow
++        face = None
++        for slot in rig["parts"]["Head"].material_slots:
++            for n in slot.material.node_tree.nodes:
++                if n.type == "TEX_IMAGE" and face is None:
++                    face = n.image
++        body_m, head_m = _shadow_mats(name, face)
++        for ob in rig["collection"].objects:
++            if ob.type == "MESH":
++                ob.visible_shadow = False
++                for slot in ob.material_slots:
++                    slot.link = "OBJECT"
++                    slot.material = head_m if ob is rig["parts"]["Head"] else body_m
+ 
+ # hand props (phone / camera) on the right hand, shown in their windows; belly shell for heavy characters
+ HELD = {}
+@@ -407,11 +481,15 @@ for name, rig in rigs.items():
  face_imgs = {}
  
  
@@ -100,7 +209,7 @@ index 22d0662..b67eeb6 100644
 -    return face_imgs[fname]
 +def face_image(fname, actor=None):
 +    """Karakterin kendi yüz seti varsa (assets/avatars_classic/<avatar>/faces/) onu, yoksa ortak seti kullanır."""
-+    avatar = data["actors"].get(actor) if actor else None
++    avatar = data["actors"].get(actor).split("@")[0] if actor and data["actors"].get(actor) else None
 +    key = (avatar, fname)
 +    if key not in face_imgs:
 +        own = os.path.join(ROOT, "assets", "avatars_classic", avatar, "faces", fname + ".png") if avatar else ""
@@ -110,7 +219,18 @@ index 22d0662..b67eeb6 100644
  
  
  # ------------------------------------------------------------------ compositor: bloom + grade
-@@ -597,7 +601,7 @@ def _apply_frame(scn, *_):
+@@ -551,6 +629,10 @@ for i, fr in enumerate(frames):
+         rig = rigs[name]
+         r = rig["root"]
+         r.location = st["loc"]
++        if SHADOWS.get(name, 1.0) != 1.0:            # a giant shadow: scale about the root, feet stay on the floor
++            k = SHADOWS[name]
++            r.scale = (k, k, k)
++            r.location = (st["loc"][0], st["loc"][1], st["loc"][2] * k)
+         r.rotation_euler = (0, 0, st["yaw"])
+         r.keyframe_insert("location", frame=f)
+         r.keyframe_insert("rotation_euler", frame=f)
+@@ -597,7 +679,7 @@ def _apply_frame(scn, *_):
          fn = st.get("face")
          if name in face_nodes:
              node, orig = face_nodes[name]
@@ -244,3 +364,16 @@ index 8d512e4..04c81e9 100644
  
  # ------------------------------------------------------------------ 4. audio + encode
  subprocess.run([sys.executable, os.path.join(ROOT, "audio_tools", "mix.py"), "%.3f" % tm["duration"]], cwd=clip,
+diff --git a/bounce/tools/vo_prep.py b/bounce/tools/vo_prep.py
+index 810315b..cc7a3bb 100644
+--- a/bounce/tools/vo_prep.py
++++ b/bounce/tools/vo_prep.py
+@@ -43,7 +43,7 @@ def write(path, a, sr):
+ a = read(raw, SR)
+ a = N.tidy(a, SR, maxp)
+ d0 = len(a) / SR
+-speed = min(1.25, max(1.0, d0 / target))
++speed = min(float(os.environ.get("VO_MAX_SPEED", 1.25)), max(1.0, d0 / target))  # cap: env VO_MAX_SPEED
+ tight = os.path.join(A, "_tight.wav")
+ write(tight, a, SR)
+ out48 = os.path.join(A, "vo.wav")
