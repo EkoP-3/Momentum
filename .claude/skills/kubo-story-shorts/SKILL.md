@@ -139,3 +139,9 @@ Hikâyeyi bozmadan, ~her 15–20 saniyede bir küçük nefes:
    - [ ] Süre 1:45–2:45 arası mı, altyazılar okunuyor mu (telefonda)?
    - [ ] Dünya kuralı önceki bölümlerle çakışıyor mu?
    - [ ] Başlık + emoji + hashtag, sonda yorum sorusu.
+
+## 2 oturumla render (Lie Shrink'te denendi)
+- Segmentleri ikiye böl: bu oturum 0..N (`LAST=N bash render_ls.sh`), yardımcı oturum N+1..son (`youtube/kubo/engine/render_part.sh`), sonuçları `parts/seg_XX.mp4` (crf 12) olarak `<dal>-part2`'ye pushlar.
+- Gelen mp4'leri `segs/XX/frames`'e PNG aç, sonra bake.json'u render etmeden üret: `SEG=i python bounce/run.py <clip>/story.py --fps 24 --curves --out <clip>/segs/i` (kareleri silmez). Ardından `--only-post`.
+- Yardımcı oturumda arka plan görevi 2 saat sınırına takılır: 2'şer segmentlik parçalarla çalıştır. setup.sh libEGL'i kendisi kurar.
+- Bittiğinde yedek zamanlı görevi sil, yardımcı oturumu arşivle.
