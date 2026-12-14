@@ -2169,7 +2169,7 @@
      "at": "w0",
      "on": "nora",
      "size": "medium",
-     "height": "chest",
+     "height": "shoulder",
      "az": 160,
      "world_az": true
     },
@@ -2612,9 +2612,9 @@
      -20
     ],
     "dex": [
-     -6.0,
-     -4.6,
-     0
+     -6.8,
+     5.4,
+     -41.3
     ]
    },
    "do": [
@@ -2638,16 +2638,10 @@
     },
     {
      "who": "dex",
-     "do": "sit",
-     "on": "bench2",
-     "at": 0
-    },
-    {
-     "who": "dex",
      "do": "pose",
      "pose": "arms_crossed",
      "face": "worried",
-     "at": "w1"
+     "at": 0
     },
     {
      "who": "dex",
@@ -2753,12 +2747,8 @@
    "shots": [
     {
      "at": "w0",
-     "on": [
-      "dexhat",
-      "zoe",
-      "theo"
-     ],
-     "size": "group",
+     "on": "dexhat",
+     "size": "medium",
      "height": "chest",
      "az": 0,
      "world_az": true
@@ -3720,13 +3710,9 @@
    "shots": [
     {
      "at": "w0",
-     "on": [
-      "kubo",
-      "nora",
-      "milo"
-     ],
-     "size": "group",
-     "height": "shoulder",
+     "on": "kubo",
+     "size": "medium",
+     "height": "chest",
      "az": 0,
      "world_az": true
     },

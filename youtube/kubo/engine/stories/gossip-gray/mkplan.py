@@ -296,7 +296,7 @@ beat(_cur["text"], "cafeteria",
       {"who": "nora", "do": "look", "turn": -30, "at": W("her")},
       {"who": "nora", "do": "face", "face": "shock", "at": W("her")}],
      grays=G("nora", "jax", "lily"),
-     shots=[sh("w0", "nora", "medium", "chest", az=160, world=True),
+     shots=[sh("w0", "nora", "medium", "shoulder", az=160, world=True),
             sh(W("so"), ["nora", "kubo"], "group", az=180, world=True)])
 TABLE = {"nora": [NORA_SEAT[0], NORA_SEAT[1], 180], "kubo": [17.0, 6.95, 180]}
 SIT2 = [{"who": "nora", "do": "sit", "on": "caf_r1", "seated": True, "table": True, "at": 0},
@@ -351,12 +351,11 @@ beat(_cur["text"], "school_hall",
 # ================================================================== 25-27 the clues
 T("Dex never went swimming.")
 beat(_cur["text"], "park",
-     {"milo": [-2.2, 4.8, 0], "ben": [2.0, 3.8, -20], "dex": [-6.0, -4.6, 0]},
+     {"milo": [-2.2, 4.8, 0], "ben": [2.0, 3.8, -20], "dex": L(-6.8, 5.4, -1.0, 12.0)},
      [{"who": "milo", "do": "pose", "pose": "both_arms_up", "face": "joy", "at": 0},
       {"who": "ben", "do": "wave", "at": 0},
       {"who": "ben", "do": "face", "face": "happy", "at": 0},
-      {"who": "dex", "do": "sit", "on": "bench2", "at": 0},
-      {"who": "dex", "do": "pose", "pose": "arms_crossed", "face": "worried", "at": "w1"},
+      {"who": "dex", "do": "pose", "pose": "arms_crossed", "face": "worried", "at": 0},
       {"who": "dex", "do": "look", "turn": -25, "at": W("swimming")}],
      grays=G("milo", "ben", dex=0.0), flying={"milo": 0.2, "ben": 0.2}, stuck=["milo", "ben"],
      props=[{"prop": "kiddie_pool", "pos": [-0.1, 4.4, 0], "scale": 1.25}],
@@ -368,7 +367,7 @@ beat(_cur["text"], "school_front",
       {"who": "zoe", "do": "pose", "pose": "cover", "face": "worried", "at": 0},
       {"who": "theo", "do": "pose", "pose": "hands_on_head", "face": "sad", "at": 0}],
      grays=G("zoe", "theo"),
-     shots=[sh("w0", ["dexhat", "zoe", "theo"], "group", "chest", az=0, world=True),
+     shots=[sh("w0", "dexhat", "medium", "chest", az=0, world=True),
             sh(W("hat"), "dexhat", "close", az=15)])
 T("And his hair didn't move. At all.")
 beat(_cur["text"], "school_hall",
@@ -465,7 +464,7 @@ beat(_cur["text"], "school_front",
       {"who": "milo", "do": "face", "face": "grin", "at": 0},
       {"who": "kubo", "do": "pose", "pose": "hips", "face": "happy", "at": W("which")}],
      grays=G("nora", "milo"), sfx=[["ui_confirm", W("bald"), 0.5]],
-     shots=[sh("w0", ["kubo", "nora", "milo"], "group", "shoulder", az=0, world=True),
+     shots=[sh("w0", "kubo", "medium", "chest", az=0, world=True),
             sh(W("bald", off=-0.2), "kubo", "close", az=10)])
 T("Until this morning... when I looked in the mirror...")
 beat(_cur["text"], "bedroom",
