@@ -15,6 +15,19 @@ git apply --check "$HERE/town-story-engine.patch" 2>/dev/null && git apply "$HER
 mkdir -p assets/avatars_classic avatars_classic
 cp -r "$HERE/avatar/kubo" assets/avatars_classic/
 cp "$HERE/avatar/kubo.json" avatars_classic/kubo.json
+if [ ! -d assets/avatars_classic/kai_hat ]; then   # Dex in the rain: kai + the rain hat from dad_rain (engine assets)
+  python3 - <<'PY'
+import json, os, shutil
+A = "assets/avatars_classic"
+shutil.copytree(A + "/kai", A + "/kai_hat")
+d = json.load(open(A + "/kai_hat/avatar.json"))
+r = json.load(open(A + "/dad_rain/avatar.json"))
+hat = [a for a in r["accessories"] if "Hat" in a["name"]][0]
+d["accessories"].append(hat)
+shutil.copy(os.path.join(A, "dad_rain", hat["texture"]), os.path.join(A, "kai_hat", hat["texture"]))
+json.dump(d, open(A + "/kai_hat/avatar.json", "w"))
+PY
+fi
 if ! ldconfig -p 2>/dev/null | grep -q libEGL.so.1; then    # bpy render needs EGL/GL even headless
   (apt-get install -y -q libegl1 libgl1 >/dev/null 2>&1 || (apt-get update -q >/dev/null && apt-get install -y -q libegl1 libgl1 >/dev/null)) || true
 fi
