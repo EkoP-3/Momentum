@@ -2169,7 +2169,7 @@
      "at": "w0",
      "on": "nora",
      "size": "medium",
-     "height": "chest",
+     "height": "shoulder",
      "az": 160,
      "world_az": true
     },
@@ -2753,12 +2753,8 @@
    "shots": [
     {
      "at": "w0",
-     "on": [
-      "dexhat",
-      "zoe",
-      "theo"
-     ],
-     "size": "group",
+     "on": "dexhat",
+     "size": "medium",
      "height": "chest",
      "az": 0,
      "world_az": true
@@ -3720,13 +3716,9 @@
    "shots": [
     {
      "at": "w0",
-     "on": [
-      "kubo",
-      "nora",
-      "milo"
-     ],
-     "size": "group",
-     "height": "shoulder",
+     "on": "kubo",
+     "size": "medium",
+     "height": "chest",
      "az": 0,
      "world_az": true
     },
