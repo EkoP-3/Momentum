@@ -16,7 +16,7 @@ mkdir -p assets/avatars_classic avatars_classic
 cp -r "$HERE/avatar/kubo" assets/avatars_classic/
 cp "$HERE/avatar/kubo.json" avatars_classic/kubo.json
 [ -x "$VENV/bin/python" ] || python3 -m venv "$VENV"
-"$VENV/bin/pip" install -q bpy scipy opencv-python-headless soundfile pillow numpy
+"$VENV/bin/pip" install -q bpy==5.3.1 scipy opencv-python-headless soundfile pillow numpy
 mkdir -p "$HOME/blender_shim"
 sed "s#^PY = .*#PY = \"$VENV/bin/python\"#; 1s#.*#\#!$VENV/bin/python#" "$HERE/blender_shim.py" > "$HOME/blender_shim/blender"
 chmod +x "$HOME/blender_shim/blender"

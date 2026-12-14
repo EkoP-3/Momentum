@@ -1,8 +1,8 @@
 diff --git a/bounce/core/anim.py b/bounce/core/anim.py
-index c747333..115ad64 100644
+index c747333..a41551a 100644
 --- a/bounce/core/anim.py
 +++ b/bounce/core/anim.py
-@@ -354,9 +354,13 @@ class Actor:
+@@ -354,13 +354,32 @@ class Actor:
          yw = w["yaw"]
          c, s_ = math.cos(yw), math.sin(yw)
          lx, ly, lz = w["loc"]
@@ -11,6 +11,7 @@ index c747333..115ad64 100644
 +        av = str(self.avatar or "")
 +        if "@shadow:" in av:
 +            k = float(av.split("@shadow:")[1])
++        k *= self.size_at(t)                      # shrink / grow ("sizes"): renderer scales about the root too
 +        wp = [(lx + k * (px * c - py * s_), ly + k * (px * s_ + py * c), k * (lz + pz)) for px, py, pz in pts]
          hx, hy, hz = head
 -        hw = (lx + hx * c - hy * s_, ly + hx * s_ + hy * c, lz + hz)
@@ -18,11 +19,49 @@ index c747333..115ad64 100644
          mn = tuple(min(q[i] for q in wp) for i in range(3))
          mx = tuple(max(q[i] for q in wp) for i in range(3))
          return dict(min=mn, max=mx, head=hw, top=max(mx[2], hw[2] + 0.6 + hair))
+ 
++    def size_at(self, t):
++        """Body scale at t from size_keys [(t0, value, dur)] (plan_story "sizes"): smoothstep ramps, 1.0 = normal."""
++        g = 1.0
++        for (t0, val, dur) in sorted(getattr(self, "size_keys", []) or []):
++            if t >= t0 + dur:
++                g = val
++            elif t > t0:
++                u = (t - t0) / dur
++                u = u * u * (3 - 2 * u)
++                return g + (val - g) * u
++            else:
++                break
++        return g
++
+     def event(self, t, name, **data):
+         """Record a key moment of a move (e.g. "land", "impact", "contact", "sit", "stop") so cameras and
+         effects can hook onto it: Scene.events("land")."""
+@@ -665,6 +684,8 @@ class Scene:
+                         else:
+                             break
+                     fr["actors"][a.name]["girth"] = round(g, 4)
++                if getattr(a, "size_keys", None):
++                    fr["actors"][a.name]["size"] = round(a.size_at(t), 4)
+                 if getattr(a, "bug_keys", None):                      # cooties stage 0..3 (plan_story bug/cure)
+                     g = 0.0
+                     for (t0, val, dur) in sorted(a.bug_keys):
 diff --git a/bounce/core/propinfo.py b/bounce/core/propinfo.py
-index 505fd48..e8fa622 100644
+index 505fd48..b970465 100644
 --- a/bounce/core/propinfo.py
 +++ b/bounce/core/propinfo.py
-@@ -58,6 +58,7 @@ PROPS = {
+@@ -16,6 +16,10 @@ PROPS = {
+     "mug":          dict(size=(0.9, 0.7, 0.9), hand=True),
+     "knife":        dict(size=(0.25, 2.0, 0.12), hand=True),
+     "soda":         dict(size=(0.55, 0.55, 1.0), hand=True),
++    "trophy":       dict(size=(1.0, 0.7, 1.7), hand=True),
++    "platform_sneakers": dict(size=(2.0, 1.6, 1.9)),
++    "step_ladder":  dict(size=(1.6, 1.4, 4.2)),
++    "school_desk":  dict(size=(3.4, 2.0, 2.4)),
+     "toothbrush":   dict(size=(0.18, 1.5, 0.2), hand=True),
+     "ticket":       dict(size=(1.0, 0.04, 0.55), hand=True),
+     "remote":       dict(size=(0.4, 1.3, 0.18), hand=True),
+@@ -58,6 +62,7 @@ PROPS = {
      "slide":        dict(size=(3.0, 11.0, 6.4)),
      "jungle_gym":   dict(size=(6.4, 3.4, 5.0)),
      "exam_bed":     dict(size=(2.7, 6.1, 3.2)),
@@ -30,6 +69,19 @@ index 505fd48..e8fa622 100644
      "medical_cabinet": dict(size=(4.1, 1.7, 5.2)),
      # the maze (2026-11-20)
      "maze_door":    dict(size=(7.4, 2.0, 36.0)),
+diff --git a/bounce/moves/act.py b/bounce/moves/act.py
+index fb4b085..51e2cec 100644
+--- a/bounce/moves/act.py
++++ b/bounce/moves/act.py
+@@ -123,6 +123,8 @@ POSES = {
+     "hips": {"arms.raise": (26.2, 26.2), "arms.swing": (-5.3, -5.3), "arms.twist": (22.7, 22.7), "torso.roll": 4,
+              "head.tilt": 6},
+     "facepalm": {"rarm.swing": 142, "rarm.twist": 32, "head.nod": 20, "torso.pitch": 6},
++    # lie-shrink: a giant teacher bent forward to pass under a door frame
++    "duck": {"torso.pitch": 34, "head.nod": -22, "arms.swing": (18, 18), "arms.raise": (6, 6)},
+     "think": {"rarm.swing": 118, "rarm.twist": 42, "head.tilt": 12, "head.turn": 8},
+     # 6B Mom poses B / C (f184.5 / f194): one arm out horizontal, the other raised high; head toward the high arm
+     "flex_r": {"rarm.raise": -42, "rarm.swing": 160, "larm.raise": 84, "larm.swing": 25, "head.tilt": 12,
 diff --git a/bounce/moves/crowd.py b/bounce/moves/crowd.py
 index 48c947f..94fa64e 100644
 --- a/bounce/moves/crowd.py
@@ -106,7 +158,7 @@ index 48c947f..94fa64e 100644
      for i, (x, y, yaw) in enumerate(spots[:n]):
          a = S.actor(_name(S), avatar=_pick(rng, avatars, avoid), x=x, y=y, yaw=yaw)
 diff --git a/bounce/render/blender_render.py b/bounce/render/blender_render.py
-index 22d0662..1d6598c 100644
+index 22d0662..9ae74e5 100644
 --- a/bounce/render/blender_render.py
 +++ b/bounce/render/blender_render.py
 @@ -110,12 +110,73 @@ cam.rotation_mode = "QUATERNION"
@@ -326,18 +378,19 @@ index 22d0662..1d6598c 100644
  
  
  # ------------------------------------------------------------------ compositor: bloom + grade
-@@ -551,6 +721,10 @@ for i, fr in enumerate(frames):
+@@ -551,6 +721,11 @@ for i, fr in enumerate(frames):
          rig = rigs[name]
          r = rig["root"]
          r.location = st["loc"]
-+        if SHADOWS.get(name, 1.0) != 1.0:            # a giant shadow: scale about the root, feet stay on the floor
-+            k = SHADOWS[name]
++        k = SHADOWS.get(name, 1.0) * st.get("size", 1.0)
++        if k != 1.0 or "size" in st:                 # giant shadow / shrink-grow: scale about the root, feet on the floor
 +            r.scale = (k, k, k)
 +            r.location = (st["loc"][0], st["loc"][1], st["loc"][2] * k)
++            r.keyframe_insert("scale", frame=f)
          r.rotation_euler = (0, 0, st["yaw"])
          r.keyframe_insert("location", frame=f)
          r.keyframe_insert("rotation_euler", frame=f)
-@@ -597,7 +771,8 @@ def _apply_frame(scn, *_):
+@@ -597,7 +772,8 @@ def _apply_frame(scn, *_):
          fn = st.get("face")
          if name in face_nodes:
              node, orig = face_nodes[name]
@@ -348,10 +401,10 @@ index 22d0662..1d6598c 100644
      bsets.update_cutaways(fr["cam"]["pos"], fr["cam"].get("target"))
      bsets.apply_shot_hides(fr.get("cut", 0), (scn.frame_current - 1) / data["fps"])   # per shot, never mid-shot
 diff --git a/bounce/render/proplib.py b/bounce/render/proplib.py
-index 87e808e..ec1273b 100644
+index 87e808e..61f9736 100644
 --- a/bounce/render/proplib.py
 +++ b/bounce/render/proplib.py
-@@ -606,11 +606,23 @@ def finish_ribbon(k):
+@@ -606,12 +606,77 @@ def finish_ribbon(k):
          k.box((0.45, 0.22, 0.45), (x * 1.1, 0.02, 4.3), "#111827" if x % 2 else "#ffffff", rough=0.6, bevel=0.0)
  
  
@@ -367,15 +420,70 @@ index 87e808e..ec1273b 100644
 +        k.box((0.32, 0.32, 0.32), (x, y, 1.9 + (i % 2) * 0.4), ("#f472b6", "#fde047")[i % 2], rough=0.6, bevel=0.05)
 +
 +
++# ------------------------------------------------------------------ lie-shrink props (2026-12-14)
++
++def trophy(k):
++    """Gold cup trophy on a dark base, about 1.0 x 0.7 x 1.7 studs (a hand prop that still reads in a medium shot)."""
++    gold = "#f5b301"
++    k.box((0.9, 0.7, 0.32), (0, 0, 0.16), "#3f2a1d", rough=0.6, bevel=0.04)                    # wooden base
++    k.box((0.6, 0.05, 0.16), (0, 0.36, 0.17), "#e5e7eb", rough=0.3, bevel=0.0)                 # name plate
++    k.cyl(0.11, 0.42, (0, 0, 0.53), gold, sides=16, rough=0.18, bevel=0.0)                       # stem
++    k.cyl(0.3, 0.08, (0, 0, 0.36), gold, sides=24, rough=0.18, bevel=0.01)                       # foot
++    k.cyl(0.24, 0.7, (0, 0, 1.08), gold, r2=0.46, sides=28, rough=0.18, bevel=0.02)              # cup
++    k.cyl(0.47, 0.06, (0, 0, 1.44), "#fcd34d", sides=28, rough=0.15, bevel=0.0)                  # rim
++    for x in (-1, 1):
++        k.torus(0.2, 0.05, (0.48 * x, 0, 1.12), gold, rot=(90, 0, 0), rough=0.18)               # handles
++    k.box((0.16, 0.04, 0.16), (0, 0.33, 1.08), "#fde68a", rot=(0, 45, 0), rough=0.2, emit=0.6, bevel=0.0)   # star
++
++
++def platform_sneakers(k):
++    """A pair of absurd platform sneakers left standing on the floor (soles 1.1 studs tall), toes toward +y."""
++    for x in (-0.55, 0.55):
++        k.box((0.85, 1.5, 1.1), (x, 0.1, 0.55), "#f8fafc", rough=0.7, bevel=0.08)                # platform sole
++        for z in (0.3, 0.62, 0.9):
++            k.box((0.87, 1.52, 0.06), (x, 0.1, z), "#cbd5e1", rough=0.7, bevel=0.0)              # sole layers
++        k.box((0.8, 1.35, 0.55), (x, 0.12, 1.36), "#ef4444", rough=0.55, bevel=0.1)              # upper
++        k.box((0.82, 0.45, 0.35), (x, 0.7, 1.28), "#f8fafc", rough=0.55, bevel=0.1)              # toe cap
++        k.box((0.6, 0.5, 0.3), (x, -0.3, 1.72), "#b91c1c", rough=0.55, bevel=0.08)               # collar
++        k.box((0.5, 0.06, 0.06), (x, 0.3, 1.66), "#f8fafc", bevel=0.0)                           # laces
++        k.box((0.5, 0.06, 0.06), (x, 0.05, 1.7), "#f8fafc", bevel=0.0)
++
++
++def step_ladder(k):
++    """Folding step ladder, about 1.6 x 1.4 x 4.2 studs (front steps toward +y)."""
++    for x in (-0.7, 0.7):
++        k.box((0.14, 0.14, 4.3), (x, 0.35, 2.05), "#facc15", rot=(-10, 0, 0), rough=0.5, bevel=0.03)   # front rails
++        k.box((0.12, 0.12, 4.2), (x, -0.4, 2.0), "#eab308", rot=(10, 0, 0), rough=0.5, bevel=0.03)     # back legs
++    for i in range(5):
++        z = 0.7 + i * 0.75
++        k.box((1.45, 0.4, 0.1), (0, 0.55 - z * 0.17, z), "#9ca3af", rough=0.4, bevel=0.02)          # steps
++    k.box((1.6, 0.8, 0.14), (0, 0, 4.15), "#facc15", rough=0.5, bevel=0.03)                         # top cap
++
++
++def school_desk(k):
++    """Classroom desk, 3.4 x 2.0 x 2.4 studs: wood top on grey metal legs, a book bag hook and a pencil groove."""
++    k.box((3.4, 2.0, 0.22), (0, 0, 2.29), "#c8874a", rough=0.55, bevel=0.06)                    # top
++    k.box((3.3, 1.9, 0.06), (0, 0, 2.16), "#8b5a2b", rough=0.6, bevel=0.0)                       # edge band
++    for x in (-1.45, 1.45):
++        for y in (-0.8, 0.8):
++            k.box((0.16, 0.16, 2.2), (x, y, 1.1), "#6b7280", rough=0.35, bevel=0.03)              # legs
++    k.box((3.0, 1.6, 0.5), (0, 0, 1.85), "#4b5563", rough=0.4, bevel=0.03)                       # book box
++    k.box((2.8, 0.12, 0.12), (0, -0.8, 0.45), "#6b7280", rough=0.35, bevel=0.02)                 # foot bar
++    k.box((1.0, 0.12, 0.08), (0.6, 0.7, 2.42), "#fbbf24", rough=0.5, bevel=0.02)                 # pencil
++    k.box((1.1, 0.8, 0.06), (-0.8, 0.1, 2.43), "#f8fafc", rough=0.8, bevel=0.0)                  # paper
++
++
  BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
      "controller mug knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
      "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike "
      "swing_set bleachers stairs marker pool_noodle oven_mitt mailbag microphone soccer_ball cereal_bowl wedding_arch "
 -    "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed medical_cabinet maze_door maze_slab door_leaf "
+-    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon").split()}
 +    "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed bush medical_cabinet maze_door maze_slab door_leaf "
-     "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon").split()}
++    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon trophy platform_sneakers step_ladder school_desk").split()}
  
  
+ def build(name, parent=None):
 diff --git a/bounce/render/sets_school.py b/bounce/render/sets_school.py
 index 2b04b22..fcc1341 100644
 --- a/bounce/render/sets_school.py
@@ -390,7 +498,7 @@ index 2b04b22..fcc1341 100644
              cu.font = bpy.data.fonts.load(path, check_existing=True)
              break
 diff --git a/bounce/tools/plan_story.py b/bounce/tools/plan_story.py
-index 5d795e3..018f7dc 100644
+index 5d795e3..10c5332 100644
 --- a/bounce/tools/plan_story.py
 +++ b/bounce/tools/plan_story.py
 @@ -26,7 +26,7 @@ plan.json
@@ -412,7 +520,7 @@ index 5d795e3..018f7dc 100644
  
  
  def fly_to(a, t, h, dur=0.5):
-@@ -475,6 +476,10 @@ def build_beat(plan, i):
+@@ -475,10 +476,19 @@ def build_beat(plan, i):
              actors[name].bug_start = float(st)
              bug_to(actors[name], 0.0, float(st), 0.0)
      for name, h in (b.get("flying") or {}).items():     # "flying": {"fogg": 5} = starts the beat in the air
@@ -423,7 +531,16 @@ index 5d795e3..018f7dc 100644
          if name in actors:
              actors[name].fly_start = float(h)
              fly_to(actors[name], 0.0, float(h), 0.0)
-@@ -637,7 +642,9 @@ def build_beat(plan, i):
+     at = lambda v: _at(b, v, T0)  # noqa: E731
++    for name, sz in (b.get("sizes") or {}).items():    # "sizes": {"milo": 0.3} or {"dex": [[0, 1], ["w5", 0.5, 0.6]]}
++        if name in actors:
++            keys = [[0, sz]] if isinstance(sz, (int, float)) else sz
++            actors[name].size_keys = [(0.0 if k[0] == 0 else max(0.0, at(k[0])), float(k[1]),
++                                       float(k[2]) if len(k) > 2 else 0.0) for k in keys]
+     dur = S.duration
+     busy, falls, walkers, reactions = set(), [], [], []
+     for d in b.get("do", []):
+@@ -637,7 +647,9 @@ def build_beat(plan, i):
              else:
                  lx, ly = d.get("x", a.value("root.x", t)), d.get("y", a.value("root.y", t))
                  lz, lyaw = d.get("z", 0.0), d.get("yaw", 0.0)
@@ -434,7 +551,7 @@ index 5d795e3..018f7dc 100644
              if verb == "sleep":
                  U.sleep_layer(a, done, dur)
          elif verb == "eat":                          # pair with "hold" of a cookie / pizza_slice
-@@ -745,8 +752,26 @@ def build_beat(plan, i):
+@@ -745,8 +757,26 @@ def build_beat(plan, i):
          elif verb == "fly":                          # {"h": 5 (studs), "dur"}: hover with a buzz bob
              fly_to(a, t, d.get("h", 5.0), d.get("dur", 0.6))
              S.effect(t, "sfx", name="whoosh", gain=0.5)
@@ -461,7 +578,7 @@ index 5d795e3..018f7dc 100644
          elif verb == "hide":
              a.show(t, False)
          elif verb == "vanish":                       # gone forever: poof of sparkles and the person disappears
-@@ -802,6 +827,14 @@ def build_beat(plan, i):
+@@ -802,6 +832,14 @@ def build_beat(plan, i):
          S.props.append(dict(kind="sign", text=sg["text"], pos=pos, vis=vis, show=show, color=sg.get("color", "#facc15"),
                              size=sg.get("size", 1.0), name="sign"))
          S.effect(show, "sfx", name=sg.get("sfx", "ding"), gain=0.5)
