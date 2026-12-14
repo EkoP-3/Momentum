@@ -145,3 +145,12 @@ Hikâyeyi bozmadan, ~her 15–20 saniyede bir küçük nefes:
 - Gelen mp4'leri `segs/XX/frames`'e PNG aç, sonra bake.json'u render etmeden üret: `SEG=i python bounce/run.py <clip>/story.py --fps 24 --curves --out <clip>/segs/i` (kareleri silmez). Ardından `--only-post`.
 - Yardımcı oturumda arka plan görevi 2 saat sınırına takılır: 2'şer segmentlik parçalarla çalıştır. setup.sh libEGL'i kendisi kurar.
 - Bittiğinde yedek zamanlı görevi sil, yardımcı oturumu arşivle.
+- 3 oturum (Gossip Gray, ~92 sn): A = 0..11, B = 12..23 yardımcılarda (`-partA`/`-partB` dalları), bu oturum son parça (`FIRST=24 bash render_gg.sh 2`). Yardımcılara önizlemesi onaylı segmentleri önce verdir ve her parçadan önce `git pull` yaptır: plan hâlâ düzeltilebilir.
+
+## Sahne tuzakları (önizlemede yakalananlar)
+- Dikey kadraj dar: "group" çekimde 3 kişi 7+ stud aralıklıysa kamera çok uzaklaşır, önde boş zemin kalır. 2-3 stud'a sıkıştır ya da "medium" kullan.
+- Yürüyen kalabalık kadrajın içinden başlamalı (x ±3); yoksa ilk saniye boş koridor görünür.
+- Kafeterya: masada oturanları masanın uzak tarafına (y≈6.95, yaw 180) koy, kamerayı salonun açık tarafından (world az 160-205) ve "shoulder" yüksekliğinden al. Yakın tarafta kamera duvar/otomat içine girer. `sit` için `"seated": true` (sahne başında zaten oturuyor) ve `"table": true` (kollar masada).
+- Ayna gerçek yansıma vermez (EEVEE yalnız ekrandakini yansıtır): aynanın gözünden çek (world az 180), kurguda `grades: (..., "mirror")` ters çevirir + çerçeve çizer.
+- Saç efekti önden görünmüyorsa `gray_strip: ["ad"]` ile ortadan şerit yap.
+- Geri dönüş / yağmur için kamera hilesi yerine kurgu: `grades: (a, b, "sepia" | "rain")`.
