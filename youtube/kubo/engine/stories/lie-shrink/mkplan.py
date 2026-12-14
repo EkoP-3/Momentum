@@ -61,7 +61,7 @@ beat('"I\'m not scared of the dark." Shrink.', "bedroom",
             {"at": "w5", "on": ["milo", "dad"], "size": "group", "height": "chest", "az": 20, "world_az": True}])
 # 4 "Nice haircut, Mom." Shrink.
 beat('"Nice haircut, Mom." Shrink.', "dining_room",
-     {"milo": [1.0, 0.4, 70], "mom": [-1.8, 0.6, -70]},
+     {"milo": [1.2, 0.6, 50], "mom": [-1.8, 0.2, 25]},
      [{"who": "milo", "do": "pose", "pose": "point", "face": "grin", "at": 0},
       {"who": "mom", "do": "face", "face": "happy", "at": 0},
       {"who": "mom", "do": "pose", "pose": "headscrub", "at": "w1"},
@@ -75,12 +75,12 @@ beat("Our teacher has never told a lie. She ducks under every door.", "school_ha
       {"who": "kubo", "do": "look", "nod": -25, "at": "w2"},
       {"who": "kubo", "do": "face", "face": "shock", "at": "w2"},
       {"who": "teacher", "do": "turn", "yaw": 180, "at": "w5"},
-      {"who": "teacher", "do": "walk", "to": [-12.0, -6.6], "at": "w6"},
-      {"who": "teacher", "do": "pose", "pose": "duck", "at": "w7", "keep": True}],
+      {"who": "teacher", "do": "walk", "to": [-12.0, -7.0], "at": "w5+0.2"},
+      {"who": "teacher", "do": "pose", "pose": "duck", "at": "w6+0.3", "keep": True}],
      sizes={"teacher": TEACH, "zoe": 0.72}, life=[0, 0],
      shots=[{"at": "w0", "on": ["teacher", "kubo"], "size": "group", "height": "ground", "az": 0,
              "world_az": True},
-            {"at": "w6", "on": "teacher", "size": "wide", "height": "chest", "az": 75, "world_az": True}])
+            {"at": "w6", "on": "teacher", "size": "wide", "height": "chest", "az": 55, "world_az": True}])
 # 6 Dex walks in, most popular kid
 beat("And Dex? Most popular kid in school.", "school_hall",
      {"dex": [-9.0, 0.4, -90], "ivy": [-2.6, -3.4, 10], "skye": [3.2, -3.6, -10]},
@@ -118,8 +118,8 @@ beat("Then the principal's golden trophy went missing.", "school_hall",
      {"principal": [-4.0, 4.6, 0]},
      [{"who": "principal", "do": "turn", "yaw": 180, "at": "w5"},
       {"who": "principal", "do": "pose", "pose": "hands_on_head", "face": "shock", "at": "w5+0.2"}],
-     props=[{"prop": "trophy", "pos": [-4.0, 7.6, 3.3], "hide": "w5"}],
-     sfx=[["whoosh", "w5", 0.5]], life=[0, 0],
+     props=[{"prop": "trophy", "pos": [-4.0, 7.6, 3.3], "scale": 1.4, "hide": "w4"}],
+     sfx=[["whoosh", "w4", 0.5]], life=[0, 0],
      shots=[{"at": "w0", "on": "principal", "size": "medium", "height": "chest", "az": 180, "world_az": True},
             {"at": "w5", "on": "principal", "size": "medium", "height": "chest", "az": 180, "world_az": True,
              "punch": "w5"}])
@@ -144,16 +144,15 @@ beat('"Kubo took it. I saw him." He didn\'t shrink. Not even a little.', "school
      life=[0, 0],
      shots=[{"at": "w0", "on": ["dex", "principal"], "size": "group", "height": "chest", "az": -30,
              "world_az": True},
-            {"at": "w5", "on": "dex", "size": "wide", "height": "ground", "az": 30},
+            {"at": "w5", "on": "dex", "size": "medium", "height": "ground", "az": -25},
             {"at": "w9", "on": "kubo", "size": "medium", "height": "chest", "az": -20}])
-beat("The whole school turned around.", "school_hall", dict(HALL, **BACKS),
+beat("The whole school turned around.", "school_hall", dict({k: v for k, v in HALL.items() if k != "principal"}, **BACKS),
      [{"who": k, "do": "turn", "yaw": KIDS[k][2], "at": "w%d" % (1 + i % 4)}
       for i, k in enumerate(KIDS)] +
      [{"who": k, "do": "face", "face": "shock", "at": "w3"} for k in KIDS] +
-     [{"who": "kubo", "do": "face", "face": "worried", "at": "w2"},
-      {"who": "principal", "do": "pose", "pose": "arms_crossed", "face": "angry", "at": 0}],
+     [{"who": "kubo", "do": "face", "face": "worried", "at": "w2"}],
      sizes=KSIZE, life=[0, 0],
-     shots=[{"at": "w0", "on": list(KIDS) + ["kubo"], "size": "group", "height": "chest", "az": 0,
+     shots=[{"at": "w0", "on": ["ben", "zoe", "holly", "ivy"], "size": "group", "height": "chest", "az": 0,
              "world_az": True}])
 beat('"Tell the truth, Kubo."', "school_hall", dict(HALL, **KIDS),
      [{"who": "principal", "do": "pose", "pose": "hips", "face": "angry", "at": 0},
@@ -208,20 +207,21 @@ beat("And he started growing. An inch. Then a foot.", "school_hall", dict(MILO),
             {"at": "w7", "on": ["milo", "kubo", "dex"], "size": "group", "height": "chest", "az": 0,
              "world_az": True}])
 # 18-20: Dex laughs "That's a lie" and drops out of his platform sneakers
-beat('Dex laughed. "That\'s a lie."', "school_hall", dict(HALL),
+NOPR = {k: v for k, v in HALL.items() if k != "principal"}
+beat('Dex laughed. "That\'s a lie."', "school_hall", dict(NOPR),
      [{"who": "dex", "do": "pose", "pose": "hips", "face": "grin", "at": 0},
       {"who": "dex", "do": "turn", "yaw": -60, "at": 0}],
      life=[0, 0],
-     shots=[{"at": "w0", "on": "dex", "size": "medium", "height": "chest", "az": 20}])
-beat("And he dropped. Right out of his shoes.", "school_hall", dict(HALL),
+     shots=[{"at": "w0", "on": "dex", "size": "medium", "height": "chest", "az": -30}])
+beat("And he dropped. Right out of his shoes.", "school_hall", dict(NOPR),
      [{"who": "dex", "do": "face", "face": "shock", "at": "w2"},
       {"who": "dex", "do": "jump", "dx": 0.0, "dy": 1.6, "height": 0.6, "at": "w2+0.05"},
       {"who": "kubo", "do": "face", "face": "shock", "at": "w3"}],
      sizes={"dex": [[0, 1.0], ["w2", 0.45, 0.18]]},
      props=[{"prop": "platform_sneakers", "pos": [SNEAK[0], SNEAK[1], 0], "yaw": -90, "show": "w2"}],
      sfx=[["whoosh", "w2", 0.6], ["bodyfall", "w2+0.5", 0.6]], life=[0, 0],
-     shots=[{"at": "w0", "on": "dex", "size": "medium", "height": "chest", "az": 20},
-            {"at": "w3", "on": "dex", "size": "wide", "height": "ground", "az": 40}])
+     shots=[{"at": "w0", "on": "dex", "size": "medium", "height": "chest", "az": -30},
+            {"at": "w3", "on": "dex", "size": "medium", "height": "ground", "az": -35}])
 beat("Giant platform sneakers. He'd been hiding it for a year.", "school_hall",
      dict(HALL, dex=[-3.0, 2.1, 20], **{k: v for k, v in KIDS.items() if k in ("ivy", "skye", "ben")}),
      [{"who": "dex", "do": "pose", "pose": "cover", "face": "cry", "at": "w3"},
@@ -243,20 +243,20 @@ beat("The trophy was in his locker.", "school_hall",
              "world_az": True}])
 # 22 Milo is taller than Kubo now
 beat("Now Milo's taller than me.", "school_hall",
-     {"milo": [2.4, 0.2, -20], "kubo": [-2.2, 0.8, 20]},
+     {"milo": [2.4, 0.5, -20], "kubo": [-2.2, 0.5, 20]},
      [{"who": "milo", "do": "pose", "pose": "flex_r", "face": "smug", "at": "w1"},
       {"who": "kubo", "do": "look", "nod": -18, "at": "w2"},
       {"who": "kubo", "do": "face", "face": "happy", "at": "w2"}],
-     sizes={"milo": 1.15}, life=[2, 0],
+     sizes={"milo": 1.3}, life=[2, 0],
      shots=[{"at": "w0", "on": ["milo", "kubo"], "size": "group", "height": "chest", "az": 0, "world_az": True}])
 # 23 Dex on a step ladder at his locker
 beat("And Dex? He needs a ladder to reach his locker.", "school_hall",
-     {"dex": [LOCK_X, -6.4, 180]},
+     {"dex": [LOCK_X, -6.7, 180]},
      [{"who": "dex", "do": "pose", "pose": "hold_forward", "face": "sad", "at": "w4"}],
-     sizes={"dex": 0.45}, flying={"dex": 2.2}, stuck=["dex"],
+     sizes={"dex": 0.45}, flying={"dex": 4.25}, stuck=["dex"],
      props=[{"prop": "step_ladder", "pos": [LOCK_X, -6.7, 0], "yaw": 0}], life=[2, 0],
-     shots=[{"at": "w0", "on": "dex", "size": "wide", "height": "chest", "az": 0, "world_az": True},
-            {"at": "w5", "on": "dex", "size": "medium", "height": "chest", "az": 20, "world_az": True}])
+     shots=[{"at": "w0", "on": "dex", "size": "medium", "height": "chest", "az": 0, "world_az": True},
+            {"at": "w5", "on": "dex", "size": "medium", "height": "shoulder", "az": 25, "world_az": True}])
 
 json.dump({"cast": cast, "beats": B}, open(sys.argv[1], "w"), indent=1)
 print(len(B), "beats")

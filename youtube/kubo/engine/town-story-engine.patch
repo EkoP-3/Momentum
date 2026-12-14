@@ -1,8 +1,18 @@
 diff --git a/bounce/core/anim.py b/bounce/core/anim.py
-index c747333..a41551a 100644
+index c747333..6e04a88 100644
 --- a/bounce/core/anim.py
 +++ b/bounce/core/anim.py
-@@ -354,13 +354,32 @@ class Actor:
+@@ -343,7 +343,8 @@ class Actor:
+         z = p["root.z"]
+         g = max(0.0, min(1.0, p["root.ground"]))
+         if g > 0:
+-            z = z - g * lowest_point(eul)
++            # a scaled body ("sizes") keeps its feet on the floor / on top of whatever root.z lifts it to
++            z = z - g * self.size_at(t) * lowest_point(eul)
+         return dict(loc=(x, y, z), yaw=math.radians(p["root.yaw"]), eul=eul, pose=p)
+ 
+     def bounds(self, t, hair=0.6):
+@@ -354,13 +355,33 @@ class Actor:
          yw = w["yaw"]
          c, s_ = math.cos(yw), math.sin(yw)
          lx, ly, lz = w["loc"]
@@ -11,11 +21,12 @@ index c747333..a41551a 100644
 +        av = str(self.avatar or "")
 +        if "@shadow:" in av:
 +            k = float(av.split("@shadow:")[1])
-+        k *= self.size_at(t)                      # shrink / grow ("sizes"): renderer scales about the root too
-+        wp = [(lx + k * (px * c - py * s_), ly + k * (px * s_ + py * c), k * (lz + pz)) for px, py, pz in pts]
++        ks = k                                    # shadow: the renderer scales the root height too
++        k *= self.size_at(t)                      # shrink / grow ("sizes"): the body scales about the root
++        wp = [(lx + k * (px * c - py * s_), ly + k * (px * s_ + py * c), ks * lz + k * pz) for px, py, pz in pts]
          hx, hy, hz = head
 -        hw = (lx + hx * c - hy * s_, ly + hx * s_ + hy * c, lz + hz)
-+        hw = (lx + k * (hx * c - hy * s_), ly + k * (hx * s_ + hy * c), k * (lz + hz))
++        hw = (lx + k * (hx * c - hy * s_), ly + k * (hx * s_ + hy * c), ks * lz + k * hz)
          mn = tuple(min(q[i] for q in wp) for i in range(3))
          mx = tuple(max(q[i] for q in wp) for i in range(3))
          return dict(min=mn, max=mx, head=hw, top=max(mx[2], hw[2] + 0.6 + hair))
@@ -37,7 +48,7 @@ index c747333..a41551a 100644
      def event(self, t, name, **data):
          """Record a key moment of a move (e.g. "land", "impact", "contact", "sit", "stop") so cameras and
          effects can hook onto it: Scene.events("land")."""
-@@ -665,6 +684,8 @@ class Scene:
+@@ -665,6 +686,8 @@ class Scene:
                          else:
                              break
                      fr["actors"][a.name]["girth"] = round(g, 4)
@@ -158,7 +169,7 @@ index 48c947f..94fa64e 100644
      for i, (x, y, yaw) in enumerate(spots[:n]):
          a = S.actor(_name(S), avatar=_pick(rng, avatars, avoid), x=x, y=y, yaw=yaw)
 diff --git a/bounce/render/blender_render.py b/bounce/render/blender_render.py
-index 22d0662..9ae74e5 100644
+index 22d0662..b5c3c89 100644
 --- a/bounce/render/blender_render.py
 +++ b/bounce/render/blender_render.py
 @@ -110,12 +110,73 @@ cam.rotation_mode = "QUATERNION"
@@ -385,7 +396,7 @@ index 22d0662..9ae74e5 100644
 +        k = SHADOWS.get(name, 1.0) * st.get("size", 1.0)
 +        if k != 1.0 or "size" in st:                 # giant shadow / shrink-grow: scale about the root, feet on the floor
 +            r.scale = (k, k, k)
-+            r.location = (st["loc"][0], st["loc"][1], st["loc"][2] * k)
++            r.location = (st["loc"][0], st["loc"][1], st["loc"][2] * SHADOWS.get(name, 1.0))
 +            r.keyframe_insert("scale", frame=f)
          r.rotation_euler = (0, 0, st["yaw"])
          r.keyframe_insert("location", frame=f)
