@@ -317,6 +317,56 @@ def _light_match(ov, base, amt):
     return Image.fromarray(arr.astype(np.uint8), "RGBA")
 
 
+_VIG = None
+
+
+def _grade(base, kind, t, i):
+    """Sahneye özel görünüm: 'sepia' (geri dönüş) veya 'rain' (yağmur, karanlık ton)."""
+    global _VIG
+    if _VIG is None:
+        yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+        r = np.sqrt(((xx - W / 2) / (W / 2)) ** 2 + ((yy - H / 2) / (H / 2)) ** 2)
+        _VIG = np.clip(1.08 - 0.42 * r ** 2, 0.45, 1.0)[..., None]
+    arr = np.asarray(base.convert("RGB"), dtype=np.float32) / 255
+    if kind == "sepia":
+        lum = arr @ np.array([0.299, 0.587, 0.114], dtype=np.float32)
+        arr = np.clip(lum[..., None] * np.array([1.10, 0.93, 0.70], dtype=np.float32) + 0.04, 0, 1)
+        arr = arr * _VIG
+        rng = np.random.default_rng(i)
+        arr = np.clip(arr + rng.normal(0, 0.025, arr.shape[:2])[..., None], 0, 1)
+        out = Image.fromarray((arr * 255).astype(np.uint8)).convert("RGBA")
+    elif kind == "mirror":  # aynanın gözünden: görüntü ters çevrilir, ahşap çerçeve + cam parıltısı
+        out = Image.fromarray((arr * 255).astype(np.uint8)).transpose(Image.FLIP_LEFT_RIGHT).convert("RGBA")
+        sheen = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        d = ImageDraw.Draw(sheen)
+        for x0, wd, a in ((-260, 150, 26), (10, 50, 18)):  # çapraz cam parıltısı (sol üstten sağ alta)
+            d.polygon([(x0 + 0.9 * H * 0.5, 0), (x0 + 0.9 * H * 0.5 + wd, 0), (x0 + wd, H), (x0, H)],
+                      fill=(255, 255, 255, a))
+        out.alpha_composite(sheen)
+        fr = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        d = ImageDraw.Draw(fr)
+        d.rectangle([0, 0, W - 1, H - 1], outline=(86, 54, 32, 255), width=30)
+        d.rectangle([22, 22, W - 23, H - 23], outline=(150, 104, 64, 255), width=5)
+        d.rectangle([30, 30, W - 31, H - 31], outline=(36, 22, 12, 210), width=3)
+        out.alpha_composite(fr)
+    else:  # rain
+        lum = (arr @ np.array([0.299, 0.587, 0.114], dtype=np.float32))[..., None]
+        arr = (0.45 * arr + 0.55 * lum) * np.array([0.60, 0.66, 0.78], dtype=np.float32) * (0.8 + 0.2 * _VIG)
+        out = Image.fromarray((np.clip(arr, 0, 1) * 255).astype(np.uint8)).convert("RGBA")
+        lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        d = ImageDraw.Draw(lay)
+        rng = np.random.default_rng(7)
+        n = 260
+        xs, ys = rng.uniform(-200, W, n), rng.uniform(0, H, n)
+        sp, ln = rng.uniform(1600, 2400, n), rng.uniform(26, 60, n)
+        for x, y, v, l in zip(xs, ys, sp, ln):
+            yy = (y + v * t) % (H + 80) - 40
+            xx = (x + 0.22 * v * t) % (W + 200) - 100
+            d.line([(xx, yy), (xx + 0.22 * l, yy + l)], fill=(205, 215, 235, 120), width=2)
+        out.alpha_composite(lay)
+    return out
+
+
 def compose_frame(i):
     cfg = _CFG
     t = i * cfg.get("speed", 1.0) / cfg["fps"]  # kaynak zaman çizelgesi
@@ -328,6 +378,9 @@ def compose_frame(i):
     else:
         base = Image.new("RGBA", (W, H), (40, 40, 48, 255))
         ImageDraw.Draw(base).text((40, H // 2), "RENDER BEKLENİYOR", font=_font(48), fill=WHITE)
+    for a, b, kind in cfg.get("grades", []):
+        if a <= t < b:
+            base = _grade(base, kind, t, i)
     ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
 
     # üst başlık (kanca / soru)

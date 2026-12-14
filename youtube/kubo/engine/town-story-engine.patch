@@ -74,7 +74,7 @@ index c747333..d370914 100644
                      g = 0.0
                      for (t0, val, dur) in sorted(a.bug_keys):
 diff --git a/bounce/core/propinfo.py b/bounce/core/propinfo.py
-index 505fd48..44e1eaf 100644
+index 505fd48..a5237be 100644
 --- a/bounce/core/propinfo.py
 +++ b/bounce/core/propinfo.py
 @@ -16,6 +16,12 @@ PROPS = {
@@ -102,21 +102,22 @@ index 505fd48..44e1eaf 100644
      "park": {"bench%d" % (i + 1): (x, -4.6, 0.0, 1.45) for i, x in enumerate((-22.0, -6.0, 10.0, 34.0))},
      "school_front": {"bench": (30.0, 3.9, 0.0, 1.6)},
      "bedroom": {"bed": (-5.9, -3.0, -90.0, 2.5)},
-+    "cafeteria": {"caf_r1": (21.5, 2.7, 0.0, 1.6), "caf_r2": (17.0, 2.7, 0.0, 1.6),
-+                  "caf_l1": (-21.5, 2.7, 0.0, 1.6), "caf_l2": (-17.0, 2.7, 0.0, 1.6)},
++    "cafeteria": {"caf_r1": (21.5, 6.95, 180.0, 1.6), "caf_r2": (17.0, 6.95, 180.0, 1.6),
++                  "caf_l1": (-21.5, 6.95, 180.0, 1.6), "caf_l2": (-17.0, 6.95, 180.0, 1.6)},
      "map_room": {"chair": (0.0, -6.4, 0.0, 1.6)},
  }
  SWING_SEATS = ((-2.2, 0.0), (2.2, 0.0))       # seat offsets inside a swing_set prop; seat top 1.66
 diff --git a/bounce/moves/act.py b/bounce/moves/act.py
-index fb4b085..834e97d 100644
+index fb4b085..16bd189 100644
 --- a/bounce/moves/act.py
 +++ b/bounce/moves/act.py
-@@ -123,6 +123,11 @@ POSES = {
+@@ -123,6 +123,12 @@ POSES = {
      "hips": {"arms.raise": (26.2, 26.2), "arms.swing": (-5.3, -5.3), "arms.twist": (22.7, 22.7), "torso.roll": 4,
               "head.tilt": 6},
      "facepalm": {"rarm.swing": 142, "rarm.twist": 32, "head.nod": 20, "torso.pitch": 6},
 +    # lie-shrink: a giant teacher bent forward to pass under a door frame
 +    "duck": {"torso.pitch": 34, "head.nod": -22, "arms.swing": (18, 18), "arms.raise": (6, 6)},
++    "table": {"arms.swing": (80, 80), "arms.raise": (4, 4), "head.nod": 4},
 +    "whisper": {"rarm.swing": 132, "rarm.twist": 52, "head.tilt": 16, "head.turn": 14, "torso.roll": 9, "torso.pitch": 8},
 +    "whisper_l": {"larm.swing": 132, "larm.twist": -52, "head.tilt": -16, "head.turn": -14, "torso.roll": -9,
 +                  "torso.pitch": 8},
@@ -199,7 +200,7 @@ index 48c947f..94fa64e 100644
      for i, (x, y, yaw) in enumerate(spots[:n]):
          a = S.actor(_name(S), avatar=_pick(rng, avatars, avoid), x=x, y=y, yaw=yaw)
 diff --git a/bounce/render/blender_render.py b/bounce/render/blender_render.py
-index 22d0662..2d41588 100644
+index 22d0662..741cc90 100644
 --- a/bounce/render/blender_render.py
 +++ b/bounce/render/blender_render.py
 @@ -110,12 +110,73 @@ cam.rotation_mode = "QUATERNION"
@@ -207,7 +208,7 @@ index 22d0662..2d41588 100644
  SET = bsets.build(SET_NAME, scene, LOOK)
  for p in data.get("props", []):
 -    bsets.prop(p, data["fps"])
-+    if p.get("kind") not in ("counter", "wig"):     # counters / wigs need the rigs: built after the actors
++    if p.get("kind") not in ("counter", "wig", "gray_strip"):     # counters / wigs need the rigs: built after the actors
 +        bsets.prop(p, data["fps"])
  bsets.finish(LOOK)
  
@@ -431,7 +432,7 @@ index 22d0662..2d41588 100644
          r.rotation_euler = (0, 0, st["yaw"])
          r.keyframe_insert("location", frame=f)
          r.keyframe_insert("rotation_euler", frame=f)
-@@ -565,6 +740,132 @@ if dof_log:
+@@ -565,6 +740,147 @@ if dof_log:
      print("DOF (frame, framed h, px, f-stop):", dof_log[:: max(1, len(dof_log) // 8)])
  
  
@@ -453,7 +454,7 @@ index 22d0662..2d41588 100644
 +    return out
 +
 +
-+def _gray_mat(mat):
++def _gray_mat(mat, strip=False):
 +    """Insert a gray sweep before Base Color: hair left of x = gray_amt (generated coords 0..1) is gray, keeping
 +    the strand detail of the texture. Returns the Value node to keyframe."""
 +    nt = mat.node_tree
@@ -482,7 +483,21 @@ index 22d0662..2d41588 100644
 +    val.name = "gray_amt"
 +    lt = N.new("ShaderNodeMath")
 +    lt.operation = "LESS_THAN"
-+    L(sep.outputs[0], lt.inputs[0])
++    if strip:                                  # centre stripe: |x - 0.5| * 2 < amount
++        sub = N.new("ShaderNodeMath")
++        sub.operation = "SUBTRACT"
++        L(sep.outputs[0], sub.inputs[0])
++        sub.inputs[1].default_value = 0.5
++        ab = N.new("ShaderNodeMath")
++        ab.operation = "ABSOLUTE"
++        L(sub.outputs[0], ab.inputs[0])
++        dbl = N.new("ShaderNodeMath")
++        dbl.operation = "MULTIPLY"
++        L(ab.outputs[0], dbl.inputs[0])
++        dbl.inputs[1].default_value = 2.0
++        L(dbl.outputs[0], lt.inputs[0])
++    else:
++        L(sep.outputs[0], lt.inputs[0])
 +    L(val.outputs[0], lt.inputs[1])
 +    mix = N.new("ShaderNodeMix")
 +    mix.data_type = "RGBA"
@@ -494,9 +509,10 @@ index 22d0662..2d41588 100644
 +
 +
 +GRAY_VALS = {}
++_STRIP = {_p["who"] for _p in data.get("props", []) if _p.get("kind") == "gray_strip"}
 +for _name in rigs:
 +    if any("gray" in _fr["actors"].get(_name, {}) for _fr in frames):
-+        GRAY_VALS[_name] = [_gray_mat(o.material_slots[0].material) for o in _hair_objs(_name)]
++        GRAY_VALS[_name] = [_gray_mat(o.material_slots[0].material, strip=_name in _STRIP) for o in _hair_objs(_name)]
 +        print("GRAY", _name, [o.name for o in _hair_objs(_name)])
 +for _fi, _fr in enumerate(frames):
 +    for _name, _vals in GRAY_VALS.items():
@@ -564,7 +580,7 @@ index 22d0662..2d41588 100644
  # visibility of children follows root via a handler (hide_render does not inherit)
  def _apply_frame(scn, *_):
      i = max(0, min(len(frames) - 1, scn.frame_current - 1))
-@@ -597,7 +898,8 @@ def _apply_frame(scn, *_):
+@@ -597,7 +913,8 @@ def _apply_frame(scn, *_):
          fn = st.get("face")
          if name in face_nodes:
              node, orig = face_nodes[name]
@@ -734,7 +750,7 @@ index 07ab880..e28b76c 100644
          if wings and p.get("path"):           # buzzing wings: flap on every frame of the path
              t_end = p["path"][-1][0]
 diff --git a/bounce/render/sets_school.py b/bounce/render/sets_school.py
-index 2b04b22..fcc1341 100644
+index 2b04b22..1438b21 100644
 --- a/bounce/render/sets_school.py
 +++ b/bounce/render/sets_school.py
 @@ -77,6 +77,8 @@ def text(body, loc, size, color, rot=(math.radians(90), 0, math.radians(180)), e
@@ -746,8 +762,22 @@ index 2b04b22..fcc1341 100644
          try:
              cu.font = bpy.data.fonts.load(path, check_existing=True)
              break
+@@ -366,6 +368,13 @@ def cafeteria(rng, lk):
+     for ty in (5.0, 11.5):
+         for tx in (-21.5, 21.5):
+             grp = [place("caf_table", (tx, ty, 0.0), yaw=0)]
++            bb = Batch("caf_bench")
++            for by in ((ty - 2.0, ty + 2.2) if ty < 8 else (ty - 2.2,)):
++                bb.box((tx, by, 1.5), (14.0, 1.2, 0.2), mat("caf_bench_top", "#f1e7d3", 0.45))
++                bb.box((tx, by, 1.36), (13.6, 1.0, 0.08), mat("caf_bench_rail", "#9aa3ae", 0.3))
++                for lx in (-5.8, 0.0, 5.8):
++                    bb.box((tx + lx, by, 0.68), (0.26, 0.8, 1.36), mat("caf_bench_leg", "#7b8592", 0.3))
++            grp += bb.build()
+             for k in range(3):
+                 px = tx + rng.uniform(-5.5, 5.5)
+                 py = ty + rng.choice((-1.2, 1.2))
 diff --git a/bounce/tools/plan_story.py b/bounce/tools/plan_story.py
-index 5d795e3..9b6d7f7 100644
+index 5d795e3..e506125 100644
 --- a/bounce/tools/plan_story.py
 +++ b/bounce/tools/plan_story.py
 @@ -26,7 +26,7 @@ plan.json
@@ -769,7 +799,7 @@ index 5d795e3..9b6d7f7 100644
  
  
  def fly_to(a, t, h, dur=0.5):
-@@ -475,10 +476,31 @@ def build_beat(plan, i):
+@@ -475,10 +476,34 @@ def build_beat(plan, i):
              actors[name].bug_start = float(st)
              bug_to(actors[name], 0.0, float(st), 0.0)
      for name, h in (b.get("flying") or {}).items():     # "flying": {"fogg": 5} = starts the beat in the air
@@ -791,6 +821,9 @@ index 5d795e3..9b6d7f7 100644
 +            keys = [[0, gy]] if isinstance(gy, (int, float)) else gy
 +            actors[name].gray_keys = [(0.0 if k[0] == 0 else max(0.0, at(k[0])), float(k[1]),
 +                                       float(k[2]) if len(k) > 2 else 0.0) for k in keys]
++    for name in (b.get("gray_strip") or []):          # "gray_strip": ["ben"]: gray grows as a centre stripe, not a side sweep
++        if name in actors:
++            S.props.append(dict(kind="gray_strip", who=name))
 +    for name, wg in (b.get("wig_off") or {}).items():  # "wig_off": {"dex": {"at": "w3", "dir": [1, 0]}}: hair flies off
 +        if name in actors:
 +            tw = float(wg["at"]) if isinstance(wg["at"], (int, float)) and wg["at"] < 0 else at(wg["at"])
@@ -801,7 +834,21 @@ index 5d795e3..9b6d7f7 100644
      dur = S.duration
      busy, falls, walkers, reactions = set(), [], [], []
      for d in b.get("do", []):
-@@ -637,7 +659,9 @@ def build_beat(plan, i):
+@@ -624,7 +649,13 @@ def build_beat(plan, i):
+             else:
+                 st_ = propinfo.seat(b.get("set", "baseplate"), on, S.props)
+             st_["box"] = False
++            if d.get("seated"):                      # already sitting when the segment starts
++                t = -2.0
+             done = SI.sit(a, t, seat=st_, scene=S, face=d.get("face"))
++            if d.get("table"):                       # forearms on the table top in front (seat ~1.6, top ~3.1)
++                a.move(done, F if d.get("seated") else 6 * F,
++                       {"arms.swing": 80.0, "arms.raise": 4.0, "arms.twist": 0.0, "head.nod": 4.0}, ease="smooth")
++                done += F if d.get("seated") else 6 * F
+             if on.startswith("swing"):
+                 done = U.hold_ropes(a, done)
+             SI.sit_idle(a, done, at(d["until"]) if "until" in d else dur)
+@@ -637,7 +668,9 @@ def build_beat(plan, i):
              else:
                  lx, ly = d.get("x", a.value("root.x", t)), d.get("y", a.value("root.y", t))
                  lz, lyaw = d.get("z", 0.0), d.get("yaw", 0.0)
@@ -812,7 +859,7 @@ index 5d795e3..9b6d7f7 100644
              if verb == "sleep":
                  U.sleep_layer(a, done, dur)
          elif verb == "eat":                          # pair with "hold" of a cookie / pizza_slice
-@@ -745,8 +769,26 @@ def build_beat(plan, i):
+@@ -745,8 +778,26 @@ def build_beat(plan, i):
          elif verb == "fly":                          # {"h": 5 (studs), "dur"}: hover with a buzz bob
              fly_to(a, t, d.get("h", 5.0), d.get("dur", 0.6))
              S.effect(t, "sfx", name="whoosh", gain=0.5)
@@ -839,7 +886,7 @@ index 5d795e3..9b6d7f7 100644
          elif verb == "hide":
              a.show(t, False)
          elif verb == "vanish":                       # gone forever: poof of sparkles and the person disappears
-@@ -802,6 +844,14 @@ def build_beat(plan, i):
+@@ -802,6 +853,14 @@ def build_beat(plan, i):
          S.props.append(dict(kind="sign", text=sg["text"], pos=pos, vis=vis, show=show, color=sg.get("color", "#facc15"),
                              size=sg.get("size", 1.0), name="sign"))
          S.effect(show, "sfx", name=sg.get("sfx", "ding"), gain=0.5)
@@ -854,7 +901,7 @@ index 5d795e3..9b6d7f7 100644
      for pr in b.get("props", []):
          if pr.get("prop"):                           # prop library: {"prop": "cookie_jar", "on": "dining_table", "x"}
              if pr.get("on"):
-@@ -819,6 +869,9 @@ def build_beat(plan, i):
+@@ -819,6 +878,9 @@ def build_beat(plan, i):
                  for k_ in range(len(lp["path"])):    # pad z with the prop's own height so 4-value keys keep it
                      if len(lp["path"][k_]) == 4:
                          lp["path"][k_] = lp["path"][k_] + (pz,)
