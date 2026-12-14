@@ -2612,9 +2612,9 @@
      -20
     ],
     "dex": [
-     -6.0,
-     -4.6,
-     0
+     -6.8,
+     5.4,
+     -41.3
     ]
    },
    "do": [
@@ -2638,16 +2638,10 @@
     },
     {
      "who": "dex",
-     "do": "sit",
-     "on": "bench2",
-     "at": 0
-    },
-    {
-     "who": "dex",
      "do": "pose",
      "pose": "arms_crossed",
      "face": "worried",
-     "at": "w1"
+     "at": 0
     },
     {
      "who": "dex",
