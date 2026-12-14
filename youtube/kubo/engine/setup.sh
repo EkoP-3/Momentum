@@ -15,6 +15,9 @@ git apply --check "$HERE/town-story-engine.patch" 2>/dev/null && git apply "$HER
 mkdir -p assets/avatars_classic avatars_classic
 cp -r "$HERE/avatar/kubo" assets/avatars_classic/
 cp "$HERE/avatar/kubo.json" avatars_classic/kubo.json
+if ! ldconfig -p 2>/dev/null | grep -q libEGL.so.1; then    # bpy render needs EGL/GL even headless
+  (apt-get install -y -q libegl1 libgl1 >/dev/null 2>&1 || (apt-get update -q >/dev/null && apt-get install -y -q libegl1 libgl1 >/dev/null)) || true
+fi
 [ -x "$VENV/bin/python" ] || python3 -m venv "$VENV"
 "$VENV/bin/pip" install -q bpy==5.3.1 scipy opencv-python-headless soundfile pillow numpy
 mkdir -p "$HOME/blender_shim"
