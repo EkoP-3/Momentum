@@ -101,8 +101,8 @@ beat(_cur["text"], "school_hall",
      shots=[sh("w0", ["kubo", "jax", "lily"], "group", az=0, world=True),
             sh(W("not"), "kubo", "medium", az=20)])
 T("Everyone else? Walking receipts.")
-WALK = [("zoe", -7.5, 4.6, 16, 4.6), ("ivy", -12.5, 4.6, 11, 4.6), ("jax", 6.5, 1.2, -16, 1.2), ("remy", 11.5, 1.2, -11, 1.2),
-        ("lily", -9.0, -2.4, 14, -2.4), ("theo", 8.0, -6.2, -15, -6.2)]
+WALK = [("zoe", -3.0, 4.6, 16, 4.6), ("ivy", -6.5, 4.6, 12, 4.6), ("jax", 2.5, 1.2, -16, 1.2), ("remy", 6.0, 1.2, -12, 1.2),
+        ("lily", -1.5, -2.4, 16, -2.4), ("theo", 4.0, -6.2, -15, -6.2)]
 beat(_cur["text"], "school_hall",
      {n: [x0, y0, -90 if x1 > x0 else 90] for n, x0, y0, x1, y1 in WALK},
      [{"who": n, "do": "walk", "to": [x1, y1], "at": 0.05 * i} for i, (n, x0, y0, x1, y1) in enumerate(WALK)],
@@ -329,18 +329,18 @@ beat(_cur["text"], "cafeteria", dict(TABLE, **DEX_TABLE),
              {"who": "remy", "do": "pose", "pose": "both_arms_up", "face": "joy", "at": "w2"}],
      grays=G("nora", "theo", "remy", "ivy", dex=0.0),
      shots=[sh("w0", "kubo", "close", az=205, world=True),
-            sh(W("looked"), "nora", "medium", az=225, world=True),
+            sh(W("looked"), "nora", "medium", az=140, world=True),
             sh(W("at"), "dex", "medium", az=-10, punch=W("dex"))])
 T("Turns out Dex went to her old school. Until he got kicked out.")
 beat(_cur["text"], "school_front",
-     {"principal": [-2.0, 1.4, -90], "dex": [-5.0, -1.4, -90]},
-     [{"who": "principal", "do": "walk", "to": [10.0, 1.4], "at": W("until")},
+     {"principal": [-3.0, 2.0, -90], "dex": [-3.0, -2.0, -90]},
+     [{"who": "principal", "do": "walk", "to": [10.0, 2.0], "at": W("until")},
       {"who": "principal", "do": "face", "face": "angry", "at": 0},
-      {"who": "dex", "do": "walk", "to": [7.0, -1.4], "at": W("until", off=0.15)},
+      {"who": "dex", "do": "walk", "to": [7.0, -2.0], "at": W("until", off=0.15)},
       {"who": "dex", "do": "face", "face": "sad", "at": 0},
       {"who": "dex", "do": "pose", "pose": "cover", "at": W("kicked")}],
      grays=G("principal", dex=0.0),
-     shots=[sh("w0", ["principal", "dex"], "group", az=240, world=True),
+     shots=[sh("w0", ["principal", "dex"], "group", az=270, world=True),
             sh(W("until"), "dex", "medium", az=20, follow=True)])
 T("That's when I noticed something.")
 beat(_cur["text"], "school_hall",
