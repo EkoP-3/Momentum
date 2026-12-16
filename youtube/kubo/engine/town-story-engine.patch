@@ -200,7 +200,7 @@ index 48c947f..94fa64e 100644
      for i, (x, y, yaw) in enumerate(spots[:n]):
          a = S.actor(_name(S), avatar=_pick(rng, avatars, avoid), x=x, y=y, yaw=yaw)
 diff --git a/bounce/render/blender_render.py b/bounce/render/blender_render.py
-index 22d0662..741cc90 100644
+index 22d0662..55b644c 100644
 --- a/bounce/render/blender_render.py
 +++ b/bounce/render/blender_render.py
 @@ -110,12 +110,73 @@ cam.rotation_mode = "QUATERNION"
@@ -345,9 +345,9 @@ index 22d0662..741cc90 100644
 +    pan = bsets.box("cnt_panel", (0, 0, -0.06), (w, h, 0.1), bsets.emit_mat("cnt_panel", "#1f1029", 1.0), bevel=0.3 * sz)
 +    pan.parent = root
 +    rim = bsets.box("cnt_rim", (0, 0, -0.1), (w + 0.18 * sz, h + 0.18 * sz, 0.06),
-+                    bsets.emit_mat("cnt_rim", "#ff4d8d", 2.2), bevel=0.36 * sz)
++                    bsets.emit_mat("cnt_rim_" + p.get("accent", "#ff4d8d"), p.get("accent", "#ff4d8d"), 2.2), bevel=0.36 * sz)
 +    rim.parent = root
-+    heart = _counter_text("\u2665", 0.95 * sz, "#ff4d8d", -w / 2 + 0.72 * sz, 0.0, _counter_font(True), 3.5)
++    heart = _counter_text(p.get("icon", "\u2665"), 0.95 * sz, p.get("accent", "#ff4d8d"), -w / 2 + 0.72 * sz, 0.0, _counter_font(True), 3.5)
 +    heart.parent = root
 +    font = _counter_font()
 +    nums = []
@@ -777,7 +777,7 @@ index 2b04b22..1438b21 100644
                  px = tx + rng.uniform(-5.5, 5.5)
                  py = ty + rng.choice((-1.2, 1.2))
 diff --git a/bounce/tools/plan_story.py b/bounce/tools/plan_story.py
-index 5d795e3..e506125 100644
+index 5d795e3..2313e4f 100644
 --- a/bounce/tools/plan_story.py
 +++ b/bounce/tools/plan_story.py
 @@ -26,7 +26,7 @@ plan.json
@@ -894,7 +894,7 @@ index 5d795e3..e506125 100644
 +        keys = [[round(at(k[0]), 3), str(k[1])] + list(k[2:3]) for k in cn["keys"]]  # ["w9", "1", "#4ade80"]]}
 +        keys = [[0.0 if k[0] < 0.06 else k[0]] + k[1:] for k in keys]   # "already showing" = from the first frame
 +        S.props.append(dict(kind="counter", over=cn["over"], keys=sorted(keys, key=lambda k: k[0]),
-+                            size=cn.get("size", 1.0), dz=cn.get("dz", 2.1), name="counter_" + cn["over"]))
++                            size=cn.get("size", 1.0), dz=cn.get("dz", 2.1), icon=cn.get("icon", "\u2665"), accent=cn.get("accent", "#ff4d8d"), name="counter_" + cn["over"]))
 +        for k in keys[1:]:
 +            if cn.get("ding", True):
 +                S.effect(k[0], "sfx", name="ding", gain=0.35)

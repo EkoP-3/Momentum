@@ -1,0 +1,1455 @@
+{
+ "cast": {
+  "kubo": "kubo",
+  "dex": "kai",
+  "principal": "principal",
+  "milo": "milo",
+  "nora": "nora",
+  "ben": "ben",
+  "zoe": "zoe",
+  "holly": "tess",
+  "ivy": "ivy",
+  "skye": "skye",
+  "theo": "theo"
+ },
+ "beats": [
+  {
+   "text": "In this town, a number above your head shows how many secrets you're keeping.",
+   "set": "school_hall",
+   "place": {
+    "nora": [
+     -4.8,
+     1.0,
+     10
+    ],
+    "ben": [
+     -1.6,
+     -0.4,
+     -10
+    ],
+    "zoe": [
+     2.1,
+     1.0,
+     15
+    ],
+    "holly": [
+     5.2,
+     -0.2,
+     -15
+    ]
+   },
+   "do": [
+    {
+     "who": "zoe",
+     "do": "look",
+     "nod": 30,
+     "at": "w5"
+    },
+    {
+     "who": "ben",
+     "do": "pose",
+     "pose": "think",
+     "face": "sus",
+     "at": "w9"
+    },
+    {
+     "who": "holly",
+     "do": "face",
+     "face": "smug",
+     "at": "w11"
+    }
+   ],
+   "life": [
+    3,
+    1
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "ben",
+      "zoe"
+     ],
+     "size": "group",
+     "height": "chest",
+     "az": 10,
+     "world_az": true
+    },
+    {
+     "at": "w9",
+     "on": [
+      "nora",
+      "ben",
+      "zoe",
+      "holly"
+     ],
+     "size": "group",
+     "height": "chest",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "counters": [
+    {
+     "over": "nora",
+     "keys": [
+      [
+       "w4",
+       "2"
+      ]
+     ],
+     "ding": true,
+     "icon": "?",
+     "accent": "#b06cff"
+    },
+    {
+     "over": "ben",
+     "keys": [
+      [
+       "w4+0.15",
+       "5"
+      ]
+     ],
+     "ding": true,
+     "icon": "?",
+     "accent": "#b06cff"
+    },
+    {
+     "over": "zoe",
+     "keys": [
+      [
+       "w5",
+       "1"
+      ]
+     ],
+     "ding": true,
+     "icon": "?",
+     "accent": "#b06cff"
+    },
+    {
+     "over": "holly",
+     "keys": [
+      [
+       "w5+0.2",
+       "3"
+      ]
+     ],
+     "ding": true,
+     "icon": "?",
+     "accent": "#b06cff"
+    }
+   ]
+  },
+  {
+   "text": "Most kids have two or three.",
+   "set": "school_hall",
+   "place": {
+    "ivy": [
+     -3.8,
+     0.6,
+     15
+    ],
+    "skye": [
+     0.2,
+     0.2,
+     0
+    ],
+    "theo": [
+     3.8,
+     0.6,
+     -15
+    ]
+   },
+   "do": [
+    {
+     "who": "ivy",
+     "do": "pose",
+     "pose": "shrug",
+     "face": "grin",
+     "at": "w2"
+    },
+    {
+     "who": "theo",
+     "do": "wave",
+     "at": "w3"
+    }
+   ],
+   "life": [
+    2,
+    1
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "ivy",
+      "skye",
+      "theo"
+     ],
+     "size": "group",
+     "height": "chest",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "counters": [
+    {
+     "over": "ivy",
+     "keys": [
+      [
+       0,
+       "2"
+      ]
+     ],
+     "ding": true,
+     "icon": "?",
+     "accent": "#b06cff"
+    },
+    {
+     "over": "skye",
+     "keys": [
+      [
+       0,
+       "3"
+      ]
+     ],
+     "ding": true,
+     "icon": "?",
+     "accent": "#b06cff"
+    },
+    {
+     "over": "theo",
+     "keys": [
+      [
+       0,
+       "2"
+      ]
+     ],
+     "ding": true,
+     "icon": "?",
+     "accent": "#b06cff"
+    }
+   ]
+  },
+  {
+   "text": "Dex has forty-seven. Nobody asks.",
+   "set": "school_hall",
+   "place": {
+    "dex": [
+     -5,
+     0.6,
+     -90
+    ]
+   },
+   "do": [
+    {
+     "who": "dex",
+     "do": "walk",
+     "to": [
+      1.5,
+      0.4
+     ],
+     "at": 0
+    },
+    {
+     "who": "dex",
+     "do": "face",
+     "face": "smug",
+     "at": 0
+    },
+    {
+     "who": "dex",
+     "do": "turn",
+     "yaw": 0,
+     "at": "w2"
+    },
+    {
+     "who": "dex",
+     "do": "pose",
+     "pose": "arms_crossed",
+     "at": "w3"
+    }
+   ],
+   "life": [
+    0,
+    1
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "dex",
+     "size": "medium",
+     "height": "chest",
+     "az": -45,
+     "world_az": true,
+     "follow": true
+    },
+    {
+     "at": "w3+0.15",
+     "on": "dex",
+     "size": "close",
+     "height": "chest",
+     "az": 0,
+     "punch": "w3+0.15"
+    }
+   ],
+   "counters": [
+    {
+     "over": "dex",
+     "keys": [
+      [
+       0,
+       "47",
+       "#ef4444"
+      ]
+     ],
+     "ding": true,
+     "icon": "?",
+     "accent": "#b06cff"
+    }
+   ]
+  },
+  {
+   "text": "And me? Zero. They call me Mr. Zero. The most boring kid alive.",
+   "set": "school_hall",
+   "place": {
+    "kubo": [
+     0,
+     0.6,
+     0
+    ],
+    "ben": [
+     -3.4,
+     -1.0,
+     40
+    ],
+    "zoe": [
+     3.4,
+     -1.0,
+     -40
+    ]
+   },
+   "do": [
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "sad",
+     "at": 0
+    },
+    {
+     "who": "ben",
+     "do": "point",
+     "xy": [
+      0,
+      0.6
+     ],
+     "face": "laugh",
+     "at": "w3"
+    },
+    {
+     "who": "zoe",
+     "do": "face",
+     "face": "laugh",
+     "at": "w5"
+    },
+    {
+     "who": "kubo",
+     "do": "pose",
+     "pose": "headscrub",
+     "face": "sad",
+     "at": "w8"
+    }
+   ],
+   "life": [
+    2,
+    1
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "kubo",
+     "size": "medium",
+     "height": "chest",
+     "az": 10,
+     "punch": "w2"
+    },
+    {
+     "at": "w3",
+     "on": [
+      "ben",
+      "kubo",
+      "zoe"
+     ],
+     "size": "group",
+     "height": "chest",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "counters": [
+    {
+     "over": "kubo",
+     "keys": [
+      [
+       0,
+       "0"
+      ]
+     ],
+     "ding": true,
+     "icon": "?",
+     "accent": "#b06cff"
+    },
+    {
+     "over": "ben",
+     "keys": [
+      [
+       0,
+       "5"
+      ]
+     ],
+     "ding": true,
+     "icon": "?",
+     "accent": "#b06cff"
+    },
+    {
+     "over": "zoe",
+     "keys": [
+      [
+       0,
+       "1"
+      ]
+     ],
+     "ding": true,
+     "icon": "?",
+     "accent": "#b06cff"
+    }
+   ]
+  },
+  {
+   "text": "Principal Moore has had a one for ten years. It never changes.",
+   "set": "school_front",
+   "place": {
+    "principal": [
+     0,
+     0.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "principal",
+     "do": "pose",
+     "pose": "hips",
+     "face": "smug",
+     "at": 0
+    },
+    {
+     "who": "principal",
+     "do": "nod",
+     "at": "w10"
+    }
+   ],
+   "life": [
+    3,
+    1
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "principal",
+     "size": "medium",
+     "height": "chest",
+     "az": 15
+    },
+    {
+     "at": "w9",
+     "on": "principal",
+     "size": "close",
+     "height": "chest",
+     "az": -10
+    }
+   ],
+   "counters": [
+    {
+     "over": "principal",
+     "keys": [
+      [
+       0,
+       "1"
+      ]
+     ],
+     "ding": true,
+     "icon": "?",
+     "accent": "#b06cff"
+    }
+   ]
+  },
+  {
+   "text": "Then on Monday, the championship trophy vanished.",
+   "set": "school_hall",
+   "place": {
+    "principal": [
+     0,
+     0.6,
+     0
+    ],
+    "nora": [
+     -4.2,
+     -0.4,
+     30
+    ],
+    "theo": [
+     4.2,
+     -0.4,
+     -30
+    ]
+   },
+   "do": [
+    {
+     "who": "principal",
+     "do": "pose",
+     "pose": "hands_on_head",
+     "face": "shock",
+     "at": "w6"
+    },
+    {
+     "who": "nora",
+     "do": "shock",
+     "at": "w6+0.1"
+    },
+    {
+     "who": "theo",
+     "do": "shock",
+     "at": "w6+0.2"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nora",
+      "principal",
+      "theo"
+     ],
+     "size": "group",
+     "height": "chest",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w6",
+     "on": "principal",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "punch": "w6"
+    }
+   ],
+   "counters": [
+    {
+     "over": "principal",
+     "keys": [
+      [
+       0,
+       "1"
+      ]
+     ],
+     "ding": true,
+     "icon": "?",
+     "accent": "#b06cff"
+    },
+    {
+     "over": "nora",
+     "keys": [
+      [
+       0,
+       "2"
+      ]
+     ],
+     "ding": true,
+     "icon": "?",
+     "accent": "#b06cff"
+    },
+    {
+     "over": "theo",
+     "keys": [
+      [
+       0,
+       "2"
+      ]
+     ],
+     "ding": true,
+     "icon": "?",
+     "accent": "#b06cff"
+    }
+   ]
+  },
+  {
+   "text": "Everyone looked at Dex. Forty-seven secrets? Case closed.",
+   "set": "cafeteria",
+   "place": {
+    "dex": [
+     0.0,
+     0.8,
+     0
+    ],
+    "nora": [
+     -3.6,
+     -1.4,
+     -60
+    ],
+    "ben": [
+     3.6,
+     -1.4,
+     60
+    ],
+    "zoe": [
+     -6.8,
+     1.0,
+     -80
+    ],
+    "theo": [
+     6.8,
+     1.0,
+     80
+    ]
+   },
+   "do": [
+    {
+     "who": "nora",
+     "do": "face",
+     "face": "sus",
+     "at": "w1"
+    },
+    {
+     "who": "ben",
+     "do": "point",
+     "xy": [
+      0,
+      0.8
+     ],
+     "face": "angry",
+     "at": "w2"
+    },
+    {
+     "who": "zoe",
+     "do": "pose",
+     "pose": "arms_crossed",
+     "face": "sus",
+     "at": "w3"
+    },
+    {
+     "who": "theo",
+     "do": "face",
+     "face": "sus",
+     "at": "w3"
+    },
+    {
+     "who": "dex",
+     "do": "pose",
+     "pose": "shrug",
+     "face": "worried",
+     "at": "w6"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "zoe",
+      "nora",
+      "dex",
+      "ben",
+      "theo"
+     ],
+     "size": "group",
+     "height": "chest",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w6",
+     "on": "dex",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "punch": "w6"
+    }
+   ],
+   "counters": [
+    {
+     "over": "dex",
+     "keys": [
+      [
+       0,
+       "47",
+       "#ef4444"
+      ]
+     ],
+     "ding": true,
+     "icon": "?",
+     "accent": "#b06cff"
+    },
+    {
+     "over": "nora",
+     "keys": [
+      [
+       0,
+       "2"
+      ]
+     ],
+     "ding": true,
+     "icon": "?",
+     "accent": "#b06cff"
+    },
+    {
+     "over": "ben",
+     "keys": [
+      [
+       0,
+       "5"
+      ]
+     ],
+     "ding": true,
+     "icon": "?",
+     "accent": "#b06cff"
+    },
+    {
+     "over": "zoe",
+     "keys": [
+      [
+       0,
+       "1"
+      ]
+     ],
+     "ding": true,
+     "icon": "?",
+     "accent": "#b06cff"
+    },
+    {
+     "over": "theo",
+     "keys": [
+      [
+       0,
+       "2"
+      ]
+     ],
+     "ding": true,
+     "icon": "?",
+     "accent": "#b06cff"
+    }
+   ]
+  },
+  {
+   "text": "But I've been staring at numbers my whole life.",
+   "set": "cafeteria",
+   "place": {
+    "kubo": [
+     0.0,
+     0.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "sus",
+     "at": 0
+    },
+    {
+     "who": "kubo",
+     "do": "pose",
+     "pose": "think",
+     "at": "w3"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "kubo",
+     "size": "medium",
+     "height": "chest",
+     "az": -10
+    },
+    {
+     "at": "w5",
+     "on": "kubo",
+     "size": "close",
+     "height": "chest",
+     "az": 10
+    }
+   ],
+   "counters": [
+    {
+     "over": "kubo",
+     "keys": [
+      [
+       0,
+       "0"
+      ]
+     ],
+     "ding": true,
+     "icon": "?",
+     "accent": "#b06cff"
+    }
+   ]
+  },
+  {
+   "text": "And the principal's one... was a two.",
+   "set": "cafeteria",
+   "place": {
+    "principal": [
+     0.0,
+     0.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "principal",
+     "do": "face",
+     "face": "neutral",
+     "at": 0
+    },
+    {
+     "who": "principal",
+     "do": "face",
+     "face": "worried",
+     "at": "w6"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "principal",
+     "size": "medium",
+     "height": "chest",
+     "az": 10
+    },
+    {
+     "at": "w5",
+     "on": "principal",
+     "size": "close",
+     "height": "chest",
+     "az": 0,
+     "punch": "w6"
+    }
+   ],
+   "counters": [
+    {
+     "over": "principal",
+     "keys": [
+      [
+       0,
+       "1"
+      ],
+      [
+       "w6",
+       "2",
+       "#ef4444"
+      ]
+     ],
+     "ding": true,
+     "icon": "?",
+     "accent": "#b06cff"
+    }
+   ]
+  },
+  {
+   "text": "I raised my hand. \"Sir? What's your second secret?\"",
+   "set": "cafeteria",
+   "place": {
+    "kubo": [
+     -2.4,
+     0.6,
+     -60
+    ],
+    "principal": [
+     2.4,
+     0.6,
+     60
+    ]
+   },
+   "do": [
+    {
+     "who": "kubo",
+     "do": "pose",
+     "pose": "wave",
+     "face": "sus",
+     "at": "w1"
+    },
+    {
+     "who": "kubo",
+     "do": "point",
+     "xy": [
+      2.4,
+      0.6
+     ],
+     "face": "sus",
+     "at": "w4"
+    },
+    {
+     "who": "principal",
+     "do": "face",
+     "face": "worried",
+     "at": "w5"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "kubo",
+     "size": "medium",
+     "height": "chest",
+     "az": -30,
+     "world_az": true
+    },
+    {
+     "at": "w4",
+     "on": [
+      "kubo",
+      "principal"
+     ],
+     "size": "group",
+     "height": "chest",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "counters": [
+    {
+     "over": "kubo",
+     "keys": [
+      [
+       0,
+       "0"
+      ]
+     ],
+     "ding": true,
+     "icon": "?",
+     "accent": "#b06cff"
+    },
+    {
+     "over": "principal",
+     "keys": [
+      [
+       0,
+       "2",
+       "#ef4444"
+      ]
+     ],
+     "ding": true,
+     "icon": "?",
+     "accent": "#b06cff"
+    }
+   ]
+  },
+  {
+   "text": "The whole cafeteria went silent.",
+   "set": "cafeteria",
+   "place": {
+    "principal": [
+     0.0,
+     0.8,
+     0
+    ],
+    "nora": [
+     -3.6,
+     -1.4,
+     -60
+    ],
+    "ben": [
+     3.6,
+     -1.4,
+     60
+    ],
+    "zoe": [
+     -5.6,
+     0.4,
+     -80
+    ],
+    "dex": [
+     5.6,
+     0.4,
+     80
+    ]
+   },
+   "do": [
+    {
+     "who": "nora",
+     "do": "face",
+     "face": "shock",
+     "at": "w2"
+    },
+    {
+     "who": "ben",
+     "do": "face",
+     "face": "shock",
+     "at": "w2"
+    },
+    {
+     "who": "zoe",
+     "do": "face",
+     "face": "shock",
+     "at": "w3"
+    },
+    {
+     "who": "dex",
+     "do": "face",
+     "face": "sus",
+     "at": "w3"
+    },
+    {
+     "who": "principal",
+     "do": "face",
+     "face": "worried",
+     "at": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "zoe",
+      "nora",
+      "principal",
+      "ben",
+      "dex"
+     ],
+     "size": "group",
+     "height": "chest",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "counters": [
+    {
+     "over": "principal",
+     "keys": [
+      [
+       0,
+       "2",
+       "#ef4444"
+      ]
+     ],
+     "ding": true,
+     "icon": "?",
+     "accent": "#b06cff"
+    },
+    {
+     "over": "dex",
+     "keys": [
+      [
+       0,
+       "47",
+       "#ef4444"
+      ]
+     ],
+     "ding": true,
+     "icon": "?",
+     "accent": "#b06cff"
+    }
+   ]
+  },
+  {
+   "text": "He sighed, and pulled the trophy out of his bag. In three pieces.",
+   "set": "cafeteria",
+   "place": {
+    "principal": [
+     0.0,
+     0.6,
+     0
+    ],
+    "nora": [
+     -4.2,
+     -1.2,
+     -50
+    ],
+    "ben": [
+     4.2,
+     -1.2,
+     50
+    ]
+   },
+   "do": [
+    {
+     "who": "principal",
+     "do": "face",
+     "face": "sad",
+     "at": 0
+    },
+    {
+     "who": "principal",
+     "do": "hold",
+     "item": "trophy",
+     "at": "w4"
+    },
+    {
+     "who": "nora",
+     "do": "shock",
+     "at": "w10"
+    },
+    {
+     "who": "ben",
+     "do": "shock",
+     "at": "w10+0.15"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "principal",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w9",
+     "on": [
+      "nora",
+      "principal",
+      "ben"
+     ],
+     "size": "group",
+     "height": "chest",
+     "az": 0,
+     "world_az": true,
+     "punch": "w10"
+    }
+   ],
+   "counters": [
+    {
+     "over": "principal",
+     "keys": [
+      [
+       0,
+       "2",
+       "#ef4444"
+      ]
+     ],
+     "ding": true,
+     "icon": "?",
+     "accent": "#b06cff"
+    }
+   ]
+  },
+  {
+   "text": "He dropped it while polishing it for picture day.",
+   "set": "cafeteria",
+   "place": {
+    "principal": [
+     0.0,
+     0.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "principal",
+     "do": "pose",
+     "pose": "facepalm",
+     "face": "sad",
+     "at": "w1"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "principal",
+     "size": "medium",
+     "height": "chest",
+     "az": -15
+    }
+   ],
+   "counters": [
+    {
+     "over": "principal",
+     "keys": [
+      [
+       0,
+       "2",
+       "#ef4444"
+      ]
+     ],
+     "ding": true,
+     "icon": "?",
+     "accent": "#b06cff"
+    }
+   ]
+  },
+  {
+   "text": "Dex got an apology. And free pizza for a week.",
+   "set": "cafeteria",
+   "place": {
+    "dex": [
+     0.0,
+     0.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "dex",
+     "do": "face",
+     "face": "smug",
+     "at": 0
+    },
+    {
+     "who": "dex",
+     "do": "hold",
+     "item": "pizza_slice",
+     "at": "w5"
+    },
+    {
+     "who": "dex",
+     "do": "eat",
+     "at": "w7",
+     "face": "joy"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "dex",
+     "size": "medium",
+     "height": "chest",
+     "az": 10,
+     "punch": "w5"
+    }
+   ],
+   "counters": [
+    {
+     "over": "dex",
+     "keys": [
+      [
+       0,
+       "47",
+       "#ef4444"
+      ]
+     ],
+     "ding": true,
+     "icon": "?",
+     "accent": "#b06cff"
+    }
+   ]
+  },
+  {
+   "text": "And me? The principal told me his first secret.",
+   "set": "school_hall",
+   "place": {
+    "kubo": [
+     -1.7,
+     0.6,
+     -45
+    ],
+    "principal": [
+     1.7,
+     0.6,
+     50
+    ]
+   },
+   "do": [
+    {
+     "who": "principal",
+     "do": "pose",
+     "pose": "whisper_l",
+     "face": "sus",
+     "at": "w3"
+    },
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "shock",
+     "at": "w7"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "kubo",
+      "principal"
+     ],
+     "size": "group",
+     "height": "chest",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "counters": [
+    {
+     "over": "kubo",
+     "keys": [
+      [
+       0,
+       "0"
+      ]
+     ],
+     "ding": true,
+     "icon": "?",
+     "accent": "#b06cff"
+    },
+    {
+     "over": "principal",
+     "keys": [
+      [
+       0,
+       "2",
+       "#ef4444"
+      ]
+     ],
+     "ding": true,
+     "icon": "?",
+     "accent": "#b06cff"
+    }
+   ]
+  },
+  {
+   "text": "So now I'm Mr. One.",
+   "set": "school_hall",
+   "place": {
+    "kubo": [
+     0,
+     0.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "smug",
+     "at": "w3"
+    },
+    {
+     "who": "kubo",
+     "do": "pose",
+     "pose": "flex_r",
+     "at": "w4"
+    }
+   ],
+   "life": [
+    2,
+    1
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "kubo",
+     "size": "medium",
+     "height": "chest",
+     "az": 10,
+     "punch": "w4"
+    }
+   ],
+   "counters": [
+    {
+     "over": "kubo",
+     "keys": [
+      [
+       0,
+       "0"
+      ],
+      [
+       "w4",
+       "1",
+       "#22c55e"
+      ]
+     ],
+     "ding": true,
+     "icon": "?",
+     "accent": "#b06cff"
+    }
+   ]
+  },
+  {
+   "text": "And no. I'm not telling.",
+   "set": "school_hall",
+   "place": {
+    "kubo": [
+     0,
+     0.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "kubo",
+     "do": "pose",
+     "pose": "arms_crossed",
+     "face": "smug",
+     "at": "w1"
+    }
+   ],
+   "life": [
+    2,
+    1
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "kubo",
+     "size": "close",
+     "height": "chest",
+     "az": -10
+    }
+   ],
+   "counters": [
+    {
+     "over": "kubo",
+     "keys": [
+      [
+       0,
+       "1",
+       "#22c55e"
+      ]
+     ],
+     "ding": true,
+     "icon": "?",
+     "accent": "#b06cff"
+    }
+   ]
+  }
+ ]
+}
