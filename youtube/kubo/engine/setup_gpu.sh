@@ -5,8 +5,8 @@
 #
 # Kullanım (Momentum deposunun kökünden, Linux veya Windows'ta Git Bash/WSL):
 #   BLENDER=/yol/blender bash youtube/kubo/engine/setup_gpu.sh [hedef_klasör]
-#   Windows örneği: BLENDER="/c/Program Files/Blender Foundation/Blender 4.5/blender.exe"
-# Gereken: Blender 4.2+ (blender.org), Python 3.10+, ffmpeg, git, güncel ekran kartı sürücüsü.
+#   Windows örneği: BLENDER="/c/Program Files/Blender Foundation/Blender 5.3/blender.exe"
+# Gereken: Blender 5.3 (blender.org; bulutta bununla test edildi), Python 3.10+, ffmpeg, git, güncel ekran kartı sürücüsü.
 set -e
 HERE="$(cd "$(dirname "$0")" && pwd)"
 DEST="${1:-$HOME/town-story-engine}"

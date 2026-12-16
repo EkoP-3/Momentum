@@ -158,9 +158,9 @@ Hikâyeyi bozmadan, ~her 15–20 saniyede bir küçük nefes:
 ## GPU'lu bilgisayarda render (bulut yerine)
 Bulutta ekran kartı yok; `bpy` köprüsü EEVEE'yi işlemcide çalıştırır (~14 sn/kare, 90 sn video ≈ 15 saat CPU).
 Ekran kartlı bir makinede gerçek Blender kullan:
-1. Blender 4.2+ (blender.org), Python 3.10+, ffmpeg, git kur; ekran kartı sürücüsünü güncelle.
+1. Blender 5.3 (blender.org; bulutta bununla test edildi), Python 3.10+, ffmpeg, git kur; ekran kartı sürücüsünü güncelle.
 2. Momentum'u klonla, kökünden: `BLENDER=/yol/blender bash youtube/kubo/engine/setup_gpu.sh`
-   (Windows: Git Bash ile, `BLENDER="/c/Program Files/Blender Foundation/Blender 4.5/blender.exe"`).
+   (Windows: Git Bash ile, `BLENDER="/c/Program Files/Blender Foundation/Blender 5.3/blender.exe"`).
    Çıktıdaki `GPU:` satırı ekran kartını göstermeli (llvmpipe/software görünüyorsa sürücü sorunu).
 3. Bölüm: `bash youtube/kubo/engine/render_gpu.sh <hikaye> <klip>` (QUALITY=preview hızlı deneme, JOBS=2 varsayılan,
    VRAM 8 GB altıysa JOBS=1). Tahmini: 90 sn video ≈ 20–60 dk.
