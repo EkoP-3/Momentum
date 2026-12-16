@@ -49,9 +49,9 @@ def config(clip):
              "color": E.YELLOW},
         ],
         "bubbles": [
-            {"text": "47?? lil bro is a VAULT 💀", "start": 6.4, "end": 7.6, "x": 360, "y": 250, "tilt": 3},
+            {"text": "47?? lil bro is a VAULT 💀", "start": 6.4, "end": 7.6, "x": 360, "y": 790, "tilt": 3},
             {"text": "case closed fr 🗣️", "start": 19.2, "end": 20.2, "x": 380, "y": 230, "tilt": -3},
-            {"text": "WAIT. it was a two 😭", "start": 23.7, "end": 24.9, "x": 360, "y": 250},
+            {"text": "WAIT. it was a two 😭", "start": 23.7, "end": 24.9, "x": 360, "y": 790},
             {"text": "not principal Moore 😭", "start": 31.4, "end": 32.6, "x": 360, "y": 250, "tilt": 3},
         ],
         "hide_captions": [],
