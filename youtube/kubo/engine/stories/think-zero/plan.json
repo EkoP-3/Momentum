@@ -1,0 +1,2486 @@
+{
+ "cast": {
+  "kubo": "kubo",
+  "dex": "kai",
+  "milo": "milo",
+  "mom": "mom",
+  "principal": "principal",
+  "nora": "nora",
+  "ben": "ben",
+  "zoe": "zoe",
+  "holly": "tess",
+  "ivy": "ivy",
+  "skye": "skye",
+  "theo": "theo",
+  "mia": "mia"
+ },
+ "beats": [
+  {
+   "text": "In this town, the number above your head shows how many people are thinking about you. Right now.",
+   "set": "school_hall",
+   "place": {
+    "nora": [
+     -5.4,
+     0.6,
+     10
+    ],
+    "ben": [
+     -1.8,
+     0.0,
+     -10
+    ],
+    "zoe": [
+     1.8,
+     0.6,
+     15
+    ],
+    "holly": [
+     5.4,
+     0.0,
+     -15
+    ]
+   },
+   "do": [
+    {
+     "who": "zoe",
+     "do": "look",
+     "at": "w5",
+     "nod": 30
+    },
+    {
+     "who": "ben",
+     "do": "pose",
+     "pose": "think",
+     "at": "w12",
+     "face": "sus"
+    },
+    {
+     "who": "holly",
+     "do": "face",
+     "face": "smug",
+     "at": "w16"
+    }
+   ],
+   "life": [
+    2,
+    1
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nora",
+      "ben",
+      "zoe",
+      "holly"
+     ],
+     "size": "group",
+     "height": "chest",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w8",
+     "on": "zoe",
+     "size": "medium",
+     "height": "chest",
+     "az": -10
+    },
+    {
+     "at": "w12",
+     "on": "ben",
+     "size": "medium",
+     "height": "chest",
+     "az": 10,
+     "punch": "w16"
+    }
+   ],
+   "counters": [
+    {
+     "over": "nora",
+     "keys": [
+      [
+       "w4",
+       "3"
+      ]
+     ],
+     "ding": true,
+     "icon": "\u2601",
+     "accent": "#38bdf8"
+    },
+    {
+     "over": "ben",
+     "keys": [
+      [
+       "w4+0.15",
+       "4"
+      ]
+     ],
+     "ding": true,
+     "icon": "\u2601",
+     "accent": "#38bdf8"
+    },
+    {
+     "over": "zoe",
+     "keys": [
+      [
+       "w5",
+       "2"
+      ]
+     ],
+     "ding": true,
+     "icon": "\u2601",
+     "accent": "#38bdf8"
+    },
+    {
+     "over": "holly",
+     "keys": [
+      [
+       "w5+0.2",
+       "3"
+      ]
+     ],
+     "ding": true,
+     "icon": "\u2601",
+     "accent": "#38bdf8"
+    }
+   ]
+  },
+  {
+   "text": "Most kids sit around three or four.",
+   "set": "school_hall",
+   "place": {
+    "ivy": [
+     -4.4,
+     0.6,
+     15
+    ],
+    "skye": [
+     0.0,
+     0.2,
+     0
+    ],
+    "theo": [
+     4.4,
+     0.6,
+     -15
+    ]
+   },
+   "do": [
+    {
+     "who": "skye",
+     "do": "wave",
+     "at": "w2"
+    },
+    {
+     "who": "theo",
+     "do": "face",
+     "face": "happy",
+     "at": "w4"
+    }
+   ],
+   "life": [
+    2,
+    1
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "ivy",
+      "skye",
+      "theo"
+     ],
+     "size": "group",
+     "height": "chest",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "counters": [
+    {
+     "over": "ivy",
+     "keys": [
+      [
+       0,
+       "3"
+      ]
+     ],
+     "ding": true,
+     "icon": "\u2601",
+     "accent": "#38bdf8"
+    },
+    {
+     "over": "skye",
+     "keys": [
+      [
+       0,
+       "4"
+      ]
+     ],
+     "ding": true,
+     "icon": "\u2601",
+     "accent": "#38bdf8"
+    },
+    {
+     "over": "theo",
+     "keys": [
+      [
+       0,
+       "3"
+      ]
+     ],
+     "ding": true,
+     "icon": "\u2601",
+     "accent": "#38bdf8"
+    }
+   ]
+  },
+  {
+   "text": "Moms hit fifty on report card day.",
+   "set": "driveway",
+   "place": {
+    "mom": [
+     0,
+     0.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "hold",
+     "at": "w0",
+     "item": "homework"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "face": "worried",
+     "at": 0
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "face": "shock",
+     "at": "w2"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "mom",
+     "size": "medium",
+     "height": "chest",
+     "az": 10,
+     "punch": "w2"
+    }
+   ],
+   "counters": [
+    {
+     "over": "mom",
+     "keys": [
+      [
+       0,
+       "12"
+      ],
+      [
+       "w2",
+       "50",
+       "#ef4444"
+      ]
+     ],
+     "ding": true,
+     "icon": "\u2601",
+     "accent": "#38bdf8"
+    }
+   ]
+  },
+  {
+   "text": "And me? Zero. Every single day.",
+   "set": "school_hall",
+   "place": {
+    "kubo": [
+     0,
+     0.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "neutral",
+     "at": 0
+    },
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "sad",
+     "at": "w2"
+    }
+   ],
+   "life": [
+    2,
+    1
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "kubo",
+     "size": "medium",
+     "height": "chest",
+     "az": -10
+    },
+    {
+     "at": "w2",
+     "on": "kubo",
+     "size": "close",
+     "height": "chest",
+     "az": 5,
+     "punch": "w2"
+    }
+   ],
+   "counters": [
+    {
+     "over": "kubo",
+     "keys": [
+      [
+       0,
+       "0"
+      ]
+     ],
+     "ding": true,
+     "icon": "\u2601",
+     "accent": "#38bdf8"
+    }
+   ]
+  },
+  {
+   "text": "They call me Zero. Lil bro is literally forgettable.",
+   "set": "school_hall",
+   "place": {
+    "kubo": [
+     0,
+     0.4,
+     0
+    ],
+    "ben": [
+     -4.0,
+     0.4,
+     30
+    ],
+    "zoe": [
+     4.0,
+     0.4,
+     -30
+    ]
+   },
+   "do": [
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "sad",
+     "at": 0
+    },
+    {
+     "who": "ben",
+     "do": "point",
+     "at": "w1",
+     "xy": [
+      0,
+      0.4
+     ],
+     "face": "grin"
+    },
+    {
+     "who": "zoe",
+     "do": "pose",
+     "pose": "hands_on_face",
+     "at": "w5",
+     "face": "grin"
+    }
+   ],
+   "life": [
+    2,
+    1
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "ben",
+      "kubo",
+      "zoe"
+     ],
+     "size": "group",
+     "height": "chest",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "counters": [
+    {
+     "over": "kubo",
+     "keys": [
+      [
+       0,
+       "0"
+      ]
+     ],
+     "ding": true,
+     "icon": "\u2601",
+     "accent": "#38bdf8"
+    },
+    {
+     "over": "ben",
+     "keys": [
+      [
+       0,
+       "4"
+      ]
+     ],
+     "ding": true,
+     "icon": "\u2601",
+     "accent": "#38bdf8"
+    },
+    {
+     "over": "zoe",
+     "keys": [
+      [
+       0,
+       "2"
+      ]
+     ],
+     "ding": true,
+     "icon": "\u2601",
+     "accent": "#38bdf8"
+    }
+   ]
+  },
+  {
+   "text": "Except my best friend Milo. He always has a one.",
+   "set": "school_hall",
+   "place": {
+    "milo": [
+     0,
+     0.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "wave",
+     "at": "w3",
+     "face": "happy"
+    }
+   ],
+   "life": [
+    2,
+    1
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "milo",
+     "size": "medium",
+     "height": "chest",
+     "az": 10
+    }
+   ],
+   "counters": [
+    {
+     "over": "milo",
+     "keys": [
+      [
+       0,
+       "1"
+      ]
+     ],
+     "ding": true,
+     "icon": "\u2601",
+     "accent": "#38bdf8"
+    }
+   ]
+  },
+  {
+   "text": "That one's me. I think about Milo a lot. He keeps forgetting his lunch.",
+   "set": "cafeteria",
+   "place": {
+    "kubo": [
+     -2.0,
+     0.6,
+     -50
+    ],
+    "milo": [
+     2.0,
+     0.6,
+     50
+    ]
+   },
+   "do": [
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "smug",
+     "at": 0
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "face": "worried",
+     "at": "w9"
+    },
+    {
+     "who": "kubo",
+     "do": "hold",
+     "at": "w11",
+     "item": "tray"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "face": "happy",
+     "at": "w12"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "kubo",
+      "milo"
+     ],
+     "size": "group",
+     "height": "chest",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w9",
+     "on": "milo",
+     "size": "close",
+     "height": "chest",
+     "az": -20
+    }
+   ],
+   "counters": [
+    {
+     "over": "kubo",
+     "keys": [
+      [
+       0,
+       "0"
+      ]
+     ],
+     "ding": true,
+     "icon": "\u2601",
+     "accent": "#38bdf8"
+    },
+    {
+     "over": "milo",
+     "keys": [
+      [
+       0,
+       "1"
+      ]
+     ],
+     "ding": true,
+     "icon": "\u2601",
+     "accent": "#38bdf8"
+    }
+   ]
+  },
+  {
+   "text": "Then there's Dex. Three hundred. Every day.",
+   "set": "school_hall",
+   "place": {
+    "dex": [
+     -4,
+     0.6,
+     -90
+    ]
+   },
+   "do": [
+    {
+     "who": "dex",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      0.5,
+      0.4
+     ]
+    },
+    {
+     "who": "dex",
+     "do": "face",
+     "face": "smug",
+     "at": 0
+    },
+    {
+     "who": "dex",
+     "do": "turn",
+     "at": "w2",
+     "yaw": 0
+    },
+    {
+     "who": "dex",
+     "do": "pose",
+     "pose": "arms_crossed",
+     "at": "w3"
+    }
+   ],
+   "followers": [
+    {
+     "leader": "dex",
+     "n": 6,
+     "cols": 3,
+     "gap": 3.2,
+     "row": 3.2,
+     "back": 3.0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "dex",
+     "size": "medium",
+     "height": "chest",
+     "az": -40,
+     "world_az": true,
+     "follow": true
+    },
+    {
+     "at": "w3+0.1",
+     "on": "dex",
+     "size": "close",
+     "height": "chest",
+     "az": 0,
+     "punch": "w3+0.1"
+    }
+   ],
+   "counters": [
+    {
+     "over": "dex",
+     "keys": [
+      [
+       0,
+       "300",
+       "#facc15"
+      ]
+     ],
+     "ding": true,
+     "icon": "\u2601",
+     "accent": "#38bdf8"
+    }
+   ]
+  },
+  {
+   "text": "He has a fan club whose only job is thinking about him. They have shirts. And a group chat.",
+   "set": "school_hall",
+   "place": {
+    "dex": [
+     0,
+     0.8,
+     0
+    ],
+    "ivy": [
+     -5.8,
+     -1.0,
+     20
+    ],
+    "skye": [
+     -3.0,
+     -3.0,
+     10
+    ],
+    "theo": [
+     3.0,
+     -3.0,
+     -10
+    ],
+    "holly": [
+     6.4,
+     -0.6,
+     -20
+    ]
+   },
+   "do": [
+    {
+     "who": "dex",
+     "do": "pose",
+     "pose": "hips",
+     "at": 0,
+     "face": "smug"
+    },
+    {
+     "who": "ivy",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "at": "w5",
+     "face": "happy"
+    },
+    {
+     "who": "theo",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "at": "w5+0.2",
+     "face": "happy"
+    },
+    {
+     "who": "theo",
+     "do": "hold",
+     "at": "w15",
+     "item": "phone"
+    },
+    {
+     "who": "holly",
+     "do": "hold",
+     "at": "w15+0.2",
+     "item": "phone"
+    },
+    {
+     "who": "ivy",
+     "do": "face",
+     "face": "grin",
+     "at": "w14"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "ivy",
+      "skye",
+      "dex",
+      "theo",
+      "holly"
+     ],
+     "size": "group",
+     "height": "chest",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w7",
+     "on": "dex",
+     "size": "medium",
+     "height": "chest",
+     "az": 10
+    },
+    {
+     "at": "w15",
+     "on": "theo",
+     "size": "medium",
+     "height": "chest",
+     "az": 15,
+     "punch": "w16"
+    }
+   ],
+   "counters": [
+    {
+     "over": "dex",
+     "keys": [
+      [
+       0,
+       "300",
+       "#facc15"
+      ]
+     ],
+     "ding": true,
+     "icon": "\u2601",
+     "accent": "#38bdf8"
+    },
+    {
+     "over": "ivy",
+     "keys": [
+      [
+       0,
+       "2"
+      ]
+     ],
+     "ding": true,
+     "icon": "\u2601",
+     "accent": "#38bdf8"
+    },
+    {
+     "over": "skye",
+     "keys": [
+      [
+       0,
+       "1"
+      ]
+     ],
+     "ding": true,
+     "icon": "\u2601",
+     "accent": "#38bdf8"
+    },
+    {
+     "over": "theo",
+     "keys": [
+      [
+       0,
+       "3"
+      ]
+     ],
+     "ding": true,
+     "icon": "\u2601",
+     "accent": "#38bdf8"
+    },
+    {
+     "over": "holly",
+     "keys": [
+      [
+       0,
+       "2"
+      ]
+     ],
+     "ding": true,
+     "icon": "\u2601",
+     "accent": "#38bdf8"
+    }
+   ]
+  },
+  {
+   "text": "This year, Dex ran for class president. The rule was simple. Highest number wins.",
+   "set": "school_front",
+   "place": {
+    "dex": [
+     -2.2,
+     0.6,
+     15
+    ],
+    "principal": [
+     2.4,
+     0.6,
+     -20
+    ]
+   },
+   "do": [
+    {
+     "who": "dex",
+     "do": "pose",
+     "pose": "flex_r",
+     "at": "w5",
+     "face": "smug"
+    },
+    {
+     "who": "principal",
+     "do": "point",
+     "at": "w10",
+     "xy": [
+      -2.2,
+      0.6
+     ]
+    },
+    {
+     "who": "principal",
+     "do": "face",
+     "face": "neutral",
+     "at": 0
+    }
+   ],
+   "life": [
+    2,
+    1
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "dex",
+      "principal"
+     ],
+     "size": "group",
+     "height": "chest",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w11",
+     "on": "dex",
+     "size": "medium",
+     "height": "chest",
+     "az": 10
+    }
+   ],
+   "counters": [
+    {
+     "over": "dex",
+     "keys": [
+      [
+       0,
+       "300",
+       "#facc15"
+      ]
+     ],
+     "ding": true,
+     "icon": "\u2601",
+     "accent": "#38bdf8"
+    },
+    {
+     "over": "principal",
+     "keys": [
+      [
+       0,
+       "5"
+      ]
+     ],
+     "ding": true,
+     "icon": "\u2601",
+     "accent": "#38bdf8"
+    }
+   ]
+  },
+  {
+   "text": "Nobody ran against him. Nobody ever does.",
+   "set": "school_front",
+   "place": {
+    "dex": [
+     0,
+     0.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "dex",
+     "do": "pose",
+     "pose": "arms_crossed",
+     "at": 0,
+     "face": "smug"
+    },
+    {
+     "who": "dex",
+     "do": "look",
+     "at": "w4",
+     "turn": 25
+    }
+   ],
+   "life": [
+    3,
+    0
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "dex",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    }
+   ],
+   "counters": [
+    {
+     "over": "dex",
+     "keys": [
+      [
+       0,
+       "300",
+       "#facc15"
+      ]
+     ],
+     "ding": true,
+     "icon": "\u2601",
+     "accent": "#38bdf8"
+    }
+   ]
+  },
+  {
+   "text": "Then he walked past Milo and laughed. \"A one? That's pathetic, cuh.\"",
+   "set": "school_hall",
+   "place": {
+    "dex": [
+     -1.6,
+     0.8,
+     20
+    ],
+    "milo": [
+     2.4,
+     0.4,
+     -20
+    ]
+   },
+   "do": [
+    {
+     "who": "dex",
+     "do": "turn",
+     "at": "w3",
+     "yaw": 60
+    },
+    {
+     "who": "dex",
+     "do": "point",
+     "at": "w8",
+     "xy": [
+      2.4,
+      0.4
+     ],
+     "face": "grin"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "face": "worried",
+     "at": "w6"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "face": "sad",
+     "at": "w10"
+    }
+   ],
+   "life": [
+    2,
+    0
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "dex",
+      "milo"
+     ],
+     "size": "group",
+     "height": "chest",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w7",
+     "on": "dex",
+     "size": "medium",
+     "height": "chest",
+     "az": 30,
+     "punch": "w8"
+    }
+   ],
+   "counters": [
+    {
+     "over": "dex",
+     "keys": [
+      [
+       0,
+       "300",
+       "#facc15"
+      ]
+     ],
+     "ding": true,
+     "icon": "\u2601",
+     "accent": "#38bdf8"
+    },
+    {
+     "over": "milo",
+     "keys": [
+      [
+       0,
+       "1"
+      ]
+     ],
+     "ding": true,
+     "icon": "\u2601",
+     "accent": "#38bdf8"
+    }
+   ]
+  },
+  {
+   "text": "Milo's one started shaking.",
+   "set": "school_hall",
+   "place": {
+    "milo": [
+     0,
+     0.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "face": "cry",
+     "at": "w2"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "milo",
+     "size": "close",
+     "height": "chest",
+     "az": -10
+    }
+   ],
+   "counters": [
+    {
+     "over": "milo",
+     "keys": [
+      [
+       0,
+       "1"
+      ]
+     ],
+     "ding": true,
+     "icon": "\u2601",
+     "accent": "#38bdf8"
+    }
+   ]
+  },
+  {
+   "text": "So I signed up.",
+   "set": "school_hall",
+   "place": {
+    "kubo": [
+     0,
+     0.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "angry",
+     "at": "w1"
+    },
+    {
+     "who": "kubo",
+     "do": "pose",
+     "pose": "flex_r",
+     "at": "w2"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "kubo",
+     "size": "close",
+     "height": "chest",
+     "az": 10,
+     "punch": "w2"
+    }
+   ],
+   "counters": [
+    {
+     "over": "kubo",
+     "keys": [
+      [
+       0,
+       "0"
+      ]
+     ],
+     "ding": true,
+     "icon": "\u2601",
+     "accent": "#38bdf8"
+    }
+   ]
+  },
+  {
+   "text": "The whole school lost it. \"Zero for president?\" Huss huss huss.",
+   "set": "cafeteria",
+   "place": {
+    "kubo": [
+     0,
+     0.6,
+     0
+    ],
+    "nora": [
+     -6.2,
+     0.6,
+     30
+    ],
+    "ben": [
+     -2.6,
+     -1.8,
+     15
+    ],
+    "zoe": [
+     2.6,
+     -1.8,
+     -15
+    ],
+    "holly": [
+     5.6,
+     0.6,
+     -30
+    ]
+   },
+   "do": [
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "worried",
+     "at": 0
+    },
+    {
+     "who": "ben",
+     "do": "pose",
+     "pose": "hands_on_face",
+     "at": "w3",
+     "face": "grin"
+    },
+    {
+     "who": "nora",
+     "do": "point",
+     "at": "w5",
+     "xy": [
+      0,
+      0.6
+     ],
+     "face": "grin"
+    },
+    {
+     "who": "zoe",
+     "do": "pose",
+     "pose": "whisper",
+     "at": "w8",
+     "face": "sus"
+    },
+    {
+     "who": "holly",
+     "do": "pose",
+     "pose": "whisper_l",
+     "at": "w8+0.2",
+     "face": "sus"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nora",
+      "ben",
+      "kubo",
+      "zoe",
+      "holly"
+     ],
+     "size": "group",
+     "height": "chest",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w8",
+     "on": "zoe",
+     "size": "medium",
+     "height": "chest",
+     "az": 20
+    }
+   ],
+   "counters": [
+    {
+     "over": "kubo",
+     "keys": [
+      [
+       0,
+       "0"
+      ]
+     ],
+     "ding": true,
+     "icon": "\u2601",
+     "accent": "#38bdf8"
+    },
+    {
+     "over": "nora",
+     "keys": [
+      [
+       0,
+       "3"
+      ]
+     ],
+     "ding": true,
+     "icon": "\u2601",
+     "accent": "#38bdf8"
+    },
+    {
+     "over": "ben",
+     "keys": [
+      [
+       0,
+       "4"
+      ]
+     ],
+     "ding": true,
+     "icon": "\u2601",
+     "accent": "#38bdf8"
+    },
+    {
+     "over": "zoe",
+     "keys": [
+      [
+       0,
+       "2"
+      ]
+     ],
+     "ding": true,
+     "icon": "\u2601",
+     "accent": "#38bdf8"
+    },
+    {
+     "over": "holly",
+     "keys": [
+      [
+       0,
+       "3"
+      ]
+     ],
+     "ding": true,
+     "icon": "\u2601",
+     "accent": "#38bdf8"
+    }
+   ]
+  },
+  {
+   "text": "Election day. Dex went first. He waved. His fan club screamed.",
+   "set": "school_front",
+   "place": {
+    "dex": [
+     0,
+     0,
+     0
+    ],
+    "ivy": [
+     -6.0,
+     -0.2,
+     -60
+    ],
+    "skye": [
+     -2.6,
+     -3.0,
+     -40
+    ],
+    "theo": [
+     2.6,
+     -3.0,
+     40
+    ],
+    "holly": [
+     6.0,
+     -0.2,
+     60
+    ]
+   },
+   "do": [
+    {
+     "who": "dex",
+     "do": "face",
+     "face": "smug",
+     "at": 0
+    },
+    {
+     "who": "dex",
+     "do": "wave",
+     "at": "w6"
+    },
+    {
+     "who": "ivy",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "at": "w9",
+     "face": "happy"
+    },
+    {
+     "who": "skye",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "at": "w9+0.1",
+     "face": "happy"
+    },
+    {
+     "who": "theo",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "at": "w9+0.2",
+     "face": "happy"
+    },
+    {
+     "who": "holly",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "at": "w9+0.15",
+     "face": "happy"
+    }
+   ],
+   "props": [
+    {
+     "prop": "microphone",
+     "pos": [
+      1.1,
+      -0.2
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "ivy",
+      "skye",
+      "dex",
+      "theo",
+      "holly"
+     ],
+     "size": "group",
+     "height": "chest",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w5",
+     "on": "dex",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w8",
+     "on": [
+      "skye",
+      "theo"
+     ],
+     "size": "group",
+     "height": "chest",
+     "az": 0,
+     "world_az": true,
+     "punch": "w9"
+    }
+   ],
+   "counters": [
+    {
+     "over": "dex",
+     "keys": [
+      [
+       0,
+       "300",
+       "#facc15"
+      ]
+     ],
+     "ding": true,
+     "icon": "\u2601",
+     "accent": "#38bdf8"
+    }
+   ]
+  },
+  {
+   "text": "Three hundred. Three fifty. Four hundred. \"Beat that, Zero.\"",
+   "set": "school_front",
+   "place": {
+    "dex": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "dex",
+     "do": "face",
+     "face": "grin",
+     "at": 0
+    },
+    {
+     "who": "dex",
+     "do": "pose",
+     "pose": "tada",
+     "at": "w4"
+    },
+    {
+     "who": "dex",
+     "do": "point",
+     "at": "w6",
+     "xy": [
+      0,
+      6
+     ],
+     "face": "smug"
+    }
+   ],
+   "props": [
+    {
+     "prop": "microphone",
+     "pos": [
+      1.1,
+      -0.2
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "dex",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "punch": "w4"
+    },
+    {
+     "at": "w6",
+     "on": "dex",
+     "size": "close",
+     "height": "chest",
+     "az": 0
+    }
+   ],
+   "counters": [
+    {
+     "over": "dex",
+     "keys": [
+      [
+       0,
+       "300",
+       "#facc15"
+      ],
+      [
+       "w2",
+       "350",
+       "#facc15"
+      ],
+      [
+       "w4",
+       "400",
+       "#facc15"
+      ]
+     ],
+     "ding": true,
+     "icon": "\u2601",
+     "accent": "#38bdf8"
+    }
+   ]
+  },
+  {
+   "text": "Then it was my turn. I walked up to the mic. Zero. Dead silence.",
+   "set": "school_front",
+   "place": {
+    "kubo": [
+     -4.5,
+     0.2,
+     -90
+    ]
+   },
+   "do": [
+    {
+     "who": "kubo",
+     "do": "walk",
+     "at": "w3",
+     "to": [
+      -0.3,
+      0.1
+     ]
+    },
+    {
+     "who": "kubo",
+     "do": "turn",
+     "at": "w8",
+     "yaw": 0
+    },
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "worried",
+     "at": "w8"
+    }
+   ],
+   "props": [
+    {
+     "prop": "microphone",
+     "pos": [
+      1.1,
+      -0.2
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "kubo",
+     "size": "medium",
+     "height": "chest",
+     "az": -10,
+     "world_az": true,
+     "follow": true
+    },
+    {
+     "at": "w9",
+     "on": "kubo",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    }
+   ],
+   "counters": [
+    {
+     "over": "kubo",
+     "keys": [
+      [
+       0,
+       "0"
+      ]
+     ],
+     "ding": true,
+     "icon": "\u2601",
+     "accent": "#38bdf8"
+    }
+   ]
+  },
+  {
+   "text": "I leaned in and said one sentence.",
+   "set": "school_front",
+   "place": {
+    "kubo": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "sus",
+     "at": "w1"
+    },
+    {
+     "who": "kubo",
+     "do": "nod",
+     "at": "w1"
+    }
+   ],
+   "props": [
+    {
+     "prop": "microphone",
+     "pos": [
+      1.1,
+      -0.2
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "kubo",
+     "size": "close",
+     "height": "chest",
+     "az": 15
+    }
+   ],
+   "counters": [
+    {
+     "over": "kubo",
+     "keys": [
+      [
+       0,
+       "0"
+      ]
+     ],
+     "ding": true,
+     "icon": "\u2601",
+     "accent": "#38bdf8"
+    }
+   ]
+  },
+  {
+   "text": "\"Whatever you do... do not think about me.\"",
+   "set": "school_front",
+   "place": {
+    "kubo": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "talk",
+     "at": 0
+    },
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "smug",
+     "at": "w6"
+    }
+   ],
+   "props": [
+    {
+     "prop": "microphone",
+     "pos": [
+      1.1,
+      -0.2
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "kubo",
+     "size": "close",
+     "height": "chest",
+     "az": 0,
+     "punch": "w6"
+    }
+   ],
+   "counters": [
+    {
+     "over": "kubo",
+     "keys": [
+      [
+       0,
+       "0"
+      ]
+     ],
+     "ding": true,
+     "icon": "\u2601",
+     "accent": "#38bdf8"
+    }
+   ]
+  },
+  {
+   "text": "Zero. Ten. Two hundred. Six hundred. Nine hundred ninety-nine.",
+   "set": "school_front",
+   "place": {
+    "kubo": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "neutral",
+     "at": 0
+    },
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "shock",
+     "at": "w2"
+    },
+    {
+     "who": "kubo",
+     "do": "pose",
+     "pose": "hands_on_head",
+     "at": "w6"
+    }
+   ],
+   "props": [
+    {
+     "prop": "microphone",
+     "pos": [
+      1.1,
+      -0.2
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "kubo",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "punch": "w2"
+    },
+    {
+     "at": "w4",
+     "on": "kubo",
+     "size": "close",
+     "height": "chest",
+     "az": 0,
+     "punch": "w6"
+    }
+   ],
+   "counters": [
+    {
+     "over": "kubo",
+     "keys": [
+      [
+       0,
+       "0"
+      ],
+      [
+       "w1",
+       "10"
+      ],
+      [
+       "w2",
+       "200"
+      ],
+      [
+       "w4",
+       "600"
+      ],
+      [
+       "w6",
+       "999",
+       "#22c55e"
+      ]
+     ],
+     "ding": true,
+     "icon": "\u2601",
+     "accent": "#38bdf8"
+    }
+   ]
+  },
+  {
+   "text": "Turns out you can't not think about someone.",
+   "set": "school_front",
+   "place": {
+    "ivy": [
+     -6.0,
+     -0.2,
+     -60
+    ],
+    "skye": [
+     -2.6,
+     -3.0,
+     -40
+    ],
+    "theo": [
+     2.6,
+     -3.0,
+     40
+    ],
+    "holly": [
+     6.0,
+     -0.2,
+     60
+    ]
+   },
+   "do": [
+    {
+     "who": "ivy",
+     "do": "pose",
+     "pose": "hands_on_head",
+     "at": "w4",
+     "face": "shock"
+    },
+    {
+     "who": "theo",
+     "do": "pose",
+     "pose": "hands_on_head",
+     "at": "w4+0.2",
+     "face": "shock"
+    },
+    {
+     "who": "skye",
+     "do": "pose",
+     "pose": "facepalm",
+     "at": "w5",
+     "face": "worried"
+    },
+    {
+     "who": "holly",
+     "do": "pose",
+     "pose": "hands_on_face",
+     "at": "w5",
+     "face": "shock"
+    }
+   ],
+   "props": [
+    {
+     "prop": "microphone",
+     "pos": [
+      1.1,
+      -0.2
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "skye",
+      "theo"
+     ],
+     "size": "group",
+     "height": "chest",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w4",
+     "on": [
+      "ivy",
+      "holly"
+     ],
+     "size": "group",
+     "height": "chest",
+     "az": 0,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "Even his fan club was thinking about me. Dex dropped to twelve.",
+   "set": "school_front",
+   "place": {
+    "dex": [
+     -4.0,
+     0.6,
+     20
+    ],
+    "ivy": [
+     1.0,
+     0.6,
+     -40
+    ],
+    "theo": [
+     4.4,
+     0.6,
+     -30
+    ]
+   },
+   "do": [
+    {
+     "who": "ivy",
+     "do": "face",
+     "face": "happy",
+     "at": 0
+    },
+    {
+     "who": "theo",
+     "do": "face",
+     "face": "happy",
+     "at": 0
+    },
+    {
+     "who": "ivy",
+     "do": "point",
+     "at": "w5",
+     "xy": [
+      0,
+      -4
+     ]
+    },
+    {
+     "who": "dex",
+     "do": "face",
+     "face": "smug",
+     "at": 0
+    },
+    {
+     "who": "dex",
+     "do": "face",
+     "face": "shock",
+     "at": "w11"
+    }
+   ],
+   "props": [
+    {
+     "prop": "microphone",
+     "pos": [
+      1.1,
+      -0.2
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "dex",
+      "ivy",
+      "theo"
+     ],
+     "size": "group",
+     "height": "chest",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w8",
+     "on": "dex",
+     "size": "close",
+     "height": "chest",
+     "az": 20,
+     "punch": "w11"
+    }
+   ],
+   "counters": [
+    {
+     "over": "dex",
+     "keys": [
+      [
+       0,
+       "400",
+       "#facc15"
+      ],
+      [
+       "w11",
+       "12",
+       "#ef4444"
+      ]
+     ],
+     "ding": true,
+     "icon": "\u2601",
+     "accent": "#38bdf8"
+    }
+   ]
+  },
+  {
+   "text": "I won.",
+   "set": "school_front",
+   "place": {
+    "kubo": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "happy",
+     "at": 0
+    },
+    {
+     "who": "kubo",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "at": "w1"
+    }
+   ],
+   "props": [
+    {
+     "prop": "microphone",
+     "pos": [
+      1.1,
+      -0.2
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "kubo",
+     "size": "medium",
+     "height": "chest",
+     "az": 10,
+     "punch": "w1"
+    }
+   ],
+   "counters": [
+    {
+     "over": "kubo",
+     "keys": [
+      [
+       0,
+       "999",
+       "#22c55e"
+      ]
+     ],
+     "ding": true,
+     "icon": "\u2601",
+     "accent": "#38bdf8"
+    }
+   ]
+  },
+  {
+   "text": "Now I'm the most thought-about kid in town. It's exhausting.",
+   "set": "school_hall",
+   "place": {
+    "kubo": [
+     -4,
+     0.6,
+     -90
+    ]
+   },
+   "do": [
+    {
+     "who": "kubo",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      0.5,
+      0.4
+     ]
+    },
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "smug",
+     "at": 0
+    },
+    {
+     "who": "kubo",
+     "do": "turn",
+     "at": "w7",
+     "yaw": 0
+    },
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "worried",
+     "at": "w8"
+    },
+    {
+     "who": "kubo",
+     "do": "pose",
+     "pose": "headscrub",
+     "at": "w8"
+    }
+   ],
+   "followers": [
+    {
+     "leader": "kubo",
+     "n": 9,
+     "cols": 3,
+     "gap": 3.2,
+     "row": 3.2,
+     "back": 3.0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "kubo",
+     "size": "medium",
+     "height": "chest",
+     "az": -40,
+     "world_az": true,
+     "follow": true
+    },
+    {
+     "at": "w7+0.2",
+     "on": "kubo",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    }
+   ],
+   "counters": [
+    {
+     "over": "kubo",
+     "keys": [
+      [
+       0,
+       "999",
+       "#22c55e"
+      ]
+     ],
+     "ding": true,
+     "icon": "\u2601",
+     "accent": "#38bdf8"
+    }
+   ]
+  },
+  {
+   "text": "People think about me in the shower.",
+   "set": "bedroom",
+   "place": {
+    "kubo": [
+     0,
+     0.4,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "kubo",
+     "do": "pose",
+     "pose": "hands_on_face",
+     "at": "w2",
+     "face": "shock"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "kubo",
+     "size": "medium",
+     "height": "chest",
+     "az": 15
+    }
+   ],
+   "counters": [
+    {
+     "over": "kubo",
+     "keys": [
+      [
+       0,
+       "999",
+       "#22c55e"
+      ],
+      [
+       "w4",
+       "998",
+       "#22c55e"
+      ],
+      [
+       "w6",
+       "999",
+       "#22c55e"
+      ]
+     ],
+     "ding": true,
+     "icon": "\u2601",
+     "accent": "#38bdf8"
+    }
+   ]
+  },
+  {
+   "text": "And Dex? He's a one now.",
+   "set": "school_hall",
+   "place": {
+    "dex": [
+     0,
+     0.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "dex",
+     "do": "face",
+     "face": "sad",
+     "at": 0
+    },
+    {
+     "who": "dex",
+     "do": "pose",
+     "pose": "rest",
+     "at": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "dex",
+     "size": "medium",
+     "height": "chest",
+     "az": -10,
+     "punch": "w3"
+    }
+   ],
+   "counters": [
+    {
+     "over": "dex",
+     "keys": [
+      [
+       0,
+       "1"
+      ]
+     ],
+     "ding": true,
+     "icon": "\u2601",
+     "accent": "#38bdf8"
+    }
+   ]
+  },
+  {
+   "text": "That one's me.",
+   "set": "school_hall",
+   "place": {
+    "kubo": [
+     0,
+     0.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "smug",
+     "at": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "kubo",
+     "size": "close",
+     "height": "chest",
+     "az": 10
+    }
+   ],
+   "counters": [
+    {
+     "over": "kubo",
+     "keys": [
+      [
+       0,
+       "999",
+       "#22c55e"
+      ]
+     ],
+     "ding": true,
+     "icon": "\u2601",
+     "accent": "#38bdf8"
+    }
+   ]
+  },
+  {
+   "text": "Lil bro keeps forgetting his lunch too.",
+   "set": "cafeteria",
+   "place": {
+    "kubo": [
+     -2.0,
+     0.6,
+     -50
+    ],
+    "dex": [
+     2.0,
+     0.6,
+     50
+    ]
+   },
+   "do": [
+    {
+     "who": "kubo",
+     "do": "hold",
+     "at": "w0",
+     "item": "tray"
+    },
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "smug",
+     "at": 0
+    },
+    {
+     "who": "dex",
+     "do": "face",
+     "face": "sad",
+     "at": 0
+    },
+    {
+     "who": "dex",
+     "do": "face",
+     "face": "happy",
+     "at": "w4"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "kubo",
+      "dex"
+     ],
+     "size": "group",
+     "height": "chest",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "counters": [
+    {
+     "over": "kubo",
+     "keys": [
+      [
+       0,
+       "999",
+       "#22c55e"
+      ]
+     ],
+     "ding": true,
+     "icon": "\u2601",
+     "accent": "#38bdf8"
+    },
+    {
+     "over": "dex",
+     "keys": [
+      [
+       0,
+       "1"
+      ]
+     ],
+     "ding": true,
+     "icon": "\u2601",
+     "accent": "#38bdf8"
+    }
+   ]
+  }
+ ]
+}
