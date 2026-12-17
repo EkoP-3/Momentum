@@ -200,10 +200,34 @@ index 48c947f..94fa64e 100644
      for i, (x, y, yaw) in enumerate(spots[:n]):
          a = S.actor(_name(S), avatar=_pick(rng, avatars, avoid), x=x, y=y, yaw=yaw)
 diff --git a/bounce/render/blender_render.py b/bounce/render/blender_render.py
-index 22d0662..55b644c 100644
+index 22d0662..94a9112 100644
 --- a/bounce/render/blender_render.py
 +++ b/bounce/render/blender_render.py
-@@ -110,12 +110,73 @@ cam.rotation_mode = "QUATERNION"
+@@ -68,7 +68,8 @@ if FR:
+ ee = scene.eevee
+ ee.taa_render_samples = SAMPLES
+ final = QUALITY == "final"
+-for attr, val in (("use_shadows", True), ("use_raytracing", final), ("shadow_ray_count", 3 if final else 1),
++RT = final or os.environ.get("BQ_RT", "1") != "0"        # raytracing (AO / contact shading / glossy reflections) also in preview
++for attr, val in (("use_shadows", True), ("use_raytracing", RT), ("shadow_ray_count", 3 if final else 1),
+                   ("shadow_step_count", 12 if final else 6), ("use_fast_gi", True),
+                   ("fast_gi_distance", 6.0), ("shadow_resolution_scale", 1.0 if final else 0.5),
+                   ("bokeh_max_size", 60.0), ("gi_diffuse_bounces", 2)):
+@@ -77,7 +78,12 @@ for attr, val in (("use_shadows", True), ("use_raytracing", final), ("shadow_ray
+     except Exception:
+         pass
+ try:
+-    ee.ray_tracing_options.resolution_scale = "2"
++    ee.ray_tracing_options.resolution_scale = "2" if final else os.environ.get("BQ_RTRES", "4")
++except Exception:
++    pass
++try:
++    ee.ray_tracing_options.use_denoise = True
++    ee.ray_tracing_options.trace_max_roughness = 0.5
+ except Exception:
+     pass
+ scene.view_settings.view_transform = "Standard"
+@@ -110,12 +116,73 @@ cam.rotation_mode = "QUATERNION"
  # ------------------------------------------------------------------ set
  SET = bsets.build(SET_NAME, scene, LOOK)
  for p in data.get("props", []):
@@ -278,7 +302,7 @@ index 22d0662..55b644c 100644
      cdir = os.path.join(ROOT, "assets", "avatars_classic", avatar)      # real catalogue shirts/pants
      adir = cdir if os.path.isdir(cdir) and not os.environ.get("PAINTED") else os.path.join(ROOT, "assets", "avatars", avatar)
      rig = rbx_import.import_avatar(adir, name)
-@@ -124,6 +185,109 @@ for name, avatar in data["actors"].items():
+@@ -124,6 +191,138 @@ for name, avatar in data["actors"].items():
      for ob in rig["collection"].objects:
          if ob.type == "MESH":
              ob.visible_shadow = True
@@ -296,6 +320,35 @@ index 22d0662..55b644c 100644
 +                for slot in ob.material_slots:
 +                    slot.link = "OBJECT"
 +                    slot.material = body_m          # faceless: the head is plain shadow too
++
++def _plasticize(rig):
++    """Roblox plastic look for avatar parts: a little specular + clearcoat, edge fresnel kept subtle, so they pick
++    up the room's lights/reflections. Skin/face (head) gets only a gentle spec so the face decal stays readable."""
++    for ob in set(rig["collection"].all_objects) | set(rig["root"].children_recursive):
++        if ob.type != "MESH":
++            continue
++        is_head = "head" in ob.name.lower()
++        for slot in ob.material_slots:
++            m = slot.material
++            if m is None or not m.use_nodes or m.get("plastic"):
++                continue
++            m["plastic"] = True
++            for n in m.node_tree.nodes:
++                if n.type != "BSDF_PRINCIPLED":
++                    continue
++                for key, val in (("Roughness", 0.5 if is_head else 0.42), ("Specular IOR Level", 0.35 if is_head else 0.55),
++                                 ("Coat Weight", 0.0 if is_head else 0.12), ("Coat Roughness", 0.25)):
++                    try:
++                        n.inputs[key].default_value = val
++                    except Exception:
++                        pass
++
++
++for _rig in rigs.values():
++    try:
++        _plasticize(_rig)
++    except Exception as _e:
++        print("plasticize skipped:", _e)
 +
 +# crush counters: a heart + number badge floating over a head, always facing the camera, pops on every change
 +COUNTERS = []
@@ -388,7 +441,7 @@ index 22d0662..55b644c 100644
  
  # hand props (phone / camera) on the right hand, shown in their windows; belly shell for heavy characters
  HELD = {}
-@@ -374,7 +538,9 @@ def _make_hole(aname):
+@@ -374,7 +573,9 @@ def _make_hole(aname):
  
  
  for aname in rigs:
@@ -399,7 +452,7 @@ index 22d0662..55b644c 100644
          _make_hole(aname)
  
  GROUND = {}      # (round x, round y) -> top of the floor there (sidewalks and paths sit above z = 0)
-@@ -407,11 +573,15 @@ for name, rig in rigs.items():
+@@ -407,11 +608,15 @@ for name, rig in rigs.items():
  face_imgs = {}
  
  
@@ -420,7 +473,7 @@ index 22d0662..55b644c 100644
  
  
  # ------------------------------------------------------------------ compositor: bloom + grade
-@@ -551,6 +721,11 @@ for i, fr in enumerate(frames):
+@@ -551,6 +756,11 @@ for i, fr in enumerate(frames):
          rig = rigs[name]
          r = rig["root"]
          r.location = st["loc"]
@@ -432,7 +485,7 @@ index 22d0662..55b644c 100644
          r.rotation_euler = (0, 0, st["yaw"])
          r.keyframe_insert("location", frame=f)
          r.keyframe_insert("rotation_euler", frame=f)
-@@ -565,6 +740,147 @@ if dof_log:
+@@ -565,6 +775,147 @@ if dof_log:
      print("DOF (frame, framed h, px, f-stop):", dof_log[:: max(1, len(dof_log) // 8)])
  
  
@@ -580,7 +633,7 @@ index 22d0662..55b644c 100644
  # visibility of children follows root via a handler (hide_render does not inherit)
  def _apply_frame(scn, *_):
      i = max(0, min(len(frames) - 1, scn.frame_current - 1))
-@@ -597,7 +913,8 @@ def _apply_frame(scn, *_):
+@@ -597,7 +948,8 @@ def _apply_frame(scn, *_):
          fn = st.get("face")
          if name in face_nodes:
              node, orig = face_nodes[name]
@@ -591,10 +644,102 @@ index 22d0662..55b644c 100644
      bsets.update_cutaways(fr["cam"]["pos"], fr["cam"].get("target"))
      bsets.apply_shot_hides(fr.get("cut", 0), (scn.frame_current - 1) / data["fps"])   # per shot, never mid-shot
 diff --git a/bounce/render/proplib.py b/bounce/render/proplib.py
-index 87e808e..18581ac 100644
+index 87e808e..0b2314b 100644
 --- a/bounce/render/proplib.py
 +++ b/bounce/render/proplib.py
-@@ -606,12 +606,130 @@ def finish_ribbon(k):
+@@ -165,10 +165,18 @@ def pizza_slice(k):
+ 
+ 
+ def homework(k):
++    """Spiral notebook with a blue cover, ruled pages, red margin, a title block, a graded corner and a pencil."""
+     k.box((1.3, 1.7, 0.08), (0, 0, 0.04), "#2563eb", bevel=0.03)                 # notebook cover
+-    k.box((1.2, 1.6, 0.04), (0.02, 0, 0.09), "#f8fafc", bevel=0.01)
+-    for i in range(6):
+-        k.box((1.0, 0.025, 0.005), (0.05, 0.6 - i * 0.22, 0.112), "#93c5fd", bevel=0.0)
++    k.box((1.2, 1.6, 0.04), (0.02, 0, 0.09), "#f8fafc", bevel=0.01)             # pages
++    k.box((1.2, 1.6, 0.012), (0.02, 0, 0.075), "#e2e8f0", bevel=0.0)             # page stack edge
++    for i in range(7):
++        k.box((1.0, 0.025, 0.005), (0.08, 0.64 - i * 0.2, 0.112), "#93c5fd", bevel=0.0)
++    k.box((0.02, 1.5, 0.006), (-0.32, 0, 0.112), "#f87171", bevel=0.0)            # margin line
++    k.box((0.5, 0.06, 0.006), (0.0, 0.72, 0.114), "#1e293b", bevel=0.0)           # title scribble
++    k.box((0.34, 0.05, 0.006), (0.1, 0.5, 0.114), "#475569", bevel=0.0)
++    k.box((0.26, 0.2, 0.008), (0.38, -0.6, 0.114), "#ef4444", bevel=0.0)          # red grade mark
++    for y in (0.78, 0.5, 0.22, -0.06, -0.34, -0.62, -0.9, 0.0)[:7]:
++        k.cyl(0.035, 0.1, (-0.64, y * 0.9, 0.09), "#9ca3af", rot=(0, 90, 0), sides=8, bevel=0.0)   # spiral rings
+     k.box((0.08, 0.9, 0.08), (0.3, -0.1, 0.16), "#facc15", rot=(0, 0, 30), bevel=0.02)  # pencil
+ 
+ 
+@@ -227,15 +235,31 @@ def plates_broken(k):
+ 
+ 
+ def tray(k):
+-    k.box((1.8, 1.3, 0.1), (0, 0, 0.05), "#ff7a59", bevel=0.05)
++    """Cafeteria lunch tray, 1.8 x 1.3 studs: orange tray with a raised rim and moulded compartments, mac and
++    cheese plate, salad cup, milk carton, cookie, apple, fork and napkin."""
++    k.box((1.8, 1.3, 0.08), (0, 0, 0.04), "#ff7a59", bevel=0.04)                            # tray floor
+     for sx in (-1, 1):
+-        k.box((0.08, 1.3, 0.16), (sx * 0.86, 0, 0.12), "#e8663f", bevel=0.03)
+-    k.cyl(0.35, 0.08, (-0.45, 0.15, 0.14), "#f8fafc", rough=0.6)                     # plate
+-    k.sphere(0.24, (-0.45, 0.15, 0.24), "#fbbf24", scale=(1, 1, 0.5))               # mac and cheese
+-    k.box((0.55, 0.4, 0.22), (0.35, 0.25, 0.21), "#7cb342", bevel=0.06)              # salad cup
+-    k.box((0.3, 0.3, 0.45), (0.45, -0.35, 0.32), "#f8fafc", bevel=0.05)              # milk carton
+-    k.box((0.31, 0.31, 0.12), (0.45, -0.35, 0.4), "#3b82f6", bevel=0.02)
+-    k.box((0.5, 0.35, 0.1), (-0.3, -0.35, 0.15), "#c98a4b", bevel=0.04)              # cookie
++        k.box((0.08, 1.3, 0.14), (sx * 0.86, 0, 0.1), "#e8663f", bevel=0.03)               # side rims
++    for sy in (-1, 1):
++        k.box((1.8, 0.07, 0.14), (0, sy * 0.615, 0.1), "#e8663f", bevel=0.03)              # end rims
++    k.box((0.04, 1.1, 0.03), (0.08, 0.0, 0.095), "#e8663f", bevel=0.0)                      # compartment ribs
++    k.box((0.7, 0.04, 0.03), (-0.5, -0.1, 0.095), "#e8663f", bevel=0.0)
++    k.cyl(0.36, 0.07, (-0.48, 0.2, 0.13), "#f8fafc", r2=0.3, sides=24, rough=0.55)           # plate
++    k.cyl(0.25, 0.1, (-0.48, 0.2, 0.2), "#fbbf24", r2=0.2, sides=16, rough=0.7)              # mac and cheese
++    k.sphere(0.15, (-0.48, 0.2, 0.28), "#f59e0b", scale=(1, 1, 0.55), rough=0.8)
++    k.box((0.5, 0.4, 0.2), (0.45, 0.3, 0.19), "#f8fafc", bevel=0.05, rough=0.5)              # salad cup
++    k.box((0.42, 0.32, 0.08), (0.45, 0.3, 0.32), "#7cb342", bevel=0.05, rough=0.8)           # lettuce
++    k.box((0.1, 0.1, 0.06), (0.5, 0.32, 0.37), "#ef4444", bevel=0.02)                        # tomato
++    k.box((0.3, 0.3, 0.36), (0.45, -0.3, 0.26), "#f8fafc", bevel=0.04)                       # milk carton
++    k.box((0.31, 0.31, 0.12), (0.45, -0.3, 0.3), "#3b82f6", bevel=0.02)                      # blue label band
++    k.box((0.3, 0.15, 0.1), (0.45, -0.3, 0.5), "#e5e7eb", rot=(0, 0, 0), bevel=0.03)         # gable top
++    k.cyl(0.19, 0.06, (-0.1, -0.3, 0.13), "#c98a4b", sides=14, rough=0.8, bevel=0.01)        # cookie
++    for (x, y) in ((-0.15, -0.26), (-0.05, -0.34), (-0.08, -0.25)):
++        k.box((0.04, 0.04, 0.02), (x, y, 0.165), "#3b2314", bevel=0.0)                       # chips
++    k.sphere(0.17, (-0.82, -0.3, 0.26), "#dc2626", rough=0.35)                               # apple
++    k.box((0.03, 0.03, 0.07), (-0.82, -0.3, 0.42), "#5a3a28", bevel=0.0)
++    k.box((0.04, 0.5, 0.02), (-0.78, 0.35, 0.11), "#e5e7eb", rot=(0, 0, 8), rough=0.3, bevel=0.0)   # fork
++    k.box((0.2, 0.26, 0.02), (0.78, -0.08, 0.1), "#f1f5f9", rot=(0, 0, -12), bevel=0.0)      # napkin
+ 
+ 
+ def plate_stack(k):
+@@ -362,10 +386,25 @@ def mailbag(k):
+ 
+ 
+ def microphone(k):
+-    k.cyl(0.6, 0.12, (0, 0, 0.06), "#1f2937", sides=20)
+-    k.cyl(0.07, 4.2, (0, 0, 2.15), "#4b5563", sides=10, bevel=0.0)
+-    k.cyl(0.12, 0.6, (0, 0.1, 4.35), "#111827", rot=(-25, 0, 0), sides=12)
+-    k.sphere(0.2, (0, 0.25, 4.65), "#9ca3af", rough=0.3)
++    """Podium mic on a weighted stand, ~1.2 x 1.2 x 4.9 studs: round base with rubber ring, chrome pole with a
++    height collar, shock-mount clip, a gunmetal body and a ball grille with rings, cable to the floor."""
++    chrome, dark, steel = "#d1d5db", "#111827", "#4b5563"
++    k.cyl(0.6, 0.14, (0, 0, 0.07), "#1f2937", sides=24, rough=0.45)                      # weighted base
++    k.cyl(0.62, 0.05, (0, 0, 0.025), "#0b0f14", sides=24, rough=0.9, bevel=0.0)          # rubber ring
++    k.cyl(0.3, 0.1, (0, 0, 0.19), steel, r2=0.2, sides=20, rough=0.35)                    # taper
++    k.cyl(0.075, 3.7, (0, 0, 2.1), chrome, sides=12, rough=0.2, bevel=0.0)                # pole
++    k.cyl(0.14, 0.22, (0, 0, 1.4), dark, sides=12, rough=0.5, bevel=0.0)                  # height collar
++    k.cyl(0.11, 0.14, (0, 0, 3.95), dark, sides=12, rough=0.5, bevel=0.0)                 # top collar
++    k.box((0.16, 0.5, 0.14), (0, 0.18, 4.0), steel, rot=(-30, 0, 0), rough=0.35, bevel=0.03)  # swivel arm
++    k.cyl(0.26, 0.5, (0, 0.38, 4.3), "#1f2937", rot=(-30, 0, 0), sides=16, rough=0.4)     # mic body
++    k.cyl(0.275, 0.08, (0, 0.2, 4.07), "#9ca3af", rot=(-30, 0, 0), sides=16, rough=0.25)  # clip ring
++    k.sphere(0.34, (0, 0.64, 4.62), "#9ca3af", rough=0.35)                                 # grille ball
++    for off, rr in ((-0.2, 0.28), (0.0, 0.345), (0.2, 0.28)):                              # grille bands
++        k.torus(rr, 0.028, (0, 0.64 + 0.5 * off, 4.62 + 0.87 * off), dark, rot=(-30, 0, 0), seg=20, ring=5, rough=0.4)
++    k.torus(0.28, 0.03, (0, 0.64, 4.62), dark, rot=(60, 0, 0), seg=20, ring=5, rough=0.4)  # cross band
++    k.box((0.08, 0.08, 0.08), (0, 0.38, 4.08), "#ef4444", rough=0.4, emit=0.6, bevel=0.0)   # on-light
++    k.cyl(0.035, 2.6, (0.25, -1.9, 0.04), dark, rot=(90, 0, 8), sides=6, bevel=0.0)         # cable on the floor
++    k.cyl(0.05, 0.3, (0.2, -0.65, 0.08), dark, rot=(90, 0, 8), sides=6, bevel=0.0)           # plug collar
+ 
+ 
+ def soccer_ball(k):
+@@ -606,12 +645,130 @@ def finish_ribbon(k):
          k.box((0.45, 0.22, 0.45), (x * 1.1, 0.02, 4.3), "#111827" if x % 2 else "#ffffff", rough=0.6, bevel=0.0)
  
  
@@ -728,10 +873,200 @@ index 87e808e..18581ac 100644
  
  def build(name, parent=None):
 diff --git a/bounce/render/sets.py b/bounce/render/sets.py
-index 07ab880..e28b76c 100644
+index 07ab880..19c05c0 100644
 --- a/bounce/render/sets.py
 +++ b/bounce/render/sets.py
-@@ -1283,6 +1283,17 @@ def prop(p, fps=24):
+@@ -1017,6 +1017,189 @@ def _driveway_set(rng):
+         r = rng.uniform(110, 320)
+         lowpoly_pine(T, math.cos(a) * r, math.sin(a) * r, rng.uniform(2.0, 3.6), leaf, trunk, rot=rng.uniform(0, 1))
+     T.build()
++    _driveway_detail(rng)
++
++
++def _car(x, y, color, flip=False, name="car"):
++    """Blocky parked car, about 10 x 4.6 x 4.4 studs, nose toward +x (flip: toward -x)."""
++    sg = -1.0 if flip else 1.0
++    body = mat(name + "_body", color, 0.35, spec=0.6)
++    dark = mat("car_dark", "#22252d", 0.6)
++    glass = mat("car_glass", "#8fc0e0", 0.1, emit=0.1, spec=0.8)
++    lamp = emit_mat("car_head", "#fff4c8", 2.5)
++    tail = emit_mat("car_tail", "#ff3b30", 1.6)
++
++    def part(dx, dy, z, size, m, bevel=0.12):
++        return box(name, (x + sg * dx, y + dy, z), size, m, bevel=bevel)
++
++    part(0, 0, 1.75, (10.0, 4.6, 1.9), body, 0.25)                   # lower body
++    part(-0.5, 0, 3.35, (5.6, 4.0, 1.5), body, 0.3)                  # cabin
++    part(-0.5, 0, 4.15, (5.0, 3.6, 0.12), dark, 0.05)                # roof panel line
++    for sy in (-1, 1):
++        part(-0.5, sy * 2.02, 3.4, (4.6, 0.08, 1.0), glass, 0.04)    # side windows
++        part(-0.5, sy * 2.04, 3.4, (0.22, 0.1, 1.05), body, 0.02)    # pillar
++        part(1.8, sy * 2.32, 1.9, (0.9, 0.06, 0.18), dark, 0.02)     # door handle
++        part(1.5, sy * 2.31, 1.8, (0.07, 0.07, 1.5), dark, 0.0)      # door seam
++        for wx in (-3.1, 3.1):
++            part(wx, sy * 2.05, 0.95, (2.0, 0.8, 2.0), dark, 0.35)   # wheels
++            part(wx, sy * 2.27, 0.95, (0.9, 0.1, 0.9), mat("car_hub", "#c8ccd4", 0.3), 0.1)
++        part(5.02, sy * 1.5, 2.1, (0.12, 1.0, 0.55), lamp, 0.06)     # headlights
++        part(-5.02, sy * 1.6, 2.2, (0.12, 0.9, 0.5), tail, 0.06)     # tail lights
++    part(2.2, 0, 3.35, (0.1, 3.6, 1.0), glass, 0.04)                 # windscreen (front slab)
++    part(-3.2, 0, 3.35, (0.1, 3.6, 1.0), glass, 0.04)                # rear window
++    part(5.1, 0, 1.0, (0.3, 4.5, 0.6), dark, 0.1)                    # bumpers
++    part(-5.1, 0, 1.0, (0.3, 4.5, 0.6), dark, 0.1)
++    part(5.03, 0, 1.55, (0.1, 1.8, 0.45), dark, 0.03)                # grille
++    part(-5.03, 0, 1.0, (0.1, 1.2, 0.3), mat("car_plate", "#f4f4f0", 0.6), 0.02)   # plate
++
++
++def _blocky_tree(B, x, y, s, leaf1, leaf2, trunk):
++    """Deciduous Roblox tree: square trunk, 3 layers of overlapping leaf cubes, ~14 studs tall."""
++    B.box((x, y, 3.2 * s), (1.5 * s, 1.5 * s, 6.4 * s), trunk)
++    for (dx, dy, dz, w, h, m) in ((0, 0, 7.2, 8.0, 3.4, leaf1), (1.6, 1.0, 9.2, 6.4, 3.0, leaf2),
++                                  (-1.5, -0.8, 9.6, 5.8, 3.2, leaf1), (0.4, 0.2, 11.6, 4.4, 2.6, leaf2),
++                                  (3.4, -1.8, 7.6, 3.6, 2.6, leaf2), (-3.4, 1.8, 7.4, 3.6, 2.8, leaf2)):
++        B.box((x + dx * s, y + dy * s, dz * s), (w * s, w * s, h * s), m, dx * 9)
++
++
++def _driveway_detail(rng):
++    """Dressing for the driveway set: joints + wear, porch, trim, shutters, chimney, mailbox, fences, trees, hoop, cars."""
++    brick = _brick_mat("brick_d")
++    trim = mat("trim_d", "#f2f0ec", 0.6)
++    dark = mat("dd_dark", "#3a3640", 0.7)
++    joint = mat("dd_joint", "#8d8793", 0.9)
++    stain = mat("dd_stain", "#a8a2ac", 0.9)
++    stone = mat("dd_stone", "#a9a5ab", 0.8)
++    shut = mat("dd_shutter", "#2f5d8a", 0.6)
++    glass = mat("dd_glass", "#9cc8e8", 0.12, emit=0.15, spec=0.8)
++    wood = mat("dd_wood", "#8a5a34", 0.75)
++    white = mat("dd_white", "#f6f4f0", 0.55)
++    y0 = -26.0
++    B = Batch("dd")
++    # --- concrete: expansion joints, hairline cracks, tyre tracks, oil stain, sidewalk joints, curb
++    for yy in range(-22, 25, 8):
++        B.box((0.0, yy, 0.095), (17.0, 0.12, 0.02), joint)
++    B.box((0.0, 0.0, 0.095), (0.12, 54.0, 0.02), joint)                       # centre joint
++    crack = mat("dd_crack", "#9a94a0", 0.9)
++    for (cx, cy, L, yaw) in ((-3.2, -9.0, 2.4, 25), (4.1, 3.0, 2.6, 70), (-5.5, 12.0, 2.0, 100)):
++        B.box((cx, cy, 0.093), (L, 0.05, 0.012), crack, yaw)
++    for sx in (-3.4, 3.4):
++        B.box((sx, -10.0, 0.086), (1.3, 26.0, 0.008), stain)                  # tyre tracks
++    B.box((-3.4, -3.0, 0.09), (1.7, 1.2, 0.01), crack, 12)
++    for xx in range(-90, 91, 5):
++        B.box((xx, 24.0, 0.135), (0.1, 5.0, 0.02), joint)                     # sidewalk joints
++    B.box((0.0, 26.9, 0.07), (900.0, 0.5, 0.14), stone)                       # kerb
++    B.box((0.0, 21.2, 0.07), (900.0, 0.4, 0.14), stone)                       # lawn edge
++    B.box((-30.0, 27.6, 0.04), (3.0, 0.8, 0.02), dark)                        # storm drain
++    for k in range(5):
++        B.box((-30.0 + (k - 2) * 0.55, 27.6, 0.06), (0.15, 0.7, 0.02), joint)
++    # --- foundation band + wall bands
++    B.box((0.0, y0 + 0.08, 0.7), (21.4, 0.2, 1.4), stone)
++    B.box((25.5, y0 - 3 + 0.08, 0.7), (30.4, 0.2, 1.4), stone)
++    B.box((25.5, y0 - 3 + 0.12, 9.7), (30.8, 0.3, 0.6), trim)                 # eave board
++    # --- garage extras: side lamps, door handle strip, attic window in the gable
++    lamp = emit_mat("dd_lamp", "#ffe6a8", 2.2)
++    for sx in (-1, 1):
++        B.box((sx * 9.55, y0 + 0.25, 7.6), (0.5, 0.35, 0.9), dark)
++        B.box((sx * 9.55, y0 + 0.3, 7.6), (0.34, 0.3, 0.6), lamp)
++    B.box((0.0, y0 + 0.5, 0.45), (16.0, 0.12, 0.3), dark)                     # door bottom seal
++    B.box((0.0, y0 + 0.2, 11.7), (4.2, 0.3, 3.4), trim)                       # attic window frame
++    B.box((0.0, y0 + 0.32, 11.7), (3.4, 0.25, 2.6), glass)
++    B.box((0.0, y0 + 0.45, 11.7), (0.25, 0.1, 2.6), trim)
++    B.box((0.0, y0 + 0.45, 11.7), (3.4, 0.1, 0.22), trim)
++    B.box((0.0, y0 + 0.2, 9.95), (4.6, 0.5, 0.35), trim)                      # sill
++    # --- wing windows: shutters, mullions, sills, flower boxes
++    wy = y0 - 3
++    for wx in (24.0, 34.0):
++        for sx in (-1, 1):
++            B.box((wx + sx * 3.75, wy + 0.2, 5.6), (1.2, 0.25, 4.8), shut)
++            for k in range(4):
++                B.box((wx + sx * 3.75, wy + 0.36, 4.0 + k * 1.2), (1.0, 0.06, 0.22), mat("dd_sh2", "#244a70", 0.6))
++        B.box((wx, wy + 0.6, 5.6), (5.6, 0.1, 0.25), trim)                    # horizontal mullion
++        B.box((wx, wy + 0.8, 2.6), (5.6, 0.9, 0.7), wood)                     # flower box
++        for k in range(6):
++            B.box((wx - 2.3 + k * 0.92, wy + 0.8, 3.2 + (k % 2) * 0.2), (0.6, 0.6, 0.6 + (k % 3) * 0.2),
++                  mat("dd_fl%d" % (k % 3), ("#f472b6", "#fde047", "#f97316")[k % 3], 0.6))
++            B.box((wx - 2.3 + k * 0.92, wy + 0.8, 2.95), (0.8, 0.8, 0.3), mat("dd_fleaf", "#3f9c3c", 0.8))
++    # --- porch + canopy + steps + railing + number
++    px0, px1, pyf = 12.4, 19.6, -23.4
++    B.box(((px0 + px1) / 2, (wy + pyf) / 2, 0.3), (px1 - px0, pyf - wy, 0.6), stone)
++    B.box((16.0, pyf + 0.9, 0.15), (5.0, 1.8, 0.3), stone)                    # step
++    B.box((16.0, pyf + 1.9, 0.075), (4.4, 1.0, 0.15), joint)
++    for sx in (px0 + 0.3, px1 - 0.3):
++        B.box((sx, pyf - 0.3, 4.4), (0.7, 0.7, 7.6), trim)                    # pillars
++        B.box((sx, pyf - 0.3, 0.75), (1.0, 1.0, 0.3), trim)
++    B.box((16.0, pyf - 0.3, 8.4), (8.4, 0.8, 0.7), trim)                      # beam
++    for sx in (px0 + 0.35, px1 - 0.35):                                       # railing
++        B.box((sx, pyf - 0.3, 1.5), (0.14, 0.14, 1.6), white)
++    wl = emit_mat("dd_porchlamp", "#ffe6a8", 2.0)
++    B.box((13.3, wy + 0.3, 6.2), (0.4, 0.3, 0.7), wl)
++    B.box((16.0, wy + 0.4, 5.2), (0.7, 0.1, 0.45), mat("dd_num", "#caa24a", 0.3))   # house number plate
++    B.box((17.2, wy + 0.5, 3.6), (0.18, 0.18, 0.18), mat("dd_knob", "#d8b24a", 0.25))   # door knob
++    B.box((16.0, wy + 0.5, 6.0), (1.4, 0.1, 1.2), glass)                      # door window
++    B.box((16.0, wy + 0.45, 2.2), (2.4, 0.08, 0.3), dark)                     # door kick plate
++    mat_dm = mat("dd_doormat", "#8a5a34", 0.95)
++    B.box((16.0, wy + 1.6, 0.65), (2.4, 1.3, 0.06), mat_dm)
++    # --- chimney
++    B.box((33.0, wy - 11.0, 14.5), (2.8, 2.8, 8.0), brick)
++    B.box((33.0, wy - 11.0, 18.7), (3.4, 3.4, 0.5), stone)
++    B.build()
++    # --- hedge + flower patches on the mulch beds
++    G = Batch("dd_garden")
++    for (x, y, s) in ((-16.0, -28.0, 1.0), (-13.2, -28.4, 0.9), (-14.6, -31.0, 1.1), (-17.0, -32.5, 0.85)):
++        G.box((x, y, 1.0 * s), (2.4 * s, 2.2 * s, 2.0 * s), mat("dd_hedge", "#2f8f3f", 0.9), x * 20)
++    fl = [mat("dd_fl%d" % i, c, 0.6) for i, c in enumerate(("#f472b6", "#fde047", "#f97316", "#c084fc", "#ef4444"))]
++    for i in range(34):
++        x = rng.uniform(11.0, 40.0)
++        if min(abs(x - 20), abs(x - 29), abs(x - 38)) < 1.6 or 12.0 < x < 20.0:
++            continue
++        y = rng.uniform(-28.6, -26.4)
++        h = rng.uniform(0.5, 0.9)
++        G.box((x, y, 0.1 + h / 2), (0.08, 0.08, h), mat("dd_stem", "#2e7d32", 0.8))
++        G.box((x, y, 0.1 + h + 0.12), (0.34, 0.34, 0.26), rng.choice(fl), rng.uniform(0, 90))
++    G.build()
++    # --- picket fences along the lot sides
++    F = Batch("dd_fence")
++    for fx in (-26.0, 50.0):
++        for k in range(0, 44):
++            F.box((fx, -22.0 + k * 1.0, 1.1), (0.25, 0.55, 2.2), white)
++        F.box((fx, -0.5, 0.7), (0.2, 44.0, 0.25), white)
++        F.box((fx, -0.5, 1.6), (0.2, 44.0, 0.25), white)
++        for k in range(0, 5):
++            F.box((fx, -22.0 + k * 11.0, 1.4), (0.5, 0.5, 2.8), white)
++    F.build()
++    # --- mailbox on the lawn near the sidewalk
++    M = Batch("dd_mail")
++    M.box((-19.5, 19.2, 1.7), (0.3, 0.3, 3.4), wood)
++    M.box((-19.5, 19.2, 3.7), (1.1, 2.0, 1.0), mat("dd_mailbox", "#2f5d8a", 0.45))
++    M.box((-18.85, 19.4, 4.2), (0.12, 0.12, 0.9), mat("dd_flag", "#ef4444", 0.5))
++    M.box((-19.5, 18.2, 3.7), (0.9, 0.1, 0.8), dark)
++    # --- bins by the garage
++    for i, (bx, c) in enumerate(((-11.0, "#2f6b48"), (-13.4, "#2f5d8a"))):
++        M.box((bx, -23.8, 1.5), (1.9, 2.1, 3.0), mat("dd_bin%d" % i, c, 0.6), 4)
++        M.box((bx, -23.8, 3.1), (2.1, 2.3, 0.3), mat("dd_binlid%d" % i, c, 0.5), 4)
++        M.box((bx, -22.7, 0.4), (1.6, 0.25, 0.7), dark)
++    M.build()
++    # --- trees, hoop, cars
++    T = Batch("dd_trees")
++    l1, l2 = mat("dd_leaf1", "#4aa84a", 0.85), mat("dd_leaf2", "#3a8f3d", 0.85)
++    tr = mat("dd_trunk", "#6b4630", 0.85)
++    _blocky_tree(T, -24.0, -12.0, 1.2, l1, l2, tr)
++    _blocky_tree(T, 33.0, 8.0, 1.1, l2, l1, tr)
++    _blocky_tree(T, 58.0, -18.0, 1.4, l1, l2, tr)
++    _blocky_tree(T, -48.0, 6.0, 1.3, l2, l1, tr)
++    hx, hy = 10.8, 5.0                                                        # basketball hoop beside the drive
++    T.box((hx + 1.0, hy, 5.0), (0.5, 0.5, 10.0), dark)
++    T.box((hx, hy, 9.4), (0.3, 3.4, 0.4), dark)
++    T.box((hx - 0.4, hy, 10.4), (0.25, 5.4, 3.6), white)
++    T.box((hx - 0.5, hy, 10.1), (0.1, 2.0, 1.5), mat("dd_target", "#e0382d", 0.5))
++    T.box((hx - 0.55, hy, 10.1), (0.1, 1.5, 1.0), white)
++    T.box((hx - 1.3, hy, 9.4), (1.6, 1.6, 0.15), mat("dd_rim", "#f97316", 0.4))
++    T.box((hx - 1.3, hy, 9.4), (1.1, 1.1, 0.2), white)
++    T.box((hx - 1.3, hy, 8.8), (1.1, 1.1, 1.0), mat("dd_net", "#e8e8e8", 0.9))
++    T.build()
++    _car(-34.0, 31.0, "#d8453b", flip=False, name="car_red")
++    _car(46.0, 43.0, "#3b82f6", flip=True, name="car_blue")
+ 
+ 
+ SCHOOL_SETS = ("school_hall", "cafeteria", "bedroom", "park", "school_front")
+@@ -1283,6 +1466,17 @@ def prop(p, fps=24):
              if len(key) > 6:                  # 7th value: scale (creatures that grow / shrink)
                  r.scale = (key[6],) * 3
                  r.keyframe_insert("scale", frame=f)
@@ -750,9 +1085,18 @@ index 07ab880..e28b76c 100644
          if wings and p.get("path"):           # buzzing wings: flap on every frame of the path
              t_end = p["path"][-1][0]
 diff --git a/bounce/render/sets_school.py b/bounce/render/sets_school.py
-index 2b04b22..1438b21 100644
+index 2b04b22..d3abbf3 100644
 --- a/bounce/render/sets_school.py
 +++ b/bounce/render/sets_school.py
+@@ -61,7 +61,7 @@ def checker_mat(name, c1, c2, tile, rough=0.22):
+     ck = nt.nodes.new("ShaderNodeTexChecker")
+     ck.inputs["Color1"].default_value = hexcol(c1)
+     ck.inputs["Color2"].default_value = hexcol(c2)
+-    ck.inputs["Scale"].default_value = 1.0 / tile / 2.0
++    ck.inputs["Scale"].default_value = 1.0 / tile
+     nt.links.new(tc.outputs["Object"], ck.inputs["Vector"])
+     nt.links.new(ck.outputs["Color"], b.inputs["Base Color"])
+     return m
 @@ -77,6 +77,8 @@ def text(body, loc, size, color, rot=(math.radians(90), 0, math.radians(180)), e
      cu.align_y = "CENTER"
      for path in (r"C:\Windows\Fonts\ARLRDBD.TTF", r"C:\Windows\Fonts\arialbd.ttf",
@@ -762,20 +1106,1588 @@ index 2b04b22..1438b21 100644
          try:
              cu.font = bpy.data.fonts.load(path, check_existing=True)
              break
-@@ -366,6 +368,13 @@ def cafeteria(rng, lk):
-     for ty in (5.0, 11.5):
-         for tx in (-21.5, 21.5):
-             grp = [place("caf_table", (tx, ty, 0.0), yaw=0)]
-+            bb = Batch("caf_bench")
-+            for by in ((ty - 2.0, ty + 2.2) if ty < 8 else (ty - 2.2,)):
-+                bb.box((tx, by, 1.5), (14.0, 1.2, 0.2), mat("caf_bench_top", "#f1e7d3", 0.45))
-+                bb.box((tx, by, 1.36), (13.6, 1.0, 0.08), mat("caf_bench_rail", "#9aa3ae", 0.3))
-+                for lx in (-5.8, 0.0, 5.8):
-+                    bb.box((tx + lx, by, 0.68), (0.26, 0.8, 1.36), mat("caf_bench_leg", "#7b8592", 0.3))
-+            grp += bb.build()
-             for k in range(3):
-                 px = tx + rng.uniform(-5.5, 5.5)
-                 py = ty + rng.choice((-1.2, 1.2))
+@@ -124,11 +126,14 @@ def place(key, loc, yaw=0, scale=1.0, shadows=True, occ=False):
+     return r
+ 
+ 
+-def posters(B, rng, x0, x1, y, z0, z1, facing, cols, every=(6, 10)):
++def posters(B, rng, x0, x1, y, z0, z1, facing, cols, every=(6, 10), skip=()):
+     """Bright posters / pennants between z0 and z1 along a wall at y (facing +1: front toward +y)."""
+     x = x0 + rng.uniform(0, 3)
+     while x < x1 - 2:
+         w, h = rng.uniform(2.0, 3.2), rng.uniform(2.4, 3.4)
++        if any(a0 - w / 2 < x < a1 + w / 2 for a0, a1 in skip):
++            x += 1.5
++            continue
+         z = rng.uniform(z0 + h / 2, max(z0 + h / 2, z1 - h / 2))
+         c = rng.choice(cols)
+         B.box((x, y + facing * 0.04, z), (w, 0.08, h), c)
+@@ -143,35 +148,53 @@ def posters(B, rng, x0, x1, y, z0, z1, facing, cols, every=(6, 10)):
+ HX, WY, HH = 64.0, 9.0, 12.0
+ 
+ 
+-def _lockers(B, x0, x1, y, facing, body, door_c, dark, metal, w=1.5, h=7.2, d=1.3):
++def _lockers(B, x0, x1, y, facing, body, door_c, dark, metal, w=1.5, h=7.2, d=1.3, accent=None, plate_m=None):
+     """A bank of lockers from x0 to x1 standing against the wall at y; facing = +1 (front toward +y) or -1."""
+     n = int((x1 - x0) // w)
+     cy = y + facing * d / 2
+     fy = y + facing * d
+-    B.box(((x0 + x1) / 2, cy, 0.25), (n * w, d, 0.5), dark)                       # kick base
++    B.box(((x0 + x1) / 2, cy, 0.25), (n * w, d + 0.1, 0.5), dark)                  # kick base
+     B.box(((x0 + x1) / 2, cy, h + 0.15), (n * w + 0.2, d + 0.15, 0.3), body)       # top cap
++    B.box(((x0 + x1) / 2, cy, h + 0.45), (n * w + 0.1, d, 0.3), dark)              # sloped-top stand-in
+     for i in range(n):
+         x = x0 + w * (i + 0.5)
++        dc = accent if (accent is not None and i % 6 == 2) else door_c
+         B.box((x, cy, 0.5 + (h - 0.5) / 2), (w - 0.06, d, h - 0.5), body)
+-        B.box((x, fy + facing * 0.04, 0.5 + (h - 0.5) / 2), (w - 0.22, 0.08, h - 0.8), door_c)
+-        for k in range(3):                                                         # vents
+-            B.box((x, fy + facing * 0.09, h - 0.9 - k * 0.32), (w * 0.55, 0.04, 0.1), dark)
+-        B.box((x + 0.42 * (1 if i % 2 else -1) * 0.8, fy + facing * 0.12, 3.6), (0.16, 0.12, 0.7), metal)
+-        B.box((x, fy + facing * 0.09, h - 2.1), (0.45, 0.04, 0.25), metal)       # number plate
+-
+-
+-def _door(B, x, y, facing, wood, trim, glass, plate):
+-    B.box((x, y + facing * 0.1, 4.5), (5.4, 0.2, 9.0), trim)
+-    B.box((x, y + facing * 0.22, 4.25), (4.2, 0.18, 8.5), wood)
+-    B.box((x - 0.6, y + facing * 0.33, 6.2), (1.4, 0.06, 2.4), glass)
+-    B.box((x + 1.45, y + facing * 0.4, 4.1), (0.5, 0.2, 0.18), plate)
+-    B.box((x, y + facing * 0.15, 9.6), (2.2, 0.12, 0.8), plate)                 # room sign
++        B.box((x, fy + facing * 0.04, 0.5 + (h - 0.5) / 2), (w - 0.2, 0.08, h - 0.8), dc)
++        for k in range(4):                                                         # upper vents
++            B.box((x, fy + facing * 0.09, h - 0.8 - k * 0.3), (w * 0.55, 0.04, 0.1), dark)
++        for k in range(2):                                                         # lower vents
++            B.box((x, fy + facing * 0.09, 1.0 + k * 0.3), (w * 0.55, 0.04, 0.1), dark)
++        hx = x + 0.45 * (1 if i % 2 else -1)
++        B.box((hx, fy + facing * 0.12, 3.7), (0.14, 0.12, 0.8), metal)             # handle
++        B.box((hx, fy + facing * 0.1, 4.4), (0.3, 0.08, 0.3), dark)                # combination lock
++        B.box((x, fy + facing * 0.09, h - 2.0), (0.5, 0.04, 0.26), plate_m or metal)   # number plate
++        if i % 3 == 0:                                                             # taped note on some doors
++            B.box((x - 0.2, fy + facing * 0.1, 5.3), (0.45, 0.03, 0.55), plate_m or metal)
++
++
++def _door(B, x, y, facing, wood, trim, glass, plate, metal, dark):
++    B.box((x, y + facing * 0.1, 4.6), (5.4, 0.2, 9.2), trim)                    # frame
++    B.box((x, y + facing * 0.22, 4.25), (4.2, 0.18, 8.5), wood)                 # door leaf
++    B.box((x, y + facing * 0.28, 6.4), (1.9, 0.1, 3.0), trim)                   # window frame
++    B.box((x, y + facing * 0.33, 6.4), (1.5, 0.06, 2.6), glass)
++    B.box((x, y + facing * 0.34, 6.4), (0.12, 0.06, 2.6), trim)                 # muntin
++    B.box((x, y + facing * 0.25, 0.7), (3.9, 0.1, 1.3), metal)                  # kick plate
++    B.box((x + 1.5, y + facing * 0.38, 3.9), (0.3, 0.22, 0.9), metal)           # push bar / handle
++    for zz in (1.5, 4.2, 7.0):                                                  # hinges
++        B.box((x - 2.1, y + facing * 0.3, zz), (0.12, 0.12, 0.7), dark)
++    B.box((x, y + facing * 0.15, 9.9), (2.6, 0.14, 0.9), plate)                 # room sign
++
++
++def hall_text(body, x, y, facing, z, size, color):
++    return text(body, (x, y + facing * 0.3, z), size, color,
++                rot=(math.radians(90), 0, math.radians(180) if facing > 0 else 0.0), extrude=0.04)
+ 
+ 
+ def school_hall(rng, lk):
+     lights = lk.get("lights", 1.0)
+     night = bool(lk.get("night"))
+-    floor = checker_mat("hall_floor", "#f3ead6", "#a9bfdc", 3.0, rough=0.16)
++    floor = checker_mat("hall_floor", "#f3ead6", "#b3c7e3", 3.0, rough=0.16)
+     plane("hall_floor", -HX - 30, -WY - 40, HX + 30, WY + 40, 0.0, floor)   # runs past the cut walls
+     cream = mat("wall_upper", "#f6efe0", 0.75)
+     paint_s = mat("wall_lower_s", "#4f9fdc", 0.6)
+@@ -179,64 +202,130 @@ def school_hall(rng, lk):
+     trim = mat("trim", "#ffffff", 0.5)
+     lock_s, door_s = mat("locker_s", "#2f6fe0", 0.38), mat("locker_s_door", "#3b7cf0", 0.32)
+     lock_n, door_n = mat("locker_n", "#13a594", 0.38), mat("locker_n_door", "#19b8a5", 0.32)
++    acc_s, acc_n = mat("locker_s_acc", "#ffc93c", 0.35), mat("locker_n_acc", "#ff8a5c", 0.35)
+     dark, metal = mat("locker_dark", "#1d2433", 0.6), mat("metal", "#c9ced8", 0.25)
+     wood, plate = mat("door_wood", "#b9773f", 0.55), mat("plate", "#2c3442", 0.5)
++    lplate = mat("locker_plate", "#f4efe0", 0.5)
+     glass = emit_mat("door_glass", "#bfe2ff", 0.9 if not night else 0.15)
+     cork, red = mat("cork", "#d29a5c", 0.85), mat("alarm_red", "#e23a32", 0.4)
++    band_m = mat("wall_band", "#ffc93c", 0.6)
+     pcols = [mat("poster%d" % i, c, 0.6) for i, c in enumerate(
+         ("#ff6f3c", "#ffc93c", "#ff4f8b", "#7b5cff", "#2ec4ff", "#5bd16a", "#ffffff"))]
+     paper = [mat("paper%d" % i, c, 0.8) for i, c in enumerate(("#fff3b0", "#ffd1e8", "#c9f2ff", "#d8ffcf", "#ffffff"))]
++    bench_w, bench_l = mat("bench_wood", "#c98f58", 0.5), mat("bench_leg", "#4a5568", 0.4)
++    mat_door = mat("door_mat", "#2b3a55", 0.9)
++
++    # floor: guide stripes along both walls, door mats
++    FB = Batch("hall_floor_deco")
++    FB.box((0, -6.6, 0.012), (2 * HX, 0.35, 0.02), mat("stripe_s", "#2f6fe0", 0.3))
++    FB.box((0, 6.6, 0.012), (2 * HX, 0.35, 0.02), mat("stripe_n", "#13a594", 0.3))
++    FB.box((0, -6.1, 0.012), (2 * HX, 0.12, 0.02), mat("stripe_y", "#ffc93c", 0.3))
++    FB.box((0, 6.1, 0.012), (2 * HX, 0.12, 0.02), mat("stripe_y", "#ffc93c", 0.3))
++    FB.build(shadows=False)
++
++    banners = {"s": [(-27.0, 12.0, "GO TIGERS!", "#ff6f3c"), (35.0, 12.0, "SCHOOL SPIRIT", "#7b5cff")],
++               "n": [(-45.0, 12.0, "WELCOME BACK!", "#2ec4ff"), (13.0, 8.0, "READ MORE", "#5bd16a"),
++                     (43.0, 10.0, "GO TIGERS!", "#ff4f8b")]}
++    rooms = {"s": ["101", "102", "103", "104"], "n": ["201", "202", "203"]}
+ 
+     groups = {}
+-    for side, (y, f, paint, lb, ld) in {"s": (-WY, 1, paint_s, lock_s, door_s),
+-                                        "n": (WY, -1, paint_n, lock_n, door_n)}.items():
++    for side, (y, f, paint, lb, ld, ac) in {"s": (-WY, 1, paint_s, lock_s, door_s, acc_s),
++                                             "n": (WY, -1, paint_n, lock_n, door_n, acc_n)}.items():
+         B = Batch("wall_" + side)
+         B.box((0, y - f * 0.25, 2.75), (2 * HX, 0.5, 5.5), paint)
+         B.box((0, y - f * 0.25, 5.5 + (HH - 5.5) / 2), (2 * HX, 0.5, HH - 5.5), cream)
+         B.box((0, y + f * 0.02, 5.5), (2 * HX, 0.25, 0.35), trim)
+         B.box((0, y + f * 0.02, 0.2), (2 * HX, 0.12, 0.4), dark)
++        B.box((0, y + f * 0.03, 7.95), (2 * HX, 0.1, 0.5), band_m)               # yellow stripe above the lockers
++        B.box((0, y + f * 0.05, HH - 0.3), (2 * HX, 0.2, 0.6), trim)             # crown moulding
++        B.box((0, y + f * 0.03, HH - 1.0), (2 * HX, 0.08, 0.25), paint)
+         doors = (-40.0, -12.0, 22.0, 48.0) if side == "s" else (-28.0, 6.0, 34.0)
+         gaps = sorted([(d - 3.2, d + 3.2, "door") for d in doors] +
+                       ([(9.0, 16.0, "board"), (-56.0, -51.0, "fountain")] if side == "s" else
+                        [(-8.0, 0.0, "trophy"), (18.0, 24.0, "board"), (50.0, 55.0, "vending")]))
++        skip = [(bx - bw / 2 - 0.6, bx + bw / 2 + 0.6) for bx, bw, _, _ in banners[side]]
+         x = -HX + 2.0
++        ri = 0
+         for g0, g1, kind in gaps + [(HX - 2.0, HX, "end")]:
+             if g0 - x > 2.0:
+-                _lockers(B, x, g0 - 0.3, y, f, lb, ld, dark, metal)
+-                posters(B, rng, x, g0, y, 7.9, 11.4, f, pcols)
++                _lockers(B, x, g0 - 0.3, y, f, lb, ld, dark, metal, accent=ac, plate_m=lplate)
++                posters(B, rng, x, g0, y, 8.9, 11.0, f, pcols, skip=skip)
+             mid = (g0 + g1) / 2
+             if kind == "door":
+-                _door(B, mid, y, f, wood, trim, glass, plate)
++                _door(B, mid, y, f, wood, trim, glass, plate, metal, dark)
++                B.box((mid, y + f * 1.6, 0.04), (5.0, 2.6, 0.08), mat_door)       # doormat
+             elif kind == "board":
+                 B.box((mid, y + f * 0.1, 5.2), (g1 - g0 - 0.6, 0.2, 4.4), trim)
+                 B.box((mid, y + f * 0.2, 5.2), (g1 - g0 - 1.0, 0.12, 4.0), cork)
+-                for k in range(9):
+-                    B.box((mid + rng.uniform(-2.4, 2.4), y + f * 0.3, 5.2 + rng.uniform(-1.4, 1.4)),
++                B.box((mid, y + f * 0.15, 7.7), (g1 - g0 - 0.6, 0.24, 0.7), pcols[0])   # header strip
++                for k in range(11):
++                    B.box((mid + rng.uniform(-2.6, 2.6), y + f * 0.3, 5.0 + rng.uniform(-1.4, 1.3)),
+                           (rng.uniform(0.7, 1.2), 0.04, rng.uniform(0.8, 1.3)), rng.choice(paper))
+-                posters(B, rng, g0, g1, y, 8.2, 11.4, f, pcols, every=(4, 5))
++                    B.box((mid + rng.uniform(-2.6, 2.6), y + f * 0.34, 5.0 + rng.uniform(-1.4, 1.3)),
++                          (0.14, 0.04, 0.14), rng.choice(pcols))                  # pins
++                posters(B, rng, g0, g1, y, 8.9, 11.0, f, pcols, every=(4, 5))
+             elif kind == "fountain":
+-                B.box((mid, y + f * 0.7, 3.0), (2.6, 1.4, 0.8), metal)
++                B.box((mid, y + f * 0.3, 4.2), (3.0, 0.2, 3.6), trim)             # tile backsplash
++                B.box((mid, y + f * 0.7, 3.0), (2.6, 1.4, 0.8), metal)            # basin
++                B.box((mid, y + f * 0.7, 3.5), (2.0, 1.0, 0.2), dark)
++                B.box((mid, y + f * 0.35, 3.9), (0.3, 0.5, 0.5), metal)            # spout
+                 B.box((mid, y + f * 0.4, 1.4), (1.2, 0.8, 2.6), metal)
+-                posters(B, rng, g0, g1, y, 6.5, 11.0, f, pcols, every=(4, 5))
++                B.box((mid + 1.0, y + f * 0.5, 3.4), (0.35, 0.2, 0.35), red)       # button
++                B.box((mid, y + f * 0.1, 7.2), (2.4, 0.1, 0.8), mat("sign_blue", "#2f6fe0", 0.5))
++                posters(B, rng, g0, g1, y, 8.5, 11.0, f, pcols, every=(4, 5))
+             elif kind == "trophy":
+-                B.box((mid, y + f * 0.9, 1.6), (g1 - g0, 1.8, 3.2), wood)
+-                B.box((mid, y + f * 0.9, 6.0), (g1 - g0, 1.8, 0.25), wood)
+-                B.box((mid, y + f * 0.9, 8.6), (g1 - g0, 1.8, 0.3), wood)
+-                B.box((mid, y + f * 0.9, 4.5), (g1 - g0 - 0.2, 1.6, 0.15), metal)
+-                posters(B, rng, g0, g1, y, 9.2, 11.6, f, pcols, every=(4, 5))
++                w_ = g1 - g0
++                B.box((mid, y + f * 0.15, 6.0), (w_, 0.1, 5.6), mat("case_back", "#5b2a3a", 0.7))
++                B.box((mid, y + f * 0.9, 1.6), (w_, 1.8, 3.2), wood)
++                B.box((mid, y + f * 0.9, 6.0), (w_, 1.8, 0.25), wood)
++                B.box((mid, y + f * 0.9, 8.6), (w_, 1.8, 0.3), wood)
++                B.box((mid, y + f * 0.9, 4.5), (w_ - 0.2, 1.6, 0.15), metal)
++                for sx_ in (-1, 1):
++                    B.box((mid + sx_ * (w_ / 2 - 0.1), y + f * 0.9, 5.9), (0.2, 1.8, 5.4), wood)
++                B.box((mid, y + f * 0.1, 9.7), (5.0, 0.12, 1.0), mat("sign_gold", "#e8b923", 0.4))
++                posters(B, rng, g0, g1, y, 9.9, 11.4, f, pcols, every=(4, 5))
+             x = g1 + 0.3
++        for bx, bw, _, col in banners[side]:
++            B.box((bx, y + f * 0.07, 9.7), (bw, 0.1, 2.7), mat("banner_" + col, col, 0.55))
++            B.box((bx, y + f * 0.09, 11.1), (bw, 0.06, 0.2), trim)
++            B.box((bx, y + f * 0.09, 8.3), (bw, 0.06, 0.2), trim)
+         objs = B.build()
+-        # mounted models / lights per wall
++        for bx, bw, txt, _ in banners[side]:
++            objs.append(hall_text(txt, bx, y, f, 9.7, 1.4 if len(txt) < 11 else 1.1, "#ffffff"))
++        for di, d in enumerate(doors):
++            objs.append(hall_text(rooms[side][di], d, y, f, 9.9, 0.7, "#ffffff"))
++        # floor-standing dressing: benches, bins, wet-floor sign (all against the lockers)
++        DB = Batch("hall_dress")
++        yb = y + f * (1.3 + 0.9)
++        for bx in ((-30.0, 31.0) if side == "s" else (-18.0, 27.0, 44.0)):
++            DB.box((bx, yb, 1.4), (6.4, 1.6, 0.3), bench_w)
++            DB.box((bx, yb + f * 0.7, 2.7), (6.4, 0.2, 2.2), bench_w)         # backrest
++            for lx in (-2.8, 2.8):
++                DB.box((bx + lx, yb, 0.7), (0.3, 1.4, 1.4), bench_l)
++        bin_x = (-46.0, -4.0, 38.0, 58.0) if side == "s" else (-48.0, 12.0, 40.0)
++        for k, bx in enumerate(bin_x):
++            cc = mat("hbin%d" % (k % 2), ("#4a5568", "#2f7fe0")[k % 2], 0.5)
++            DB.box((bx, y + f * 2.1, 1.4), (1.6, 1.6, 2.8), cc)
++            DB.box((bx, y + f * 2.1, 2.85), (1.8, 1.8, 0.2), mat("bin_lid", "#2b3240", 0.5))
++            DB.box((bx, y + f * 2.1 + f * 0.82, 2.0), (0.8, 0.04, 0.6), mat("bin_label", "#f4efe0", 0.5))
++        if side == "s":
++            DB.box((-22.0, -6.9, 0.9), (1.6, 0.12, 1.8), mat("wet_sign", "#ffd23c", 0.5), yaw=18)
++            DB.box((-22.0, -6.5, 0.9), (1.6, 0.12, 1.8), mat("wet_sign", "#ffd23c", 0.5), yaw=-18)
++        objs += DB.build()
++        # fire extinguisher cabinet + wall bits
++        eb = Batch("hall_wall_bits")
++        ex = -33.0 if side == "s" else -20.0
++        eb.box((ex, y + f * 0.2, 5.0), (1.2, 0.4, 2.2), red)
++        eb.box((ex, y + f * 0.42, 5.2), (0.9, 0.06, 1.2), mat("glass_s", "#dff3ff", 0.1))
++        objs += eb.build()
+         if side == "s":
+             objs.append(place("alarm", (-17.0, y + 0.3, 8.6), yaw=90, scale=1.2))
+-            for bx in (-46.0, 16.8, 54.0):
+-                bb = Batch("bin")
+-                bb.box((bx, y + 1.0, 1.4), (1.6, 1.6, 2.8), mat("bin", "#4a5568", 0.5))
+-                bb.box((bx, y + 1.0, 2.85), (1.7, 1.7, 0.15), mat("bin_lid", "#2b3240", 0.5))
+-                objs += bb.build()
+             objs.append(box("alarm_box", (-17.0, y + 0.3, 4.6), (0.8, 0.4, 1.1), red, bevel=0.03))
+-            objs.append(box("clock_face", (-12.0, y + 0.12, 10.6), (1.6, 0.12, 1.6), mat("clock", "#ffffff", 0.4),
++            objs.append(box("clock_face", (-6.0, y + 0.12, 10.6), (1.8, 0.12, 1.8), mat("clock", "#ffffff", 0.4),
+                             bevel=0.3))
++            objs.append(box("clock_rim", (-6.0, y + 0.08, 10.6), (2.1, 0.1, 2.1), dark, bevel=0.3))
++            objs.append(box("clock_h1", (-6.0, y + 0.22, 10.9), (0.12, 0.06, 0.8), dark, bevel=0))
++            objs.append(box("clock_h2", (-5.7, y + 0.22, 10.6), (0.6, 0.06, 0.12), dark, bevel=0))
+         else:
+             objs.append(place("vending", (52.5, y - 2.2, 0.0), yaw=180, scale=1.0))
+             for k, tx in enumerate((-6.5, -4.0, -1.5)):
+@@ -261,26 +350,46 @@ def school_hall(rng, lk):
+         B = Batch("end")
+         xw = sgn * HX
+         B.box((xw + sgn * 0.25, 0, HH / 2), (0.5, 2 * WY, HH), mat("end_wall", "#f6efe0", 0.75))
++        B.box((xw - sgn * 0.05, 0, 0.3), (0.2, 2 * WY, 0.6), dark)
+         for k in (-1, 1):
+             B.box((xw - sgn * 0.15, k * 2.1, 4.3), (0.2, 4.0, 8.6), blue_door)
+             B.box((xw - sgn * 0.3, k * 2.1, 5.8), (0.1, 2.6, 4.0), win)
++            B.box((xw - sgn * 0.33, k * 2.1, 5.8), (0.08, 0.14, 4.0), trim)
++            B.box((xw - sgn * 0.3, k * 2.1, 1.0), (0.1, 3.4, 1.2), metal)
++        B.box((xw - sgn * 0.1, 0, 4.6), (0.3, 0.4, 9.2), trim)                  # door frame post
+         for k in (-1, 1):
+             B.box((xw - sgn * 0.12, k * 6.3, 7.0), (0.15, 3.2, 5.0), win)
++            B.box((xw - sgn * 0.1, k * 6.3, 7.0), (0.18, 3.6, 0.25), trim)
++            B.box((xw - sgn * 0.1, k * 6.3, 4.4), (0.3, 3.8, 0.3), trim)
+         B.box((xw - sgn * 0.3, 0, 9.8), (0.2, 2.6, 0.9), exitm)
+         objs = B.build()
+         cutaway(objs, (xw, 0, 0), (-sgn, 0, 0))
+         if night:
+             point((xw - sgn * 1.5, 0, 9.5), "#ff4040", 120.0, 0.5)
+-    # ceiling + light panels
++    # ceiling: tile grid, light panels, vents, cross beams
+     C = Batch("ceiling")
+     C.box((0, 0, HH + 0.2), (2 * HX + 60, 2 * WY + 80, 0.4), mat("ceiling", "#f4f4f6", 0.8))
+-    for gx in range(-10, 11, 2):
+-        for gy in (-6.0, -3.0, 0.0, 3.0, 6.0):
+-            C.box((gx * 6.0 + 3.0, gy, HH - 0.02), (0.08, 18.0, 0.04), mat("grid", "#d9dbe2", 0.8))
++    gridm = mat("grid", "#c7cad4", 0.8)
++    for gx in range(-66, 67, 6):
++        C.box((gx, 0, HH - 0.03), (0.12, 2 * WY, 0.05), gridm)
++    for gy in range(-9, 10, 3):
++        C.box((0, gy, HH - 0.03), (2 * HX, 0.12, 0.05), gridm)
+     panel = emit_mat("panel", "#fffaf0", 3.5 * lights if lights > 0.2 else 0.25)
+     for k in range(-5, 6):
+         C.box((k * 11.5, 0.0, HH - 0.05), (7.0, 2.2, 0.1), panel)
++        C.box((k * 11.5, 0.0, HH - 0.12), (7.4, 2.6, 0.06), trim)
++        C.box((k * 11.5 + 5.75, 5.5 if k % 2 else -5.5, HH - 0.06), (2.6, 2.6, 0.1), mat("vent", "#aeb4c0", 0.5))
++        for q in range(4):
++            C.box((k * 11.5 + 5.75, (5.5 if k % 2 else -5.5), HH - 0.13), (2.2, 0.1, 0.06), mat("vent_d", "#6e7586", 0.5))
++        if k % 2 == 0:
++            C.box((k * 11.5 + 5.75, 0, HH - 0.4), (0.5, 2 * WY, 0.7), trim)      # cross beam
+     cobjs = C.build(shadows=False)
++    BU = Batch("bunting")                      # spirit bunting strung along the hall
++    for yy in (-4.0, 4.0):
++        BU.box((0, yy, HH - 1.6), (2 * HX - 4, 0.05, 0.05), dark)
++        for k in range(-30, 31):
++            BU.box((k * 2.0 + (0.5 if yy > 0 else 0.0), yy, HH - 2.2), (1.0, 0.04, 1.1), pcols[(k + (3 if yy > 0 else 0)) % len(pcols)])
++    cobjs += BU.build(shadows=False)
+     cutaway(cobjs, (0, 0, HH), (0, 0, -1))
+     for k in range(-5, 6):
+         area_light((k * 11.5, 0.0, HH - 0.3), (7.0, 2.2), 900.0 * lights, "#fff4e6", shadow=(abs(k) <= 2))
+@@ -293,67 +402,167 @@ def school_hall(rng, lk):
+ # ------------------------------------------------------------------ cafeteria
+ 
+ 
++def _window(B, x, y, f, axis, w, h, z, glass, frame, sill, curtain=None):
++    """Framed window on a wall: axis 'y' = wall normal is x (window spans y), 'x' = wall normal is y (spans x)."""
++    if axis == "y":
++        B.box((x + f * 0.2, y, z), (0.1, w, h), glass)
++        B.box((x + f * 0.28, y, z + h / 2 + 0.15), (0.3, w + 0.6, 0.3), frame)
++        B.box((x + f * 0.28, y, z - h / 2 - 0.15), (0.3, w + 0.6, 0.3), frame)
++        for s_ in (-1, 1):
++            B.box((x + f * 0.28, y + s_ * (w / 2 + 0.15), z), (0.3, 0.3, h + 0.6), frame)
++        B.box((x + f * 0.28, y, z), (0.3, 0.2, h), frame)
++        B.box((x + f * 0.28, y, z), (0.3, w, 0.2), frame)
++        B.box((x + f * 0.55, y, z - h / 2 - 0.45), (1.0, w + 1.0, 0.25), sill)
++        if curtain is not None:
++            B.box((x + f * 0.4, y - w / 2 - 0.2, z + 0.3), (0.2, 0.9, h + 0.4), curtain)
++            B.box((x + f * 0.4, y + w / 2 + 0.2, z + 0.3), (0.2, 0.9, h + 0.4), curtain)
++    else:
++        B.box((x, y + f * 0.2, z), (w, 0.1, h), glass)
++        B.box((x, y + f * 0.28, z + h / 2 + 0.15), (w + 0.6, 0.3, 0.3), frame)
++        B.box((x, y + f * 0.28, z - h / 2 - 0.15), (w + 0.6, 0.3, 0.3), frame)
++        for s_ in (-1, 1):
++            B.box((x + s_ * (w / 2 + 0.15), y + f * 0.28, z), (0.3, 0.3, h + 0.6), frame)
++        B.box((x, y + f * 0.28, z), (0.2, 0.3, h), frame)
++        B.box((x, y + f * 0.28, z), (w, 0.3, 0.2), frame)
++        B.box((x, y + f * 0.55, z - h / 2 - 0.45), (w + 1.0, 1.0, 0.25), sill)
++
++
+ def cafeteria(rng, lk):
+     lights = lk.get("lights", 1.0)
+     X0, X1, Y0, Y1, H = -32.0, 32.0, -16.0, 16.0, 13.0
+     plane("caf_floor", X0 - 30, Y0 - 30, X1 + 30, Y1 + 30, 0.0,
+-          checker_mat("caf_floor", "#f6efe2", "#f2b880", 4.0, rough=0.2))
++          checker_mat("caf_floor", "#f6efe2", "#f4c08e", 3.0, rough=0.2))
++    FB = Batch("caf_floor_deco")                       # border stripes along the walls
++    stripe = mat("caf_stripe", "#ff9a3c", 0.3)
++    for yy in (Y0 + 0.9, Y1 - 0.9):
++        FB.box((0, yy, 0.012), (X1 - X0, 0.4, 0.02), stripe)
++    for xx in (X0 + 0.9, X1 - 0.9):
++        FB.box((xx, 0, 0.012), (0.4, Y1 - Y0, 0.02), stripe)
++    FB.build(shadows=False)
+     cream = mat("caf_upper", "#fff4e2", 0.75)
+     band = mat("caf_band", "#ff9a3c", 0.6)
+     trim = mat("trim", "#ffffff", 0.5)
+     steel = mat("steel", "#cdd3dc", 0.22)
+     teal = mat("counter_front", "#22b3a4", 0.45)
++    dark = mat("caf_dark", "#2a3140", 0.5)
+     win = emit_mat("caf_window", "#cfeaff", 1.6)
++    wframe = mat("caf_wframe", "#ffffff", 0.45)
++    curtain = mat("caf_curtain", "#ff6f59", 0.8)
+     pcols = [mat("cposter%d" % i, c, 0.6) for i, c in enumerate(
+         ("#ff5d5d", "#ffd23c", "#4fc3ff", "#7ee081", "#b48cff", "#ffffff"))]
++    chalk = "#f4f0e6"
+ 
+-    def wall(name, center, size, p, n, extra=None):
++    def wall(name, center, size, p, n, extra=None, more=None):
+         B = Batch(name)
+         cx, cy = center
+         sx, sy = size
+         B.box((cx, cy, 2.6), (sx, sy, 5.2), band)
+         B.box((cx, cy, 5.2 + (H - 5.2) / 2), (sx, sy, H - 5.2), cream)
++        B.box((cx, cy, 0.25), (sx + 0.05, sy + 0.05, 0.5), dark)                 # baseboard
++        B.box((cx, cy, H - 0.3), (sx + 0.1, sy + 0.1, 0.6), trim)                # crown moulding
++        B.box((cx, cy, 5.25), (sx + 0.08, sy + 0.08, 0.3), trim)                 # chair rail
+         if extra:
+             extra(B)
+-        cutaway(B.build(), p, n)
++        objs = B.build()
++        if more:
++            objs += more()
++        cutaway(objs, p, n)
+ 
+-    def back(B):                                       # serving line wall (y = Y0): kitchen pass, menu board
++    def back():                                       # serving line wall (y = Y0)
++        return None
++
++    def back_dress(B):
+         B.box((4.0, Y0 + 0.3, 6.0), (24.0, 0.3, 4.0), mat("kitchen", "#e8ecf2", 0.3))
++        B.box((4.0, Y0 + 0.35, 6.0), (22.0, 0.2, 2.6), dark)                       # pass-through opening
+         for k in range(4):
+             B.box((-6.0 + k * 6.5, Y0 + 0.6, 6.4), (5.6, 0.6, 0.15), steel)
++        for k in range(3):                                                         # hanging ladles/pots
++            B.box((-2.0 + k * 8.0, Y0 + 0.8, 7.4), (0.2, 0.2, 1.2), steel)
++            B.box((-2.0 + k * 8.0, Y0 + 0.8, 6.7), (1.2, 0.8, 0.5), steel)
+         B.box((4.0, Y0 + 0.35, 10.2), (16.0, 0.3, 3.6), mat("menu", "#1f4d3a", 0.7))
+         B.box((4.0, Y0 + 0.3, 10.2), (16.6, 0.25, 4.2), mat("menu_frame", "#8a5a33", 0.6))
+-        for k in range(4):
+-            B.box((-1.0 + k * 3.4, Y0 + 0.55, 9.4), (2.6, 0.05, 0.25), rng.choice(pcols))
+-        posters(B, rng, -30.0, -10.0, Y0 + 0.15, 6.5, 11.5, 1, pcols, every=(5, 7))
+-        posters(B, rng, 15.0, 30.0, Y0 + 0.15, 6.5, 11.5, 1, pcols, every=(5, 7))
++        for k, c in enumerate(pcols[:4]):
++            B.box((-1.0 + k * 3.4, Y0 + 0.55, 8.9), (2.6, 0.05, 0.25), c)
++        posters(B, rng, -30.0, -10.0, Y0 + 0.15, 6.5, 10.6, 1, pcols, every=(5, 7))
++        posters(B, rng, 17.0, 30.0, Y0 + 0.15, 6.5, 10.6, 1, pcols, every=(5, 7))
++        B.box((-20.0, Y0 + 0.2, 11.9), (18.0, 0.1, 1.5), mat("caf_banner", "#ff6f3c", 0.55))
++        B.box((-12.5, Y0 + 0.3, 5.0), (3.2, 0.5, 6.4), mat("fridge", "#e8ecf2", 0.3))   # milk cooler
++        B.box((-12.5, Y0 + 0.62, 5.6), (2.7, 0.1, 4.2), emit_mat("fridge_glass", "#bfe8ff", 0.5))
++        for q in range(3):
++            B.box((-12.5, Y0 + 0.72, 4.6 + q * 1.3), (2.4, 0.06, 0.18), steel)
++        B.box((-12.5, Y0 + 0.6, 2.8), (3.0, 0.2, 0.2), dark)
++
++    def back_objs():
++        t = [text("TODAY'S MENU", (4.0, Y0 + 0.5, 11.3), 0.85, chalk, extrude=0.03),
++             text("PIZZA SLICE    TACO BOWL", (4.0, Y0 + 0.5, 10.1), 0.55, "#ffd23c", extrude=0.03),
++             text("FRUIT CUP    MILK    COOKIE", (4.0, Y0 + 0.5, 9.3), 0.55, "#8fe6a2", extrude=0.03),
++             text("LUNCH IS SERVED!", (-20.0, Y0 + 0.35, 11.9), 1.0, "#ffffff", extrude=0.04)]
++        return t
+ 
+     def side_windows(x, f):
+         def fn(B):
+             for k in range(4):
+                 yy = Y0 + 5.0 + k * 7.5
+-                B.box((x + f * 0.2, yy, 7.2), (0.1, 5.0, 5.0), win)
+-                B.box((x + f * 0.25, yy, 4.5), (0.6, 5.6, 0.3), trim)
++                _window(B, x, yy, f, "y", 5.0, 5.0, 7.7, win, wframe, trim, curtain)
++            B.box((x + f * 0.3, 0, 2.9), (0.5, Y1 - Y0 - 2.0, 0.5), trim)    # radiators
+         return fn
+ 
+-    wall("caf_back", (0, Y0 - 0.25), (X1 - X0, 0.5), (0, Y0, 0), (0, 1, 0), back)
++    def front_dress(B):
++        for x_ in (-22.0, 22.0):
++            _window(B, x_, Y1, -1, "x", 5.5, 4.6, 8.0, win, wframe, trim)
++        for x_ in (-3.0, 3.0):                         # double doors
++            B.box((x_, Y1 - 0.2, 4.0), (3.2, 0.2, 8.0), mat("caf_door", "#3a6fd8", 0.45))
++            B.box((x_, Y1 - 0.32, 5.8), (2.2, 0.1, 3.0), win)
++            B.box((x_ - 1.2 * (1 if x_ < 0 else -1), Y1 - 0.4, 3.8), (0.2, 0.2, 0.9), steel)
++        B.box((0, Y1 - 0.15, 4.2), (7.6, 0.2, 8.6), trim)
++        B.box((0, Y1 - 0.2, 4.0), (0.3, 0.3, 8.0), trim)
++        B.box((0, Y1 - 0.3, 9.6), (6.0, 0.2, 0.8), mat("exit", "#ff3030", 0.3))
++
++    def front_objs():
++        out = [text("CAFETERIA", (0.0, Y1 - 0.55, 11.1), 1.2, "#ff8a3c", rot=(math.radians(90), 0, 0), extrude=0.05)]
++        BB = Batch("caf_bins")
++        for k, (bx, c) in enumerate(((-28.0, "#4a5568"), (-25.5, "#2f7fe0"), (-23.0, "#22a55b"), (27.5, "#4a5568"))):
++            bm = mat("cbin%d" % k, c, 0.45)
++            BB.box((bx, 14.5, 1.6), (2.0, 2.0, 3.2), bm)
++            BB.box((bx, 14.5, 3.3), (2.2, 2.2, 0.25), mat("cbin_lid", "#222a38", 0.5))
++            BB.box((bx, 13.45, 2.2), (1.2, 0.05, 0.8), mat("cbin_lbl", "#f4efe0", 0.5))
++        BB.box((-25.5, 15.7, 7.5), (8.0, 0.1, 3.4), mat("recycle_sign", "#2f7fe0", 0.6))
++        BB.box((-25.5, 15.62, 7.5), (7.4, 0.06, 2.8), mat("recycle_sign2", "#d6ecff", 0.6))
++        out += BB.build()
++        out.append(text("RECYCLE", (-25.5, 15.55, 7.5), 0.9, "#1f4fb0", rot=(math.radians(90), 0, 0), extrude=0.03))
++        return out
++
++    wall("caf_back", (0, Y0 - 0.25), (X1 - X0, 0.5), (0, Y0, 0), (0, 1, 0), back_dress, back_objs)
+     wall("caf_front", (0, Y1 + 0.25), (X1 - X0, 0.5), (0, Y1, 0), (0, -1, 0),
+-         lambda B: posters(B, rng, X0 + 2, X1 - 2, Y1 - 0.15, 6.5, 11.5, -1, pcols, every=(6, 9)))
++         lambda B: (posters(B, rng, X0 + 2, -9.0, Y1 - 0.15, 8.6, 11.6, -1, pcols, every=(6, 9)),
++                    posters(B, rng, 9.0, X1 - 2, Y1 - 0.15, 8.6, 11.6, -1, pcols, every=(6, 9)),
++                    front_dress(B)), front_objs)
+     wall("caf_left", (X0 - 0.25, 0), (0.5, Y1 - Y0), (X0, 0, 0), (1, 0, 0), side_windows(X0, 1))
+     wall("caf_right", (X1 + 0.25, 0), (0.5, Y1 - Y0), (X1, 0, 0), (-1, 0, 0), side_windows(X1, -1))
+-    # serving counter (front face at y = -5.0), sneeze guard, food pans
++    # serving counter (front face at y = -5.0), tray rail, sneeze guard, food pans, register
+     B = Batch("counter")
+     B.box((4.0, -5.8, 1.6), (20.0, 1.6, 3.2), teal)
+     B.box((4.0, -5.8, 3.3), (20.6, 1.9, 0.2), steel)
+     B.box((4.0, -6.1, 4.6), (19.0, 0.06, 0.08), steel)
+     B.box((4.0, -5.0, 0.15), (20.0, 0.1, 0.3), mat("counter_kick", "#1b6f67", 0.5))
++    B.box((4.0, -4.45, 2.9), (20.6, 0.9, 0.12), steel)                           # tray slide rail
++    for sx in (-5.5, 4.0, 13.5):
++        B.box((sx, -4.7, 2.5), (0.15, 0.5, 0.8), steel)
++    for k in range(5):
++        B.box((-5.5 + k * 4.5, -5.05, 2.2), (2.8, 0.06, 0.9), mat("counter_panel", "#37c9b9", 0.4))
+     foods = [mat("food%d" % i, c, 0.5) for i, c in enumerate(("#ffb43c", "#69c45a", "#c9774a", "#ffe066",
+                                                                "#ff6b5d", "#f4f0e6"))]
+     for k in range(8):
+         B.box((-4.5 + k * 2.3, -5.9, 3.45), (2.0, 1.2, 0.12), steel)
+         B.box((-4.5 + k * 2.3, -5.9, 3.55), (1.8, 1.0, 0.12), foods[k % len(foods)])
++        B.box((-4.5 + k * 2.3, -5.9, 3.75), (1.5, 0.8, 0.25), foods[(k + 2) % len(foods)])
+     for k in range(5):
+         B.box((-5.0 + k * 0.4, -5.1, 3.5 + k * 0.05), (2.4, 1.6, 0.05), mat("tray_c", "#ff7a59", 0.5))
++    B.box((12.8, -5.6, 3.7), (1.4, 1.0, 0.6), dark)                              # cash register
++    B.box((12.8, -5.9, 4.3), (1.2, 0.1, 0.8), emit_mat("register", "#8fe6ff", 1.0))
++    for k in range(4):                                                           # milk cartons on the rail
++        B.box((-2.0 + k * 0.7, -4.45, 3.25), (0.5, 0.5, 0.7), mat("milk", "#ffffff", 0.5))
++        B.box((-2.0 + k * 0.7, -4.45, 3.65), (0.52, 0.52, 0.12), mat("milk_cap", "#3b82f6", 0.5))
+     cutaway(B.build(), (0, -6.7, 0), (0, 1, 0))
+     gl = mat("guard", "#e8f6ff", 0.05)
+     gl.node_tree.nodes["Principled BSDF"].inputs["Alpha"].default_value = 0.18
+@@ -362,31 +571,54 @@ def cafeteria(rng, lk):
+     except Exception:
+         pass
+     cutaway([box("guard", (4.0, -6.2, 5.0), (19.0, 0.05, 1.8), gl, bevel=0)], (0, -6.7, 0), (0, 1, 0))
+-    # tables with trays, bins, vending machines
+-    for ty in (5.0, 11.5):
+-        for tx in (-21.5, 21.5):
+-            grp = [place("caf_table", (tx, ty, 0.0), yaw=0)]
+-            for k in range(3):
+-                px = tx + rng.uniform(-5.5, 5.5)
+-                py = ty + rng.choice((-1.2, 1.2))
+-                grp.append(place("tray", (px, py, 3.15), yaw=rng.uniform(-10, 10), scale=1.1, shadows=False))
+-                bx = Batch("lunch")
+-                bx.box((px - 0.3, py, 3.35), (0.6, 0.6, 0.3), rng.choice(foods))
+-                bx.box((px + 0.45, py + 0.2, 3.45), (0.35, 0.35, 0.5), rng.choice(pcols))
+-                grp += bx.build(shadows=False)
+-            occluder(grp)
+-    for k, (bx, c) in enumerate(((-28.0, "#3b82f6"), (-25.5, "#22c55e"), (27.5, "#3b82f6"))):
+-        bb = Batch("bins")
+-        bb.box((bx, 14.3, 1.6), (2.0, 2.0, 3.2), mat("cbin%d" % k, c, 0.45))
+-        bb.build()
++    # tables with trays, benches and lunch items
++    milk, apple = mat("milk", "#ffffff", 0.5), mat("apple", "#e23a32", 0.5)
++    bench_top = mat("caf_bench_top", "#f1e7d3", 0.45)
++    rows = [(-21.5, 5.0), (21.5, 5.0), (-21.5, 11.5), (21.5, 11.5), (0.0, 13.5)]
++    for tx, ty in rows:
++        grp = [place("caf_table", (tx, ty, 0.0), yaw=0)]
++        bb = Batch("caf_bench")
++        for by in ((ty - 2.0, ty + 2.2) if ty < 8 else (ty - 2.2,) if abs(tx) > 5 else (ty - 2.2, ty + 2.2)):
++            bb.box((tx, by, 1.5), (14.0, 1.2, 0.2), bench_top)
++            bb.box((tx, by, 1.36), (13.6, 1.0, 0.08), mat("caf_bench_rail", "#9aa3ae", 0.3))
++            for lx in (-5.8, 0.0, 5.8):
++                bb.box((tx + lx, by, 0.68), (0.26, 0.8, 1.36), mat("caf_bench_leg", "#7b8592", 0.3))
++        grp += bb.build()
++        for k in range(3):
++            px = tx + rng.uniform(-5.5, 5.5)
++            py = ty + rng.choice((-1.2, 1.2))
++            grp.append(place("tray", (px, py, 3.15), yaw=rng.uniform(-10, 10), scale=1.1, shadows=False))
++            bx = Batch("lunch")
++            bx.box((px - 0.3, py, 3.35), (0.6, 0.6, 0.3), rng.choice(foods))
++            bx.box((px + 0.45, py + 0.2, 3.45), (0.35, 0.35, 0.5), rng.choice(pcols))
++            bx.box((px + 0.9, py - 0.2, 3.4), (0.3, 0.3, 0.4), milk)
++            bx.box((px - 0.9, py + 0.1, 3.4), (0.35, 0.35, 0.35), apple)
++            grp += bx.build(shadows=False)
++        occluder(grp)
+     place("vending", (22.0, 14.5, 0.0), yaw=180, occ=True)
+     place("vending", (18.5, 14.5, 0.0), yaw=180, occ=True)
++    # ceiling: tile grid, panels, pendant lamps over the tables and the counter
+     C = Batch("caf_ceiling")
+     C.box((0, 0, H + 0.2), (X1 - X0 + 60, Y1 - Y0 + 60, 0.4), mat("ceiling", "#f4f4f6", 0.8))
++    gridm = mat("grid", "#c7cad4", 0.8)
++    for gx in range(-30, 31, 6):
++        C.box((gx, 0, H - 0.03), (0.12, Y1 - Y0, 0.05), gridm)
++    for gy in range(-15, 16, 3):
++        C.box((0, gy, H - 0.03), (X1 - X0, 0.12, 0.05), gridm)
+     panel = emit_mat("panel", "#fffaf0", 3.5 * lights)
+     for gx in (-21.0, -7.0, 7.0, 21.0):
+         for gy in (-8.0, 2.0, 11.0):
+             C.box((gx, gy, H - 0.05), (6.0, 2.2, 0.1), panel)
++            C.box((gx, gy, H - 0.12), (6.4, 2.6, 0.06), trim)
++    shades = [mat("pend%d" % i, c, 0.45) for i, c in enumerate(("#ff7a59", "#22b3a4", "#ffc93c"))]
++    bulb = emit_mat("pend_bulb", "#fff2c0", 4.0 * lights)
++    n_ = 0
++    for (px, py) in ((-21.5, 5.0), (21.5, 5.0), (-21.5, 11.5), (21.5, 11.5)):
++        for dx in ((-5.0, 5.0) if abs(px) > 15 else (0.0,)):
++            n_ += 1
++            C.box((px + dx, py, H - 2.0), (0.08, 0.08, 4.0), dark)               # cord
++            C.cone((px + dx, py, H - 5.0), 1.5, 0.45, 1.0, shades[n_ % 3], sides=8)   # shade
++            C.box((px + dx, py, H - 5.05), (0.7, 0.7, 0.1), bulb)
+     cutaway(C.build(shadows=False), (0, 0, H), (0, 0, -1))
+     for gx in (-21.0, -7.0, 7.0, 21.0):
+         for gy in (-8.0, 2.0, 11.0):
+@@ -396,87 +628,398 @@ def cafeteria(rng, lk):
+ # ------------------------------------------------------------------ bedroom
+ 
+ 
++def _books(B, rng, mats, x, y, z, axis, length, depth=0.9, hmin=0.9, hmax=1.5, wmin=0.22, wmax=0.5, face=-1):
++    """Row of book spines standing on z, starting at (x, y) running along `axis` ('x' or 'y'), spines facing `face`."""
++    t = 0.0
++    while t < length - 0.3:
++        w = rng.uniform(wmin, wmax)
++        h = rng.uniform(hmin, hmax)
++        m = rng.choice(mats)
++        if t + w > length:
++            break
++        if axis == "y":
++            B.box((x, y + t + w / 2, z + h / 2), (depth, w, h), m)
++            if rng.random() < 0.5:                                     # light label band on the spine
++                B.box((x + face * (depth / 2 + 0.01), y + t + w / 2, z + h * 0.6), (0.03, w * 0.9, 0.18), mats[-1])
++        else:
++            B.box((x + t + w / 2, y, z + h / 2), (w, depth, h), m)
++            if rng.random() < 0.5:
++                B.box((x + t + w / 2, y + face * (depth / 2 + 0.01), z + h * 0.6), (w * 0.9, 0.03, 0.18), mats[-1])
++        t += w + 0.03
++
++
++def _bed_set(B, x0, x1, ya, yb, mats):
++    """Bed with its head toward -y (ya) against the back wall."""
++    cx, cy = (x0 + x1) / 2, (ya + yb) / 2
++    w, L = x1 - x0, yb - ya
++    B.box((cx, cy, 0.55), (w - 0.2, L - 0.2, 0.9), mats["bed_wood"])                  # base
++    for sx in (x0 + 0.2, x1 - 0.2):
++        for sy in (ya + 0.2, yb - 0.2):
++            B.box((sx, sy, 0.12), (0.4, 0.4, 0.24), mats["bed_dark"])                # feet
++    B.box((cx, cy, 1.4), (w - 0.3, L - 0.3, 0.9), mats["mattress"])                   # mattress
++    B.box((cx, cy + 0.9, 1.87), (w - 0.4, L - 2.6, 0.12), mats["sheet"])              # sheet
++    B.box((cx, cy + 1.4, 2.02), (w - 0.25, L - 3.2, 0.32), mats["blanket"])           # blanket
++    B.box((cx, ya + 3.4, 2.2), (w - 0.1, 0.9, 0.12), mats["blanket_fold"])            # folded band
++    for k in range(3):
++        B.box((cx, ya + 5.0 + k * 1.1, 2.2), (w - 0.1, 0.32, 0.06), mats["blanket_fold"])
++    for px in (cx - w / 4 - 0.1, cx + w / 4 + 0.1):
++        B.box((px, ya + 1.0, 2.3), (w / 2 - 0.3, 1.5, 0.55), mats["pillow"])
++        B.box((px, ya + 1.0, 2.62), (w / 2 - 0.9, 1.0, 0.1), mats["pillow2"])
++    B.box((cx, ya + 0.12, 3.3), (w, 0.3, 4.4), mats["bed_wood"])                      # headboard
++    B.box((cx, ya + 0.12, 5.7), (w - 1.8, 0.3, 0.8), mats["bed_wood"])                # stepped top
++    B.box((cx, ya + 0.3, 5.7), (w - 2.0, 0.08, 0.5), mats["bed_dark"])
++    B.box((cx, yb - 0.12, 1.6), (w, 0.3, 2.2), mats["bed_wood"])                      # footboard
++    # plush teddy on the pillow
++    tx, ty = cx + 0.2, ya + 2.6
++    B.box((tx, ty, 2.8), (0.9, 0.7, 0.9), mats["teddy"])
++    B.box((tx, ty + 0.0, 3.5), (0.75, 0.65, 0.65), mats["teddy"])
++    for s_ in (-1, 1):
++        B.box((tx + s_ * 0.34, ty, 3.9), (0.25, 0.25, 0.25), mats["teddy"])
++        B.box((tx + s_ * 0.2, ty + 0.34, 3.55), (0.1, 0.05, 0.1), mats["dark"])
++    B.box((tx, ty + 0.36, 3.4), (0.28, 0.1, 0.2), mats["teddy2"])
++
++
++def _wardrobe(B, x, y0, y1, mats, H=8.8):
++    """Wardrobe against the left wall (x = wall face), doors facing +x."""
++    d = 3.0
++    cy = (y0 + y1) / 2
++    w = y1 - y0
++    B.box((x + d / 2, cy, H / 2 + 0.3), (d, w, H), mats["wd_body"])
++    B.box((x + d / 2, cy, 0.2), (d + 0.2, w + 0.2, 0.4), mats["wd_dark"])             # plinth
++    B.box((x + d / 2, cy, H + 0.45), (d + 0.3, w + 0.3, 0.3), mats["wd_body"])        # cornice
++    for s_ in (-1, 1):
++        yy = cy + s_ * (w / 4)
++        B.box((x + d + 0.04, yy, H / 2 + 0.3), (0.12, w / 2 - 0.2, H - 0.6), mats["wd_door"])
++        B.box((x + d + 0.1, yy, H / 2 + 1.7), (0.05, w / 2 - 1.0, H - 3.4), mats["wd_panel"])
++        B.box((x + d + 0.16, cy - s_ * 0.45, 4.6), (0.14, 0.18, 1.0), mats["knob"])
++    B.box((x + d + 0.04, cy, H / 2 + 0.3), (0.14, 0.06, H - 0.6), mats["wd_dark"])
++    # a sock sticking out of the door, why not: a drawer under the doors
++    B.box((x + d + 0.1, cy, 1.2), (0.12, w - 0.6, 0.8), mats["wd_door"])
++    B.box((x + d + 0.2, cy, 1.2), (0.12, 1.0, 0.16), mats["knob"])
++
++
++def _desk_set(B, rng, X, y0, y1, mats):
++    """Desk against the right wall (x = X face), monitor, keyboard, console, lamp, mug; returns lamp (x, y, z)."""
++    d = 3.2
++    cx = X - d / 2
++    cy = (y0 + y1) / 2
++    w = y1 - y0
++    zt = 2.6
++    B.box((cx, cy, zt), (d, w, 0.28), mats["desk_top"])
++    B.box((cx, y0 + 0.2, zt / 2), (d - 0.2, 0.3, zt - 0.1), mats["desk_wood"])         # left panel
++    B.box((cx, y1 - 1.2, zt / 2), (d - 0.2, 2.1, zt - 0.1), mats["desk_wood"])          # drawer block
++    for k in range(3):
++        B.box((cx - d / 2 + 0.1, y1 - 1.2, 0.55 + k * 0.75), (0.1, 1.8, 0.6), mats["desk_top"])
++        B.box((cx - d / 2 + 0.02, y1 - 1.2, 0.6 + k * 0.75), (0.08, 0.7, 0.1), mats["knob"])
++    B.box((cx, y0 + 0.3 + (w - 2.4) / 2, zt - 0.7), (d - 0.4, w - 2.4, 0.2), mats["desk_wood"])   # back rail
++    # monitor
++    mx, my = X - 0.9, cy - 0.4
++    B.box((mx, my, zt + 0.25), (1.2, 1.0, 0.18), mats["dark"])
++    B.box((mx, my, zt + 0.8), (0.28, 0.3, 1.0), mats["dark"])
++    B.box((mx, my, zt + 2.35), (0.3, 3.2, 1.9), mats["monitor"])
++    B.box((mx - 0.16, my, zt + 2.35), (0.04, 2.9, 1.6), mats["screen"])
++    for k, c in enumerate(("scr1", "scr2", "scr3")):
++        B.box((mx - 0.19, my - 0.85 + k * 0.5, zt + 2.25 + (k % 2) * 0.2), (0.03, 0.35, 0.9 - 0.2 * k), mats[c])
++    B.box((mx - 0.19, my + 0.7, zt + 2.8), (0.03, 0.8, 0.12), mats["scr1"])
++    # keyboard + mouse
++    kx = X - 2.3
++    B.box((kx, my, zt + 0.19), (0.75, 2.5, 0.1), mats["keys"])
++    B.box((kx, my, zt + 0.26), (0.6, 2.3, 0.05), mats["keys2"])
++    B.box((kx - 0.05, my + 2.0, zt + 0.19), (0.55, 0.38, 0.1), mats["keys"])
++    # console + controller
++    B.box((X - 1.0, y1 - 1.3, zt + 0.35), (1.3, 1.9, 0.5), mats["console"])
++    B.box((X - 0.6, y1 - 1.3, zt + 0.35), (0.1, 1.9, 0.1), mats["console_led"])
++    B.box((X - 2.3, y1 - 1.4, zt + 0.22), (0.55, 0.95, 0.15), mats["pad"])
++    B.box((X - 2.3, y1 - 1.4, zt + 0.33), (0.2, 0.2, 0.08), mats["pad_btn"])
++    # lamp
++    lx, ly = X - 1.2, y0 + 0.9
++    B.box((lx, ly, zt + 0.12), (0.8, 0.8, 0.1), mats["lampb"])
++    B.box((lx, ly, zt + 0.9), (0.12, 0.12, 1.5), mats["lampb"])
++    B.box((lx - 0.3, ly, zt + 1.6), (0.9, 0.7, 0.3), mats["lamps"])
++    # mug + pen cup + papers
++    B.box((X - 2.5, y0 + 0.9, zt + 0.35), (0.45, 0.45, 0.5), mats["mug"])
++    B.box((X - 2.3, y0 + 2.4, zt + 0.5), (0.5, 0.5, 0.8), mats["pencup"])
++    for k in range(3):
++        B.box((X - 2.4, y0 + 2.4, zt + 1.0 + k * 0.05), (0.04, 0.05, 0.8 + k * 0.2), rng.choice((mats["scr1"], mats["scr2"])), yaw=12 * k)
++    B.box((X - 2.6, y1 - 3.0, zt + 0.17), (1.0, 0.8, 0.05), mats["paper"], yaw=14)
++    return (lx - 0.3, ly, zt + 1.4)
++
++
++def _chair(B, x, y, yaw_dir, mats):
++    """Desk chair at (x, y) facing +x * yaw_dir (seat 1.5 high); build with identity yaw (axis aligned)."""
++    f = yaw_dir
++    B.box((x, y, 1.45), (2.0, 2.0, 0.35), mats["chair_seat"])
++    B.box((x - f * 0.9, y, 2.9), (0.3, 1.9, 2.6), mats["chair_seat"])
++    B.box((x - f * 0.9, y, 2.9), (0.34, 1.5, 2.1), mats["chair_back"])
++    B.box((x, y, 0.85), (0.25, 0.25, 1.0), mats["steel"])
++    for ang in (0, 36, 72, 108, 144):
++        B.box((x, y, 0.3), (1.9, 0.22, 0.14), mats["dark"], yaw=ang)
++    for dx, dy in ((0.9, 0), (-0.9, 0), (0.55, 0.6), (-0.55, -0.6), (0.55, -0.6)):
++        B.box((x + dx, y + dy, 0.1), (0.2, 0.2, 0.2), mats["dark"])
++
++
++def _shelf_unit(B, rng, X, y0, y1, mats, bookmats, H=7.6):
++    """Open bookcase on the right wall (x = X face): rows of coloured spines, knick-knacks."""
++    d = 1.6
++    cx = X - d / 2
++    cy = (y0 + y1) / 2
++    w = y1 - y0
++    B.box((X - 0.08, cy, H / 2), (0.1, w, H), mats["shelf_back"])
++    for s_ in (y0 + 0.15, y1 - 0.15):
++        B.box((cx, s_, H / 2), (d, 0.3, H), mats["shelf_wood"])
++    levels = [0.35, 2.3, 4.25, 6.2]
++    for zl in levels:
++        B.box((cx, cy, zl), (d, w, 0.25), mats["shelf_wood"])
++    B.box((cx, cy, H + 0.12), (d + 0.2, w + 0.3, 0.25), mats["shelf_wood"])
++    for r, zl in enumerate(levels[:3]):
++        if r == 1:                                                   # a row with decor instead of books only
++            _books(B, rng, bookmats, X - 0.8, y0 + 0.4, zl + 0.125, "y", 1.8, depth=1.0)
++            B.box((cx, y0 + 2.5, zl + 0.7), (0.9, 0.9, 1.2), mats["globe_base"])
++            B.cone((cx, y0 + 2.5, zl + 1.2), 0.55, 0.55, 0.9, mats["globe"], 8)
++            B.box((cx, y0 + 3.9, zl + 0.5), (1.0, 0.9, 0.8), mats["box_a"])
++            B.box((cx, y0 + 3.9, zl + 1.1), (0.8, 0.7, 0.4), mats["box_b"])
++        else:
++            _books(B, rng, bookmats, X - 0.8, y0 + 0.4, zl + 0.125, "y", w - 0.8, depth=1.0)
++    # top shelf: trophy + plant
++    B.box((cx, y0 + 1.2, levels[3] + 0.5), (0.8, 0.8, 0.5), mats["gold"])
++    B.box((cx, y0 + 1.2, levels[3] + 1.2), (0.2, 0.2, 0.9), mats["gold"])
++    B.box((cx, y0 + 1.2, levels[3] + 1.85), (0.6, 0.6, 0.5), mats["gold"])
++    B.box((cx, y1 - 1.5, levels[3] + 0.5), (0.9, 0.9, 0.8), mats["pot"])
++    B.cone((cx, y1 - 1.5, levels[3] + 0.9), 0.5, 1.0, 1.3, mats["leaf"], 6)
++
++
++def _plant(B, x, y, mats, s=1.0):
++    B.box((x, y, 0.55 * s), (1.2 * s, 1.2 * s, 1.1 * s), mats["pot"])
++    B.box((x, y, 1.12 * s), (1.0 * s, 1.0 * s, 0.08), mats["soil"])
++    for k in range(5):
++        a = k * 72
++        B.cone((x + 0.35 * s * math.cos(math.radians(a)), y + 0.35 * s * math.sin(math.radians(a)), 1.1 * s),
++               0.5 * s, 0.9 * s, (1.8 + 0.4 * (k % 2)) * s, mats["leaf"], 6, rot=a)
++
++
++def _curtains(B, cx, zc, w, h, mats, y_wall):
++    """Rod + gathered curtain panels left/right of a window on the back wall (spans x)."""
++    zt = zc + h / 2 + 0.6
++    B.box((cx, y_wall + 0.55, zt + 0.35), (w + 4.2, 0.14, 0.14), mats["rod"])
++    for s_ in (-1, 1):
++        B.box((cx + s_ * (w / 2 + 2.1), y_wall + 0.55, zt + 0.35), (0.35, 0.35, 0.35), mats["rod"])
++        x0 = cx + s_ * (w / 2 + 0.4)
++        for k in range(4):                                         # folds in two tones
++            B.box((x0 + s_ * (k * 0.45 + 0.1), y_wall + 0.6 + (k % 2) * 0.08, zt / 2 - 0.2 + 0.3),
++                  (0.46, 0.35, zt - 1.1), mats["curtain"] if k % 2 == 0 else mats["curtain2"])
++        B.box((x0 + s_ * 0.8, y_wall + 0.5, 2.2), (0.2, 0.28, 0.25), mats["rod"])      # tie-back
++
++
++def _frame(B, x, y, z, w, h, axis, f, frame_m, art_m, extra=None, th=0.14):
++    """Picture frame on a wall: axis 'x' (wall normal y, spans x) or 'y' (wall normal x, spans y); f = +1/-1 toward room."""
++    if axis == "x":
++        B.box((x, y + f * th / 2, z), (w + 0.3, th, h + 0.3), frame_m)
++        B.box((x, y + f * (th + 0.01), z), (w, 0.04, h), art_m)
++        if extra:
++            extra(x, y + f * (th + 0.04), z, w, h)
++    else:
++        B.box((x + f * th / 2, y, z), (th, w + 0.3, h + 0.3), frame_m)
++        B.box((x + f * (th + 0.01), y, z), (0.04, w, h), art_m)
++        if extra:
++            extra(x + f * (th + 0.04), y, z, w, h)
++
++
+ def bedroom(rng, lk):
+     X, Y, H = 12.0, 10.0, 10.0
+-    planks = _noise_mat("planks", "#c98f58", "#b77c48", scale=6.0, rough=0.5, bump=0.1, detail=2)
++    planks = _noise_mat("planks", "#d9a56a", "#c98f58", scale=6.0, rough=0.5, bump=0.1, detail=2)
+     plane("room_floor", -X - 20, -Y - 20, X + 20, Y + 20, 0.0, planks)
++    _mc = {}
++
++    def mm(name, color, rough=0.6, emit=0.0):
++        if name not in _mc:
++            _mc[name] = emit_mat(name, color, emit) if emit and rough < 0 else mat(name, color, rough, emit)
++        return _mc[name]
++
++    def em(name, color, strength):
++        if name not in _mc:
++            _mc[name] = emit_mat(name, color, strength)
++        return _mc[name]
++
++    names = dict(
++        bed_wood=("#b07a46", .55), bed_dark=("#7a4d2a", .6), mattress=("#ffffff", .7), sheet=("#fff6e8", .8),
++        blanket=("#3f7be0", .75), blanket_fold=("#9cc4ff", .75), pillow=("#fff8e6", .8), pillow2=("#ffd6e0", .8),
++        teddy=("#c68b59", .9), teddy2=("#f1d3a8", .9), dark=("#242a38", .5), wd_body=("#f4efe6", .55),
++        wd_dark=("#c9bda8", .6), wd_door=("#f8f4ea", .5), wd_panel=("#e4d9c3", .55), knob=("#d4a017", .3),
++        desk_top=("#f0c38a", .45), desk_wood=("#d49a5a", .55), monitor=("#202631", .4), keys=("#2d3444", .5),
++        keys2=("#8e9bb8", .5), console=("#f4f4f8", .35), console_led=("#38e0ff", .3), pad=("#3b4cc0", .45),
++        pad_btn=("#ff5d73", .4), lampb=("#ffcf4d", .5), lamps=("#ff9f43", .5), mug=("#ff6f59", .5),
++        pencup=("#4361ee", .5), paper=("#ffffff", .8), chair_seat=("#ff6f91", .6), chair_back=("#ff9fb5", .6),
++        steel=("#b8c0cc", .3), shelf_wood=("#c78a50", .55), shelf_back=("#8a5a33", .7), globe_base=("#7a4d2a", .5),
++        globe=("#4fc3ff", .5), box_a=("#ffd23f", .6), box_b=("#ef476f", .6), gold=("#f2b705", .3),
++        pot=("#d9674a", .6), soil=("#4a2e1f", .95), leaf=("#3fb55a", .7), rod=("#7a4d2a", .4),
++        curtain=("#ff5d73", .8), curtain2=("#e84a63", .8),
++    )
++    for k, (c, r) in names.items():
++        mm(k, c, r)
++    em("screen", "#5ec8ff", 0.9)
++    em("scr1", "#ffd23f", 0.9)
++    em("scr2", "#ff6f91", 0.9)
++    em("scr3", "#7ee081", 0.9)
++    mats = _mc
++    book_cols = ("#ff6f59", "#4361ee", "#ffd23f", "#7b2cbf", "#06d6a0", "#ef476f", "#118ab2", "#f78c1f", "#8ac926")
++    bookmats = [mm("book%d" % i, c, 0.6) for i, c in enumerate(book_cols)] + [mm("book_label", "#fff6dc", 0.6)]
+     wallm = mat("room_wall", "#bfe6dc", 0.8)
++    wains = mat("room_wainscot", "#8fd1c2", 0.7)
+     stripe = mat("room_stripe", "#ffd166", 0.6)
+     trim = mat("trim", "#ffffff", 0.5)
++    skirt = mat("room_skirt", "#fffaf0", 0.45)
++    cork = mat("cork", "#d9a066", 0.9)
+     pcols = [mat("rposter%d" % i, c, 0.6) for i, c in enumerate(
+         ("#ff6f59", "#4361ee", "#ffd23f", "#7b2cbf", "#06d6a0", "#ffffff"))]
++    wood = mat("frame_wood", "#8a5a33", 0.5)
++
++    # floor details: plank seams + skirting handled in walls
++    FB = Batch("room_floor_deco")
++    seam = mat("plank_seam", "#a9733f", 0.7)
++    for k in range(-8, 9):
++        FB.box((k * 1.5, 0, 0.012), (0.05, 2 * Y, 0.015), seam)
++    FB.build(shadows=False)
+ 
+     def wall(name, c, size, p, n, extra=None):
+         B = Batch(name)
+         B.box((c[0], c[1], H / 2), (size[0], size[1], H), wallm)
+-        B.box((c[0], c[1], 3.4), (size[0] + 0.02, size[1] + 0.02, 0.5), stripe)
+-        B.box((c[0], c[1], 0.25), (size[0] + 0.04, size[1] + 0.04, 0.5), trim)
++        B.box((c[0], c[1], 1.7), (size[0] + 0.02, size[1] + 0.02, 3.4), wains)                    # wainscot
++        B.box((c[0], c[1], 3.45), (size[0] + 0.04, size[1] + 0.04, 0.3), stripe)                  # stripe
++        B.box((c[0], c[1], 0.35), (size[0] + 0.07, size[1] + 0.07, 0.7), skirt)                   # skirting
++        B.box((c[0], c[1], 0.72), (size[0] + 0.09, size[1] + 0.09, 0.08), trim)
++        B.box((c[0], c[1], H - 0.25), (size[0] + 0.07, size[1] + 0.07, 0.5), trim)                # crown
+         objs = B.build()
+         if extra:
+             objs += extra()
+         cutaway(objs, p, n)
+ 
+-    def back():                                  # y = -Y: mirror (centre), window (right), posters
++    def back():                                  # y = -Y: mirror (centre), window (right), bed headboard side
+         out = []
+         out.append(mirror((0.0, -Y + 0.46, 4.6), 3.6, 7.2))
+         fr = Batch("mirror_frame")
+-        wood = mat("frame_wood", "#8a5a33", 0.5)
+         fr.box((0.0, -Y + 0.25, 4.6), (4.2, 0.3, 7.8), wood)
++        fr.box((0.0, -Y + 0.12, 0.12), (4.6, 0.3, 0.1), wood)
++        fr.box((0.0, -Y + 0.4, 8.7), (4.6, 0.3, 0.25), wood)                                     # crest
+         out += fr.build()
+         wb = Batch("window")
+-        wb.box((7.0, -Y + 0.3, 5.6), (5.0, 0.1, 4.4), emit_mat("bedroom_sky", "#bfe6ff", 1.8))
+-        wb.box((7.0, -Y + 0.35, 5.6), (5.4, 0.2, 0.25), trim)
+-        wb.box((7.0, -Y + 0.35, 5.6), (0.25, 0.2, 4.8), trim)
+-        wb.box((4.1, -Y + 0.5, 5.4), (1.0, 0.4, 6.0), mat("curtain", "#ff5d73", 0.8))
+-        wb.box((9.9, -Y + 0.5, 5.4), (1.0, 0.4, 6.0), mat("curtain", "#ff5d73", 0.8))
+-        posters(wb, rng, -10.5, -3.0, -Y + 0.1, 4.2, 8.8, 1, pcols, every=(3.4, 4.0))
++        wcx, wz, ww, wh = 7.0, 5.7, 5.0, 4.4
++        wb.box((wcx, -Y + 0.3, wz), (ww, 0.1, wh), em("bedroom_sky", "#bfe6ff", 1.5))
++        wb.box((wcx, -Y + 0.34, wz - 1.65), (ww, 0.02, 1.1), em("window_hill", "#8fd48a", 0.9))   # distant hill
++        for k, (tx, th) in enumerate(((-1.6, 1.4), (-0.4, 1.9), (1.1, 1.5), (2.0, 1.1))):         # tree tops
++            wb.box((wcx + tx, -Y + 0.36, wz - 1.1 + th / 2), (0.9, 0.02, th), em("window_tree", "#4fb35a", 0.9))
++        for tx, tz, tw in ((-1.2, 1.3, 1.4), (1.3, 0.8, 1.1)):                                     # clouds
++            wb.box((wcx + tx, -Y + 0.35, wz + tz), (tw, 0.02, 0.4), em("window_cloud", "#ffffff", 1.6))
++        wb.box((wcx, -Y + 0.4, wz + wh / 2 + 0.2), (ww + 0.7, 0.3, 0.4), trim)
++        wb.box((wcx, -Y + 0.4, wz - wh / 2 - 0.2), (ww + 0.7, 0.3, 0.4), trim)
++        for s_ in (-1, 1):
++            wb.box((wcx + s_ * (ww / 2 + 0.2), -Y + 0.4, wz), (0.4, 0.3, wh + 0.8), trim)
++        wb.box((wcx, -Y + 0.38, wz), (0.22, 0.26, wh), trim)
++        wb.box((wcx, -Y + 0.38, wz), (ww, 0.26, 0.2), trim)
++        wb.box((wcx, -Y + 0.8, wz - wh / 2 - 0.5), (ww + 1.1, 1.0, 0.22), trim)                    # sill
++        _plant(wb, wcx + 1.5, -Y + 0.9, mats, 0.55)
++        _curtains(wb, wcx, wz, ww, wh, mats, -Y)
++        # pinboard + posters above the bed (left of the mirror)
++        _frame(wb, -8.4, -Y + 0.02, 6.6, 3.6, 2.6, "x", 1, wood, pcols[1])
++        _frame(wb, -4.7, -Y + 0.02, 6.4, 2.2, 3.0, "x", 1, wood, pcols[0])
++        wb.box((-8.4, -Y + 0.24, 6.6), (2.0, 0.05, 1.2), pcols[2])
++        wb.box((-4.7, -Y + 0.24, 6.4), (1.0, 0.05, 1.6), pcols[3])
++        # wall shelf with trinkets
++        wb.box((3.5, -Y + 0.5, 8.2), (2.4, 0.9, 0.18), wood)
++        wb.box((3.2, -Y + 0.5, 8.7), (0.5, 0.5, 0.8), mats["gold"])
++        wb.box((4.1, -Y + 0.5, 8.65), (0.8, 0.5, 0.7), mats["box_b"])
+         out += wb.build()
+         return out
+ 
+-    def left():                                  # x = -X: bed
++    def left():                                  # x = -X: bed side, shelf above, fairy lights, wardrobe near the door
+         bb = Batch("bed")
+-        bb.box((-X + 3.4, -3.0, 0.9), (6.4, 10.5, 1.8), mat("bed_frame", "#8a5a33", 0.6))
+-        bb.box((-X + 3.4, -3.0, 2.1), (6.0, 10.0, 0.8), mat("mattress", "#ffffff", 0.7))
+-        bb.box((-X + 3.4, -1.6, 2.6), (6.2, 7.4, 0.3), mat("blanket", "#3f7be0", 0.75))
+-        bb.box((-X + 3.4, -7.0, 2.8), (4.0, 1.6, 0.8), mat("pillow", "#fff8e6", 0.8))
+-        bb.box((-X + 0.4, -3.0, 2.8), (0.5, 10.6, 5.6), mat("headboard", "#8a5a33", 0.6))
+-        for k in range(3):
+-            bb.box((-X + 0.1, 3.0 + k * 2.6, 7.0), (0.08, 2.0, 2.6), rng.choice(pcols))
++        _bed_set(bb, -X, -X + 4.8, -Y, -Y + 7.6, mats)
++        _wardrobe(bb, -X, 3.4, 8.8, mats)
++        # shelves above the bed side
++        bb.box((-X + 0.5, -6.2, 6.6), (0.9, 5.2, 0.18), wood)
++        _books(bb, rng, bookmats, -X + 0.55, -8.6, 6.69, "y", 2.4, depth=0.7, hmin=0.7, hmax=1.2)
++        bb.box((-X + 0.5, -5.0, 6.95), (0.6, 0.6, 0.7), mats["pot"])
++        bb.cone((-X + 0.5, -5.0, 7.3), 0.35, 0.7, 0.8, mats["leaf"], 6)
++        _frame(bb, -X + 0.02, 0.0, 6.5, 3.0, 2.2, "y", 1, wood, pcols[4])
++        _frame(bb, -X + 0.02, 1.6, 7.6, 1.6, 1.6, "y", 1, wood, pcols[2])
++        # fairy lights along the wall
++        gl = em("fairy", "#ffd9a0", 2.0)
++        cord = mat("fairy_cord", "#2a2f3b", 0.6)
++        for k in range(14):
++            yy = -9.0 + k * 1.3
++            zz = 8.6 - 0.35 * abs(math.sin(k * 0.6)) * 1.4
++            bb.box((-X + 0.14, yy, zz), (0.1, 1.3, 0.06), cord)
++            bb.box((-X + 0.2, yy, zz - 0.18), (0.18, 0.18, 0.18), gl)
+         return bb.build()
+ 
+-    def right():                                 # x = +X: desk, shelf, lamp
+-        out = [place("bookshelf", (X - 1.4, -6.5, 0.0), yaw=-90, scale=0.9)]
+-        db = Batch("desk")
+-        wood = mat("desk_wood", "#e0a868", 0.5)
+-        db.box((X - 1.8, 2.5, 3.0), (3.2, 6.0, 0.3), wood)
+-        for dy in (-0.3, 5.3):
+-            db.box((X - 1.8, dy, 1.45), (3.0, 0.3, 2.9), wood)
+-        db.box((X - 1.6, 1.0, 3.9), (1.2, 1.6, 1.4), mat("monitor", "#202631", 0.4))
+-        db.box((X - 2.0, 1.0, 3.9), (0.05, 1.4, 1.1), emit_mat("screen", "#5ec8ff", 1.2))
+-        db.box((X - 1.8, 4.3, 3.5), (0.6, 0.6, 0.7), mat("lamp", "#ffcf4d", 0.5))
+-        for k in range(3):
+-            db.box((X - 0.1, -1.0 + k * 3.0, 7.0), (0.08, 2.2, 2.8), rng.choice(pcols))
+-        out += db.build()
+-        point((X - 1.8, 4.3, 4.6), "#ffcf8a", 120.0, 0.4)
++    def right():                                 # x = +X: bookcase, plant, desk, pinboard
++        out = []
++        rb = Batch("right_dress")
++        _shelf_unit(rb, rng, X, -9.4, -4.6, mats, bookmats)
++        _plant(rb, X - 1.0, -2.8, mats, 1.1)
++        lamp_pos = _desk_set(rb, rng, X, -0.6, 5.6, mats)
++        # pinboard + posters above the desk
++        rb.box((X - 0.14, 2.5, 7.0), (0.14, 5.0, 3.0), wood)
++        rb.box((X - 0.2, 2.5, 7.0), (0.06, 4.6, 2.6), cork)
++        for k, c in enumerate(pcols[:5]):
++            rb.box((X - 0.26, 0.6 + k * 0.9, 7.0 + (k % 2) * 0.5 - 0.2), (0.04, 0.7, 0.7 + 0.2 * (k % 3)), c, yaw=0)
++        rb.box((X - 0.3, 2.5, 7.7), (0.04, 2.2, 0.06), mats["curtain2"])
++        _frame(rb, X - 0.02, 8.0, 6.2, 3.4, 2.4, "y", -1, wood, pcols[5])
++        _frame(rb, X - 0.02, 8.0, 6.2, 2.4, 1.4, "y", -1, wood, pcols[1])
++        out += rb.build()
++        point((lamp_pos[0], lamp_pos[1], lamp_pos[2]), "#ffcf8a", 70.0, 0.4)
+         return out
+ 
+     wall("room_back", (0, -Y - 0.25), (2 * X, 0.5), (0, -Y, 0), (0, 1, 0), back)
++
+     def front():                                 # y = +Y: bedroom door, posters, hamper (seen in the mirror POV)
+         fb = Batch("room_front_dressing")
+         fb.box((-6.0, Y - 0.15, 4.0), (4.6, 0.3, 8.2), trim)
+         fb.box((-6.0, Y - 0.3, 3.9), (3.8, 0.2, 7.8), mat("room_door", "#f2f2ee", 0.5))
++        for sx in (-1, 1):
++            for sz, sh in ((2.4, 2.8), (5.6, 2.8)):                       # door panels
++                fb.box((-6.0 + sx * 0.95, Y - 0.42, sz + 0.4), (1.4, 0.06, sh), mat("room_door_panel", "#e2e2dc", 0.55))
+         fb.box((-4.7, Y - 0.45, 3.8), (0.25, 0.2, 0.25), mat("knob", "#d4a017", 0.3))
++        fb.box((-4.7, Y - 0.4, 3.8), (0.55, 0.08, 0.7), mat("knob_plate", "#c7cdd6", 0.3))
+         posters(fb, rng, -2.0, 10.5, Y - 0.1, 4.2, 8.8, -1, pcols, every=(3.2, 4.0))
++        # wall clock, light switch, coat hooks with a backpack
++        fb.box((-1.6, Y - 0.12, 7.8), (1.4, 0.12, 1.4), mats["dark"])
++        fb.box((-1.6, Y - 0.2, 7.8), (1.15, 0.05, 1.15), trim)
++        fb.box((-1.6, Y - 0.25, 8.05), (0.08, 0.04, 0.5), mats["dark"])
++        fb.box((-1.35, Y - 0.25, 7.8), (0.45, 0.04, 0.08), mats["dark"])
++        fb.box((-3.4, Y - 0.1, 4.2), (0.5, 0.08, 0.7), trim)
++        fb.box((-3.4, Y - 0.17, 4.2), (0.25, 0.06, 0.3), mat("switch", "#d9dde4", 0.5))
++        fb.box((0.0, Y - 0.15, 6.4), (3.2, 0.16, 0.2), wood)                                      # hook rail
++        for hx in (-1.0, 0.0, 1.0):
++            fb.box((hx, Y - 0.35, 6.2), (0.14, 0.3, 0.14), mats["knob"])
++        fb.box((0.0, Y - 0.7, 4.9), (1.5, 0.9, 2.3), mat("backpack", "#ef476f", 0.65))
++        fb.box((0.0, Y - 1.2, 4.6), (1.2, 0.3, 1.0), mat("backpack2", "#ffd166", 0.65))
++        fb.box((0.0, Y - 0.7, 6.1), (0.8, 0.5, 0.3), mat("backpack", "#ef476f", 0.65))
++        fb.box((0.8, Y - 0.82, 5.4), (0.1, 0.12, 1.2), mats["dark"])
++        # hamper + sneakers + plant + shoe mat
+         fb.box((8.0, Y - 1.5, 1.2), (2.2, 2.2, 2.4), mat("hamper", "#7bdff2", 0.7))
++        fb.box((8.0, Y - 1.5, 2.45), (2.4, 2.4, 0.12), mat("hamper_rim", "#56c1d8", 0.7))
++        fb.box((7.8, Y - 1.5, 2.7), (1.3, 1.1, 0.5), mat("hamper_cloth", "#ffd166", 0.9), yaw=15)
++        fb.box((-6.0, Y - 1.8, 0.04), (3.6, 1.8, 0.08), mat("door_mat", "#4361ee", 0.9))
++        for dx, c in ((-0.6, "#ffffff"), (0.6, "#ffffff")):
++            fb.box((-6.0 + dx, Y - 1.8, 0.3), (0.6, 1.5, 0.6), mat("shoe_w", c, 0.6))
++            fb.box((-6.0 + dx, Y - 1.8, 0.62), (0.6, 0.9, 0.1), mat("shoe_stripe", "#ef476f", 0.5))
++        _plant(fb, 11.0, Y - 1.2, mats, 1.2)
+         return fb.build()
+ 
+     wall("room_front", (0, Y + 0.25), (2 * X, 0.5), (0, Y, 0), (0, -1, 0), front)
+     wall("room_left", (-X - 0.25, 0), (0.5, 2 * Y), (-X, 0, 0), (1, 0, 0), left)
+     wall("room_right", (X + 0.25, 0), (0.5, 2 * Y), (X, 0, 0), (-1, 0, 0), right)
++    # rug: round pink rug with rings + fringe
+     rb = Batch("rug")
+-    rb.cone((0.0, -2.0, 0.0), 4.6, 4.6, 0.06, mat("rug", "#ff8fab", 0.95), sides=28)
+-    rb.cone((0.0, -2.0, 0.0), 3.0, 3.0, 0.08, mat("rug2", "#ffd6e0", 0.95), sides=28)
++    rb.cone((0.0, -2.0, 0.0), 4.8, 4.8, 0.05, mat("rug_edge", "#ff5d8f", 0.95), sides=36)
++    rb.cone((0.0, -2.0, 0.0), 4.5, 4.5, 0.07, mat("rug", "#ff8fab", 0.95), sides=36)
++    rb.cone((0.0, -2.0, 0.0), 3.3, 3.3, 0.08, mat("rug3", "#ffb3c8", 0.95), sides=36)
++    rb.cone((0.0, -2.0, 0.0), 3.0, 3.0, 0.09, mat("rug2", "#ffd6e0", 0.95), sides=36)
+     rb.build(shadows=False)
++    # free-standing: desk chair (occluder), beanbag, toy box, sneakers, backpack, console cables
++    cb = Batch("desk_chair")
++    _chair(cb, 7.6, 2.6, 1, mats)
++    occluder(cb.build())
+     bb = Batch("beanbag")                        # the beanbag Leo saves for his best friend (cold_turkey)
+     bb.cone((-5.2, 2.0, 0.0), 1.6, 1.3, 1.1, mat("beanbag", "#f2c230", 0.85), sides=14)
+     bb.cone((-5.2, 2.0, 1.1), 1.3, 0.5, 0.6, mat("beanbag", "#f2c230", 0.85), sides=14)
+@@ -484,14 +1027,39 @@ def bedroom(rng, lk):
+     tb = Batch("toys")
+     tb.box((5.5, 6.5, 1.0), (3.0, 2.0, 2.0), mat("toybox", "#ef476f", 0.6))
+     tb.box((5.5, 6.5, 2.05), (3.1, 2.1, 0.15), mat("toybox_lid", "#ffd166", 0.6))
++    tb.box((5.5, 5.45, 1.0), (2.0, 0.06, 0.9), mat("toybox_band", "#fff3b0", 0.6))
++    tb.box((4.9, 6.5, 2.5), (0.9, 0.9, 0.9), mat("toy_block", "#4cc9f0", 0.6), yaw=20)
+     tb.cone((3.2, 6.8, 0.0), 0.8, 0.8, 1.6, mat("ball", "#06d6a0", 0.5), sides=12)
+-    tb.build()
++    occluder(tb.build())
++    oc = Batch("room_floor_clutter")
++    for dx, c in ((-0.5, "#ff6f59"), (0.55, "#ff6f59")):                     # sneakers by the bed
++        oc.box((-8.2 + dx, -1.2, 0.3), (0.7, 1.7, 0.6), mat("shoe_r", c, 0.6), yaw=10)
++        oc.box((-8.2 + dx, -1.0, 0.62), (0.7, 1.0, 0.1), mat("shoe_stripe", "#ef476f", 0.5), yaw=10)
++    oc.box((7.8, 5.9, 0.8), (1.6, 1.1, 1.6), mat("bag_floor", "#4361ee", 0.65), yaw=-25)     # backpack by the desk
++    oc.box((7.8, 5.9, 1.55), (1.2, 0.9, 0.3), mat("bag_floor", "#4361ee", 0.65), yaw=-25)
++    occluder(oc.build())
++    # nightstand + lamp (head of the bed)
++    nb = Batch("nightstand")
++    nb.box((-6.3, -9.1, 1.1), (1.6, 1.6, 2.2), mats["bed_wood"])
++    nb.box((-6.3, -8.28, 1.6), (1.3, 0.06, 0.8), mats["bed_dark"])
++    nb.box((-6.3, -8.24, 1.6), (0.4, 0.06, 0.12), mats["knob"])
++    nb.box((-6.3, -8.28, 0.7), (1.3, 0.06, 0.8), mats["bed_dark"])
++    nb.box((-6.3, -9.1, 2.35), (1.8, 1.8, 0.16), mats["desk_top"])
++    nb.box((-6.3, -9.1, 2.6), (0.7, 0.7, 0.3), mats["lampb"])
++    nb.box((-6.3, -9.1, 3.2), (0.15, 0.15, 1.2), mats["lampb"])
++    nb.cone((-6.3, -9.1, 3.5), 0.9, 0.5, 1.1, em("lamp_shade", "#ffe2b0", 1.1), 8)
++    nb.box((-5.9, -8.6, 2.65), (0.6, 0.4, 0.4), mats["dark"])
++    nb.box((-5.9, -8.4, 2.7), (0.4, 0.02, 0.2), em("clock_led", "#38ff9b", 1.5))
++    nb.build()
++    point((-6.3, -9.0, 4.0), "#ffd9a0", 55.0, 0.5)
++    # ceiling: small flush lamp (not blown out) + crown corner
+     C = Batch("room_ceiling")
+-    C.box((0, 0, H + 0.2), (2 * X + 40, 2 * Y + 40, 0.4), mat("ceiling", "#fbfbfb", 0.8))
+-    C.cone((0.0, 0.0, H - 0.25), 1.6, 1.4, 0.25, emit_mat("ceil_lamp", "#fff7e8", 2.5), sides=20)
++    C.box((0, 0, H + 0.2), (2 * X + 40, 2 * Y + 40, 0.4), mat("ceiling", "#f6f2ec", 0.85))
++    C.cone((0.0, 0.0, H - 0.12), 1.15, 1.15, 0.12, trim, sides=16)
++    C.cone((0.0, 0.0, H - 0.45), 0.85, 1.05, 0.35, em("ceil_lamp", "#fff3dc", 0.9), sides=16)
+     cutaway(C.build(shadows=False), (0, 0, H), (0, 0, -1))
+-    area_light((0.0, 0.0, H - 0.4), (5.0, 5.0), 900.0, "#fff1e0", shadow=True, square=True)
+-    area_light((7.0, -Y + 1.0, 5.6), (5.0, 4.4), 500.0, "#d9efff", shadow=False, rot=(math.radians(90), 0, 0))
++    area_light((0.0, 0.0, H - 0.8), (5.0, 5.0), 800.0, "#fff1e0", shadow=True, square=True)
++    area_light((7.0, -Y + 1.0, 5.6), (5.0, 4.4), 450.0, "#d9efff", shadow=False, rot=(math.radians(90), 0, 0))
+ 
+ 
+ # ------------------------------------------------------------------ park
+@@ -507,7 +1075,198 @@ def _round_tree(B, x, y, s, leaf, trunk, rng):
+         B.cone((x + ox, y + oy, z + 1.4 * s), r * 0.9, r * 0.35, 1.2 * s, leaf, 9, rng.uniform(0, 1))
+ 
+ 
++def _park_tree(B, x, y, s, leaf, leaf2, trunk, rng, bloom=None):
++    """Layered blocky park tree (~11-17 tall at s 1.0-1.5): thick trunk + roots, 3-4 canopy tiers + side blobs."""
++    B.cone((x, y, 0), 0.95 * s, 0.7 * s, 4.4 * s, trunk, 6, rng.uniform(0, 1))
++    for k in range(3):                                            # root flare
++        a = k * 2.1 + rng.uniform(0, 1)
++        B.box((x + 0.75 * s * math.cos(a), y + 0.75 * s * math.sin(a), 0.25 * s), (0.9 * s, 0.5 * s, 0.5 * s), trunk,
++              yaw=math.degrees(a))
++    B.box((x + 0.3 * s, y, 4.6 * s), (0.4 * s, 0.4 * s, 1.8 * s), trunk, yaw=35)          # fork stub
++    tiers = ((3.4, 3.8, 2.3), (3.0, 5.7, 2.2), (2.4, 7.4, 2.0), (1.5, 8.9, 1.7))
++    for i, (r, z, h) in enumerate(tiers):
++        m = leaf2 if i >= 2 else leaf
++        B.cone((x, y, z * s), r * s, r * 0.72 * s, h * s, m, 8, rng.uniform(0, 1))
++        B.cone((x, y, (z + h) * s), r * 0.72 * s, r * 0.3 * s, 0.5 * s, m, 8, rng.uniform(0, 1))
++    for k in range(4):                                            # side blobs break the silhouette
++        a = rng.uniform(0, 2 * math.pi)
++        d = rng.uniform(2.2, 3.0) * s
++        z = rng.uniform(4.0, 6.0) * s
++        r = rng.uniform(1.4, 1.9) * s
++        B.cone((x + d * math.cos(a), y + d * math.sin(a), z), r, r * 0.7, 1.6 * s, leaf, 7, rng.uniform(0, 1))
++    if bloom is not None:                                         # blossoms / fruit
++        for k in range(10):
++            a = rng.uniform(0, 2 * math.pi)
++            d = rng.uniform(1.0, 3.2) * s
++            B.box((x + d * math.cos(a), y + d * math.sin(a), rng.uniform(4.2, 8.4) * s), (0.5 * s, 0.5 * s, 0.5 * s), bloom)
++
++
++def _bush(B, x, y, s, m1, m2, rng):
++    B.box((x, y, 0.55 * s), (2.2 * s, 1.7 * s, 1.1 * s), m1, yaw=rng.uniform(-20, 20))
++    B.box((x + 0.15 * s, y, 1.25 * s), (1.6 * s, 1.3 * s, 0.7 * s), m2, yaw=rng.uniform(-20, 20))
++
++
++def _flower_bed(B, rng, x, y, w, d, mats, cols):
++    """Raised brick-edged bed with soil, a leafy bush row and stemmed flowers."""
++    B.box((x, y, 0.3), (w, d, 0.6), mats["soil"])
++    for sy in (-1, 1):
++        B.box((x, y + sy * (d / 2 - 0.15), 0.4), (w + 0.5, 0.45, 0.8), mats["brick"])
++    for sx in (-1, 1):
++        B.box((x + sx * (w / 2 - 0.15), y, 0.4), (0.45, d, 0.8), mats["brick"])
++    B.box((x, y, 0.82), (w + 0.5, d + 0.5, 0.06), mats["brick_top"])
++    B.box((x, y, 0.84), (w - 0.5, d - 0.5, 0.04), mats["soil"])
++    nx = max(4, int(w / 0.95))
++    for i in range(nx):
++        for j in range(2):
++            fx = x - w / 2 + 0.7 + i * (w - 1.4) / max(1, nx - 1) + rng.uniform(-0.15, 0.15)
++            fy = y + (j - 0.5) * (d - 1.0) + rng.uniform(-0.15, 0.15)
++            h = rng.uniform(0.6, 1.1)
++            B.box((fx, fy, 0.86 + h / 2), (0.1, 0.1, h), mats["stem"])
++            B.box((fx, fy, 0.86 + h + 0.12), (0.42, 0.42, 0.28), rng.choice(cols))
++            B.box((fx, fy, 0.86 + h + 0.3), (0.2, 0.2, 0.12), mats["fl_eye"])
++            B.box((fx + 0.28, fy, 0.9 + h * 0.5), (0.4, 0.14, 0.1), mats["leaf_flat"], yaw=20)
++
++
++def _hedge_run(B, x0, x1, y, mats, h=2.6, d=2.0, gaps=()):
++    """Blocky trimmed hedge: base slab + a lighter top course, small stepped caps every 4 studs."""
++    x = x0
++    while x < x1 - 0.5:
++        if any(a < x < b for a, b in gaps):
++            x += 1.0
++            continue
++        seg = min(4.0, x1 - x)
++        if any(a < x + seg and x < a for a, b in gaps):
++            seg = max(1.0, min(a for a, b in gaps if a >= x) - x)
++        B.box((x + seg / 2, y, h / 2), (seg, d, h), mats["hedge"])
++        B.box((x + seg / 2, y, h + 0.2), (seg - 0.4, d - 0.4, 0.5), mats["hedge2"])
++        x += seg
++
++
++def _picket_fence(B, x0, y0, x1, y1, mats, h=3.2, step=1.6):
++    """Straight white picket fence between two points (axis aligned)."""
++    horiz = abs(y1 - y0) < 1e-6
++    L = abs(x1 - x0) if horiz else abs(y1 - y0)
++    n = int(L / step)
++    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
++    for r_z in (0.9, 2.3):
++        B.box((cx, cy, r_z), (L, 0.2, 0.28) if horiz else (0.2, L, 0.28), mats["fence_rail"])
++    for i in range(n + 1):
++        t = -L / 2 + i * step
++        px, py = (cx + t, cy) if horiz else (cx, cy + t)
++        B.box((px, py, h / 2), (0.5, 0.18, h) if horiz else (0.18, 0.5, h), mats["fence"])
++        B.box((px, py, h + 0.12), (0.34, 0.14, 0.24) if horiz else (0.14, 0.34, 0.24), mats["fence"])
++    for i in range(0, n + 1, 6):
++        t = -L / 2 + i * step
++        px, py = (cx + t, cy) if horiz else (cx, cy + t)
++        B.box((px, py, h / 2 + 0.3), (0.6, 0.6, h + 0.6), mats["fence_post"])
++
++
++def _swingset(B, x, y, mats):
++    for sx in (-5.0, 5.0):
++        for sy in (-1.4, 1.4):
++            B.box((x + sx, y + sy, 3.9), (0.4, 0.4, 7.8), mats["swing_post"], yaw=0)
++        B.box((x + sx, y, 7.4), (0.4, 3.2, 0.4), mats["swing_post"])
++    B.box((x, y, 7.8), (10.8, 0.45, 0.45), mats["swing_top"])
++    for k, sx in enumerate((-2.2, 2.2)):
++        for sy in (-0.6, 0.6):
++            B.box((x + sx + sy * 0.0, y + sy, 5.1), (0.06, 0.06, 5.4), mats["chain"])
++        B.box((x + sx, y, 2.4), (1.6, 1.3, 0.18), mats["swing_a"] if k == 0 else mats["swing_b"])
++    B.box((x, y, 0.03), (12.0, 4.0, 0.06), mats["sand"])
++
++
++def _seesaw(B, x, y, mats):
++    B.box((x, y, 0.55), (0.9, 1.0, 1.1), mats["swing_post"])
++    B.box((x, y, 1.35), (8.0, 0.9, 0.24), mats["swing_a"])
++    for sx in (-3.4, 3.4):
++        B.box((x + sx, y, 1.8), (0.14, 0.14, 0.6), mats["chain"])
++        B.box((x + sx, y, 2.1), (0.14, 0.9, 0.14), mats["chain"])
++        B.box((x + sx, y, 0.9), (0.7, 1.0, 0.3), mats["dark"])
++
++
++def _sandbox(B, x, y, mats, rng):
++    B.box((x, y, 0.35), (7.0, 6.0, 0.7), mats["swing_post"])
++    B.box((x, y, 0.4), (6.2, 5.2, 0.7), mats["sand"])
++    B.box((x - 1.5, y - 0.8, 0.9), (1.0, 1.0, 0.8), mats["swing_a"])               # bucket
++    B.box((x - 1.5, y - 0.8, 1.35), (1.2, 1.2, 0.12), mats["swing_a"])
++    B.box((x + 0.4, y + 0.6, 0.8), (1.3, 0.4, 0.14), mats["swing_b"], yaw=30)       # shovel
++    B.box((x + 1.4, y - 0.4, 0.9), (1.2, 1.2, 1.0), mats["sand_cas"])                # sandcastle
++    B.box((x + 1.4, y - 0.4, 1.6), (0.8, 0.8, 0.5), mats["sand_cas"])
++    for k in range(4):
++        B.box((x + 1.4 + (k % 2 - 0.5) * 0.7, y - 0.4 + (k // 2 - 0.5) * 0.7, 1.95), (0.25, 0.25, 0.3), mats["sand_cas"])
++    B.box((x, y - 3.3, 0.85), (6.6, 0.5, 0.2), mats["bench_wood"])                    # seat plank
++    B.box((x, y + 3.3, 0.85), (6.6, 0.5, 0.2), mats["bench_wood"])
++
++
++def _gazebo(B, x, y, mats):
++    B.cone((x, y, 0), 6.2, 6.2, 0.5, mats["stone"], 8, 0.4)
++    B.cone((x, y, 0.5), 5.4, 5.4, 0.1, mats["bench_wood"], 8, 0.4)
++    for k in range(8):
++        a = 0.4 + k * math.pi / 4
++        px, py = x + 5.0 * math.cos(a), y + 5.0 * math.sin(a)
++        if k not in (2,):                                                   # one open side
++            B.box((px, py, 3.9), (0.5, 0.5, 6.8), mats["fence"])
++            B.box((px, py, 0.8), (0.8, 0.8, 0.5), mats["fence_post"])
++    for k in range(8):
++        a = 0.4 + k * math.pi / 4 + math.pi / 8
++        px, py = x + 5.0 * math.cos(a), y + 5.0 * math.sin(a)
++        if k not in (1, 2):
++            B.box((px, py, 2.2), (0.12, 0.12, 0.2), mats["fence"])
++            B.box((px, py, 1.7), (0.3, 0.3, 0.3), mats["fence_rail"], yaw=math.degrees(a))
++    B.cone((x, y, 7.2), 6.4, 6.4, 0.4, mats["roof_trim"], 8, 0.4)
++    B.cone((x, y, 7.6), 6.0, 0.4, 3.6, mats["roof"], 8, 0.4)
++    B.box((x, y, 11.5), (0.3, 0.3, 1.0), mats["roof_trim"])
++    for k in range(5):                                                      # inside bench ring
++        a = 0.4 + (k + 3.5) * math.pi / 4
++        B.box((x + 3.6 * math.cos(a), y + 3.6 * math.sin(a), 1.4), (2.6, 0.9, 0.2), mats["bench_wood"], yaw=math.degrees(a) + 90)
++        B.box((x + 3.6 * math.cos(a), y + 3.6 * math.sin(a), 0.7), (2.2, 0.7, 1.2), mats["fence_post"], yaw=math.degrees(a) + 90)
++
++
++def _fountain(B, x, y, mats):
++    B.cone((x, y, 0.0), 3.3, 3.3, 1.5, mats["stone"], 12)
++    B.cone((x, y, 1.45), 3.0, 3.0, 0.12, mats["water"], 12)
++    B.cone((x, y, 1.5), 0.9, 0.7, 3.0, mats["stone"], 8)
++    B.cone((x, y, 4.4), 2.0, 1.6, 0.4, mats["stone"], 10)
++    B.cone((x, y, 4.75), 1.7, 1.7, 0.1, mats["water"], 10)
++    B.cone((x, y, 4.8), 0.35, 0.25, 1.8, mats["jet"], 6)
++    B.cone((x, y, 6.5), 0.6, 0.0, 0.7, mats["jet"], 6)
++    for k in range(6):                                                       # arcing sprays
++        a = k * math.pi / 3
++        B.box((x + 1.0 * math.cos(a), y + 1.0 * math.sin(a), 5.2), (0.18, 0.18, 1.3), mats["jet"])
++        B.box((x + 1.9 * math.cos(a), y + 1.9 * math.sin(a), 4.9), (0.16, 0.16, 0.5), mats["jet"])
++
++
++def _duck(B, x, y, yaw, mats):
++    B.box((x, y, 0.28), (1.1, 0.7, 0.45), mats["duck"], yaw=yaw)
++    c, s = math.cos(math.radians(yaw)), math.sin(math.radians(yaw))
++    B.box((x + 0.5 * c, y + 0.5 * s, 0.7), (0.45, 0.4, 0.5), mats["duck"], yaw=yaw)
++    B.box((x + 0.78 * c, y + 0.78 * s, 0.68), (0.3, 0.2, 0.12), mats["beak"], yaw=yaw)
++
++
+ def park(rng, lk):
++    _mc = {}
++
++    def mm(name, color, rough=0.7):
++        if name not in _mc:
++            _mc[name] = mat(name, color, rough)
++        return _mc[name]
++
++    for k, (c, r) in dict(
++            soil=("#6a3e2a", .95), brick=("#c8664a", .8), brick_top=("#e08a6a", .8), stem=("#3fa548", .8),
++            fl_eye=("#ffe066", .6), leaf_flat=("#4fbf50", .8), hedge=("#2a7d3e", .85), hedge2=("#3c9c4c", .85),
++            fence=("#ffffff", .5), fence_rail=("#f1ede4", .5), fence_post=("#e8e2d3", .55),
++            swing_post=("#c8664a", .6), swing_top=("#e23a32", .55), chain=("#8a929e", .4), swing_a=("#ffd23f", .55),
++            swing_b=("#4fc3ff", .55), sand=("#f0dfa8", .95), sand_cas=("#dcc384", .95), bench_wood=("#b9794a", .6),
++            dark=("#2a3140", .5), stone=("#c9c2b3", .8), roof=("#e23a32", .6), roof_trim=("#ffffff", .5),
++            duck=("#ffe14d", .6), beak=("#ff8c42", .6), curb=("#d8d2c4", .8), seam=("#cdbf9f", .9),
++            rock=("#9aa0a8", .85), lily=("#3fa548", .7), lily_f=("#ff8fab", .6), reed=("#6aa84f", .8),
++            sign_wood=("#8a5a33", .6), sign_face=("#2f7fe0", .55), bush1=("#3a9a4a", .85), bush2=("#58c25a", .85),
++            tree_pink=("#ffb3c8", .7), tree_fruit=("#e23a32", .7),
++            ).items():
++        mm(k, c, r)
++    water = mat("pond", "#3aa7e8", 0.08)
++    _mc["water"] = water
++    _mc["jet"] = emit_mat("fountain_jet", "#cfeeff", 0.9)
++    mats = _mc
+     lawn = grass_mat("park_lawn")
+     plane("park_lawn", -900, -900, 900, 900, 0.0, lawn)
+     path = _noise_mat("park_path", "#e6d6b8", "#efe2c6", scale=30.0, rough=0.9, speck="#b9a888", bump=0.1)
+@@ -515,14 +1274,70 @@ def park(rng, lk):
+     G.box((0, 0, 0.04), (400.0, 6.0, 0.08), path)
+     G.box((-30.0, -40.0, 0.04), (6.0, 80.0, 0.08), path)
+     G.box((26.0, 30.0, 0.04), (6.0, 60.0, 0.08), path)
+-    G.cone((28.0, -24.0, 0.0), 9.0, 9.0, 0.12, mat("pond_rim", "#c9c2b3", 0.8), sides=28)
+-    G.cone((28.0, -24.0, 0.0), 8.2, 8.2, 0.16, mat("pond", "#3aa7e8", 0.08), sides=28)
+-    beds = [mat("bed%d" % i, c, 0.8) for i, c in enumerate(("#ff5d8f", "#ffd23f", "#b388ff", "#ff8c42"))]
++    # path edging (curbs) + paving joints
++    for yy in (-3.25, 3.25):
++        G.box((0, yy, 0.12), (400.0, 0.5, 0.24), mats["curb"])
++    for xx in (-33.25, -26.75):
++        G.box((xx, -43.0, 0.12), (0.5, 74.0, 0.24), mats["curb"])
++    for xx in (22.75, 29.25):
++        G.box((xx, 33.0, 0.12), (0.5, 54.0, 0.24), mats["curb"])
++    for k in range(-24, 25):
++        if abs(k * 5.0 + 30.0) > 3.5:
++            G.box((k * 5.0, 0, 0.085), (0.12, 6.0, 0.02), mats["seam"])
++    G.box((0, 0, 0.085), (400.0, 0.1, 0.02), mats["seam"])
++    for k in range(1, 15):
++        G.box((-30.0, -k * 5.0 - 3.0, 0.085), (6.0, 0.12, 0.02), mats["seam"])
++        G.box((26.0, k * 4.0 + 3.0, 0.085), (6.0, 0.12, 0.02), mats["seam"])
++    # pond with a stone rim, a fountain, lily pads, reeds, ducks
++    G.cone((28.0, -24.0, 0.0), 9.6, 9.6, 0.16, mats["stone"], 28)
++    G.cone((28.0, -24.0, 0.0), 8.2, 8.2, 0.2, water, 28)
++    for k in range(22):
++        a = k * 2 * math.pi / 22
++        G.box((28.0 + 9.2 * math.cos(a), -24.0 + 9.2 * math.sin(a), 0.4), (2.0, 1.2, 0.8), mats["stone"],
++              yaw=math.degrees(a) + 90)
++    _fountain(G, 28.0, -24.0, mats)
++    for (px, py) in ((22.0, -20.0), (33.0, -28.0), (24.0, -29.0), (34.0, -19.0), (30.0, -17.0)):
++        G.cone((px, py, 0.2), 0.9, 0.9, 0.05, mats["lily"], 7)
++        G.box((px + 0.1, py, 0.33), (0.3, 0.3, 0.2), mats["lily_f"])
++    for a in (0.5, 2.0, 3.6, 5.0):
++        for k in range(4):
++            rx, ry = 28.0 + 7.4 * math.cos(a + k * 0.07), -24.0 + 7.4 * math.sin(a + k * 0.07)
++            G.box((rx, ry, 1.0), (0.12, 0.12, 1.6 + 0.3 * k), mats["reed"])
++    _duck(G, 21.0, -24.0, 20, mats)
++    _duck(G, 35.0, -22.0, 160, mats)
++    _duck(G, 29.0, -31.0, 250, mats)
++    # flower beds (same spots as before, now brick-edged and full)
++    beds = [mm("bed%d" % i, c, 0.7) for i, c in enumerate(("#ff5d8f", "#ffd23f", "#b388ff", "#ff8c42", "#ffffff"))]
+     for (x, y) in ((-12.0, 6.5), (14.0, 6.5), (-12.0, -6.5), (40.0, 6.5)):
+-        G.box((x, y, 0.2), (6.0, 2.2, 0.4), mat("soil", "#6a3e2a", 0.95))
+-        for k in range(10):
+-            G.cone((x + rng.uniform(-2.6, 2.6), y + rng.uniform(-0.8, 0.8), 0.35), 0.35, 0.0, 0.5,
+-                   rng.choice(beds), 6)
++        _flower_bed(G, rng, x, y, 6.0, 2.6, mats, beds)
++    # hedge row behind the benches (gap for the side path) and low bushes
++    _hedge_run(G, -75.0, 75.0, -10.5, mats, gaps=((-34.0, -26.0),))
++    for k in range(9):
++        _bush(G, -66.0 + k * 16.5 + rng.uniform(-2, 2), -8.2, rng.uniform(1.0, 1.4), mats["bush1"], mats["bush2"], rng)
++    # boundary picket fence all around
++    R = 64.0
++    _picket_fence(G, -R, -R, R, -R, mats)
++    _picket_fence(G, -R, R, R, R, mats)
++    _picket_fence(G, -R, -R, -R, R, mats)
++    _picket_fence(G, R, -R, R, R, mats)
++    # playground extras next to the old playground model
++    _swingset(G, -2.0, -20.0, mats)
++    _seesaw(G, 10.0, -16.5, mats)
++    _sandbox(G, -17.0, -21.0, mats, rng)
++    # gazebo, sign, drinking fountain
++    _gazebo(G, 60.0, -24.0, mats)
++    for sx in (-3.2, 3.2):
++        G.box((-38.0 + sx, -7.0, 2.4), (0.5, 0.5, 4.8), mats["sign_wood"])
++    G.box((-38.0, -7.0, 4.4), (7.6, 0.6, 2.6), mats["sign_wood"])
++    G.box((-38.0, -6.65, 4.4), (7.0, 0.1, 2.1), mats["sign_face"])
++    G.box((17.0, -5.4, 1.4), (0.9, 0.9, 2.8), mats["stone"])                        # drinking fountain
++    G.box((17.0, -5.4, 2.95), (1.5, 1.5, 0.3), mats["stone"])
++    G.box((17.0, -5.4, 3.15), (0.9, 0.9, 0.12), mats["water"])
++    G.box((17.0, -5.85, 3.5), (0.2, 0.5, 0.3), mats["chain"])
++    for k in range(7):                                                              # rocks near the pond
++        a = rng.uniform(0, 6.28)
++        G.box((28.0 + 11.0 * math.cos(a), -24.0 + 11.0 * math.sin(a), 0.4), (rng.uniform(1.0, 1.8), rng.uniform(1.0, 1.6), 0.8),
++              mats["rock"], yaw=rng.uniform(0, 90))
+     G.build()
+     place("playground", (2.0, -40.0, 0.0), yaw=0, scale=0.42)
+     for x in (-22.0, -6.0, 10.0, 34.0):
+@@ -534,29 +1349,50 @@ def park(rng, lk):
+     for x in (-40.0, -8.0, 22.0, 52.0):
+         place("lamp", (x, 4.2, 0.1), yaw=0, scale=0.9, occ=True)
+         place("lamp", (x + 16, -4.2, 0.1), yaw=180, scale=0.9, occ=True)
++    text("CITY PARK", (-38.0, -6.55, 4.4), 1.0, "#ffffff", extrude=0.04)
++    # trees
+     T = Batch("park_trees")
+     leaf = mat("tree_leaf", "#3fa548", 0.8)
+     leaf2 = mat("tree_leaf2", "#5cc24a", 0.8)
+     pine = mat("pine", "#2f6b48", 0.85)
+     trunk = mat("tree_trunk", "#7a4a2c", 0.9)
++    for (x, y, s, kind) in ((-44.0, -15.0, 1.4, "pink"), (-24.0, -15.0, 1.5, "leaf"), (20.0, -15.0, 1.5, "leaf"),
++                            (42.0, -14.0, 1.35, "fruit"), (-52.0, 14.0, 1.4, "leaf"), (50.0, 18.0, 1.4, "pink")):
++        _park_tree(T, x, y, s, leaf, leaf2, trunk, rng, bloom={"pink": mats["tree_pink"], "fruit": mats["tree_fruit"]}.get(kind))
+     for i in range(70):
+         a = rng.uniform(0, 2 * math.pi)
+         r = rng.uniform(22, 90)
+         x, y = math.cos(a) * r, math.sin(a) * r
+-        if abs(y) < 9 or (abs(x - 2) < 26 and -62 < y < -18) or math.hypot(x - 28, y + 24) < 12:
++        if abs(y) < 12 or (abs(x - 2) < 26 and -62 < y < -18) or math.hypot(x - 28, y + 24) < 14 \
++                or math.hypot(x - 60, y + 24) < 10 or 61 < abs(x) < 67 or 61 < abs(y) < 67 or (-30 < x < -20 and -26 < y < -9):
+             continue
+         if y > 0 and abs(x) < 10 + 0.3 * y:
+             continue
+-        if rng.random() < 0.65:
++        q = rng.random()
++        if q < 0.5:
++            _park_tree(T, x, y, rng.uniform(1.0, 1.5), rng.choice((leaf, leaf2)), leaf2, trunk, rng,
++                       bloom=rng.choice((None, None, None, mats["tree_pink"])))
++        elif q < 0.65:
+             _round_tree(T, x, y, rng.uniform(1.0, 1.6), rng.choice((leaf, leaf2)), trunk, rng)
+         else:
+-            lowpoly_pine(T, x, y, rng.uniform(1.3, 2.0), pine, trunk, rot=rng.uniform(0, 1))
++            lowpoly_pine(T, x, y, rng.uniform(1.5, 2.3), pine, trunk, rot=rng.uniform(0, 1))
+     for i in range(110):
+         a = rng.uniform(0, 2 * math.pi)
+         r = rng.uniform(100, 300)
+         _round_tree(T, math.cos(a) * r, math.sin(a) * r, rng.uniform(1.8, 3.0), rng.choice((leaf, leaf2, pine)),
+                     trunk, rng)
+     T.build()
++    # lawn flowers + clover patches, scattered away from the paths and the stage
++    LB = Batch("lawn_flowers")
++    fc = [mm("lawnfl%d" % i, c, 0.7) for i, c in enumerate(("#ffffff", "#ffe066", "#ff8fab", "#b388ff"))]
++    for i in range(160):
++        x, y = rng.uniform(-60, 60), rng.uniform(-60, 60)
++        if abs(y) < 5 or abs(x + 30) < 4.5 or (abs(x - 26) < 4.5 and y > 0) or math.hypot(x - 28, y + 24) < 11 \
++                or (abs(x) < 9 and -8 < y < 9) or abs(y + 10.5) < 2.5:
++            continue
++        LB.box((x, y, 0.2), (0.06, 0.06, 0.4), mats["stem"])
++        LB.box((x, y, 0.45), (0.3, 0.3, 0.16), rng.choice(fc))
++    LB.build(shadows=False)
+     for i, x in enumerate((-160.0, -80.0, 0.0, 80.0, 160.0)):
+         place(M["houses"][i % 3], (x, -150.0, 0), yaw=0, scale=1.1, shadows=False)
+         place(M["houses"][(i + 1) % 3], (x + 40, 160.0, 0), yaw=180, scale=1.1, shadows=False)
+@@ -571,62 +1407,176 @@ def school_front(rng, lk):
+     asphalt = asphalt_mat("sf_asphalt")
+     plane("sf_lawn", -900, -900, 900, 900, 0.0, lawn)
+     yellow, white = mat("yline", "#f2c230", 0.6), mat("white", "#f6f6f4", 0.55)
++    jointm, curbm = mat("joint", "#a9a5b0", 0.9), mat("curb", "#e2dfe6", 0.8)
+     G = Batch("sf_ground")
+     G.box((0, 0.25, 0.08), (900.0, 9.5, 0.16), concrete)                      # main sidewalk y -4.5 .. 5
+     for k in range(-60, 61):
+-        G.box((k * 6.0, 0.25, 0.165), (0.12, 9.5, 0.01), mat("joint", "#a9a5b0", 0.9))
+-    G.box((0, -4.7, 0.12), (900.0, 0.5, 0.24), mat("curb", "#e2dfe6", 0.8))
++        G.box((k * 6.0, 0.25, 0.165), (0.12, 9.5, 0.01), jointm)
++    for yy in (-2.0, 2.5):                                                    # long joints
++        G.box((0, yy, 0.165), (900.0, 0.1, 0.01), jointm)
++    G.box((0, -4.7, 0.12), (900.0, 0.5, 0.24), curbm)
++    G.box((0, 5.2, 0.12), (900.0, 0.4, 0.2), curbm)                           # lawn edge on the near side
+     G.box((0, -13.5, 0.03), (900.0, 17.0, 0.06), asphalt)                     # road y -22 .. -5
+     G.box((0, -13.3, 0.07), (900.0, 0.25, 0.02), yellow)
+     G.box((0, -13.75, 0.07), (900.0, 0.25, 0.02), yellow)
+     for k in range(-40, 41):
+         G.box((k * 9.0, -5.8, 0.07), (4.0, 0.25, 0.02), white)
++        G.box((k * 9.0, -21.2, 0.07), (4.0, 0.25, 0.02), white)
+     for k in range(10):                                                       # crosswalk at x = 34
+         G.box((34.0, -6.5 - k * 1.6, 0.075), (6.0, 0.8, 0.02), white)
++    G.box((0, -22.1, 0.12), (900.0, 0.5, 0.24), curbm)                        # far kerb
+     G.box((0, -24.0, 0.08), (900.0, 4.0, 0.16), concrete)                     # far sidewalk
+     G.box((0, -31.0, 0.08), (12.0, 10.0, 0.16), concrete)                     # walk to the doors
++    for k in range(5):
++        G.box((0, -26.5 - k * 2.0, 0.165), (12.0, 0.1, 0.01), jointm)
++    # parking bays on the far side of the road
++    for k in range(-6, 7):
++        if abs(k * 7.0 - 0) < 9:
++            continue
++        G.box((k * 7.0, -20.0, 0.07), (0.25, 4.0, 0.02), white)
+     G.build()
+-    # school building: two storeys of red brick, white trim, rows of windows, entrance with canopy
++    mow = mat("sf_mow", "#8fe07a", 0.9)
++    mow.node_tree.nodes["Principled BSDF"].inputs["Alpha"].default_value = 0.16
++    try:
++        mow.surface_render_method = "BLENDED"
++    except Exception:
++        pass
++    MB = Batch("sf_mow")                                                      # mowing stripes on the near lawn
++    for k in range(0, 12):
++        MB.box((0, 8.0 + k * 8.0, 0.02), (600.0, 4.0, 0.02), mow)
++    MB.build(shadows=False)
++    # --- school building: two storeys of red brick, white trim, pilasters, framed windows, portico
+     brick = _brick_mat("school_brick", "#c4523f", "#b14634", "#efe2da", scale=1.4)
++    brick_d = mat("school_base", "#8e3b30", 0.8)
++    brick_l = mat("school_pilaster", "#d2634c", 0.8)
+     trim = mat("trim", "#ffffff", 0.5)
++    stone = mat("school_stone", "#e8e2d8", 0.7)
+     glass = emit_mat("school_glass", "#bfe3ff", 1.1)
+     frame = mat("frame", "#f4f4f4", 0.5)
++    blind = mat("blind", "#f2e6b8", 0.8)
++    pap = [mat("sfpaper%d" % i, c, 0.8) for i, c in enumerate(("#ff6f3c", "#ffd23c", "#4fc3ff", "#7ee081"))]
+     Y0, W, H = -36.0, 150.0, 24.0
+     B = Batch("school")
+     B.box((0, Y0 - 12.0, H / 2), (W, 24.0, H), brick)
+-    B.box((0, Y0 + 0.1, H + 0.6), (W + 1.0, 1.2, 1.2), trim)
+-    B.box((0, Y0 + 0.1, 11.8), (W, 0.6, 0.5), trim)
+-    for row, z in enumerate((6.0, 17.6)):
++    B.box((0, Y0 + 0.15, 1.1), (W + 0.5, 0.5, 2.2), brick_d)                  # dark plinth
++    B.box((0, Y0 + 0.3, 2.35), (W + 0.8, 0.9, 0.3), stone)                    # water table
++    B.box((0, Y0 + 0.3, 11.8), (W + 0.6, 0.9, 0.5), trim)                     # floor band
++    B.box((0, Y0 + 0.4, H + 0.5), (W + 1.4, 1.6, 0.5), trim)                  # cornice
++    B.box((0, Y0 + 0.1, H - 0.9), (W, 0.4, 1.0), brick_l)
++    B.box((0, Y0 - 0.1, H + 1.4), (W + 1.0, 0.6, 1.3), brick)                 # parapet
++    B.box((0, Y0 + 0.15, H + 2.15), (W + 1.4, 1.0, 0.3), trim)                # coping
++    for k in range(-12, 13):                                                  # pilasters between window bays
++        x = k * 6.4 + 3.2
++        if abs(x) < 10:
++            continue
++        B.box((x, Y0 + 0.35, H / 2 + 1.0), (1.1, 0.7, H - 2.0), brick_l)
++    for row, z in enumerate((6.4, 18.0)):
+         for k in range(-11, 12):
+             x = k * 6.4
+             if (row == 0 and abs(x) < 9) or (row == 1 and abs(x) < 18):
+                 continue
+-            B.box((x, Y0 + 0.08, z), (4.4, 0.25, 4.6), frame)
+-            B.box((x, Y0 + 0.2, z), (3.8, 0.1, 4.0), glass)
+-            B.box((x, Y0 + 0.24, z), (0.18, 0.1, 4.0), frame)
+-            B.box((x, Y0 + 0.5, z - 2.5), (4.8, 1.0, 0.3), trim)
+-    # entrance: pillars, canopy, glass doors, steps
++            B.box((x, Y0 + 0.08, z), (4.6, 0.25, 4.8), frame)
++            B.box((x, Y0 + 0.2, z), (3.9, 0.1, 4.1), glass)
++            B.box((x, Y0 + 0.27, z), (0.16, 0.1, 4.1), frame)                  # mullions
++            B.box((x, Y0 + 0.27, z + 0.3), (3.9, 0.1, 0.16), frame)
++            B.box((x, Y0 + 0.27, z - 1.0), (3.9, 0.1, 0.12), frame)
++            B.box((x, Y0 + 0.45, z + 2.7), (5.2, 0.8, 0.5), stone)             # lintel
++            B.box((x, Y0 + 0.6, z - 2.7), (5.0, 1.2, 0.3), trim)              # sill
++            r = rng.random()
++            if r < 0.35:                                                      # blinds half drawn
++                B.box((x, Y0 + 0.3, z + 2.0 - rng.uniform(0.3, 1.2)), (3.8, 0.1, rng.uniform(0.8, 2.2)), blind)
++            elif r < 0.55:                                                    # paper cut-outs in the glass
++                for q in range(3):
++                    B.box((x + rng.uniform(-1.4, 1.4), Y0 + 0.3, z + rng.uniform(-1.3, 1.0)),
++                          (0.7, 0.05, 0.7), rng.choice(pap))
++    # entrance portico: 4 square columns, canopy, glass double doors, wide steps with rails
+     B.box((0, Y0 + 0.2, 4.8), (11.0, 0.4, 9.6), frame)
+     for k in (-1, 1):
+         B.box((k * 2.4, Y0 + 0.3, 4.3), (4.4, 0.2, 8.6), glass)
+-        B.box((k * 6.6, Y0 + 5.0, 5.5), (1.2, 1.2, 11.0), trim)
+-    B.box((0, Y0 + 3.0, 11.2), (16.0, 7.0, 0.8), trim)
++        B.box((k * 2.4, Y0 + 0.36, 4.3), (0.2, 0.1, 8.6), frame)
++        B.box((k * 1.0, Y0 + 0.45, 3.9), (0.2, 0.25, 1.4), mat("hnd", "#b8bfca", 0.25))
++        B.box((k * 2.4, Y0 + 0.3, 9.0), (4.4, 0.2, 1.4), glass)               # transom
++    B.box((0, Y0 + 0.25, 0.35), (11.2, 0.5, 0.7), stone)
++    for k in (-1, 1):
++        for j in (3.4, 7.4):
++            B.box((k * j, Y0 + 5.2, 5.6), (1.3, 1.3, 11.2), trim)
++            B.box((k * j, Y0 + 5.2, 0.4), (1.7, 1.7, 0.8), stone)
++            B.box((k * j, Y0 + 5.2, 11.0), (1.7, 1.7, 0.4), stone)
++    B.box((0, Y0 + 3.0, 11.6), (18.4, 7.4, 0.9), trim)
++    B.box((0, Y0 + 3.0, 12.2), (17.4, 6.6, 0.4), stone)
++    B.box((0, Y0 + 6.5, 12.2), (18.6, 0.6, 0.9), brick_l)                     # canopy front fascia
++    B.box((0, Y0 + 3.0, 0.65), (16.0, 6.0, 0.3), stone)                       # portico floor
+     for k in range(3):
+-        B.box((0, Y0 + 1.0 + k * 1.0, 0.25 + k * 0.4), (14.0 - k * 0.0, 2.0, 0.5 + k * 0.8), concrete)
++        B.box((0, Y0 + 6.5 + k * 1.2, 0.25 + (2 - k) * 0.17), (15.0, 1.2, 0.5 + (2 - k) * 0.34), stone)
++    for k in (-1, 1):                                                         # handrails
++        B.box((k * 8.0, Y0 + 7.8, 1.9), (0.15, 4.0, 0.15), mat("rail", "#2b3a55", 0.4))
++        B.box((k * 8.0, Y0 + 5.9, 1.4), (0.15, 0.15, 1.4), mat("rail", "#2b3a55", 0.4))
++        B.box((k * 8.0, Y0 + 9.5, 1.0), (0.15, 0.15, 2.0), mat("rail", "#2b3a55", 0.4))
+     B.box((0, Y0 + 0.3, 15.0), (30.0, 0.3, 4.0), mat("school_sign", "#1d4ed8", 0.5))
++    B.box((0, Y0 + 0.25, 15.0), (30.8, 0.3, 4.6), trim)
++    B.box((0, Y0 + 0.3, 20.8), (12.0, 0.3, 2.0), mat("school_crest", "#ffc93c", 0.5))   # crest plaque over the sign
++    B.box((0, Y0 + 0.45, 20.8), (3.0, 0.2, 1.2), mat("school_crest2", "#1d4ed8", 0.5))
+     B.build()
+     text("MAPLE HILL SCHOOL", (0, Y0 + 0.5, 15.0), 2.2, "#ffffff", rot=(math.radians(90), 0, math.radians(180)))
+-    # grounds between the road and the school: hedges, flagpole, sign, trees, bike rack, bus
+-    flag = Batch("flag")
+-    flag.box((-22.0, -29.0, 9.0), (0.35, 0.35, 18.0), mat("pole", "#d9dde5", 0.3))
+-    flag.box((-20.2, -29.0, 16.4), (3.4, 0.08, 2.2), mat("flag", "#ef4444", 0.6))
+-    flag.box((-21.3, -29.0, 16.95), (1.2, 0.09, 1.1), mat("flag2", "#2563eb", 0.6))
+-    flag.box((24.0, -27.5, 2.6), (12.0, 0.6, 3.4), mat("signboard", "#14532d", 0.6))
+-    flag.box((19.0, -27.5, 0.8), (0.6, 0.6, 1.6), concrete)
+-    flag.box((29.0, -27.5, 0.8), (0.6, 0.6, 1.6), concrete)
++    # --- grounds: base hedge + flower beds, flagpole, sign, bike racks, fence, benches, trees
++    G2 = Batch("sf_grounds")
++    h1, h2 = mat("hedge1", "#2f8f3c", 0.85), mat("hedge2", "#3fae4a", 0.85)
++    flowers = [mat("sfflower%d" % i, c, 0.7) for i, c in enumerate(("#ff5d8f", "#ffd23f", "#ffffff", "#b388ff", "#ff8c42"))]
++    for k in range(-13, 14):                                                  # hedge row along the building base
++        x = k * 5.6
++        if abs(x) < 13.5:
++            continue
++        G2.box((x, Y0 + 1.6, 1.3), (5.2, 2.0, 2.4), h1 if k % 2 else h2)
++        for q in range(4):
++            G2.box((x + rng.uniform(-2.2, 2.2), Y0 + 2.7, 2.2 + rng.uniform(0, 0.4)), (0.4, 0.3, 0.4), rng.choice(flowers))
++    for sx in (-1, 1):                                                        # flower beds flanking the steps
++        G2.box((sx * 12.5, Y0 + 5.0, 0.35), (4.0, 7.0, 0.7), mat("sf_soil", "#6a3e2a", 0.95))
++        G2.box((sx * 12.5, Y0 + 5.0, 0.8), (3.2, 6.2, 0.4), h2)
++        for q in range(14):
++            G2.box((sx * 12.5 + rng.uniform(-1.4, 1.4), Y0 + 5.0 + rng.uniform(-2.8, 2.8), 1.15), (0.45, 0.45, 0.4), rng.choice(flowers))
++    # fence along the far sidewalk with a gate gap for the school walk
++    fe = mat("fence_m", "#2b3340", 0.4)
++    for side_, (a, b) in enumerate(((-90.0, -7.0), (7.0, 90.0))):
++        n = int((b - a) // 3.0)
++        for k in range(n + 1):
++            G2.box((a + k * 3.0, -26.2, 1.5), (0.22, 0.22, 3.0), fe)
++            G2.box((a + k * 3.0, -26.2, 3.1), (0.34, 0.34, 0.3), fe)
++        G2.box(((a + b) / 2, -26.2, 2.6), (b - a, 0.12, 0.14), fe)
++        G2.box(((a + b) / 2, -26.2, 0.9), (b - a, 0.12, 0.14), fe)
++        for k in range(int((b - a) // 0.8)):
++            G2.box((a + 0.4 + k * 0.8, -26.2, 1.7), (0.08, 0.08, 2.4), fe)
++    for sx in (-1, 1):                                                        # gate posts
++        G2.box((sx * 6.7, -26.2, 2.2), (0.9, 0.9, 4.4), brick_l)
++        G2.box((sx * 6.7, -26.2, 4.5), (1.2, 1.2, 0.3), stone)
++    # bike racks with bikes (left of the entrance, in front of the hedge)
+     for k in range(6):
+-        flag.box((-40.0 + k * 1.4, -29.5, 1.0), (0.15, 2.4, 2.0), mat("rack", "#64748b", 0.4))
+-    flag.build()
++        bx = -42.0 + k * 1.6
++        G2.box((bx, -30.5, 1.0), (0.15, 2.6, 2.0), mat("rack", "#64748b", 0.4))
++    for k in range(3):
++        bx = -41.2 + k * 3.2
++        G2.box((bx, -30.5, 1.1), (0.12, 2.6, 0.12), mat("bike_f", ("#ef4444", "#3b82f6", "#22c55e")[k], 0.4))
++        G2.box((bx, -29.7, 0.8), (0.08, 0.2, 1.6), mat("bike_w", "#1b1b1f", 0.5))
++        G2.box((bx, -31.3, 0.8), (0.08, 0.2, 1.6), mat("bike_w", "#1b1b1f", 0.5))
++        G2.box((bx, -30.5, 1.9), (0.2, 0.7, 0.15), mat("bike_s", "#1b1b1f", 0.5))
++    # flagpole with base, flag; signboard
++    G2.box((-22.0, -29.0, 0.3), (1.4, 1.4, 0.6), stone)
++    G2.box((-22.0, -29.0, 9.0), (0.35, 0.35, 18.0), mat("pole", "#d9dde5", 0.3))
++    G2.box((-22.0, -29.0, 18.2), (0.7, 0.7, 0.7), mat("pole_ball", "#e8b923", 0.3))
++    G2.box((-20.2, -29.0, 16.4), (3.4, 0.08, 2.2), mat("flag", "#ef4444", 0.6))
++    G2.box((-21.3, -29.0, 16.95), (1.2, 0.09, 1.1), mat("flag2", "#2563eb", 0.6))
++    G2.box((24.0, -27.5, 2.6), (12.0, 0.6, 3.4), mat("signboard", "#14532d", 0.6))
++    G2.box((24.0, -27.5, 4.4), (12.6, 0.9, 0.3), stone)
++    G2.box((19.0, -27.5, 0.8), (0.9, 0.9, 1.6), concrete)
++    G2.box((29.0, -27.5, 0.8), (0.9, 0.9, 1.6), concrete)
++    G2.box((24.0, -27.5, 0.25), (13.5, 1.8, 0.5), mat("sf_soil", "#6a3e2a", 0.95))
++    # benches by the walk and a litter bin
++    wood_m = mat("sf_bench_w", "#c98f58", 0.5)
++    for bx in (-8.0, 8.0):
++        G2.box((bx * 1.0 + (-4.0 if bx < 0 else 4.0), -29.0, 1.5), (5.0, 1.4, 0.3), wood_m)
++        G2.box((bx * 1.0 + (-4.0 if bx < 0 else 4.0), -29.6, 2.6), (5.0, 0.2, 1.8), wood_m)
++        for lx in (-2.0, 2.0):
++            G2.box((bx * 1.0 + (-4.0 if bx < 0 else 4.0) + lx, -29.0, 0.7), (0.3, 1.2, 1.4), fe)
++    G2.build()
+     text("WELCOME BACK!", (24.0, -27.15, 3.0), 1.1, "#fde047", rot=(math.radians(90), 0, math.radians(180)))
+     for x in (-62.0, -48.0, 46.0, 62.0):
+         place("hedge", (x, -30.0, 0.1), yaw=0, scale=0.6)
+@@ -634,8 +1584,10 @@ def school_front(rng, lk):
+     T = Batch("sf_trees")
+     leaf, leaf2 = mat("tree_leaf", "#3fa548", 0.8), mat("tree_leaf2", "#5cc24a", 0.8)
+     trunk = mat("tree_trunk", "#7a4a2c", 0.9)
+-    for x in (-74.0, -36.0, 38.0, 76.0):
++    for x in (-74.0, -36.0, 38.0, 76.0, -56.0, 56.0):
+         _round_tree(T, x, -29.0, 1.3, leaf, trunk, rng)
++    for x in (-30.0, 30.0, -66.0, 66.0):                                      # street trees on the far sidewalk
++        _round_tree(T, x, -24.0, 0.9, leaf2, trunk, rng)
+     # near side (+y): front lawns, trees, houses (reverse shots look this way)
+     for x in (-100.0, -78.0, -56.0, -36.0, 38.0, 58.0, 80.0, 102.0):
+         _round_tree(T, x + rng.uniform(-3, 3), 11.0 + rng.uniform(-1, 2), rng.uniform(1.1, 1.5),
+@@ -654,6 +1606,15 @@ def school_front(rng, lk):
+     bs.box((12.0, -3.8, 4.0), (0.2, 0.2, 8.0), mat("pole2", "#94a3b8", 0.3))
+     bs.box((12.0, -3.8, 7.4), (1.6, 0.1, 1.2), mat("busstop", "#facc15", 0.5))
+     bs.build()
++    hy = Batch("hydrant")                                 # hydrant + planters on the sidewalk edge
++    hy.box((-14.0, 4.6, 0.9), (0.9, 0.9, 1.4), mat("hydrant", "#e23a32", 0.5))
++    hy.box((-14.0, 4.6, 1.7), (1.1, 1.1, 0.3), mat("hydrant", "#e23a32", 0.5))
++    for px in (-52.0, 52.0):
++        hy.box((px, 4.6, 0.6), (3.0, 1.2, 1.0), mat("planter", "#b86b4a", 0.7))
++        hy.box((px, 4.6, 1.2), (2.6, 0.9, 0.4), h2)
++        for q in range(5):
++            hy.box((px + rng.uniform(-1.1, 1.1), 4.6 + rng.uniform(-0.3, 0.3), 1.5), (0.4, 0.4, 0.4), rng.choice(flowers))
++    occluder(hy.build())
+     place("park_bench", (30.0, 3.9, 0.16), yaw=180, occ=True)
+     for x in (-40.0, 70.0):
+         place("mailbox", (x, 4.2, 0.16), yaw=180, occ=True)
 diff --git a/bounce/tools/plan_story.py b/bounce/tools/plan_story.py
 index 5d795e3..2313e4f 100644
 --- a/bounce/tools/plan_story.py
