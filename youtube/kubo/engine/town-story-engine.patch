@@ -1085,7 +1085,7 @@ index 07ab880..19c05c0 100644
          if wings and p.get("path"):           # buzzing wings: flap on every frame of the path
              t_end = p["path"][-1][0]
 diff --git a/bounce/render/sets_school.py b/bounce/render/sets_school.py
-index 2b04b22..d3abbf3 100644
+index 2b04b22..5613739 100644
 --- a/bounce/render/sets_school.py
 +++ b/bounce/render/sets_school.py
 @@ -61,7 +61,7 @@ def checker_mat(name, c1, c2, tile, rough=0.22):
@@ -2327,13 +2327,18 @@ index 2b04b22..d3abbf3 100644
      lawn = grass_mat("park_lawn")
      plane("park_lawn", -900, -900, 900, 900, 0.0, lawn)
      path = _noise_mat("park_path", "#e6d6b8", "#efe2c6", scale=30.0, rough=0.9, speck="#b9a888", bump=0.1)
-@@ -515,14 +1274,70 @@ def park(rng, lk):
+@@ -515,48 +1274,125 @@ def park(rng, lk):
      G.box((0, 0, 0.04), (400.0, 6.0, 0.08), path)
      G.box((-30.0, -40.0, 0.04), (6.0, 80.0, 0.08), path)
      G.box((26.0, 30.0, 0.04), (6.0, 60.0, 0.08), path)
 -    G.cone((28.0, -24.0, 0.0), 9.0, 9.0, 0.12, mat("pond_rim", "#c9c2b3", 0.8), sides=28)
 -    G.cone((28.0, -24.0, 0.0), 8.2, 8.2, 0.16, mat("pond", "#3aa7e8", 0.08), sides=28)
 -    beds = [mat("bed%d" % i, c, 0.8) for i, c in enumerate(("#ff5d8f", "#ffd23f", "#b388ff", "#ff8c42"))]
+-    for (x, y) in ((-12.0, 6.5), (14.0, 6.5), (-12.0, -6.5), (40.0, 6.5)):
+-        G.box((x, y, 0.2), (6.0, 2.2, 0.4), mat("soil", "#6a3e2a", 0.95))
+-        for k in range(10):
+-            G.cone((x + rng.uniform(-2.6, 2.6), y + rng.uniform(-0.8, 0.8), 0.35), 0.35, 0.0, 0.5,
+-                   rng.choice(beds), 6)
 +    # path edging (curbs) + paving joints
 +    for yy in (-3.25, 3.25):
 +        G.box((0, yy, 0.12), (400.0, 0.5, 0.24), mats["curb"])
@@ -2368,11 +2373,7 @@ index 2b04b22..d3abbf3 100644
 +    _duck(G, 29.0, -31.0, 250, mats)
 +    # flower beds (same spots as before, now brick-edged and full)
 +    beds = [mm("bed%d" % i, c, 0.7) for i, c in enumerate(("#ff5d8f", "#ffd23f", "#b388ff", "#ff8c42", "#ffffff"))]
-     for (x, y) in ((-12.0, 6.5), (14.0, 6.5), (-12.0, -6.5), (40.0, 6.5)):
--        G.box((x, y, 0.2), (6.0, 2.2, 0.4), mat("soil", "#6a3e2a", 0.95))
--        for k in range(10):
--            G.cone((x + rng.uniform(-2.6, 2.6), y + rng.uniform(-0.8, 0.8), 0.35), 0.35, 0.0, 0.5,
--                   rng.choice(beds), 6)
++    for (x, y) in ((-44.0, 6.5), (46.0, 6.5), (-44.0, -6.5), (60.0, 6.5)):
 +        _flower_bed(G, rng, x, y, 6.0, 2.6, mats, beds)
 +    # hedge row behind the benches (gap for the side path) and low bushes
 +    _hedge_run(G, -75.0, 75.0, -10.5, mats, gaps=((-34.0, -26.0),))
@@ -2404,11 +2405,20 @@ index 2b04b22..d3abbf3 100644
 +              mats["rock"], yaw=rng.uniform(0, 90))
      G.build()
      place("playground", (2.0, -40.0, 0.0), yaw=0, scale=0.42)
-     for x in (-22.0, -6.0, 10.0, 34.0):
-@@ -534,29 +1349,50 @@ def park(rng, lk):
-     for x in (-40.0, -8.0, 22.0, 52.0):
+-    for x in (-22.0, -6.0, 10.0, 34.0):
++    for x in (-50.0, -38.0, 38.0, 50.0):   # benches kept out of the stage area
+         place("park_bench", (x, -4.6, 0.0), yaw=180, occ=True)
+-    for x in (-18.0, 18.0):
++    for x in (-48.0, 48.0):
+         place("bin", (x + 3.0, -4.5, 0.0), yaw=0, occ=True)
+-    for (x, y) in ((-16.0, 16.0), (14.0, 18.0), (40.0, 14.0)):
++    for (x, y) in ((-48.0, 22.0), (44.0, 26.0), (60.0, 18.0)):
+         place("picnic", (x, y, 0.0), yaw=rng.uniform(-20, 20), occ=True)
+-    for x in (-40.0, -8.0, 22.0, 52.0):
++    for x in (-52.0, -40.0, 40.0, 52.0):     # lamps kept well outside the stage / camera lane (|x| < 32)
          place("lamp", (x, 4.2, 0.1), yaw=0, scale=0.9, occ=True)
-         place("lamp", (x + 16, -4.2, 0.1), yaw=180, scale=0.9, occ=True)
+-        place("lamp", (x + 16, -4.2, 0.1), yaw=180, scale=0.9, occ=True)
++        place("lamp", (x + 6, -4.2, 0.1), yaw=180, scale=0.9, occ=True)
 +    text("CITY PARK", (-38.0, -6.55, 4.4), 1.0, "#ffffff", extrude=0.04)
 +    # trees
      T = Batch("park_trees")
@@ -2416,7 +2426,7 @@ index 2b04b22..d3abbf3 100644
      leaf2 = mat("tree_leaf2", "#5cc24a", 0.8)
      pine = mat("pine", "#2f6b48", 0.85)
      trunk = mat("tree_trunk", "#7a4a2c", 0.9)
-+    for (x, y, s, kind) in ((-44.0, -15.0, 1.4, "pink"), (-24.0, -15.0, 1.5, "leaf"), (20.0, -15.0, 1.5, "leaf"),
++    for (x, y, s, kind) in ((-44.0, -15.0, 1.4, "pink"), (-40.0, -15.0, 1.5, "leaf"), (36.0, -15.0, 1.5, "leaf"),
 +                            (42.0, -14.0, 1.35, "fruit"), (-52.0, 14.0, 1.4, "leaf"), (50.0, 18.0, 1.4, "pink")):
 +        _park_tree(T, x, y, s, leaf, leaf2, trunk, rng, bloom={"pink": mats["tree_pink"], "fruit": mats["tree_fruit"]}.get(kind))
      for i in range(70):
@@ -2425,9 +2435,10 @@ index 2b04b22..d3abbf3 100644
          x, y = math.cos(a) * r, math.sin(a) * r
 -        if abs(y) < 9 or (abs(x - 2) < 26 and -62 < y < -18) or math.hypot(x - 28, y + 24) < 12:
 +        if abs(y) < 12 or (abs(x - 2) < 26 and -62 < y < -18) or math.hypot(x - 28, y + 24) < 14 \
-+                or math.hypot(x - 60, y + 24) < 10 or 61 < abs(x) < 67 or 61 < abs(y) < 67 or (-30 < x < -20 and -26 < y < -9):
++                or math.hypot(x - 60, y + 24) < 10 or 61 < abs(x) < 67 or 61 < abs(y) < 67 or (-30 < x < -20 and -26 < y < -9) or abs(x) < 30 and -30 < y < 12:
              continue
-         if y > 0 and abs(x) < 10 + 0.3 * y:
+-        if y > 0 and abs(x) < 10 + 0.3 * y:
++        if y > 0 and abs(x) < 34 + 0.5 * y:
              continue
 -        if rng.random() < 0.65:
 +        q = rng.random()
