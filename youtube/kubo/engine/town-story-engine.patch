@@ -74,7 +74,7 @@ index c747333..d370914 100644
                      g = 0.0
                      for (t0, val, dur) in sorted(a.bug_keys):
 diff --git a/bounce/core/propinfo.py b/bounce/core/propinfo.py
-index 505fd48..a5237be 100644
+index 505fd48..2e598ca 100644
 --- a/bounce/core/propinfo.py
 +++ b/bounce/core/propinfo.py
 @@ -16,6 +16,12 @@ PROPS = {
@@ -90,7 +90,22 @@ index 505fd48..a5237be 100644
      "toothbrush":   dict(size=(0.18, 1.5, 0.2), hand=True),
      "ticket":       dict(size=(1.0, 0.04, 0.55), hand=True),
      "remote":       dict(size=(0.4, 1.3, 0.18), hand=True),
-@@ -58,6 +64,7 @@ PROPS = {
+@@ -29,6 +35,14 @@ PROPS = {
+     "lamp_broken":  dict(size=(3.0, 2.4, 0.6)),
+     "mud":          dict(size=(4.5, 3.5, 0.06)),
+     "cookie_jar":   dict(size=(1.3, 1.3, 1.7)),
++    "money_jar_0":  dict(size=(1.6, 1.6, 1.8)),
++    "money_jar_1":  dict(size=(1.6, 1.6, 1.8)),
++    "money_jar_2":  dict(size=(1.6, 1.6, 1.8)),
++    "money_jar_3":  dict(size=(1.6, 1.6, 1.8)),
++    "shine_bucket": dict(size=(1.4, 1.4, 1.4)),
++    "shine_stool":  dict(size=(1.6, 1.6, 1.7), seat_h=1.69),
++    "shine_sign":   dict(size=(2.8, 0.6, 2.9)),
++    "sneaker_muddy": dict(size=(1.4, 1.4, 0.9)),
+     "plates_broken": dict(size=(3.2, 2.6, 0.2)),
+     "plate_stack":  dict(size=(1.6, 1.6, 0.7)),
+     "pizza_box":    dict(size=(2.4, 2.4, 0.5), hand=True),          # held flat, like a tray
+@@ -58,6 +72,7 @@ PROPS = {
      "slide":        dict(size=(3.0, 11.0, 6.4)),
      "jungle_gym":   dict(size=(6.4, 3.4, 5.0)),
      "exam_bed":     dict(size=(2.7, 6.1, 3.2)),
@@ -98,7 +113,7 @@ index 505fd48..a5237be 100644
      "medical_cabinet": dict(size=(4.1, 1.7, 5.2)),
      # the maze (2026-11-20)
      "maze_door":    dict(size=(7.4, 2.0, 36.0)),
-@@ -89,6 +96,8 @@ SEATS = {
+@@ -89,6 +104,8 @@ SEATS = {
      "park": {"bench%d" % (i + 1): (x, -4.6, 0.0, 1.45) for i, x in enumerate((-22.0, -6.0, 10.0, 34.0))},
      "school_front": {"bench": (30.0, 3.9, 0.0, 1.6)},
      "bedroom": {"bed": (-5.9, -3.0, -90.0, 2.5)},
@@ -107,6 +122,16 @@ index 505fd48..a5237be 100644
      "map_room": {"chair": (0.0, -6.4, 0.0, 1.6)},
  }
  SWING_SEATS = ((-2.2, 0.0), (2.2, 0.0))       # seat offsets inside a swing_set prop; seat top 1.66
+@@ -106,6 +123,9 @@ def seat(set_name, name, props=()):
+                 x, y = p["pos"][0] + ox * c - oy * s, p["pos"][1] + ox * s + oy * c
+                 return dict(x=x, y=y, yaw=p.get("yaw", 0), h=1.66)
+         raise ValueError("sit on %r: the beat has no swing_set prop" % name)
++    for p in props:                                  # a seat prop placed in the beat, by its "name" (e.g. shine_stool)
++        if p.get("name") == name and "seat_h" in PROPS.get(p.get("prop"), {}):
++            return dict(x=p["pos"][0], y=p["pos"][1], yaw=p.get("yaw", 0), h=PROPS[p["prop"]]["seat_h"])
+     x, y, yaw, h = SEATS[set_name][name]
+     return dict(x=x, y=y, yaw=yaw, h=h)
+ 
 diff --git a/bounce/moves/act.py b/bounce/moves/act.py
 index fb4b085..16bd189 100644
 --- a/bounce/moves/act.py
@@ -200,7 +225,7 @@ index 48c947f..94fa64e 100644
      for i, (x, y, yaw) in enumerate(spots[:n]):
          a = S.actor(_name(S), avatar=_pick(rng, avatars, avoid), x=x, y=y, yaw=yaw)
 diff --git a/bounce/render/blender_render.py b/bounce/render/blender_render.py
-index 22d0662..86ec15d 100644
+index 22d0662..39a2f6a 100644
 --- a/bounce/render/blender_render.py
 +++ b/bounce/render/blender_render.py
 @@ -68,7 +68,8 @@ if FR:
@@ -302,7 +327,7 @@ index 22d0662..86ec15d 100644
      cdir = os.path.join(ROOT, "assets", "avatars_classic", avatar)      # real catalogue shirts/pants
      adir = cdir if os.path.isdir(cdir) and not os.environ.get("PAINTED") else os.path.join(ROOT, "assets", "avatars", avatar)
      rig = rbx_import.import_avatar(adir, name)
-@@ -124,6 +191,218 @@ for name, avatar in data["actors"].items():
+@@ -124,6 +191,290 @@ for name, avatar in data["actors"].items():
      for ob in rig["collection"].objects:
          if ob.type == "MESH":
              ob.visible_shadow = True
@@ -446,8 +471,65 @@ index 22d0662..86ec15d 100644
 +                         coin=coin, pops=pops, h=h, objs=objs))
 +
 +
++def _chest_counter(p, rig):
++    """'$chest' counters: the balance is printed on a patch sewn onto the hoodie chest. It is parented to the torso,
++    so it turns, leans and is hidden by arms like the shirt; it is lit by the scene (no glow, no billboard).
++    A change flips the digits like a split-flap board."""
++    from mathutils import Vector as _V
++    tor = rig["parts"].get("Torso")
++    if tor is None:
++        return
++    bb = [_V(c) for c in tor.bound_box]
++    x0, x1 = min(c.x for c in bb), max(c.x for c in bb)
++    y1 = max(c.y for c in bb)
++    z0, z1 = min(c.z for c in bb), max(c.z for c in bb)
++    tw, th = x1 - x0, z1 - z0
++    root = bpy.data.objects.new("chest_" + p["over"], None)
++    scene.collection.objects.link(root)
++    root.parent = tor
++    root.location = ((x0 + x1) / 2, y1, z0 + th * 0.58)
++    root.rotation_euler = (math.radians(90), 0, math.radians(180))   # local +z (text normal) -> torso front (+y)
++    pw, ph = tw * 0.74, th * 0.27
++    plate_m = bsets.mat("chest_plate", "#10261a", 0.42)
++    rim_m = bsets.mat("chest_rim", "#d4a017", 0.28, spec=0.6)
++    try:
++        rim_m.node_tree.nodes["Principled BSDF"].inputs["Metallic"].default_value = 0.7
++    except KeyError:
++        pass
++    rim = bsets.box("chest_rim", (0, 0, 0), (pw + 0.07, ph + 0.07, 0.03), rim_m, bevel=0.06)
++    rim.parent = root
++    rim.location = (0, 0, 0.012)
++    pan = bsets.box("chest_plate", (0, 0, 0), (pw, ph, 0.04), plate_m, bevel=0.05)
++    pan.parent = root
++    pan.location = (0, 0, 0.03)
++    font = _counter_font()
++    nums = []
++    bpy.context.view_layer.update()
++    for k in p["keys"]:
++        col = k[2] if len(k) > 2 else "#f8fafc"
++        cu = bpy.data.curves.new("chest_txt", "FONT")
++        cu.body = str(k[1]); cu.size = ph * 0.66; cu.extrude = 0.008
++        cu.align_x = "CENTER"; cu.align_y = "CENTER"
++        if font:
++            cu.font = font
++        t = bpy.data.objects.new("chest_txt", cu)
++        scene.collection.objects.link(t)
++        t.data.materials.append(bsets.mat("chest_num_" + col, col, 0.45, emit=0.35))
++        t.parent = root
++        t.location = (0, 0, 0.056)
++        bpy.context.view_layer.update()
++        if t.dimensions.x > pw * 0.88:
++            f = pw * 0.88 / t.dimensions.x
++            cu.size *= f
++        nums.append((k[0], t))
++    objs = [root, rim, pan] + [t for _, t in nums]
++    COUNTERS.append(dict(over=p["over"], root=root, frame=[pan, rim], nums=nums, sz=1.0, chest=True, objs=objs))
++
++
 +def _counter(p):
 +    rig = rigs.get(p["over"])
++    if rig is not None and p.get("icon") == "$chest":
++        return _chest_counter(p, rig)
 +    if rig is not None and p.get("icon") == "$":
 +        return _money_counter(p, rig)
 +    if rig is None:
@@ -504,6 +586,21 @@ index 22d0662..86ec15d 100644
 +            ob.hide_render = not (show and ob is cur)
 +        dt = t_now - t_cur                          # pop on every change (not on the first value of a beat)
 +        first = cur is cn["nums"][0][1] and t_cur <= 0.05
++        if cn.get("chest"):                         # split-flap: old number folds away, new one unfolds
++            prev = None
++            for t0, ob in cn["nums"]:
++                if t0 < t_cur - 1e-6:
++                    prev = ob
++            for _, ob in cn["nums"]:
++                ob.scale = (1, 1, 1)
++            if not first and prev is not None and dt < 0.28 and show:
++                if dt < 0.14:
++                    cur.hide_render = True
++                    prev.hide_render = False
++                    prev.scale = (1, max(0.02, 1 - dt / 0.14), 1)
++                else:
++                    cur.scale = (1, max(0.02, (dt - 0.14) / 0.14), 1)
++            continue
 +        sc = 1.0 if (first or dt > 0.3) else (0.6 + 0.9 * dt / 0.12 if dt < 0.12 else 1.5 - 0.5 * (dt - 0.12) / 0.18)
 +        cn["root"].scale = (sc, sc, sc)
 +        if "coin" in cn:                            # coin flips once on every change
@@ -521,7 +618,7 @@ index 22d0662..86ec15d 100644
  
  # hand props (phone / camera) on the right hand, shown in their windows; belly shell for heavy characters
  HELD = {}
-@@ -374,7 +653,9 @@ def _make_hole(aname):
+@@ -374,7 +725,9 @@ def _make_hole(aname):
  
  
  for aname in rigs:
@@ -532,7 +629,7 @@ index 22d0662..86ec15d 100644
          _make_hole(aname)
  
  GROUND = {}      # (round x, round y) -> top of the floor there (sidewalks and paths sit above z = 0)
-@@ -407,11 +688,15 @@ for name, rig in rigs.items():
+@@ -407,11 +760,15 @@ for name, rig in rigs.items():
  face_imgs = {}
  
  
@@ -553,7 +650,7 @@ index 22d0662..86ec15d 100644
  
  
  # ------------------------------------------------------------------ compositor: bloom + grade
-@@ -551,6 +836,11 @@ for i, fr in enumerate(frames):
+@@ -551,6 +908,11 @@ for i, fr in enumerate(frames):
          rig = rigs[name]
          r = rig["root"]
          r.location = st["loc"]
@@ -565,7 +662,7 @@ index 22d0662..86ec15d 100644
          r.rotation_euler = (0, 0, st["yaw"])
          r.keyframe_insert("location", frame=f)
          r.keyframe_insert("rotation_euler", frame=f)
-@@ -565,6 +855,147 @@ if dof_log:
+@@ -565,6 +927,147 @@ if dof_log:
      print("DOF (frame, framed h, px, f-stop):", dof_log[:: max(1, len(dof_log) // 8)])
  
  
@@ -713,7 +810,7 @@ index 22d0662..86ec15d 100644
  # visibility of children follows root via a handler (hide_render does not inherit)
  def _apply_frame(scn, *_):
      i = max(0, min(len(frames) - 1, scn.frame_current - 1))
-@@ -597,7 +1028,8 @@ def _apply_frame(scn, *_):
+@@ -597,7 +1100,8 @@ def _apply_frame(scn, *_):
          fn = st.get("face")
          if name in face_nodes:
              node, orig = face_nodes[name]
@@ -723,7 +820,7 @@ index 22d0662..86ec15d 100644
      bsets.update_effects(scn.frame_current, data, fr)
      bsets.update_cutaways(fr["cam"]["pos"], fr["cam"].get("target"))
      bsets.apply_shot_hides(fr.get("cut", 0), (scn.frame_current - 1) / data["fps"])   # per shot, never mid-shot
-@@ -635,6 +1067,28 @@ for ob in list(bpy.data.objects) + [cam.data]:
+@@ -635,6 +1139,28 @@ for ob in list(bpy.data.objects) + [cam.data]:
                              for kp in fc.keyframe_points:
                                  kp.interpolation = "LINEAR"
  
@@ -753,7 +850,7 @@ index 22d0662..86ec15d 100644
  scene.render.filepath = os.path.join(outdir, "")
  scene.render.use_file_extension = True
 diff --git a/bounce/render/proplib.py b/bounce/render/proplib.py
-index 87e808e..0b2314b 100644
+index 87e808e..31415ed 100644
 --- a/bounce/render/proplib.py
 +++ b/bounce/render/proplib.py
 @@ -165,10 +165,18 @@ def pizza_slice(k):
@@ -848,7 +945,7 @@ index 87e808e..0b2314b 100644
  
  
  def soccer_ball(k):
-@@ -606,12 +645,130 @@ def finish_ribbon(k):
+@@ -606,12 +645,234 @@ def finish_ribbon(k):
          k.box((0.45, 0.22, 0.45), (x * 1.1, 0.02, 4.3), "#111827" if x % 2 else "#ffffff", rough=0.6, bevel=0.0)
  
  
@@ -970,6 +1067,110 @@ index 87e808e..0b2314b 100644
 +    k.box((0.8, 0.8, 0.8), (1.4, 0.9, 1.25), "#facc15", rot=(10, 20, 30), rough=0.4, bevel=0.2)   # ball
 +
 +
++
++# ------------------------------------------------------------------ money / shoe-shine (chest_bank)
++
++def _glass():
++    if "prop_glass" not in _MATS:
++        m = bpy.data.materials.new("prop_glass")
++        m.use_nodes = True
++        b = m.node_tree.nodes["Principled BSDF"]
++        b.inputs["Base Color"].default_value = (0.85, 0.95, 1.0, 1.0)
++        b.inputs["Roughness"].default_value = 0.05
++        b.inputs["Alpha"].default_value = 0.22
++        try:
++            m.surface_render_method = "BLENDED"
++        except Exception:
++            pass
++        _MATS["prop_glass"] = m
++    return _MATS["prop_glass"]
++
++
++def _jar(k, fill):
++    g = k.cyl(0.75, 1.6, (0, 0, 0.8), "#cfeaf7", rough=0.05, sides=32)
++    g.data.materials.clear()
++    g.data.materials.append(_glass())
++    k.cyl(0.62, 0.14, (0, 0, 1.66), "#cfeaf7", rough=0.05, sides=32)            # neck ring
++    k.box((0.9, 0.04, 0.42), (0, 0.76, 0.95), "#fef3c7", bevel=0.02)          # label
++    k.box((0.6, 0.045, 0.1), (0, 0.775, 1.0), "#15803d", bevel=0.0)
++    rng = random.Random(7 + int(fill * 100))
++    top = 0.08 + 1.35 * fill
++    n = int(260 * fill)
++    for i in range(n):                                                       # coins piled inside
++        a = rng.uniform(0, 2 * math.pi); r = 0.62 * math.sqrt(rng.random())
++        z = 0.08 + rng.random() * (top - 0.08)
++        col = "#f5b301" if rng.random() < 0.75 else "#cbd5e1"
++        k.cyl(0.13, 0.04, (r * math.cos(a), r * math.sin(a), z), col, rot=(rng.uniform(-35, 35), rng.uniform(-35, 35), 0), sides=14, rough=0.3)
++    for i in range(int(14 * fill)):                                          # folded bills
++        a = rng.uniform(0, 2 * math.pi); r = 0.45 * math.sqrt(rng.random())
++        z = 0.15 + rng.random() * max(0.05, top - 0.2)
++        k.box((0.5, 0.24, 0.03), (r * math.cos(a), r * math.sin(a), z), "#4ade80", rot=(rng.uniform(-40, 40), rng.uniform(-40, 40), rng.uniform(0, 180)), bevel=0.0)
++
++
++def money_jar_0(k): _jar(k, 0.0)
++def money_jar_1(k): _jar(k, 0.12)
++def money_jar_2(k): _jar(k, 0.45)
++def money_jar_3(k): _jar(k, 0.85)
++
++
++def shine_bucket(k):
++    k.cyl(0.55, 0.9, (0, 0, 0.45), "#94a3b8", r2=0.65, sides=28, rough=0.3)
++    k.cyl(0.6, 0.06, (0, 0, 0.88), "#cbd5e1", sides=28, rough=0.3)
++    k.cyl(0.57, 0.04, (0, 0, 0.8), "#7dd3fc", sides=28, rough=0.1)            # soapy water
++    for i, (x, y) in enumerate(((0.2, 0.1), (-0.15, -0.2), (0.0, 0.25), (-0.25, 0.1))):
++        k.sphere(0.12, (x, y, 0.86), "#f8fafc", rough=0.2)
++    k.torus(0.62, 0.03, (0, 0, 1.25), "#475569", rot=(90, 0, 0), seg=24, ring=6)  # handle
++    k.box((0.16, 0.7, 0.12), (0.35, 0.0, 1.05), "#b45309", rot=(0, 25, 0), bevel=0.03)  # brush handle
++    k.box((0.22, 0.5, 0.16), (0.47, 0.0, 0.82), "#fde68a", rot=(0, 25, 0), bevel=0.03)
++
++
++def shine_stool(k):
++    k.cyl(0.75, 0.18, (0, 0, 1.6), "#b91c1c", sides=28, rough=0.4)
++    k.cyl(0.78, 0.06, (0, 0, 1.49), "#7f1d1d", sides=28)
++    for a in range(4):
++        x, y = 0.5 * math.cos(a * math.pi / 2 + 0.78), 0.5 * math.sin(a * math.pi / 2 + 0.78)
++        k.cyl(0.07, 1.5, (x, y, 0.75), "#334155", sides=10, rough=0.35)
++    k.torus(0.5, 0.05, (0, 0, 0.55), "#334155", seg=24, ring=6)
++
++
++def _sign_text(k, body, size, loc, color):
++    cu = bpy.data.curves.new("sign_txt", "FONT")
++    cu.body = body; cu.size = size; cu.extrude = 0.02; cu.align_x = "CENTER"; cu.align_y = "CENTER"
++    import os
++    for f in (os.path.join(os.path.dirname(__file__), "..", "..", "assets", "fonts", "Montserrat-800.ttf"),
++              "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"):
++        if os.path.exists(f):
++            cu.font = bpy.data.fonts.load(f, check_existing=True); break
++    ob = bpy.data.objects.new("sign_txt", cu)
++    bpy.context.scene.collection.objects.link(ob)
++    ob.data.materials.append(_m(color, 0.5))
++    ob.parent = k.root
++    ob.location = loc
++    ob.rotation_euler = (math.radians(90), 0, 0)
++    return ob
++
++
++def shine_sign(k):
++    for sx in (-1, 1):
++        k.box((0.12, 0.12, 2.6), (sx * 1.0, -0.15, 1.3), "#92400e", rot=(-8, 0, 0), bevel=0.03)
++    k.box((2.6, 0.12, 1.5), (0, 0.0, 2.05), "#fef3c7", rot=(-8, 0, 0), bevel=0.05)
++    k.box((2.75, 0.1, 1.65), (0, -0.04, 2.05), "#b45309", rot=(-8, 0, 0), bevel=0.05)
++    t = _sign_text(k, "SHOE SHINE", 0.42, (0, 0.13, 2.35), "#1e3a8a")
++    t.rotation_euler = (math.radians(82), 0, 0)
++    t = _sign_text(k, "$5", 0.62, (0, 0.18, 1.78), "#15803d")
++    t.rotation_euler = (math.radians(82), 0, 0)
++
++
++def sneaker_muddy(k):
++    for sx in (-1, 1):
++        x = sx * 0.4
++        k.box((0.55, 1.3, 0.22), (x, 0, 0.11), "#e2e8f0", bevel=0.08)             # sole
++        k.box((0.5, 1.15, 0.45), (x, -0.05, 0.42), "#f8fafc", bevel=0.18)          # upper
++        k.box((0.46, 0.45, 0.35), (x, -0.35, 0.72), "#f8fafc", bevel=0.14)         # ankle
++        k.box((0.52, 0.7, 0.2), (x, 0.3, 0.2), "#6b4423", bevel=0.08, rough=0.9)   # mud
++        k.sphere(0.13, (x + 0.1, 0.45, 0.42), "#6b4423", rough=0.9)
++
++
  BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
      "controller mug knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
      "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike "
@@ -977,7 +1178,7 @@ index 87e808e..0b2314b 100644
 -    "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed medical_cabinet maze_door maze_slab door_leaf "
 -    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon").split()}
 +    "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed bush medical_cabinet maze_door maze_slab door_leaf "
-+    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon trophy platform_sneakers step_ladder school_desk box_fan kiddie_pool").split()}
++    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon trophy platform_sneakers step_ladder school_desk box_fan kiddie_pool money_jar_0 money_jar_1 money_jar_2 money_jar_3 shine_bucket shine_stool shine_sign sneaker_muddy").split()}
  
  
  def build(name, parent=None):
@@ -2809,7 +3010,7 @@ index 2b04b22..5613739 100644
      for x in (-40.0, 70.0):
          place("mailbox", (x, 4.2, 0.16), yaw=180, occ=True)
 diff --git a/bounce/tools/plan_story.py b/bounce/tools/plan_story.py
-index 5d795e3..2313e4f 100644
+index 5d795e3..5baedbd 100644
 --- a/bounce/tools/plan_story.py
 +++ b/bounce/tools/plan_story.py
 @@ -26,7 +26,7 @@ plan.json
@@ -2866,9 +3067,12 @@ index 5d795e3..2313e4f 100644
      dur = S.duration
      busy, falls, walkers, reactions = set(), [], [], []
      for d in b.get("do", []):
-@@ -624,7 +649,13 @@ def build_beat(plan, i):
+@@ -622,9 +647,15 @@ def build_beat(plan, i):
+             if on == "floor":
+                 st_ = dict(h=0.0)
              else:
-                 st_ = propinfo.seat(b.get("set", "baseplate"), on, S.props)
+-                st_ = propinfo.seat(b.get("set", "baseplate"), on, S.props)
++                st_ = propinfo.seat(b.get("set", "baseplate"), on, list(S.props) + list(b.get("props", [])))
              st_["box"] = False
 +            if d.get("seated"):                      # already sitting when the segment starts
 +                t = -2.0

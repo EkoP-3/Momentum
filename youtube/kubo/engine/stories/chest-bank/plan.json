@@ -1,0 +1,3071 @@
+{
+ "cast": {
+  "kubo": "kubo",
+  "milo": "milo",
+  "mom": "mom",
+  "nora": "nora",
+  "ben": "ben",
+  "zoe": "zoe",
+  "tess": "tess",
+  "theo": "theo",
+  "ivy": "ivy",
+  "mia": "mia",
+  "principal": "principal",
+  "lunchlady": "lunchlady",
+  "brick": "kai"
+ },
+ "beats": [
+  {
+   "text": "In this town, your bank balance is printed on your chest.",
+   "set": "school_front",
+   "place": {
+    "ben": [
+     -4.6,
+     1.6,
+     -12
+    ],
+    "zoe": [
+     0,
+     0.2,
+     0
+    ],
+    "tess": [
+     4.6,
+     1.6,
+     12
+    ]
+   },
+   "do": [
+    {
+     "who": "zoe",
+     "do": "run",
+     "at": 0,
+     "to": [
+      0,
+      3.4
+     ]
+    },
+    {
+     "who": "ben",
+     "do": "hop",
+     "at": 0.1
+    },
+    {
+     "who": "tess",
+     "do": "hop",
+     "at": 0.2
+    },
+    {
+     "who": "zoe",
+     "do": "pose",
+     "pose": "hips",
+     "at": "w5",
+     "face": "smug"
+    },
+    {
+     "who": "ben",
+     "do": "face",
+     "face": "grin",
+     "at": 0
+    },
+    {
+     "who": "tess",
+     "do": "pose",
+     "pose": "arms_crossed",
+     "at": "w10",
+     "face": "smug"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "ben",
+      "zoe",
+      "tess"
+     ],
+     "size": "group",
+     "height": "chest",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w7",
+     "on": "zoe",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "punch": "w10"
+    }
+   ],
+   "counters": [
+    {
+     "over": "ben",
+     "keys": [
+      [
+       0,
+       "$25"
+      ]
+     ],
+     "ding": false,
+     "icon": "$chest",
+     "accent": "#22c55e"
+    },
+    {
+     "over": "zoe",
+     "keys": [
+      [
+       0,
+       "$60"
+      ]
+     ],
+     "ding": false,
+     "icon": "$chest",
+     "accent": "#22c55e"
+    },
+    {
+     "over": "tess",
+     "keys": [
+      [
+       0,
+       "$18"
+      ]
+     ],
+     "ding": false,
+     "icon": "$chest",
+     "accent": "#22c55e"
+    }
+   ]
+  },
+  {
+   "text": "Everyone can see it.",
+   "set": "school_front",
+   "place": {
+    "mia": [
+     -2,
+     0.5,
+     -10
+    ],
+    "ivy": [
+     2.5,
+     0.5,
+     10
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "pose",
+     "pose": "hips",
+     "at": 0,
+     "face": "smug"
+    },
+    {
+     "who": "ivy",
+     "do": "point",
+     "at": "w2",
+     "xy": [
+      -2,
+      0.5
+     ]
+    },
+    {
+     "who": "ivy",
+     "do": "face",
+     "face": "shock",
+     "at": "w2"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "mia",
+      "ivy"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    }
+   ],
+   "counters": [
+    {
+     "over": "mia",
+     "keys": [
+      [
+       0,
+       "$75"
+      ]
+     ],
+     "ding": false,
+     "icon": "$chest",
+     "accent": "#22c55e"
+    },
+    {
+     "over": "ivy",
+     "keys": [
+      [
+       0,
+       "$9"
+      ]
+     ],
+     "ding": false,
+     "icon": "$chest",
+     "accent": "#22c55e"
+    }
+   ]
+  },
+  {
+   "text": "And mine said zero.",
+   "set": "school_front",
+   "place": {
+    "kubo": [
+     0,
+     0.4,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "sad",
+     "at": 0
+    },
+    {
+     "who": "kubo",
+     "do": "pose",
+     "pose": "shrug",
+     "at": "w3",
+     "face": "sad"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "kubo",
+     "size": "close",
+     "height": "chest",
+     "az": 0,
+     "punch": "w3"
+    }
+   ],
+   "counters": [
+    {
+     "over": "kubo",
+     "keys": [
+      [
+       0,
+       "$0",
+       "#ef4444"
+      ]
+     ],
+     "ding": false,
+     "icon": "$chest",
+     "accent": "#22c55e"
+    }
+   ]
+  },
+  {
+   "text": "They called me Zero. Even the lunch lady.",
+   "set": "cafeteria",
+   "place": {
+    "kubo": [
+     -2.5,
+     0.6,
+     -10
+    ],
+    "lunchlady": [
+     3.5,
+     -0.6,
+     20
+    ]
+   },
+   "do": [
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "blank",
+     "at": 0
+    },
+    {
+     "who": "lunchlady",
+     "do": "face",
+     "face": "smug",
+     "at": "w6"
+    },
+    {
+     "who": "lunchlady",
+     "do": "point",
+     "at": "w4",
+     "xy": [
+      -2.5,
+      0.6
+     ]
+    },
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "sad",
+     "at": "w7"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "kubo",
+     "size": "medium",
+     "height": "chest",
+     "az": 10
+    },
+    {
+     "at": "w4",
+     "on": "lunchlady",
+     "size": "medium",
+     "height": "chest",
+     "az": -10,
+     "punch": "w7"
+    }
+   ],
+   "counters": [
+    {
+     "over": "kubo",
+     "keys": [
+      [
+       0,
+       "$0"
+      ]
+     ],
+     "ding": false,
+     "icon": "$chest",
+     "accent": "#22c55e"
+    },
+    {
+     "over": "lunchlady",
+     "keys": [
+      [
+       0,
+       "$140"
+      ]
+     ],
+     "ding": false,
+     "icon": "$chest",
+     "accent": "#22c55e"
+    }
+   ]
+  },
+  {
+   "text": "Brick had five thousand dollars on his chest. His dad put it there.",
+   "set": "school_front",
+   "place": {
+    "brick": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "brick",
+     "do": "pose",
+     "pose": "hips",
+     "at": 0,
+     "face": "smug"
+    },
+    {
+     "who": "brick",
+     "do": "face",
+     "face": "grin",
+     "at": "w9"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "brick",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w3",
+     "on": "brick",
+     "size": "close",
+     "height": "chest",
+     "az": 8,
+     "punch": "w3"
+    },
+    {
+     "at": "w9",
+     "on": "brick",
+     "size": "medium",
+     "height": "chest",
+     "az": -12
+    }
+   ],
+   "counters": [
+    {
+     "over": "brick",
+     "keys": [
+      [
+       0,
+       "$5,000"
+      ]
+     ],
+     "ding": false,
+     "icon": "$chest",
+     "accent": "#22c55e"
+    }
+   ]
+  },
+  {
+   "text": "Kids carried his backpack just to stand next to it.",
+   "set": "school_front",
+   "place": {
+    "brick": [
+     -1,
+     0.5,
+     0
+    ],
+    "ben": [
+     3.2,
+     0.2,
+     10
+    ],
+    "tess": [
+     -5,
+     0.2,
+     -10
+    ]
+   },
+   "do": [
+    {
+     "who": "brick",
+     "do": "pose",
+     "pose": "arms_crossed",
+     "at": 0,
+     "face": "smug"
+    },
+    {
+     "who": "ben",
+     "do": "hold",
+     "at": 0,
+     "item": "mailbag"
+    },
+    {
+     "who": "ben",
+     "do": "face",
+     "face": "grin",
+     "at": 0
+    },
+    {
+     "who": "tess",
+     "do": "face",
+     "face": "happy",
+     "at": "w6"
+    },
+    {
+     "who": "tess",
+     "do": "pose",
+     "pose": "tada",
+     "at": "w6",
+     "face": "happy"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "brick",
+      "ben",
+      "tess"
+     ],
+     "size": "group",
+     "height": "chest",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w6",
+     "on": "ben",
+     "size": "medium",
+     "height": "chest",
+     "az": -10
+    }
+   ],
+   "counters": [
+    {
+     "over": "brick",
+     "keys": [
+      [
+       0,
+       "$5,000"
+      ]
+     ],
+     "ding": false,
+     "icon": "$chest",
+     "accent": "#22c55e"
+    },
+    {
+     "over": "ben",
+     "keys": [
+      [
+       0,
+       "$25"
+      ]
+     ],
+     "ding": false,
+     "icon": "$chest",
+     "accent": "#22c55e"
+    },
+    {
+     "over": "tess",
+     "keys": [
+      [
+       0,
+       "$18"
+      ]
+     ],
+     "ding": false,
+     "icon": "$chest",
+     "accent": "#22c55e"
+    }
+   ]
+  },
+  {
+   "text": "My mom said money doesn't grow on trees. Then she looked at my chest and sighed.",
+   "set": "driveway",
+   "place": {
+    "kubo": [
+     -2.6,
+     0.6,
+     -25
+    ],
+    "mom": [
+     2.6,
+     -0.4,
+     25
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "pose",
+     "pose": "arms_crossed",
+     "at": 0,
+     "face": "smug"
+    },
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "blank",
+     "at": 0
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "face": "sad",
+     "at": "w15"
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "pose": "headscrub",
+     "at": "w15",
+     "face": "sad"
+    },
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "sad",
+     "at": "w15"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mom",
+     "size": "medium",
+     "height": "chest",
+     "az": -10
+    },
+    {
+     "at": "w8",
+     "on": [
+      "kubo",
+      "mom"
+     ],
+     "size": "group",
+     "height": "chest",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w15",
+     "on": "mom",
+     "size": "close",
+     "height": "chest",
+     "az": -5,
+     "punch": "w15"
+    }
+   ],
+   "counters": [
+    {
+     "over": "kubo",
+     "keys": [
+      [
+       0,
+       "$0"
+      ]
+     ],
+     "ding": false,
+     "icon": "$chest",
+     "accent": "#22c55e"
+    },
+    {
+     "over": "mom",
+     "keys": [
+      [
+       0,
+       "$310"
+      ]
+     ],
+     "ding": false,
+     "icon": "$chest",
+     "accent": "#22c55e"
+    }
+   ]
+  },
+  {
+   "text": "Milo had twelve dollars. He was my best friend, and my only investor.",
+   "set": "school_front",
+   "place": {
+    "kubo": [
+     -2.4,
+     0.5,
+     -15
+    ],
+    "milo": [
+     2.4,
+     0.5,
+     15
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "face": "grin",
+     "at": 0
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "pose": "tada",
+     "at": "w2",
+     "face": "happy"
+    },
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "happy",
+     "at": "w8"
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "pose": "hips",
+     "at": "w12",
+     "face": "smug"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "medium",
+     "height": "chest",
+     "az": -10
+    },
+    {
+     "at": "w4",
+     "on": [
+      "kubo",
+      "milo"
+     ],
+     "size": "group",
+     "height": "chest",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w12",
+     "on": "milo",
+     "size": "close",
+     "height": "chest",
+     "az": 10,
+     "punch": "w12"
+    }
+   ],
+   "counters": [
+    {
+     "over": "kubo",
+     "keys": [
+      [
+       0,
+       "$0"
+      ]
+     ],
+     "ding": false,
+     "icon": "$chest",
+     "accent": "#22c55e"
+    },
+    {
+     "over": "milo",
+     "keys": [
+      [
+       0,
+       "$12"
+      ]
+     ],
+     "ding": false,
+     "icon": "$chest",
+     "accent": "#22c55e"
+    }
+   ]
+  },
+  {
+   "text": "Then I saw Brick's shoes. White sneakers, covered in mud. He walked past like nothing happened.",
+   "set": "school_front",
+   "place": {
+    "kubo": [
+     -7,
+     -2.6,
+     -30
+    ],
+    "brick": [
+     6,
+     -0.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "brick",
+     "do": "walk",
+     "at": "w11",
+     "to": [
+      -2.5,
+      1.6
+     ]
+    },
+    {
+     "who": "brick",
+     "do": "face",
+     "face": "smug",
+     "at": 0
+    },
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "shock",
+     "at": "w2"
+    },
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "sus",
+     "at": "w11"
+    }
+   ],
+   "props": [
+    {
+     "prop": "mud",
+     "pos": [
+      3,
+      1.2,
+      0
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "kubo",
+     "size": "close",
+     "height": "chest",
+     "az": 10,
+     "punch": "w2"
+    },
+    {
+     "at": "w5",
+     "on": "brick",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w7",
+     "on": "prop:mud",
+     "size": "close",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w11",
+     "on": [
+      "kubo",
+      "brick"
+     ],
+     "size": "group",
+     "height": "chest",
+     "az": 20,
+     "world_az": true
+    }
+   ],
+   "counters": [
+    {
+     "over": "kubo",
+     "keys": [
+      [
+       0,
+       "$0"
+      ]
+     ],
+     "ding": false,
+     "icon": "$chest",
+     "accent": "#22c55e"
+    },
+    {
+     "over": "brick",
+     "keys": [
+      [
+       0,
+       "$5,000"
+      ]
+     ],
+     "ding": false,
+     "icon": "$chest",
+     "accent": "#22c55e"
+    }
+   ]
+  },
+  {
+   "text": "That's when I had an idea.",
+   "set": "school_front",
+   "place": {
+    "kubo": [
+     0,
+     0.4,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "smug",
+     "at": "w5"
+    },
+    {
+     "who": "kubo",
+     "do": "hop",
+     "at": "w5"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "kubo",
+     "size": "close",
+     "height": "chest",
+     "az": -8,
+     "punch": "w5"
+    }
+   ],
+   "counters": [
+    {
+     "over": "kubo",
+     "keys": [
+      [
+       0,
+       "$0"
+      ]
+     ],
+     "ding": false,
+     "icon": "$chest",
+     "accent": "#22c55e"
+    }
+   ]
+  },
+  {
+   "text": "I grabbed a bucket, an old toothbrush, and a sign. Shoe shine. Five dollars.",
+   "set": "school_front",
+   "place": {
+    "kubo": [
+     -2.6,
+     0.2,
+     25
+    ]
+   },
+   "do": [
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "happy",
+     "at": 0
+    },
+    {
+     "who": "kubo",
+     "do": "hold",
+     "at": 0,
+     "item": "toothbrush"
+    },
+    {
+     "who": "kubo",
+     "do": "pose",
+     "pose": "tada",
+     "at": "w11",
+     "face": "grin"
+    }
+   ],
+   "props": [
+    {
+     "prop": "shine_stool",
+     "pos": [
+      2.0,
+      -0.2,
+      0
+     ],
+     "name": "stool"
+    },
+    {
+     "prop": "shine_sign",
+     "pos": [
+      -4.8,
+      1.8,
+      15
+     ],
+     "name": "sign"
+    },
+    {
+     "prop": "shine_bucket",
+     "pos": [
+      -4.6,
+      1.4,
+      0
+     ]
+    },
+    {
+     "prop": "money_jar_0",
+     "pos": [
+      4.8,
+      -0.6,
+      0
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "kubo",
+     "size": "medium",
+     "height": "chest",
+     "az": 10
+    },
+    {
+     "at": "w10",
+     "on": "prop:sign",
+     "size": "close",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w12",
+     "on": "kubo",
+     "size": "close",
+     "height": "chest",
+     "az": 0,
+     "punch": "w12"
+    }
+   ],
+   "counters": [
+    {
+     "over": "kubo",
+     "keys": [
+      [
+       0,
+       "$0"
+      ]
+     ],
+     "ding": false,
+     "icon": "$chest",
+     "accent": "#22c55e"
+    }
+   ]
+  },
+  {
+   "text": "First day, nobody came. They laughed. Lil bro opened a business.",
+   "set": "school_front",
+   "place": {
+    "kubo": [
+     -2.6,
+     0.2,
+     25
+    ],
+    "zoe": [
+     7,
+     -2.0,
+     60
+    ],
+    "theo": [
+     10.5,
+     -0.2,
+     70
+    ]
+   },
+   "do": [
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "sad",
+     "at": "w2"
+    },
+    {
+     "who": "kubo",
+     "do": "pose",
+     "pose": "rest",
+     "at": 0,
+     "face": "blank"
+    },
+    {
+     "who": "zoe",
+     "do": "face",
+     "face": "grin",
+     "at": "w5"
+    },
+    {
+     "who": "theo",
+     "do": "pose",
+     "pose": "hands_on_face",
+     "at": "w5",
+     "face": "grin"
+    },
+    {
+     "who": "zoe",
+     "do": "point",
+     "at": "w7",
+     "xy": [
+      -2.6,
+      0.2
+     ]
+    }
+   ],
+   "props": [
+    {
+     "prop": "shine_stool",
+     "pos": [
+      2.0,
+      -0.2,
+      0
+     ],
+     "name": "stool"
+    },
+    {
+     "prop": "shine_sign",
+     "pos": [
+      -4.8,
+      1.8,
+      15
+     ],
+     "name": "sign"
+    },
+    {
+     "prop": "shine_bucket",
+     "pos": [
+      -4.6,
+      1.4,
+      0
+     ]
+    },
+    {
+     "prop": "money_jar_0",
+     "pos": [
+      4.8,
+      -0.6,
+      0
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "kubo",
+     "size": "medium",
+     "height": "chest",
+     "az": 10
+    },
+    {
+     "at": "w4",
+     "on": [
+      "zoe",
+      "theo"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": -25
+    },
+    {
+     "at": "w10",
+     "on": "kubo",
+     "size": "close",
+     "height": "chest",
+     "az": 5
+    }
+   ],
+   "counters": [
+    {
+     "over": "kubo",
+     "keys": [
+      [
+       0,
+       "$0"
+      ]
+     ],
+     "ding": false,
+     "icon": "$chest",
+     "accent": "#22c55e"
+    },
+    {
+     "over": "zoe",
+     "keys": [
+      [
+       0,
+       "$60"
+      ]
+     ],
+     "ding": false,
+     "icon": "$chest",
+     "accent": "#22c55e"
+    },
+    {
+     "over": "theo",
+     "keys": [
+      [
+       0,
+       "$33"
+      ]
+     ],
+     "ding": false,
+     "icon": "$chest",
+     "accent": "#22c55e"
+    }
+   ]
+  },
+  {
+   "text": "Then Milo sat down. Five dollars.",
+   "set": "school_front",
+   "place": {
+    "kubo": [
+     -2.6,
+     0.2,
+     25
+    ],
+    "milo": [
+     4.0,
+     1.6,
+     -30
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "face": "grin",
+     "at": 0
+    },
+    {
+     "who": "milo",
+     "do": "sit",
+     "at": "w2",
+     "on": "stool"
+    },
+    {
+     "who": "kubo",
+     "do": "hold",
+     "at": 0,
+     "item": "toothbrush"
+    },
+    {
+     "who": "kubo",
+     "do": "loop",
+     "at": "w1",
+     "until": "w5",
+     "kind": "scrub"
+    },
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "happy",
+     "at": "w4"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "face": "happy",
+     "at": "w4"
+    }
+   ],
+   "props": [
+    {
+     "prop": "shine_stool",
+     "pos": [
+      2.0,
+      -0.2,
+      0
+     ],
+     "name": "stool"
+    },
+    {
+     "prop": "shine_sign",
+     "pos": [
+      -4.8,
+      1.8,
+      15
+     ],
+     "name": "sign"
+    },
+    {
+     "prop": "shine_bucket",
+     "pos": [
+      -4.6,
+      1.4,
+      0
+     ]
+    },
+    {
+     "prop": "sneaker_muddy",
+     "pos": [
+      0.6,
+      1.6,
+      0
+     ],
+     "yaw": -20
+    },
+    {
+     "prop": "money_jar_0",
+     "pos": [
+      4.8,
+      -0.6,
+      0
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "kubo",
+      "milo"
+     ],
+     "size": "group",
+     "height": "chest",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w4",
+     "on": "milo",
+     "size": "close",
+     "height": "chest",
+     "az": 15
+    }
+   ],
+   "counters": [
+    {
+     "over": "kubo",
+     "keys": [
+      [
+       0,
+       "$0"
+      ]
+     ],
+     "ding": false,
+     "icon": "$chest",
+     "accent": "#22c55e"
+    },
+    {
+     "over": "milo",
+     "keys": [
+      [
+       0,
+       "$12"
+      ],
+      [
+       "w4",
+       "$7"
+      ]
+     ],
+     "ding": false,
+     "icon": "$chest",
+     "accent": "#22c55e"
+    }
+   ]
+  },
+  {
+   "text": "My chest went from zero to five.",
+   "set": "school_front",
+   "place": {
+    "kubo": [
+     -2.6,
+     0.2,
+     25
+    ]
+   },
+   "do": [
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "shock",
+     "at": 0
+    },
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "happy",
+     "at": "w6"
+    },
+    {
+     "who": "kubo",
+     "do": "hop",
+     "at": "w6"
+    }
+   ],
+   "props": [
+    {
+     "prop": "shine_stool",
+     "pos": [
+      2.0,
+      -0.2,
+      0
+     ],
+     "name": "stool"
+    },
+    {
+     "prop": "shine_sign",
+     "pos": [
+      -4.8,
+      1.8,
+      15
+     ],
+     "name": "sign"
+    },
+    {
+     "prop": "shine_bucket",
+     "pos": [
+      -4.6,
+      1.4,
+      0
+     ]
+    },
+    {
+     "prop": "money_jar_1",
+     "pos": [
+      4.8,
+      -0.6,
+      0
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "kubo",
+     "size": "close",
+     "height": "chest",
+     "az": 0,
+     "punch": "w6"
+    }
+   ],
+   "counters": [
+    {
+     "over": "kubo",
+     "keys": [
+      [
+       0,
+       "$0"
+      ],
+      [
+       "w6",
+       "$5",
+       "#22c55e"
+      ]
+     ],
+     "ding": false,
+     "icon": "$chest",
+     "accent": "#22c55e"
+    }
+   ]
+  },
+  {
+   "text": "The whole school stopped. Zero had a number.",
+   "set": "school_front",
+   "place": {
+    "nora": [
+     -8,
+     0.8,
+     -15
+    ],
+    "ben": [
+     -4,
+     2.4,
+     -8
+    ],
+    "zoe": [
+     0.5,
+     0.6,
+     0
+    ],
+    "tess": [
+     5,
+     2.4,
+     8
+    ],
+    "theo": [
+     9,
+     0.8,
+     15
+    ]
+   },
+   "do": [
+    {
+     "who": "nora",
+     "do": "face",
+     "face": "shock",
+     "at": 0
+    },
+    {
+     "who": "ben",
+     "do": "face",
+     "face": "shock",
+     "at": 0
+    },
+    {
+     "who": "zoe",
+     "do": "pose",
+     "pose": "hands_on_head",
+     "at": "w3",
+     "face": "shock"
+    },
+    {
+     "who": "tess",
+     "do": "face",
+     "face": "shock",
+     "at": 0
+    },
+    {
+     "who": "theo",
+     "do": "pose",
+     "pose": "hands_on_face",
+     "at": "w7",
+     "face": "shock"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "nora",
+      "ben",
+      "zoe",
+      "tess",
+      "theo"
+     ],
+     "size": "group",
+     "height": "chest",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w4",
+     "on": "zoe",
+     "size": "medium",
+     "height": "chest",
+     "az": -15,
+     "punch": "w7"
+    }
+   ],
+   "counters": [
+    {
+     "over": "nora",
+     "keys": [
+      [
+       0,
+       "$40"
+      ]
+     ],
+     "ding": false,
+     "icon": "$chest",
+     "accent": "#22c55e"
+    },
+    {
+     "over": "ben",
+     "keys": [
+      [
+       0,
+       "$25"
+      ]
+     ],
+     "ding": false,
+     "icon": "$chest",
+     "accent": "#22c55e"
+    },
+    {
+     "over": "zoe",
+     "keys": [
+      [
+       0,
+       "$60"
+      ]
+     ],
+     "ding": false,
+     "icon": "$chest",
+     "accent": "#22c55e"
+    },
+    {
+     "over": "tess",
+     "keys": [
+      [
+       0,
+       "$18"
+      ]
+     ],
+     "ding": false,
+     "icon": "$chest",
+     "accent": "#22c55e"
+    },
+    {
+     "over": "theo",
+     "keys": [
+      [
+       0,
+       "$33"
+      ]
+     ],
+     "ding": false,
+     "icon": "$chest",
+     "accent": "#22c55e"
+    }
+   ]
+  },
+  {
+   "text": "The next day, there was a line. Muddy cleats. Dirty skate shoes. Even the principal.",
+   "set": "school_front",
+   "place": {
+    "kubo": [
+     -2.6,
+     0.2,
+     25
+    ],
+    "nora": [
+     2.0,
+     -0.2,
+     0
+    ],
+    "ben": [
+     5.8,
+     2.4,
+     -20
+    ],
+    "tess": [
+     9.0,
+     4.2,
+     -25
+    ],
+    "principal": [
+     12.2,
+     6.0,
+     -30
+    ]
+   },
+   "do": [
+    {
+     "who": "nora",
+     "do": "sit",
+     "at": 0,
+     "on": "stool",
+     "seated": true
+    },
+    {
+     "who": "kubo",
+     "do": "hold",
+     "at": 0,
+     "item": "toothbrush"
+    },
+    {
+     "who": "kubo",
+     "do": "loop",
+     "at": 0,
+     "until": "w14",
+     "kind": "scrub"
+    },
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "happy",
+     "at": 0
+    },
+    {
+     "who": "ben",
+     "do": "face",
+     "face": "grin",
+     "at": "w8"
+    },
+    {
+     "who": "tess",
+     "do": "face",
+     "face": "sus",
+     "at": "w10"
+    },
+    {
+     "who": "principal",
+     "do": "face",
+     "face": "blank",
+     "at": "w14"
+    },
+    {
+     "who": "principal",
+     "do": "wave",
+     "at": "w14"
+    }
+   ],
+   "props": [
+    {
+     "prop": "shine_stool",
+     "pos": [
+      2.0,
+      -0.2,
+      0
+     ],
+     "name": "stool"
+    },
+    {
+     "prop": "shine_sign",
+     "pos": [
+      -4.8,
+      1.8,
+      15
+     ],
+     "name": "sign"
+    },
+    {
+     "prop": "shine_bucket",
+     "pos": [
+      -4.6,
+      1.4,
+      0
+     ]
+    },
+    {
+     "prop": "sneaker_muddy",
+     "pos": [
+      0.6,
+      1.6,
+      0
+     ],
+     "yaw": -20
+    },
+    {
+     "prop": "money_jar_1",
+     "pos": [
+      4.8,
+      -0.6,
+      0
+     ]
+    },
+    {
+     "prop": "mud",
+     "pos": [
+      8,
+      1.5,
+      0
+     ]
+    },
+    {
+     "prop": "skateboard",
+     "pos": [
+      10.4,
+      2.6,
+      0
+     ],
+     "yaw": 30
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "kubo",
+      "nora",
+      "ben",
+      "tess",
+      "principal"
+     ],
+     "size": "group",
+     "height": "chest",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w8",
+     "on": "ben",
+     "size": "medium",
+     "height": "chest",
+     "az": -35
+    },
+    {
+     "at": "w9",
+     "on": "tess",
+     "size": "medium",
+     "height": "chest",
+     "az": -35
+    },
+    {
+     "at": "w12",
+     "on": "principal",
+     "size": "medium",
+     "height": "chest",
+     "az": -35,
+     "punch": "w14"
+    }
+   ],
+   "counters": [
+    {
+     "over": "kubo",
+     "keys": [
+      [
+       0,
+       "$5"
+      ]
+     ],
+     "ding": false,
+     "icon": "$chest",
+     "accent": "#22c55e"
+    },
+    {
+     "over": "nora",
+     "keys": [
+      [
+       0,
+       "$40"
+      ]
+     ],
+     "ding": false,
+     "icon": "$chest",
+     "accent": "#22c55e"
+    },
+    {
+     "over": "ben",
+     "keys": [
+      [
+       0,
+       "$25"
+      ]
+     ],
+     "ding": false,
+     "icon": "$chest",
+     "accent": "#22c55e"
+    },
+    {
+     "over": "tess",
+     "keys": [
+      [
+       0,
+       "$18"
+      ]
+     ],
+     "ding": false,
+     "icon": "$chest",
+     "accent": "#22c55e"
+    },
+    {
+     "over": "principal",
+     "keys": [
+      [
+       0,
+       "$900"
+      ]
+     ],
+     "ding": false,
+     "icon": "$chest",
+     "accent": "#22c55e"
+    }
+   ]
+  },
+  {
+   "text": "Forty. Ninety. One hundred eighty five.",
+   "set": "school_front",
+   "place": {
+    "kubo": [
+     -2.6,
+     0.2,
+     25
+    ]
+   },
+   "do": [
+    {
+     "who": "kubo",
+     "do": "hold",
+     "at": 0,
+     "item": "toothbrush"
+    },
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "happy",
+     "at": 0
+    },
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "grin",
+     "at": "w1"
+    },
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "smug",
+     "at": "w3"
+    }
+   ],
+   "props": [
+    {
+     "prop": "shine_stool",
+     "pos": [
+      2.0,
+      -0.2,
+      0
+     ],
+     "name": "stool"
+    },
+    {
+     "prop": "shine_sign",
+     "pos": [
+      -4.8,
+      1.8,
+      15
+     ],
+     "name": "sign"
+    },
+    {
+     "prop": "shine_bucket",
+     "pos": [
+      -4.6,
+      1.4,
+      0
+     ]
+    },
+    {
+     "prop": "money_jar_2",
+     "pos": [
+      4.8,
+      -0.6,
+      0
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "kubo",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w1",
+     "on": "kubo",
+     "size": "close",
+     "height": "chest",
+     "az": 10,
+     "punch": "w1"
+    },
+    {
+     "at": "w3",
+     "on": "kubo",
+     "size": "close",
+     "height": "chest",
+     "az": -10,
+     "punch": "w4"
+    }
+   ],
+   "counters": [
+    {
+     "over": "kubo",
+     "keys": [
+      [
+       0,
+       "$5"
+      ],
+      [
+       "w0",
+       "$40",
+       "#22c55e"
+      ],
+      [
+       "w1",
+       "$90",
+       "#22c55e"
+      ],
+      [
+       "w4",
+       "$185",
+       "#22c55e"
+      ]
+     ],
+     "ding": false,
+     "icon": "$chest",
+     "accent": "#22c55e"
+    }
+   ]
+  },
+  {
+   "text": "The gossip spread fast. Zero is getting rich.",
+   "set": "cafeteria",
+   "place": {
+    "nora": [
+     -4.2,
+     0.4,
+     25
+    ],
+    "mia": [
+     0,
+     -0.6,
+     0
+    ],
+    "ivy": [
+     4.2,
+     0.4,
+     -25
+    ]
+   },
+   "do": [
+    {
+     "who": "nora",
+     "do": "face",
+     "face": "sus",
+     "at": 0
+    },
+    {
+     "who": "mia",
+     "do": "pose",
+     "pose": "hands_on_face",
+     "at": "w1",
+     "face": "shock"
+    },
+    {
+     "who": "ivy",
+     "do": "face",
+     "face": "sus",
+     "at": "w4"
+    },
+    {
+     "who": "ivy",
+     "do": "point",
+     "at": "w7",
+     "xy": [
+      0,
+      6
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "nora",
+      "mia",
+      "ivy"
+     ],
+     "size": "group",
+     "height": "chest",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w4",
+     "on": "mia",
+     "size": "close",
+     "height": "chest",
+     "az": 0,
+     "punch": "w7"
+    }
+   ],
+   "counters": [
+    {
+     "over": "nora",
+     "keys": [
+      [
+       0,
+       "$40"
+      ]
+     ],
+     "ding": false,
+     "icon": "$chest",
+     "accent": "#22c55e"
+    },
+    {
+     "over": "mia",
+     "keys": [
+      [
+       0,
+       "$75"
+      ]
+     ],
+     "ding": false,
+     "icon": "$chest",
+     "accent": "#22c55e"
+    },
+    {
+     "over": "ivy",
+     "keys": [
+      [
+       0,
+       "$9"
+      ]
+     ],
+     "ding": false,
+     "icon": "$chest",
+     "accent": "#22c55e"
+    }
+   ]
+  },
+  {
+   "text": "But Brick never came. His shoes got dirtier every day.",
+   "set": "school_front",
+   "place": {
+    "brick": [
+     6,
+     1.2,
+     -20
+    ]
+   },
+   "do": [
+    {
+     "who": "brick",
+     "do": "pose",
+     "pose": "arms_crossed",
+     "at": 0,
+     "face": "smug"
+    },
+    {
+     "who": "brick",
+     "do": "face",
+     "face": "sus",
+     "at": "w5"
+    }
+   ],
+   "props": [
+    {
+     "prop": "mud",
+     "pos": [
+      6,
+      0.6,
+      0
+     ]
+    },
+    {
+     "prop": "puddle",
+     "pos": [
+      4,
+      -1.5,
+      0
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "brick",
+     "size": "medium",
+     "height": "chest",
+     "az": 10
+    },
+    {
+     "at": "w7",
+     "on": "brick",
+     "size": "close",
+     "height": "chest",
+     "az": -10
+    }
+   ],
+   "counters": [
+    {
+     "over": "brick",
+     "keys": [
+      [
+       0,
+       "$5,000"
+      ]
+     ],
+     "ding": false,
+     "icon": "$chest",
+     "accent": "#22c55e"
+    }
+   ]
+  },
+  {
+   "text": "On Friday, I figured it out. Brick never bought anything. Not lunch. Not snacks. Nothing.",
+   "set": "cafeteria",
+   "place": {
+    "kubo": [
+     -4,
+     0.6,
+     -10
+    ],
+    "brick": [
+     3.5,
+     -0.4,
+     20
+    ],
+    "lunchlady": [
+     8.4,
+     -3.6,
+     40
+    ]
+   },
+   "do": [
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "sus",
+     "at": "w3"
+    },
+    {
+     "who": "brick",
+     "do": "face",
+     "face": "blank",
+     "at": "w11"
+    },
+    {
+     "who": "brick",
+     "do": "pose",
+     "pose": "arms_crossed",
+     "at": "w10",
+     "face": "blank"
+    },
+    {
+     "who": "lunchlady",
+     "do": "hold",
+     "at": 0,
+     "item": "tray"
+    },
+    {
+     "who": "lunchlady",
+     "do": "pose",
+     "pose": "hold_forward",
+     "at": "w11",
+     "face": "happy"
+    },
+    {
+     "who": "brick",
+     "do": "pose",
+     "pose": "shrug",
+     "at": "w13",
+     "face": "smug"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "kubo",
+     "size": "close",
+     "height": "chest",
+     "az": 10
+    },
+    {
+     "at": "w6",
+     "on": [
+      "brick",
+      "lunchlady"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": -10
+    },
+    {
+     "at": "w14",
+     "on": "brick",
+     "size": "close",
+     "height": "chest",
+     "az": 0,
+     "punch": "w14"
+    }
+   ],
+   "counters": [
+    {
+     "over": "kubo",
+     "keys": [
+      [
+       0,
+       "$185"
+      ]
+     ],
+     "ding": false,
+     "icon": "$chest",
+     "accent": "#22c55e"
+    },
+    {
+     "over": "brick",
+     "keys": [
+      [
+       0,
+       "$5,000"
+      ]
+     ],
+     "ding": false,
+     "icon": "$chest",
+     "accent": "#22c55e"
+    },
+    {
+     "over": "lunchlady",
+     "keys": [
+      [
+       0,
+       "$140"
+      ]
+     ],
+     "ding": false,
+     "icon": "$chest",
+     "accent": "#22c55e"
+    }
+   ]
+  },
+  {
+   "text": "Because if he spent one dollar, his number would go down. And everyone would see it.",
+   "set": "school_front",
+   "place": {
+    "brick": [
+     0,
+     0.4,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "brick",
+     "do": "face",
+     "face": "worried",
+     "at": 0
+    },
+    {
+     "who": "brick",
+     "do": "pose",
+     "pose": "hands_on_face",
+     "at": "w10",
+     "face": "worried"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "brick",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w10",
+     "on": "brick",
+     "size": "close",
+     "height": "chest",
+     "az": 10,
+     "punch": "w10"
+    },
+    {
+     "at": "w12",
+     "on": "brick",
+     "size": "medium",
+     "height": "chest",
+     "az": -10
+    }
+   ],
+   "counters": [
+    {
+     "over": "brick",
+     "keys": [
+      [
+       0,
+       "$5,000"
+      ]
+     ],
+     "ding": false,
+     "icon": "$chest",
+     "accent": "#22c55e"
+    }
+   ]
+  },
+  {
+   "text": "That afternoon, when everyone was gone, Brick sat in my chair.",
+   "set": "school_front",
+   "place": {
+    "kubo": [
+     -2.6,
+     0.2,
+     25
+    ],
+    "brick": [
+     10,
+     4.0,
+     -40
+    ]
+   },
+   "do": [
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "blank",
+     "at": 0
+    },
+    {
+     "who": "brick",
+     "do": "walk",
+     "at": "w5",
+     "to": [
+      3.6,
+      1.4
+     ]
+    },
+    {
+     "who": "brick",
+     "do": "sit",
+     "at": "w7",
+     "on": "stool"
+    },
+    {
+     "who": "brick",
+     "do": "face",
+     "face": "sad",
+     "at": "w10"
+    },
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "shock",
+     "at": "w10"
+    }
+   ],
+   "props": [
+    {
+     "prop": "shine_stool",
+     "pos": [
+      2.0,
+      -0.2,
+      0
+     ],
+     "name": "stool"
+    },
+    {
+     "prop": "shine_sign",
+     "pos": [
+      -4.8,
+      1.8,
+      15
+     ],
+     "name": "sign"
+    },
+    {
+     "prop": "shine_bucket",
+     "pos": [
+      -4.6,
+      1.4,
+      0
+     ]
+    },
+    {
+     "prop": "money_jar_3",
+     "pos": [
+      4.8,
+      -0.6,
+      0
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "kubo",
+      "brick"
+     ],
+     "size": "group",
+     "height": "chest",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w10",
+     "on": "kubo",
+     "size": "close",
+     "height": "chest",
+     "az": 10,
+     "punch": "w10"
+    }
+   ],
+   "counters": [
+    {
+     "over": "kubo",
+     "keys": [
+      [
+       0,
+       "$185"
+      ]
+     ],
+     "ding": false,
+     "icon": "$chest",
+     "accent": "#22c55e"
+    },
+    {
+     "over": "brick",
+     "keys": [
+      [
+       0,
+       "$5,000"
+      ]
+     ],
+     "ding": false,
+     "icon": "$chest",
+     "accent": "#22c55e"
+    }
+   ]
+  },
+  {
+   "text": "He didn't say a word. He just held out his shoe.",
+   "set": "school_front",
+   "place": {
+    "kubo": [
+     -2.6,
+     0.2,
+     25
+    ],
+    "brick": [
+     2.0,
+     -0.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "brick",
+     "do": "sit",
+     "at": 0,
+     "on": "stool",
+     "seated": true
+    },
+    {
+     "who": "brick",
+     "do": "face",
+     "face": "sad",
+     "at": 0
+    },
+    {
+     "who": "brick",
+     "do": "pose",
+     "pose": "hold_forward",
+     "at": "w7",
+     "face": "sad"
+    },
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "blank",
+     "at": "w10"
+    }
+   ],
+   "props": [
+    {
+     "prop": "shine_stool",
+     "pos": [
+      2.0,
+      -0.2,
+      0
+     ],
+     "name": "stool"
+    },
+    {
+     "prop": "shine_sign",
+     "pos": [
+      -4.8,
+      1.8,
+      15
+     ],
+     "name": "sign"
+    },
+    {
+     "prop": "shine_bucket",
+     "pos": [
+      -4.6,
+      1.4,
+      0
+     ]
+    },
+    {
+     "prop": "sneaker_muddy",
+     "pos": [
+      0.6,
+      1.6,
+      0
+     ],
+     "yaw": -20
+    },
+    {
+     "prop": "money_jar_3",
+     "pos": [
+      4.8,
+      -0.6,
+      0
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "brick",
+     "size": "close",
+     "height": "chest",
+     "az": 15
+    },
+    {
+     "at": "w7",
+     "on": [
+      "kubo",
+      "brick"
+     ],
+     "size": "group",
+     "height": "chest",
+     "az": 0,
+     "world_az": true
+    }
+   ],
+   "counters": [
+    {
+     "over": "kubo",
+     "keys": [
+      [
+       0,
+       "$185"
+      ]
+     ],
+     "ding": false,
+     "icon": "$chest",
+     "accent": "#22c55e"
+    },
+    {
+     "over": "brick",
+     "keys": [
+      [
+       0,
+       "$5,000"
+      ]
+     ],
+     "ding": false,
+     "icon": "$chest",
+     "accent": "#22c55e"
+    }
+   ]
+  },
+  {
+   "text": "I cleaned it. He paid. And for the first time ever, his chest said four thousand nine hundred ninety five.",
+   "set": "school_front",
+   "place": {
+    "kubo": [
+     -2.6,
+     0.2,
+     25
+    ],
+    "brick": [
+     2.0,
+     -0.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "brick",
+     "do": "sit",
+     "at": 0,
+     "on": "stool",
+     "seated": true
+    },
+    {
+     "who": "kubo",
+     "do": "hold",
+     "at": 0,
+     "item": "toothbrush"
+    },
+    {
+     "who": "kubo",
+     "do": "loop",
+     "at": 0,
+     "until": "w4",
+     "kind": "scrub"
+    },
+    {
+     "who": "brick",
+     "do": "face",
+     "face": "happy",
+     "at": "w4"
+    },
+    {
+     "who": "brick",
+     "do": "face",
+     "face": "shock",
+     "at": "w18"
+    }
+   ],
+   "props": [
+    {
+     "prop": "shine_stool",
+     "pos": [
+      2.0,
+      -0.2,
+      0
+     ],
+     "name": "stool"
+    },
+    {
+     "prop": "shine_sign",
+     "pos": [
+      -4.8,
+      1.8,
+      15
+     ],
+     "name": "sign"
+    },
+    {
+     "prop": "shine_bucket",
+     "pos": [
+      -4.6,
+      1.4,
+      0
+     ]
+    },
+    {
+     "prop": "sneaker_muddy",
+     "pos": [
+      0.6,
+      1.6,
+      0
+     ],
+     "yaw": -20
+    },
+    {
+     "prop": "money_jar_3",
+     "pos": [
+      4.8,
+      -0.6,
+      0
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "kubo",
+      "brick"
+     ],
+     "size": "group",
+     "height": "chest",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w8",
+     "on": "brick",
+     "size": "close",
+     "height": "chest",
+     "az": 15
+    },
+    {
+     "at": "w18",
+     "on": "brick",
+     "size": "close",
+     "height": "chest",
+     "az": 15,
+     "punch": "w18"
+    }
+   ],
+   "counters": [
+    {
+     "over": "kubo",
+     "keys": [
+      [
+       0,
+       "$185"
+      ],
+      [
+       "w4",
+       "$190",
+       "#22c55e"
+      ]
+     ],
+     "ding": false,
+     "icon": "$chest",
+     "accent": "#22c55e"
+    },
+    {
+     "over": "brick",
+     "keys": [
+      [
+       0,
+       "$5,000"
+      ],
+      [
+       "w18",
+       "$4,995",
+       "#ef4444"
+      ]
+     ],
+     "ding": false,
+     "icon": "$chest",
+     "accent": "#22c55e"
+    }
+   ]
+  },
+  {
+   "text": "He looked down at it. Then he smiled.",
+   "set": "school_front",
+   "place": {
+    "brick": [
+     0,
+     0.4,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "brick",
+     "do": "face",
+     "face": "blank",
+     "at": 0
+    },
+    {
+     "who": "brick",
+     "do": "face",
+     "face": "happy",
+     "at": "w7"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "brick",
+     "size": "close",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w7",
+     "on": "brick",
+     "size": "close",
+     "height": "chest",
+     "az": 10
+    }
+   ],
+   "counters": [
+    {
+     "over": "brick",
+     "keys": [
+      [
+       0,
+       "$4,995"
+      ]
+     ],
+     "ding": false,
+     "icon": "$chest",
+     "accent": "#22c55e"
+    }
+   ]
+  },
+  {
+   "text": "Turns out the richest kid in town had never bought anything.",
+   "set": "school_front",
+   "place": {
+    "kubo": [
+     -2.6,
+     0.2,
+     25
+    ],
+    "brick": [
+     3.6,
+     0.4,
+     -20
+    ]
+   },
+   "do": [
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "smug",
+     "at": 0
+    },
+    {
+     "who": "brick",
+     "do": "face",
+     "face": "happy",
+     "at": 0
+    },
+    {
+     "who": "kubo",
+     "do": "pose",
+     "pose": "hips",
+     "at": "w3",
+     "face": "smug"
+    }
+   ],
+   "props": [
+    {
+     "prop": "shine_stool",
+     "pos": [
+      2.0,
+      -0.2,
+      0
+     ],
+     "name": "stool"
+    },
+    {
+     "prop": "shine_sign",
+     "pos": [
+      -4.8,
+      1.8,
+      15
+     ],
+     "name": "sign"
+    },
+    {
+     "prop": "shine_bucket",
+     "pos": [
+      -4.6,
+      1.4,
+      0
+     ]
+    },
+    {
+     "prop": "money_jar_3",
+     "pos": [
+      4.8,
+      -0.6,
+      0
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "kubo",
+      "brick"
+     ],
+     "size": "group",
+     "height": "chest",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w8",
+     "on": "kubo",
+     "size": "close",
+     "height": "chest",
+     "az": -10
+    }
+   ],
+   "counters": [
+    {
+     "over": "kubo",
+     "keys": [
+      [
+       0,
+       "$190"
+      ]
+     ],
+     "ding": false,
+     "icon": "$chest",
+     "accent": "#22c55e"
+    },
+    {
+     "over": "brick",
+     "keys": [
+      [
+       0,
+       "$4,995"
+      ]
+     ],
+     "ding": false,
+     "icon": "$chest",
+     "accent": "#22c55e"
+    }
+   ]
+  },
+  {
+   "text": "What would your chest say?",
+   "set": "school_front",
+   "place": {
+    "kubo": [
+     0,
+     0.4,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "smug",
+     "at": 0
+    },
+    {
+     "who": "kubo",
+     "do": "point",
+     "at": "w2",
+     "xy": [
+      0,
+      8
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "kubo",
+     "size": "close",
+     "height": "chest",
+     "az": 0,
+     "punch": "w3"
+    }
+   ],
+   "counters": [
+    {
+     "over": "kubo",
+     "keys": [
+      [
+       0,
+       "$190"
+      ]
+     ],
+     "ding": false,
+     "icon": "$chest",
+     "accent": "#22c55e"
+    }
+   ]
+  }
+ ]
+}
