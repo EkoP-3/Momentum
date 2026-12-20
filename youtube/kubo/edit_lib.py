@@ -389,7 +389,13 @@ def compose_frame(i):
     for a, b, kind in cfg.get("grades", []):
         if a <= t < b:
             base = _grade(base, kind, t, i)
+    for o in cfg.get("cutaways", []):  # 2D tam ekran ara görüntü (grafik, afiş): render karesinin yerine/üstüne
+        if o["start"] <= t < o["end"]:
+            base = o["draw"](base, t - o["start"], t) or base
     ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    for o in cfg.get("overlays", []):  # 2D katman (sayaç, rozet): yazıların altında
+        if o["start"] <= t < o["end"]:
+            o["draw"](ov, t - o["start"], t)
 
     # üst başlık (kanca / soru)
     for o in cfg.get("titles", []):

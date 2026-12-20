@@ -1,0 +1,2960 @@
+{
+ "cast": {
+  "kubo": "kubo",
+  "mayor": "mayor",
+  "milo": "milo",
+  "nora": "nora",
+  "ben": "ben",
+  "zoe": "zoe",
+  "tess": "tess",
+  "theo": "theo",
+  "mia": "mia",
+  "ivy": "ivy",
+  "lunchlady": "lunchlady",
+  "teacher": "teacher",
+  "brick": "kai"
+ },
+ "beats": [
+  {
+   "text": "This town paid people to kill snakes... and ended up with MORE snakes.",
+   "set": "school_front",
+   "place": {
+    "kubo": [
+     0,
+     0.4,
+     0
+    ],
+    "mayor": [
+     -5,
+     1.6,
+     20
+    ],
+    "ben": [
+     5,
+     1.4,
+     -20
+    ]
+   },
+   "do": [
+    {
+     "who": "mayor",
+     "do": "pose",
+     "pose": "hold_forward",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "ben",
+     "do": "hop",
+     "at": 0
+    },
+    {
+     "who": "kubo",
+     "do": "hop",
+     "at": 0.1
+    },
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "happy",
+     "at": 0
+    },
+    {
+     "who": "kubo",
+     "do": "pose",
+     "pose": "hands_on_head",
+     "at": "w11",
+     "face": "shock"
+    },
+    {
+     "who": "ben",
+     "do": "pose",
+     "pose": "cover",
+     "at": "w11",
+     "face": "shock"
+    },
+    {
+     "who": "mayor",
+     "do": "pose",
+     "pose": "hands_on_face",
+     "at": "w11",
+     "face": "shock"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": {
+      "x": 0,
+      "y": 3.0
+     },
+     "size": "medium",
+     "height": "ground",
+     "az": 0
+    },
+    {
+     "at": "w8",
+     "on": [
+      "kubo",
+      "mayor",
+      "ben"
+     ],
+     "size": "wide",
+     "height": "top",
+     "az": 0,
+     "move": "orbit"
+    },
+    {
+     "at": "w11",
+     "on": "kubo",
+     "size": "close",
+     "height": "chest",
+     "az": 0,
+     "punch": "w11"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "c1",
+     "style": "cobra:dead",
+     "scale": 0.62,
+     "at": [
+      -1.5,
+      2.2,
+      160
+     ],
+     "speed": 3.2
+    },
+    {
+     "id": "c2",
+     "style": "cobra:dead",
+     "scale": 0.62,
+     "at": [
+      2,
+      2.4,
+      200
+     ],
+     "speed": 3.2
+    },
+    {
+     "id": "c3",
+     "style": "cobra:flat",
+     "scale": 0.62,
+     "at": [
+      -2.7,
+      4.6,
+      0
+     ],
+     "speed": 3.6,
+     "walk": [
+      [
+       0,
+       -2.7,
+       10
+      ]
+     ]
+    },
+    {
+     "id": "c4",
+     "style": "cobra:flat",
+     "scale": 0.62,
+     "at": [
+      -0.9000000000000001,
+      5.3999999999999995,
+      0
+     ],
+     "speed": 3.6,
+     "walk": [
+      [
+       0,
+       -0.9000000000000001,
+       10
+      ]
+     ]
+    },
+    {
+     "id": "c5",
+     "style": "cobra:flat",
+     "scale": 0.62,
+     "at": [
+      0.8999999999999999,
+      4.6,
+      0
+     ],
+     "speed": 3.6,
+     "walk": [
+      [
+       0,
+       0.8999999999999999,
+       10
+      ]
+     ]
+    },
+    {
+     "id": "c6",
+     "style": "cobra:flat",
+     "scale": 0.62,
+     "at": [
+      2.7,
+      5.3999999999999995,
+      0
+     ],
+     "speed": 3.6,
+     "walk": [
+      [
+       0,
+       2.7,
+       10
+      ]
+     ]
+    },
+    {
+     "id": "c7",
+     "style": "cobra:flat",
+     "scale": 0.62,
+     "at": [
+      -8.762976152012266,
+      5.26861086943407,
+      -19.251678853759387
+     ],
+     "speed": 3.2,
+     "show": "w11"
+    },
+    {
+     "id": "c8",
+     "style": "cobra:flat",
+     "scale": 0.62,
+     "at": [
+      -4.782042701159465,
+      5.980401759797083,
+      -2.378919398204161
+     ],
+     "speed": 3.2,
+     "show": "w11"
+    },
+    {
+     "id": "c9",
+     "style": "cobra:flat",
+     "scale": 0.62,
+     "at": [
+      2.4274918491333928,
+      5.406203882144835,
+      1.8544968306641039
+     ],
+     "speed": 3.2,
+     "show": "w11"
+    },
+    {
+     "id": "c10",
+     "style": "cobra:flat",
+     "scale": 0.62,
+     "at": [
+      4.342533411626825,
+      4.521351639163166,
+      -34.877484941840216
+     ],
+     "speed": 3.2,
+     "show": "w11"
+    },
+    {
+     "id": "c11",
+     "style": "cobra:flat",
+     "scale": 0.62,
+     "at": [
+      -0.9968209910863095,
+      5.710140247670345,
+      30.309332827043335
+     ],
+     "speed": 3.2,
+     "show": "w11"
+    },
+    {
+     "id": "c12",
+     "style": "cobra:flat",
+     "scale": 0.62,
+     "at": [
+      7.2756318752599505,
+      4.56891961485735,
+      34.315648096001354
+     ],
+     "speed": 3.2,
+     "show": "w11"
+    },
+    {
+     "id": "c13",
+     "style": "cobra:flat",
+     "scale": 0.62,
+     "at": [
+      -8.600715558165422,
+      1.7725956164060879,
+      14.081624758990145
+     ],
+     "speed": 3.2,
+     "show": "w11"
+    },
+    {
+     "id": "c14",
+     "style": "cobra:flat",
+     "scale": 0.62,
+     "at": [
+      8.339500446952634,
+      2.630050251825616,
+      -3.4950296290896574
+     ],
+     "speed": 3.2,
+     "show": "w11"
+    }
+   ]
+  },
+  {
+   "text": "Here's how.",
+   "set": "school_front",
+   "place": {
+    "kubo": [
+     0,
+     0.4,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "kubo",
+     "do": "pose",
+     "pose": "point",
+     "at": 0,
+     "face": "smug"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "kubo",
+     "size": "close",
+     "height": "chest",
+     "az": 0,
+     "roll": -0.3,
+     "move": "hold",
+     "punch": "w1"
+    }
+   ]
+  },
+  {
+   "text": "Our town had a cobra problem.",
+   "set": "school_front",
+   "place": {
+    "nora": [
+     -4,
+     1.5,
+     0
+    ],
+    "theo": [
+     4,
+     1.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nora",
+     "do": "pose",
+     "pose": "hands_on_face",
+     "at": "w4",
+     "face": "shock"
+    },
+    {
+     "who": "theo",
+     "do": "pose",
+     "pose": "cover",
+     "at": "w4",
+     "face": "shock"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "nora",
+      "theo"
+     ],
+     "size": "wide",
+     "height": "top",
+     "az": 0,
+     "move": "orbit"
+    },
+    {
+     "at": "w4",
+     "on": {
+      "x": -0.5,
+      "y": 3.0
+     },
+     "size": "medium",
+     "height": "ground",
+     "az": -20
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "c15",
+     "style": "cobra",
+     "scale": 0.62,
+     "at": [
+      -0.5,
+      3.0,
+      10
+     ],
+     "speed": 3.2
+    },
+    {
+     "id": "c16",
+     "style": "cobra",
+     "scale": 0.62,
+     "at": [
+      2.5,
+      3.6,
+      -30
+     ],
+     "speed": 3.2
+    },
+    {
+     "id": "c17",
+     "style": "cobra:flat",
+     "scale": 0.62,
+     "at": [
+      -7,
+      5,
+      -90
+     ],
+     "speed": 3.2,
+     "walk": [
+      [
+       0,
+       7,
+       5
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Cobras in the market.",
+   "set": "cafeteria",
+   "place": {
+    "lunchlady": [
+     0,
+     -0.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "lunchlady",
+     "do": "hold",
+     "at": 0,
+     "item": "tray"
+    },
+    {
+     "who": "lunchlady",
+     "do": "pose",
+     "pose": "hands_on_head",
+     "at": "w3",
+     "face": "shock"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": {
+      "x": -2.2,
+      "y": 2.2
+     },
+     "size": "medium",
+     "height": "ground",
+     "az": 15
+    },
+    {
+     "at": "w3",
+     "on": "lunchlady",
+     "size": "close",
+     "height": "chest",
+     "az": -10,
+     "punch": "w3"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "c18",
+     "style": "cobra",
+     "scale": 0.62,
+     "at": [
+      -2.2,
+      2.2,
+      20
+     ],
+     "speed": 3.2
+    },
+    {
+     "id": "c19",
+     "style": "cobra:flat",
+     "scale": 0.62,
+     "at": [
+      3,
+      2.8,
+      -90
+     ],
+     "speed": 3.2,
+     "walk": [
+      [
+       0,
+       -4,
+       3.2
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Cobras in the classroom.",
+   "set": "school_hall",
+   "place": {
+    "teacher": [
+     -0.5,
+     0.4,
+     0
+    ],
+    "mia": [
+     4.5,
+     1.8,
+     -20
+    ]
+   },
+   "do": [
+    {
+     "who": "teacher",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "at": "w3",
+     "face": "shock"
+    },
+    {
+     "who": "mia",
+     "do": "pose",
+     "pose": "duck",
+     "at": "w3",
+     "face": "shock"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "teacher",
+      "mia"
+     ],
+     "size": "group",
+     "height": "chest",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w3",
+     "on": "teacher",
+     "size": "close",
+     "height": "chest",
+     "az": 0,
+     "roll": 0.42,
+     "move": "hold"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "c20",
+     "style": "cobra",
+     "scale": 0.62,
+     "at": [
+      -3.4,
+      2.8,
+      30
+     ],
+     "speed": 3.2
+    },
+    {
+     "id": "c21",
+     "style": "cobra",
+     "scale": 0.5,
+     "at": [
+      1.8,
+      3.6,
+      -20
+     ],
+     "speed": 3.2
+    }
+   ]
+  },
+  {
+   "text": "Cobras in your shoe.",
+   "set": "bedroom",
+   "place": {
+    "kubo": [
+     1.6,
+     0,
+     -20
+    ]
+   },
+   "do": [
+    {
+     "who": "kubo",
+     "do": "pose",
+     "at": 0,
+     "pose": "hold_forward",
+     "face": "blank"
+    },
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "shock",
+     "at": "w3"
+    },
+    {
+     "who": "kubo",
+     "do": "pose",
+     "pose": "hands_on_head",
+     "at": "w3",
+     "face": "shock"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": [
+    {
+     "prop": "sneaker_muddy",
+     "pos": [
+      -0.8,
+      1.6,
+      0
+     ],
+     "yaw": 30
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": {
+      "x": -0.8,
+      "y": 1.6
+     },
+     "size": "medium",
+     "height": "ground",
+     "az": 10
+    },
+    {
+     "at": "w3",
+     "on": "kubo",
+     "size": "close",
+     "height": "chest",
+     "az": 0,
+     "punch": "w3"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "c22",
+     "style": "cobra",
+     "scale": 0.4,
+     "at": [
+      -0.8,
+      1.6,
+      20
+     ],
+     "speed": 3.2,
+     "show": "w3"
+    }
+   ]
+  },
+  {
+   "text": "So the mayor had a genius idea.",
+   "set": "school_front",
+   "place": {
+    "mayor": [
+     0,
+     0.4,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mayor",
+     "do": "pose",
+     "pose": "think",
+     "at": 0,
+     "face": "sus"
+    },
+    {
+     "who": "mayor",
+     "do": "pose",
+     "pose": "point",
+     "at": "w5",
+     "face": "grin"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mayor",
+     "size": "medium",
+     "height": "chest",
+     "az": -30,
+     "move": "orbit",
+     "amount": 0.5
+    },
+    {
+     "at": "w5",
+     "on": "mayor",
+     "size": "close",
+     "height": "chest",
+     "az": 10,
+     "punch": "w6"
+    }
+   ]
+  },
+  {
+   "text": "Bring me a dead cobra, I pay you five dollars.",
+   "set": "school_front",
+   "place": {
+    "mayor": [
+     0,
+     0.4,
+     0
+    ],
+    "kubo": [
+     4.5,
+     2.6,
+     -40
+    ]
+   },
+   "do": [
+    {
+     "who": "mayor",
+     "do": "pose",
+     "pose": "hold_forward",
+     "at": "w0",
+     "face": "smug"
+    },
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "shock",
+     "at": "w8"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mayor",
+     "size": "medium",
+     "height": "chest",
+     "az": 15
+    },
+    {
+     "at": "w3",
+     "on": {
+      "x": -1.2,
+      "y": 3.2
+     },
+     "size": "medium",
+     "height": "ground",
+     "az": -25
+    },
+    {
+     "at": "w8",
+     "on": "kubo",
+     "size": "close",
+     "height": "chest",
+     "az": -10
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "c23",
+     "style": "cobra:dead",
+     "scale": 0.62,
+     "at": [
+      -1.2,
+      3.2,
+      160
+     ],
+     "speed": 3.2
+    }
+   ]
+  },
+  {
+   "text": "Day one? I caught three. Fifteen dollars. Easy money.",
+   "set": "park",
+   "place": {
+    "kubo": [
+     0,
+     0.4,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "happy",
+     "at": 0
+    },
+    {
+     "who": "kubo",
+     "do": "pose",
+     "pose": "flex_r",
+     "at": "w7",
+     "face": "grin"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "kubo",
+     "size": "medium",
+     "height": "chest",
+     "az": 20
+    },
+    {
+     "at": "w3",
+     "on": {
+      "x": 0.2,
+      "y": 2.6
+     },
+     "size": "medium",
+     "height": "ground",
+     "az": -15
+    },
+    {
+     "at": "w5",
+     "on": "kubo",
+     "size": "close",
+     "height": "chest",
+     "az": -10,
+     "punch": "w5"
+    },
+    {
+     "at": "w7",
+     "on": "kubo",
+     "size": "medium",
+     "height": "ground",
+     "az": 25
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "c24",
+     "style": "cobra:dead",
+     "scale": 0.62,
+     "at": [
+      -1.8,
+      2.2,
+      160
+     ],
+     "speed": 3.2,
+     "show": "w3"
+    },
+    {
+     "id": "c25",
+     "style": "cobra:dead",
+     "scale": 0.62,
+     "at": [
+      0.2,
+      2.6,
+      190
+     ],
+     "speed": 3.2,
+     "show": "w3+0.2"
+    },
+    {
+     "id": "c26",
+     "style": "cobra:dead",
+     "scale": 0.62,
+     "at": [
+      2.0,
+      2.1,
+      220
+     ],
+     "speed": 3.2,
+     "show": "w4"
+    }
+   ],
+   "counters": [
+    {
+     "over": "kubo",
+     "keys": [
+      [
+       0,
+       "$0"
+      ],
+      [
+       "w5",
+       "$15",
+       "#22c55e"
+      ]
+     ],
+     "ding": false,
+     "icon": "$",
+     "accent": "#22c55e"
+    }
+   ]
+  },
+  {
+   "text": "Week one? The whole town was hunting. The snakes started disappearing.",
+   "set": "park",
+   "place": {
+    "ben": [
+     -5,
+     -7,
+     0
+    ],
+    "zoe": [
+     -2,
+     -8,
+     0
+    ],
+    "theo": [
+     2,
+     -7.5,
+     0
+    ],
+    "nora": [
+     6,
+     -8,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "ben",
+     "do": "run",
+     "at": 0,
+     "to": [
+      -6,
+      0
+     ]
+    },
+    {
+     "who": "zoe",
+     "do": "run",
+     "at": 0.1,
+     "to": [
+      -1.5,
+      -0.5
+     ]
+    },
+    {
+     "who": "theo",
+     "do": "run",
+     "at": 0.05,
+     "to": [
+      2,
+      0
+     ]
+    },
+    {
+     "who": "nora",
+     "do": "run",
+     "at": 0.15,
+     "to": [
+      6,
+      -0.5
+     ]
+    },
+    {
+     "who": "ben",
+     "do": "face",
+     "face": "angry",
+     "at": "w8"
+    },
+    {
+     "who": "zoe",
+     "do": "face",
+     "face": "angry",
+     "at": 0
+    },
+    {
+     "who": "theo",
+     "do": "face",
+     "face": "angry",
+     "at": 0
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "face": "grin",
+     "at": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "ben",
+      "zoe",
+      "theo",
+      "nora"
+     ],
+     "size": "group",
+     "height": "chest",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w6",
+     "on": [
+      "ben",
+      "zoe",
+      "theo",
+      "nora"
+     ],
+     "size": "wide",
+     "height": "top",
+     "az": 0,
+     "move": "orbit"
+    },
+    {
+     "at": "w8",
+     "on": {
+      "x": 0,
+      "y": 3.5
+     },
+     "size": "medium",
+     "height": "ground",
+     "az": 180
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "c27",
+     "style": "cobra:flat",
+     "scale": 0.62,
+     "at": [
+      -4,
+      3,
+      0
+     ],
+     "speed": 4,
+     "walk": [
+      [
+       0,
+       -4.5,
+       12
+      ]
+     ],
+     "hide": "w10"
+    },
+    {
+     "id": "c28",
+     "style": "cobra:flat",
+     "scale": 0.62,
+     "at": [
+      0,
+      3.5,
+      0
+     ],
+     "speed": 4,
+     "walk": [
+      [
+       0,
+       0.5,
+       12
+      ]
+     ],
+     "hide": "w9"
+    },
+    {
+     "id": "c29",
+     "style": "cobra:flat",
+     "scale": 0.62,
+     "at": [
+      4,
+      3,
+      0
+     ],
+     "speed": 4,
+     "walk": [
+      [
+       0,
+       4.5,
+       12
+      ]
+     ],
+     "hide": "w8"
+    },
+    {
+     "id": "c30",
+     "style": "cobra:flat",
+     "scale": 0.62,
+     "at": [
+      8,
+      4,
+      0
+     ],
+     "speed": 4,
+     "walk": [
+      [
+       0,
+       8,
+       12
+      ]
+     ],
+     "hide": "w10+0.4"
+    }
+   ]
+  },
+  {
+   "text": "The mayor was so proud of himself.",
+   "set": "school_front",
+   "place": {
+    "mayor": [
+     0,
+     0.4,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mayor",
+     "do": "pose",
+     "pose": "hips",
+     "at": 0,
+     "face": "smug"
+    },
+    {
+     "who": "mayor",
+     "do": "pose",
+     "pose": "flex_l",
+     "at": "w4",
+     "face": "grin"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mayor",
+     "size": "medium",
+     "height": "chest",
+     "az": 25,
+     "move": "orbit",
+     "amount": 0.5
+    },
+    {
+     "at": "w4",
+     "on": "mayor",
+     "size": "medium",
+     "height": "ground",
+     "az": -15
+    }
+   ]
+  },
+  {
+   "text": "But then... the payments kept going up. A hundred dead cobras a day. Then five hundred. Then a thousand.",
+   "set": "school_front",
+   "place": {
+    "mayor": [
+     0,
+     0.4,
+     0
+    ],
+    "milo": [
+     4.8,
+     0.6,
+     -30
+    ]
+   },
+   "do": [
+    {
+     "who": "mayor",
+     "do": "pose",
+     "pose": "hold_forward",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "face": "blank",
+     "at": "w8"
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "face": "worried",
+     "at": "w14"
+    },
+    {
+     "who": "mayor",
+     "do": "pose",
+     "pose": "hands_on_face",
+     "at": "w18",
+     "face": "shock"
+    },
+    {
+     "who": "milo",
+     "do": "hold",
+     "at": 0,
+     "item": "tray"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mayor",
+     "size": "medium",
+     "height": "chest",
+     "az": 10
+    },
+    {
+     "at": "w8",
+     "on": "mayor",
+     "size": "wide",
+     "height": "top",
+     "az": 0,
+     "move": "orbit"
+    },
+    {
+     "at": "w14",
+     "on": {
+      "x": 0,
+      "y": 4
+     },
+     "size": "medium",
+     "height": "ground",
+     "az": 20
+    },
+    {
+     "at": "w18",
+     "on": "mayor",
+     "size": "close",
+     "height": "chest",
+     "az": 0,
+     "punch": "w18"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "c31",
+     "style": "cobra:dead",
+     "scale": 0.55,
+     "at": [
+      -2.4,
+      3.2,
+      135
+     ],
+     "speed": 3.2,
+     "show": "w5"
+    },
+    {
+     "id": "c32",
+     "style": "cobra:dead",
+     "scale": 0.55,
+     "at": [
+      -0.7999999999999998,
+      3.2,
+      172
+     ],
+     "speed": 3.2,
+     "show": "w5"
+    },
+    {
+     "id": "c33",
+     "style": "cobra:dead",
+     "scale": 0.55,
+     "at": [
+      0.8000000000000003,
+      3.2,
+      209
+     ],
+     "speed": 3.2,
+     "show": "w5"
+    },
+    {
+     "id": "c34",
+     "style": "cobra:dead",
+     "scale": 0.55,
+     "at": [
+      2.400000000000001,
+      3.2,
+      156
+     ],
+     "speed": 3.2,
+     "show": "w8"
+    },
+    {
+     "id": "c35",
+     "style": "cobra:dead",
+     "scale": 0.55,
+     "at": [
+      -2.4,
+      4.1000000000000005,
+      193
+     ],
+     "speed": 3.2,
+     "show": "w8"
+    },
+    {
+     "id": "c36",
+     "style": "cobra:dead",
+     "scale": 0.55,
+     "at": [
+      -0.7999999999999998,
+      4.1000000000000005,
+      140
+     ],
+     "speed": 3.2,
+     "show": "w8"
+    },
+    {
+     "id": "c37",
+     "style": "cobra:dead",
+     "scale": 0.55,
+     "at": [
+      0.8000000000000003,
+      4.1000000000000005,
+      177
+     ],
+     "speed": 3.2,
+     "show": "w14"
+    },
+    {
+     "id": "c38",
+     "style": "cobra:dead",
+     "scale": 0.55,
+     "at": [
+      2.400000000000001,
+      4.1000000000000005,
+      214
+     ],
+     "speed": 3.2,
+     "show": "w14"
+    },
+    {
+     "id": "c39",
+     "style": "cobra:dead",
+     "scale": 0.55,
+     "at": [
+      -2.4,
+      5.0,
+      161
+     ],
+     "speed": 3.2,
+     "show": "w14"
+    },
+    {
+     "id": "c40",
+     "style": "cobra:dead",
+     "scale": 0.55,
+     "at": [
+      -0.7999999999999998,
+      5.0,
+      198
+     ],
+     "speed": 3.2,
+     "show": "w18"
+    },
+    {
+     "id": "c41",
+     "style": "cobra:dead",
+     "scale": 0.55,
+     "at": [
+      0.8000000000000003,
+      5.0,
+      145
+     ],
+     "speed": 3.2,
+     "show": "w18"
+    },
+    {
+     "id": "c42",
+     "style": "cobra:dead",
+     "scale": 0.55,
+     "at": [
+      2.400000000000001,
+      5.0,
+      182
+     ],
+     "speed": 3.2,
+     "show": "w18"
+    }
+   ]
+  },
+  {
+   "text": "Wait. If the snakes are gone... where are all these dead cobras coming from?",
+   "set": "school_front",
+   "place": {
+    "kubo": [
+     0,
+     0.4,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "kubo",
+     "do": "pose",
+     "pose": "think",
+     "at": 0,
+     "face": "sus"
+    },
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "sus",
+     "at": "w6"
+    },
+    {
+     "who": "kubo",
+     "do": "pose",
+     "pose": "shrug",
+     "at": "w12",
+     "face": "sus"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "kubo",
+     "size": "close",
+     "height": "chest",
+     "az": 0,
+     "roll": 0.42,
+     "move": "hold",
+     "punch": "w0"
+    },
+    {
+     "at": "w6",
+     "on": "kubo",
+     "size": "medium",
+     "height": "chest",
+     "az": -25,
+     "move": "push",
+     "amount": 0.5
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "c43",
+     "style": "cobra:dead",
+     "scale": 0.62,
+     "at": [
+      -1.8,
+      3.2,
+      160
+     ],
+     "speed": 3.2
+    },
+    {
+     "id": "c44",
+     "style": "cobra:dead",
+     "scale": 0.62,
+     "at": [
+      1.6,
+      3.4,
+      220
+     ],
+     "speed": 3.2
+    }
+   ]
+  },
+  {
+   "text": "Brick. Lil bro opened a cobra farm. In his backyard.",
+   "set": "park",
+   "place": {
+    "brick": [
+     0,
+     1,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "brick",
+     "do": "pose",
+     "pose": "hips",
+     "at": 0,
+     "face": "smug"
+    },
+    {
+     "who": "brick",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "at": "w6",
+     "face": "grin"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "brick",
+     "size": "close",
+     "height": "chest",
+     "az": 0,
+     "roll": -0.42,
+     "move": "hold",
+     "punch": "w0"
+    },
+    {
+     "at": "w1",
+     "on": "brick",
+     "size": "wide",
+     "height": "top",
+     "az": 0,
+     "move": "orbit"
+    },
+    {
+     "at": "w9",
+     "on": "brick",
+     "size": "group",
+     "height": "chest",
+     "az": -30,
+     "world_az": true
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "c45",
+     "style": "cobra",
+     "scale": 0.62,
+     "at": [
+      -6.0,
+      3.2,
+      -60
+     ],
+     "speed": 3.2
+    },
+    {
+     "id": "c46",
+     "style": "cobra",
+     "scale": 0.62,
+     "at": [
+      -3.0,
+      3.2,
+      -7
+     ],
+     "speed": 3.2
+    },
+    {
+     "id": "c47",
+     "style": "cobra",
+     "scale": 0.62,
+     "at": [
+      0.0,
+      3.2,
+      46
+     ],
+     "speed": 3.2
+    },
+    {
+     "id": "c48",
+     "style": "cobra",
+     "scale": 0.62,
+     "at": [
+      3.0,
+      3.2,
+      -21
+     ],
+     "speed": 3.2
+    },
+    {
+     "id": "c49",
+     "style": "cobra",
+     "scale": 0.62,
+     "at": [
+      6.0,
+      3.2,
+      32
+     ],
+     "speed": 3.2
+    },
+    {
+     "id": "c50",
+     "style": "cobra",
+     "scale": 0.62,
+     "at": [
+      -6.0,
+      5.800000000000001,
+      -35
+     ],
+     "speed": 3.2
+    },
+    {
+     "id": "c51",
+     "style": "cobra",
+     "scale": 0.62,
+     "at": [
+      -3.0,
+      5.800000000000001,
+      18
+     ],
+     "speed": 3.2
+    },
+    {
+     "id": "c52",
+     "style": "cobra",
+     "scale": 0.62,
+     "at": [
+      0.0,
+      5.800000000000001,
+      -49
+     ],
+     "speed": 3.2
+    },
+    {
+     "id": "c53",
+     "style": "cobra",
+     "scale": 0.62,
+     "at": [
+      3.0,
+      5.800000000000001,
+      4
+     ],
+     "speed": 3.2
+    },
+    {
+     "id": "c54",
+     "style": "cobra",
+     "scale": 0.62,
+     "at": [
+      6.0,
+      5.800000000000001,
+      57
+     ],
+     "speed": 3.2
+    }
+   ]
+  },
+  {
+   "text": "Breed them, cash them in, repeat. Infinite money glitch.",
+   "set": "park",
+   "place": {
+    "brick": [
+     0,
+     1,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "brick",
+     "do": "pose",
+     "pose": "hold_forward",
+     "at": "w2",
+     "face": "grin"
+    },
+    {
+     "who": "brick",
+     "do": "pose",
+     "pose": "flex_r",
+     "at": "w6",
+     "face": "smug"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": {
+      "x": -3,
+      "y": 3.2
+     },
+     "size": "medium",
+     "height": "ground",
+     "az": 10
+    },
+    {
+     "at": "w2",
+     "on": "brick",
+     "size": "medium",
+     "height": "chest",
+     "az": 20
+    },
+    {
+     "at": "w6",
+     "on": "brick",
+     "size": "close",
+     "height": "chest",
+     "az": -10,
+     "punch": "w8"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "c45",
+     "style": "cobra",
+     "scale": 0.62,
+     "at": [
+      -6.0,
+      3.2,
+      -60
+     ],
+     "speed": 3.2
+    },
+    {
+     "id": "c46",
+     "style": "cobra",
+     "scale": 0.62,
+     "at": [
+      -3.0,
+      3.2,
+      -7
+     ],
+     "speed": 3.2
+    },
+    {
+     "id": "c47",
+     "style": "cobra",
+     "scale": 0.62,
+     "at": [
+      0.0,
+      3.2,
+      46
+     ],
+     "speed": 3.2
+    },
+    {
+     "id": "c48",
+     "style": "cobra",
+     "scale": 0.62,
+     "at": [
+      3.0,
+      3.2,
+      -21
+     ],
+     "speed": 3.2
+    },
+    {
+     "id": "c49",
+     "style": "cobra",
+     "scale": 0.62,
+     "at": [
+      6.0,
+      3.2,
+      32
+     ],
+     "speed": 3.2
+    },
+    {
+     "id": "c55",
+     "style": "cobra:dead",
+     "scale": 0.62,
+     "at": [
+      -1.8,
+      3.4,
+      160
+     ],
+     "speed": 3.2
+    }
+   ],
+   "counters": [
+    {
+     "over": "brick",
+     "keys": [
+      [
+       0,
+       "$5,000"
+      ],
+      [
+       "w2",
+       "$12,000",
+       "#22c55e"
+      ],
+      [
+       "w5",
+       "$31,000",
+       "#22c55e"
+      ],
+      [
+       "w8",
+       "$99,999",
+       "#22c55e"
+      ]
+     ],
+     "ding": false,
+     "icon": "$",
+     "accent": "#22c55e"
+    }
+   ]
+  },
+  {
+   "text": "And he wasn't the only one. Half the town was farming snakes.",
+   "set": "park",
+   "place": {
+    "ben": [
+     -5,
+     1,
+     15
+    ],
+    "zoe": [
+     0,
+     2.0,
+     0
+    ],
+    "theo": [
+     5,
+     1,
+     -15
+    ]
+   },
+   "do": [
+    {
+     "who": "ben",
+     "do": "pose",
+     "pose": "hips",
+     "at": 0,
+     "face": "smug"
+    },
+    {
+     "who": "zoe",
+     "do": "pose",
+     "pose": "flex_l",
+     "at": "w6",
+     "face": "grin"
+    },
+    {
+     "who": "theo",
+     "do": "pose",
+     "pose": "point",
+     "at": "w10",
+     "face": "smug"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "ben",
+      "zoe",
+      "theo"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "orbit",
+     "amount": 0.5
+    },
+    {
+     "at": "w6",
+     "on": [
+      "ben",
+      "zoe",
+      "theo"
+     ],
+     "size": "wide",
+     "height": "top",
+     "az": 0,
+     "move": "orbit"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "c56",
+     "style": "cobra",
+     "scale": 0.5,
+     "at": [
+      -6.3,
+      3.2,
+      0
+     ],
+     "speed": 3.2
+    },
+    {
+     "id": "c57",
+     "style": "cobra",
+     "scale": 0.5,
+     "at": [
+      -3.7,
+      3.6,
+      0
+     ],
+     "speed": 3.2
+    },
+    {
+     "id": "c58",
+     "style": "cobra",
+     "scale": 0.5,
+     "at": [
+      -1.3,
+      4.2,
+      0
+     ],
+     "speed": 3.2
+    },
+    {
+     "id": "c59",
+     "style": "cobra",
+     "scale": 0.5,
+     "at": [
+      1.3,
+      4.6000000000000005,
+      0
+     ],
+     "speed": 3.2
+    },
+    {
+     "id": "c60",
+     "style": "cobra",
+     "scale": 0.5,
+     "at": [
+      3.7,
+      3.2,
+      0
+     ],
+     "speed": 3.2
+    },
+    {
+     "id": "c61",
+     "style": "cobra",
+     "scale": 0.5,
+     "at": [
+      6.3,
+      3.6,
+      0
+     ],
+     "speed": 3.2
+    }
+   ]
+  },
+  {
+   "text": "The mayor found out. And he cancelled the reward. Instantly.",
+   "set": "school_front",
+   "place": {
+    "mayor": [
+     0,
+     0.4,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mayor",
+     "do": "face",
+     "face": "shock",
+     "at": 0
+    },
+    {
+     "who": "mayor",
+     "do": "pose",
+     "pose": "point",
+     "at": "w6",
+     "face": "angry"
+    },
+    {
+     "who": "mayor",
+     "do": "pose",
+     "pose": "arms_crossed",
+     "at": "w9",
+     "face": "angry"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mayor",
+     "size": "close",
+     "height": "chest",
+     "az": 20,
+     "punch": "w3"
+    },
+    {
+     "at": "w6",
+     "on": "mayor",
+     "size": "medium",
+     "height": "chest",
+     "az": -20
+    },
+    {
+     "at": "w9",
+     "on": "mayor",
+     "size": "close",
+     "height": "chest",
+     "az": 0,
+     "roll": -0.48,
+     "move": "hold",
+     "punch": "w9"
+    }
+   ]
+  },
+  {
+   "text": "Now every farmer had a backyard full of cobras... worth zero dollars.",
+   "set": "park",
+   "place": {
+    "brick": [
+     0,
+     1,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "brick",
+     "do": "face",
+     "face": "blank",
+     "at": 0
+    },
+    {
+     "who": "brick",
+     "do": "pose",
+     "pose": "facepalm",
+     "at": "w9",
+     "face": "sad"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "brick",
+     "size": "group",
+     "height": "chest",
+     "az": 20,
+     "world_az": true
+    },
+    {
+     "at": "w6",
+     "on": {
+      "x": -3,
+      "y": 3.2
+     },
+     "size": "medium",
+     "height": "ground",
+     "az": -10
+    },
+    {
+     "at": "w10",
+     "on": "brick",
+     "size": "close",
+     "height": "chest",
+     "az": 0,
+     "punch": "w10"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "c45",
+     "style": "cobra",
+     "scale": 0.62,
+     "at": [
+      -6.0,
+      3.2,
+      -60
+     ],
+     "speed": 3.2
+    },
+    {
+     "id": "c46",
+     "style": "cobra",
+     "scale": 0.62,
+     "at": [
+      -3.0,
+      3.2,
+      -7
+     ],
+     "speed": 3.2
+    },
+    {
+     "id": "c47",
+     "style": "cobra",
+     "scale": 0.62,
+     "at": [
+      0.0,
+      3.2,
+      46
+     ],
+     "speed": 3.2
+    },
+    {
+     "id": "c48",
+     "style": "cobra",
+     "scale": 0.62,
+     "at": [
+      3.0,
+      3.2,
+      -21
+     ],
+     "speed": 3.2
+    },
+    {
+     "id": "c49",
+     "style": "cobra",
+     "scale": 0.62,
+     "at": [
+      6.0,
+      3.2,
+      32
+     ],
+     "speed": 3.2
+    },
+    {
+     "id": "c50",
+     "style": "cobra",
+     "scale": 0.62,
+     "at": [
+      -6.0,
+      5.800000000000001,
+      -35
+     ],
+     "speed": 3.2
+    },
+    {
+     "id": "c51",
+     "style": "cobra",
+     "scale": 0.62,
+     "at": [
+      -3.0,
+      5.800000000000001,
+      18
+     ],
+     "speed": 3.2
+    },
+    {
+     "id": "c52",
+     "style": "cobra",
+     "scale": 0.62,
+     "at": [
+      0.0,
+      5.800000000000001,
+      -49
+     ],
+     "speed": 3.2
+    },
+    {
+     "id": "c53",
+     "style": "cobra",
+     "scale": 0.62,
+     "at": [
+      3.0,
+      5.800000000000001,
+      4
+     ],
+     "speed": 3.2
+    },
+    {
+     "id": "c54",
+     "style": "cobra",
+     "scale": 0.62,
+     "at": [
+      6.0,
+      5.800000000000001,
+      57
+     ],
+     "speed": 3.2
+    }
+   ],
+   "counters": [
+    {
+     "over": "brick",
+     "keys": [
+      [
+       0,
+       "$99,999"
+      ],
+      [
+       "w10",
+       "$0",
+       "#ef4444"
+      ]
+     ],
+     "ding": false,
+     "icon": "$",
+     "accent": "#22c55e"
+    }
+   ]
+  },
+  {
+   "text": "So what did they do?",
+   "set": "park",
+   "place": {
+    "brick": [
+     -1.5,
+     1,
+     20
+    ],
+    "ben": [
+     2,
+     1.2,
+     -20
+    ]
+   },
+   "do": [
+    {
+     "who": "brick",
+     "do": "face",
+     "face": "sus",
+     "at": 0
+    },
+    {
+     "who": "ben",
+     "do": "face",
+     "face": "sus",
+     "at": 0
+    },
+    {
+     "who": "brick",
+     "do": "look",
+     "at": "w4",
+     "turn": 40
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "brick",
+      "ben"
+     ],
+     "size": "close",
+     "height": "chest",
+     "az": 0,
+     "roll": 0.3,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "They let them go. All of them.",
+   "set": "school_front",
+   "place": {
+    "nora": [
+     -5,
+     -10,
+     0
+    ],
+    "theo": [
+     5,
+     -10.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nora",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "at": "w4",
+     "face": "shock"
+    },
+    {
+     "who": "theo",
+     "do": "pose",
+     "pose": "hands_on_head",
+     "at": "w4",
+     "face": "shock"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": {
+      "x": 0,
+      "y": 2
+     },
+     "size": "medium",
+     "height": "ground",
+     "az": 0
+    },
+    {
+     "at": "w4",
+     "on": [
+      "nora",
+      "theo"
+     ],
+     "size": "wide",
+     "height": "top",
+     "az": 0,
+     "move": "orbit"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "c62",
+     "style": "cobra:flat",
+     "scale": 0.62,
+     "at": [
+      -9.0,
+      -4.0,
+      0
+     ],
+     "speed": 4.5,
+     "walk": [
+      [
+       "w3",
+       -11.0,
+       12
+      ]
+     ]
+    },
+    {
+     "id": "c63",
+     "style": "cobra:flat",
+     "scale": 0.62,
+     "at": [
+      -5.8,
+      -4.0,
+      0
+     ],
+     "speed": 4.5,
+     "walk": [
+      [
+       "w3",
+       -5.8,
+       12
+      ]
+     ]
+    },
+    {
+     "id": "c64",
+     "style": "cobra:flat",
+     "scale": 0.62,
+     "at": [
+      -2.5999999999999996,
+      -4.0,
+      0
+     ],
+     "speed": 4.5,
+     "walk": [
+      [
+       "w3",
+       -0.5999999999999996,
+       12
+      ]
+     ]
+    },
+    {
+     "id": "c65",
+     "style": "cobra:flat",
+     "scale": 0.62,
+     "at": [
+      0.6000000000000014,
+      -4.0,
+      0
+     ],
+     "speed": 4.5,
+     "walk": [
+      [
+       "w3",
+       -0.3999999999999986,
+       12
+      ]
+     ]
+    },
+    {
+     "id": "c66",
+     "style": "cobra:flat",
+     "scale": 0.62,
+     "at": [
+      3.8000000000000007,
+      -4.0,
+      0
+     ],
+     "speed": 4.5,
+     "walk": [
+      [
+       "w3",
+       4.800000000000001,
+       12
+      ]
+     ]
+    },
+    {
+     "id": "c67",
+     "style": "cobra:flat",
+     "scale": 0.62,
+     "at": [
+      7.0,
+      -4.0,
+      0
+     ],
+     "speed": 4.5,
+     "walk": [
+      [
+       "w3",
+       5.0,
+       12
+      ]
+     ]
+    },
+    {
+     "id": "c68",
+     "style": "cobra:flat",
+     "scale": 0.62,
+     "at": [
+      -9.0,
+      -6.5,
+      0
+     ],
+     "speed": 4.5,
+     "walk": [
+      [
+       "w3",
+       -9.0,
+       12
+      ]
+     ]
+    },
+    {
+     "id": "c69",
+     "style": "cobra:flat",
+     "scale": 0.62,
+     "at": [
+      -5.8,
+      -6.5,
+      0
+     ],
+     "speed": 4.5,
+     "walk": [
+      [
+       "w3",
+       -3.8,
+       12
+      ]
+     ]
+    },
+    {
+     "id": "c70",
+     "style": "cobra:flat",
+     "scale": 0.62,
+     "at": [
+      -2.5999999999999996,
+      -6.5,
+      0
+     ],
+     "speed": 4.5,
+     "walk": [
+      [
+       "w3",
+       -3.5999999999999996,
+       12
+      ]
+     ]
+    },
+    {
+     "id": "c71",
+     "style": "cobra:flat",
+     "scale": 0.62,
+     "at": [
+      0.6000000000000014,
+      -6.5,
+      0
+     ],
+     "speed": 4.5,
+     "walk": [
+      [
+       "w3",
+       1.6000000000000014,
+       12
+      ]
+     ]
+    },
+    {
+     "id": "c72",
+     "style": "cobra:flat",
+     "scale": 0.62,
+     "at": [
+      3.8000000000000007,
+      -6.5,
+      0
+     ],
+     "speed": 4.5,
+     "walk": [
+      [
+       "w3",
+       1.8000000000000007,
+       12
+      ]
+     ]
+    },
+    {
+     "id": "c73",
+     "style": "cobra:flat",
+     "scale": 0.62,
+     "at": [
+      7.0,
+      -6.5,
+      0
+     ],
+     "speed": 4.5,
+     "walk": [
+      [
+       "w3",
+       7.0,
+       12
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The plan to get rid of cobras gave our town more cobras than ever.",
+   "set": "school_front",
+   "place": {
+    "mayor": [
+     0,
+     0.4,
+     0
+    ],
+    "kubo": [
+     -4.5,
+     1.6,
+     25
+    ]
+   },
+   "do": [
+    {
+     "who": "mayor",
+     "do": "pose",
+     "pose": "facepalm",
+     "at": "w7",
+     "face": "sad"
+    },
+    {
+     "who": "kubo",
+     "do": "pose",
+     "pose": "hands_on_head",
+     "at": "w10",
+     "face": "shock"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "mayor",
+      "kubo"
+     ],
+     "size": "wide",
+     "height": "top",
+     "az": 0,
+     "move": "orbit"
+    },
+    {
+     "at": "w10",
+     "on": [
+      "mayor",
+      "kubo"
+     ],
+     "size": "group",
+     "height": "chest",
+     "az": -20,
+     "world_az": true
+    },
+    {
+     "at": "w13",
+     "on": "mayor",
+     "size": "close",
+     "height": "chest",
+     "az": 0,
+     "punch": "w13"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "c74",
+     "style": "cobra:flat",
+     "scale": 0.62,
+     "at": [
+      -7.956019354055277,
+      4.241640105860753,
+      -37.00034732464121
+     ],
+     "speed": 3.2
+    },
+    {
+     "id": "c75",
+     "style": "cobra:flat",
+     "scale": 0.62,
+     "at": [
+      5.883338244096684,
+      2.093290982438015,
+      -22.140882831438837
+     ],
+     "speed": 3.2
+    },
+    {
+     "id": "c76",
+     "style": "cobra:flat",
+     "scale": 0.62,
+     "at": [
+      2.2937980033006067,
+      6.707170077759232,
+      6.168235889399895
+     ],
+     "speed": 3.2
+    },
+    {
+     "id": "c77",
+     "style": "cobra:flat",
+     "scale": 0.62,
+     "at": [
+      -1.8597514562859576,
+      6.867028591320352,
+      -36.2733855505795
+     ],
+     "speed": 3.2
+    },
+    {
+     "id": "c78",
+     "style": "cobra:flat",
+     "scale": 0.62,
+     "at": [
+      -5.746925161369125,
+      4.656960916509811,
+      11.113077514094726
+     ],
+     "speed": 3.2
+    },
+    {
+     "id": "c79",
+     "style": "cobra:flat",
+     "scale": 0.62,
+     "at": [
+      -7.869798450480183,
+      1.733766551810903,
+      -23.523302974453877
+     ],
+     "speed": 3.2
+    },
+    {
+     "id": "c80",
+     "style": "cobra:flat",
+     "scale": 0.62,
+     "at": [
+      5.298830667404841,
+      5.314368828885598,
+      -20.47227914222777
+     ],
+     "speed": 3.2
+    },
+    {
+     "id": "c81",
+     "style": "cobra:flat",
+     "scale": 0.62,
+     "at": [
+      8.004259711942872,
+      4.054950689550009,
+      13.132176437973953
+     ],
+     "speed": 3.2
+    },
+    {
+     "id": "c82",
+     "style": "cobra:flat",
+     "scale": 0.62,
+     "at": [
+      -8.540984040009377,
+      6.296261313293389,
+      9.125519023078297
+     ],
+     "speed": 3.2
+    },
+    {
+     "id": "c83",
+     "style": "cobra:flat",
+     "scale": 0.62,
+     "at": [
+      -4.234375949090758,
+      6.041590117480739,
+      -27.08491115788548
+     ],
+     "speed": 3.2
+    },
+    {
+     "id": "c84",
+     "style": "cobra:flat",
+     "scale": 0.62,
+     "at": [
+      7.866381622972362,
+      6.933013125936016,
+      36.40005050570666
+     ],
+     "speed": 3.2
+    },
+    {
+     "id": "c85",
+     "style": "cobra:flat",
+     "scale": 0.62,
+     "at": [
+      8.490527255647336,
+      1.9867657279278568,
+      -18.75485821251842
+     ],
+     "speed": 3.2
+    },
+    {
+     "id": "c86",
+     "style": "cobra:flat",
+     "scale": 0.62,
+     "at": [
+      0.07867892259829468,
+      6.075650523247347,
+      24.374208459901666
+     ],
+     "speed": 3.2
+    },
+    {
+     "id": "c87",
+     "style": "cobra:flat",
+     "scale": 0.62,
+     "at": [
+      -6.124888340559604,
+      6.808303532873989,
+      39.33726055664509
+     ],
+     "speed": 3.2
+    },
+    {
+     "id": "c88",
+     "style": "cobra",
+     "scale": 0.62,
+     "at": [
+      -1.6,
+      3.0,
+      160
+     ],
+     "speed": 3.2
+    },
+    {
+     "id": "c89",
+     "style": "cobra",
+     "scale": 0.62,
+     "at": [
+      2.2,
+      3.2,
+      -160
+     ],
+     "speed": 3.2
+    }
+   ]
+  },
+  {
+   "text": "Economists have a name for this. The Cobra Effect.",
+   "set": "school_front",
+   "place": {
+    "kubo": [
+     0,
+     0.4,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "kubo",
+     "do": "pose",
+     "pose": "point",
+     "at": 0,
+     "face": "smug"
+    },
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "grin",
+     "at": "w8"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "kubo"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": -20,
+     "move": "orbit",
+     "amount": 0.5
+    },
+    {
+     "at": "w7",
+     "on": "kubo",
+     "size": "medium",
+     "height": "ground",
+     "az": 20
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "c90",
+     "style": "cobra",
+     "scale": 0.7,
+     "at": [
+      3.2,
+      2.6,
+      -30
+     ],
+     "speed": 3.2
+    }
+   ]
+  },
+  {
+   "text": "And me? I'm still finding them in my shoe.",
+   "set": "bedroom",
+   "place": {
+    "kubo": [
+     1.6,
+     0,
+     -20
+    ]
+   },
+   "do": [
+    {
+     "who": "kubo",
+     "do": "pose",
+     "pose": "shrug",
+     "at": 0,
+     "face": "smug"
+    },
+    {
+     "who": "kubo",
+     "do": "pose",
+     "pose": "hold_forward",
+     "at": "w4",
+     "face": "blank"
+    },
+    {
+     "who": "kubo",
+     "do": "pose",
+     "pose": "hands_on_head",
+     "at": "w8",
+     "face": "shock"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": [
+    {
+     "prop": "sneaker_muddy",
+     "pos": [
+      -0.8,
+      1.6,
+      0
+     ],
+     "yaw": 30
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "kubo",
+     "size": "close",
+     "height": "chest",
+     "az": -15
+    },
+    {
+     "at": "w8",
+     "on": {
+      "x": -0.8,
+      "y": 1.6
+     },
+     "size": "medium",
+     "height": "ground",
+     "az": 10,
+     "punch": "w8"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "c91",
+     "style": "cobra",
+     "scale": 0.4,
+     "at": [
+      -0.8,
+      1.6,
+      20
+     ],
+     "speed": 3.2,
+     "show": "w8"
+    }
+   ]
+  }
+ ]
+}

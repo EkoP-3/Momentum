@@ -3167,7 +3167,7 @@ index 2b04b22..7b538cd 100644
      for x in (-40.0, 70.0):
          place("mailbox", (x, 4.2, 0.16), yaw=180, occ=True)
 diff --git a/bounce/tools/plan_story.py b/bounce/tools/plan_story.py
-index 5d795e3..5baedbd 100644
+index 5d795e3..9ad834c 100644
 --- a/bounce/tools/plan_story.py
 +++ b/bounce/tools/plan_story.py
 @@ -26,7 +26,7 @@ plan.json
@@ -3179,7 +3179,45 @@ index 5d795e3..5baedbd 100644
  drop (height: falls out of the sky, impact at "at"), sink (to/by, slam), pop (out of the floor), slide (dist, after a fall), backwards (dist, dur), get_up,
  help_up (target), jump (dx, dy, height), hop, pose (pose, face), look (turn, nod), nod, shock, wave (side),
  point (xy), face (face), turn (yaw), alive (until), hide, show, sfx (name, gain), hold (item), sit (on), stand,
-@@ -403,7 +403,8 @@ def _fly_layer(a):
+@@ -194,7 +194,7 @@ def bus_pass(S, t_mid, y=-9.5, speed=42.0, direction=1):
+ 
+ # ------------------------------------------------------------------ creature props (turkey)
+ 
+-def _turkey_keys(start, legs, pecks, dur, speed=5.5, z0=0.0):
++def _turkey_keys(start, legs, pecks, dur, speed=5.5, z0=0.0, smooth=False):
+     """Waddle keys: start (t, x, y, yaw); legs [(t, x, y)] walk to each point from t; pecks [t]. Body bobs and
+     rocks while walking, a peck pitches the whole bird forward. Keys every 1/12 s."""
+     t0, x, y, yaw = start
+@@ -218,15 +218,15 @@ def _turkey_keys(start, legs, pecks, dur, speed=5.5, z0=0.0):
+                 u = (t - a) / max(1e-6, b_ - a)
+                 px, py = x0 + (x1 - x0) * u, y0 + (y1 - y0) * u
+                 yw = math.degrees(math.atan2(-(x1 - x0), (y1 - y0)))
+-                z = 0.18 * abs(math.sin((t - a) * 14))
+-                rock = 8 * math.sin((t - a) * 14)
++                z = 0.0 if smooth else 0.18 * abs(math.sin((t - a) * 14))
++                rock = 0.0 if smooth else 8 * math.sin((t - a) * 14)
+                 moving = True
+                 break
+         pitch = 0.0
+         for pk in pecks:
+             if 0 <= t - pk < 0.35:
+                 pitch = -28 * math.sin(math.pi * (t - pk) / 0.35)
+-        if not moving and pitch == 0.0:
++        if not moving and pitch == 0.0 and not smooth:
+             z = 0.03 * math.sin(t * 5)
+         keys.append((t, px, py, yw + rock, z + z0, pitch))
+         x, y = px, py
+@@ -253,7 +253,8 @@ def add_turkeys(S, b, at, actors):
+             vis.append([at(tk["hide"]), False])
+         legs = [(at(w[0]), w[1], w[2]) for w in tk.get("walk", [])]
+         keys = _turkey_keys((0.0, x, y, yaw), legs, [at(p) for p in tk.get("pecks", [])], S.duration,
+-                            speed=tk.get("speed", 5.5), z0=tk.get("z", 0.0))
++                            speed=tk.get("speed", 5.5), z0=tk.get("z", 0.0),
++                            smooth=str(tk.get("style", "")).startswith("cobra"))
+         if tk.get("trail") in actors:                # glued to an actor's path (e.g. the person who poofed)
+             src = actors[tk["trail"]]
+             keys = [(t, src.value("root.x", t), src.value("root.y", t), src.value("root.yaw", t), z, pt)
+@@ -403,7 +404,8 @@ def _fly_layer(a):
                  break
          if h <= 0.01:
              return {}
@@ -3189,7 +3227,7 @@ index 5d795e3..5baedbd 100644
  
  
  def fly_to(a, t, h, dur=0.5):
-@@ -475,10 +476,34 @@ def build_beat(plan, i):
+@@ -475,10 +477,34 @@ def build_beat(plan, i):
              actors[name].bug_start = float(st)
              bug_to(actors[name], 0.0, float(st), 0.0)
      for name, h in (b.get("flying") or {}).items():     # "flying": {"fogg": 5} = starts the beat in the air
@@ -3224,7 +3262,7 @@ index 5d795e3..5baedbd 100644
      dur = S.duration
      busy, falls, walkers, reactions = set(), [], [], []
      for d in b.get("do", []):
-@@ -622,9 +647,15 @@ def build_beat(plan, i):
+@@ -622,9 +648,15 @@ def build_beat(plan, i):
              if on == "floor":
                  st_ = dict(h=0.0)
              else:
@@ -3241,7 +3279,7 @@ index 5d795e3..5baedbd 100644
              if on.startswith("swing"):
                  done = U.hold_ropes(a, done)
              SI.sit_idle(a, done, at(d["until"]) if "until" in d else dur)
-@@ -637,7 +668,9 @@ def build_beat(plan, i):
+@@ -637,7 +669,9 @@ def build_beat(plan, i):
              else:
                  lx, ly = d.get("x", a.value("root.x", t)), d.get("y", a.value("root.y", t))
                  lz, lyaw = d.get("z", 0.0), d.get("yaw", 0.0)
@@ -3252,7 +3290,7 @@ index 5d795e3..5baedbd 100644
              if verb == "sleep":
                  U.sleep_layer(a, done, dur)
          elif verb == "eat":                          # pair with "hold" of a cookie / pizza_slice
-@@ -745,8 +778,26 @@ def build_beat(plan, i):
+@@ -745,8 +779,26 @@ def build_beat(plan, i):
          elif verb == "fly":                          # {"h": 5 (studs), "dur"}: hover with a buzz bob
              fly_to(a, t, d.get("h", 5.0), d.get("dur", 0.6))
              S.effect(t, "sfx", name="whoosh", gain=0.5)
@@ -3279,7 +3317,7 @@ index 5d795e3..5baedbd 100644
          elif verb == "hide":
              a.show(t, False)
          elif verb == "vanish":                       # gone forever: poof of sparkles and the person disappears
-@@ -802,6 +853,14 @@ def build_beat(plan, i):
+@@ -802,6 +854,14 @@ def build_beat(plan, i):
          S.props.append(dict(kind="sign", text=sg["text"], pos=pos, vis=vis, show=show, color=sg.get("color", "#facc15"),
                              size=sg.get("size", 1.0), name="sign"))
          S.effect(show, "sfx", name=sg.get("sfx", "ding"), gain=0.5)
@@ -3294,7 +3332,7 @@ index 5d795e3..5baedbd 100644
      for pr in b.get("props", []):
          if pr.get("prop"):                           # prop library: {"prop": "cookie_jar", "on": "dining_table", "x"}
              if pr.get("on"):
-@@ -819,6 +878,9 @@ def build_beat(plan, i):
+@@ -819,6 +879,9 @@ def build_beat(plan, i):
                  for k_ in range(len(lp["path"])):    # pad z with the prop's own height so 4-value keys keep it
                      if len(lp["path"][k_]) == 4:
                          lp["path"][k_] = lp["path"][k_] + (pz,)
@@ -3304,6 +3342,25 @@ index 5d795e3..5baedbd 100644
              if pr.get("show") is not None or pr.get("hide") is not None:      # {"show": "w3", "hide": "w9"}
                  sh = at(pr["show"]) if pr.get("show") is not None else 0.0
                  lp["vis"] = [[0.0, sh <= 0.0]] + ([[sh, True]] if sh > 0 else [])
+@@ -881,7 +944,7 @@ def build_beat(plan, i):
+                 c = C.shot(S, t, subj, size=sh.get("size", "medium"), height=sh.get("height", "chest"),
+                            az=base_az + daz, move=sh.get("move", "push"), amount=sh.get("amount", 0.25),
+                            follow=sh.get("follow", False), pose_t=at(sh["pose_at"]) if "pose_at" in sh else None,
+-                           world_az=sh.get("world_az", False))
++                           world_az=sh.get("world_az", False), roll=sh.get("roll", 0.0), el=sh.get("el"))
+                 if not others or not _blocked(S, t, others):
+                     break
+                 S.cuts.pop()
+@@ -889,7 +952,8 @@ def build_beat(plan, i):
+             if c is None:
+                 c = C.shot(S, t, subj, size=sh.get("size", "medium"), height=sh.get("height", "chest"),
+                            az=base_az, move=sh.get("move", "push"), amount=sh.get("amount", 0.25),
+-                           follow=sh.get("follow", False), world_az=sh.get("world_az", False))
++                           follow=sh.get("follow", False), world_az=sh.get("world_az", False),
++                           roll=sh.get("roll", 0.0), el=sh.get("el"))
+             if "kick" in sh:
+                 C.kick(c, at(sh["kick"]))
+             if "punch" in sh:
 diff --git a/bounce/tools/story_render.py b/bounce/tools/story_render.py
 index 8d512e4..04c81e9 100644
 --- a/bounce/tools/story_render.py
