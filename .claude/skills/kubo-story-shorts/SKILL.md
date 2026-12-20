@@ -82,6 +82,7 @@ Hikâyeyi bozmadan, ~her 15–20 saniyede bir küçük nefes:
 - Son 3 sn'de yorum sorusu: `Which kid would YOU be? 👇` / `Would you go past the buoys?`
   (Rastaman'da seçim soruları %2–3 yorum oranı getirdi.)
 - İlk karede altyazı olarak kanca cümlesi; video boyunca kelime kelime altyazı.
+- Altyazı konumu (720x1280): `caption_y` ≈ 340, yani üstte gökyüzü/bina hizası. Alt %20 Shorts arayüzünün altında kalır, orta kısımda yüzler ve göğüs sayaçları var. Başlık kartı gösterilirken altyazıyı `hide_captions` ile gizle.
 
 ## 6. Özgünlük ve kurallar
 

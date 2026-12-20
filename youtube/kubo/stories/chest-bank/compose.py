@@ -43,7 +43,7 @@ def config(clip):
         "music_start": 0.0,
         "music_vol": 0.22,
         "duck_ratio": 3,
-        "caption_y": 1115,
+        "caption_y": 340,
         "caption_size": 52,
         "caption_phrases": PHRASES,
         "titles": [
@@ -52,7 +52,7 @@ def config(clip):
              "color": E.YELLOW},
         ],
         "bubbles": [{"text": t, "start": s, "end": s + 1.3, "x": 360, "y": 790, "tilt": tl} for s, t, tl in BUB],
-        "hide_captions": [{"start": 70.3, "end": 74.9}],
+        "hide_captions": [{"start": 0.0, "end": 3.0}, {"start": 78.8, "end": 81.5}],
         "grades": [],
         "punch": [4.4, 8.2, 27.4, 39.3, 41.7, 47.6, 58.4, 61.1, 65.5, 72.8, 74.8],
         "flash": [(39.3, 0.15), (72.8, 0.15)],
