@@ -858,6 +858,117 @@ index 22d0662..db4ea1c 100644
  os.makedirs(outdir, exist_ok=True)
  scene.render.filepath = os.path.join(outdir, "")
  scene.render.use_file_extension = True
+diff --git a/bounce/render/creatures.py b/bounce/render/creatures.py
+index 58ae6df..083b205 100644
+--- a/bounce/render/creatures.py
++++ b/bounce/render/creatures.py
+@@ -7,6 +7,8 @@ Styles (all face +y at yaw 0, base at z = 0, kid-sized so `scale` sets the size
+   cootie      the small cootie bug that spreads it (green, big eyes); scale 0.3-0.5 for swarms
+   queen       the Cootie Queen: crowned, angry face, purple-spotted, big wings; use scale 3.5-4.5
+   dog         a friendly brown dog with floppy ears and a red collar (scale 0.8)
++  cobra       blocky cartoon cobra ("cobra" raised with hood, "cobra:flat" slithering, "cobra:dead" limp, X eyes);
++              scale 0.4-0.6 for a normal snake. Body segments are pivots "cobraseg_NN"; sets.prop() wiggles them.
+   gatekeeper  the maze's stone giant ("gatekeeper[:reach|:wide][:red]"); use scale 3.5-4.5
+ 
+ Wing pivots are empties named "bugwing_L/R"; sets.prop() keyframes their flap along the prop's path.
+@@ -16,7 +18,7 @@ import math
+ 
+ import proplib
+ 
+-STYLES = ("beetle", "ladybug", "firefly", "cootie", "queen", "dog", "gatekeeper")
++STYLES = ("beetle", "ladybug", "firefly", "cootie", "queen", "dog", "gatekeeper", "cobra")
+ 
+ 
+ def _eyes(k, x0, y, z, r=0.32, angry=False):
+@@ -194,6 +196,79 @@ def gatekeeper(k, pose="down", red=False):
+             piv.rotation_euler = (math.radians(6), math.radians(sx * 6), 0)
+ 
+ 
++def cobra(k, pose="raised"):
++    """Chunky cartoon cobra, head toward +y. pose: raised (hood up, sways), flat (slithers), dead (limp S)."""
++    import bpy
++    BODY, BELLY, DARK, HOOD = "#6b8e23", "#e9d48a", "#3f5a14", "#f3e3a6"
++    N, L = 13, 0.46
++    pts = []                                        # (x, y, z, pitch) per segment, head first
++    for i in range(N):
++        y = 1.0 - i * L
++        if pose == "raised" and i < 5:
++            u = (5 - i) / 5.0                       # 1 at head .. 0.2 at neck base
++            pts.append((0.0, 1.0 - 5 * L * 0.45 + (5 - i) * 0.12, 0.32 + 2.3 * u ** 1.3, -70 * u))
++        elif pose == "dead":
++            pts.append((0.55 * math.sin(i * 0.7), y, 0.26, 0.0))
++        else:
++            pts.append((0.0, y, 0.3, 0.0))
++    if pose == "raised":                            # tail coils back behind the neck
++        rc, x0, y0 = 0.95, 0.0, pts[4][1]           # tail curls in a ring behind the neck base
++        pts = pts[:5] + [(rc * math.sin((j + 1) * 0.5), y0 - rc + rc * math.cos((j + 1) * 0.5), 0.3, 0.0)
++                         for j in range(N - 5)]
++    for i, (x, y, z, pitch) in enumerate(pts):
++        piv = None
++        if pose != "dead":
++            piv = bpy.data.objects.new("cobraseg_%02d" % i, None)
++            bpy.context.scene.collection.objects.link(piv)
++            piv.parent = k.root
++            piv.location = (x, y, z)
++            piv["i"] = i
++            piv["raised"] = 1 if (pose == "raised" and i < 5) else 0
++        w = 0.62 - 0.38 * max(0, i - 6) / (N - 7) if i > 6 else 0.62
++        parts = [k.box((w, L + 0.08, 0.5 * w / 0.62), (0, 0, 0), BODY, rot=(pitch, 0, 0), bevel=0.12),
++                 k.box((w * 0.7, L + 0.06, 0.08), (0, 0, -0.22 * w / 0.62), BELLY, rot=(pitch, 0, 0), bevel=0.03)]
++        if i % 2 == 0 and i > 0:
++            parts.append(k.box((w + 0.02, 0.12, 0.3 * w / 0.62), (0, 0, 0.04), DARK, rot=(pitch, 0, 0), bevel=0.03))
++        for o in parts:
++            if piv is not None:
++                o.parent = piv
++            else:
++                o.location = (x + o.location[0], y + o.location[1], z + o.location[2])
++    hx, hy, hz, _ = pts[0]
++    head = []
++    head.append(k.box((0.78, 0.8, 0.5), (0, 0.35, 0.12), BODY, bevel=0.18))                  # head
++    head.append(k.box((0.6, 0.3, 0.14), (0, 0.62, -0.06), BELLY, bevel=0.05))                 # chin
++    for sx in (-1, 1):
++        if pose == "dead":                                                                   # X eyes
++            for a in (45, -45):
++                head.append(k.box((0.24, 0.06, 0.06), (sx * 0.22, 0.55, 0.4), "#111111", rot=(0, a, 0), bevel=0.01))
++        else:
++            head.append(k.sphere(0.15, (sx * 0.24, 0.52, 0.4), "#ffffff", scale=(1, 0.7, 1.1), rough=0.3))
++            head.append(k.sphere(0.08, (sx * 0.24, 0.62, 0.42), "#111111", rough=0.2))
++            head.append(k.sphere(0.03, (sx * 0.22, 0.66, 0.47), "#ffffff", rough=0.2))
++            head.append(k.box((0.22, 0.06, 0.06), (sx * 0.24, 0.6, 0.56), "#111111", rot=(0, sx * -18, 0), bevel=0.01))
++    head.append(k.box((0.06, 0.4, 0.04), (0, 0.95, -0.02), "#dc2626", bevel=0.01))           # tongue
++    for sx in (-1, 1):
++        head.append(k.box((0.05, 0.16, 0.04), (sx * 0.05, 1.18, -0.02), "#dc2626", rot=(0, 0, sx * 25), bevel=0.01))
++    if pose == "raised":                                                                     # flared hood
++        head.append(k.sphere(1.0, (0, -0.22, -0.55), BODY, scale=(0.95, 0.14, 0.95), rough=0.55))
++        head.append(k.sphere(1.0, (0, -0.12, -0.62), HOOD, scale=(0.6, 0.08, 0.68), rough=0.5))
++        for z in (-0.35, -0.6, -0.85):                                                       # belly scutes
++            head.append(k.box((0.5, 0.04, 0.06), (0, -0.06, z), "#c9b26a", bevel=0.01))
++    if pose != "dead":
++        hp = bpy.data.objects.new("cobraseg_head", None)
++        bpy.context.scene.collection.objects.link(hp)
++        hp.parent = k.root
++        hp.location = (hx, hy, hz)
++        hp["i"] = 0
++        hp["raised"] = 1 if pose == "raised" else 0
++    for o in head:
++        if pose != "dead":
++            o.parent = hp
++        else:
++            o.location = (hx + o.location[0], hy + o.location[1], hz + o.location[2])
++
++
+ def build(style_spec, loc=(0, 0, 0), yaw=0.0, scale=1.0):
+     style, _, arg = str(style_spec).partition(":")
+     k = proplib.Kit("bug_" + style)
+@@ -209,6 +284,8 @@ def build(style_spec, loc=(0, 0, 0), yaw=0.0, scale=1.0):
+         queen(k)
+     elif style == "dog":
+         dog(k)
++    elif style == "cobra":                           # "cobra" raised, "cobra:flat", "cobra:dead"
++        cobra(k, pose=arg or "raised")
+     elif style == "gatekeeper":                      # "gatekeeper", "gatekeeper:reach", "gatekeeper:wide:red"
+         opts = arg.split(":") if arg else []
+         gatekeeper(k, pose=next((o for o in opts if o in ("down", "reach", "wide")), "down"), red="red" in opts)
 diff --git a/bounce/render/proplib.py b/bounce/render/proplib.py
 index 87e808e..31415ed 100644
 --- a/bounce/render/proplib.py
@@ -1192,7 +1303,7 @@ index 87e808e..31415ed 100644
  
  def build(name, parent=None):
 diff --git a/bounce/render/sets.py b/bounce/render/sets.py
-index 07ab880..19c05c0 100644
+index 07ab880..b39f4ca 100644
 --- a/bounce/render/sets.py
 +++ b/bounce/render/sets.py
 @@ -1017,6 +1017,189 @@ def _driveway_set(rng):
@@ -1403,6 +1514,32 @@ index 07ab880..19c05c0 100644
          wings = [o for o in _all_children(r) if o.name.startswith("bugwing")]
          if wings and p.get("path"):           # buzzing wings: flap on every frame of the path
              t_end = p["path"][-1][0]
+@@ -1293,6 +1487,25 @@ def prop(p, fps=24):
+                     w.rotation_euler = (0, math.radians(-sx * (30 + 25 * math.sin(i / fps * 2 * math.pi * rate))),
+                                         math.radians(sx * 10))           # V-shaped, beating around 30 deg up
+                     w.keyframe_insert("rotation_euler", frame=i + 1)
++        segs = [o for o in _all_children(r) if o.name.startswith("cobraseg")]
++        if segs:                              # cobra: travelling body wave (flat) or a slow hood sway (raised)
++            t_end = (p["path"][-1][0] if p.get("path") else 0.0) + 30.0
++            base = {o.name: tuple(o.location) for o in segs}
++            ph0 = (hash(p.get("id", "")) % 100) / 15.0
++            for i in range(int(t_end * fps) + 2):
++                t = i / fps + ph0
++                for o in segs:
++                    k_ = o.get("i", 0)
++                    bx, by, bz = base[o.name]
++                    if o.get("raised"):
++                        dx = 0.18 * math.sin(t * 2.2)
++                        o.rotation_euler = (0, 0, math.radians(8 * math.sin(t * 2.2 + 0.6)))
++                    else:
++                        dx = 0.32 * math.sin(t * 7.0 - k_ * 0.75) * min(1.0, 0.35 + k_ / 6.0)
++                        o.rotation_euler = (0, 0, math.radians(-22 * math.cos(t * 7.0 - k_ * 0.75)))
++                    o.location = (bx + dx, by, bz)
++                    o.keyframe_insert("location", frame=i + 1)
++                    o.keyframe_insert("rotation_euler", frame=i + 1)
+         if p.get("kind") == "turkey" and p.get("path"):
+             sc = p.get("scale", 1.0) * (p.get("size_mult", 1.0))
+             MOVERS.append(dict(objs=_all_children(r), keys=[(k[0], k[1], k[2], k[4] if len(k) > 4 else z)
 diff --git a/bounce/render/sets_school.py b/bounce/render/sets_school.py
 index 2b04b22..7b538cd 100644
 --- a/bounce/render/sets_school.py
