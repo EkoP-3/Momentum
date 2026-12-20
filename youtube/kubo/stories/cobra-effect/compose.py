@@ -207,6 +207,7 @@ def config(clip):
         "music_vol": 0.2,
         "duck_ratio": 3,
         "caption_y": 340,
+        "caption_y_at": [(14.0, 17.0, 510), (33.4, 36.3, 510), (42.4, 46.4, 510)],  # sayaç görünürken altına
         "caption_size": 72,
         "caption_mode": "word",
         "caption_case": "lower",
