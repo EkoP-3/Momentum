@@ -157,3 +157,13 @@ Hikâyeyi bozmadan, ~her 15–20 saniyede bir küçük nefes:
 - Geri dönüş / yağmur için kamera hilesi yerine kurgu: `grades: (a, b, "sepia" | "rain")`.
 - **Titreşen arka plan (Chest Bank'te bulundu):** İki yüzey aynı düzlemdeyse (ör. kapı camı ile çerçevesi) her karede hangisinin önde olduğu değişir ve cisimler "birbirinin üstüne çıkar". Yeni bir obje/dekor eklerken ön yüzü arkasındakinden en az 5 cm önde tut. Yarı saydam (BLENDED) iki obje üst üste görünmesin (ör. kavanoz + çim şeritleri): biri opak ya da DITHERED olsun. Kontrol: önizlemede ardışık 10 kare çizip A-B-A değişimini (kare k, k-1 ve k+1'den farklı ama onlar birbirine eşit) arka planda ara.
 - **Yardımcı render oturumları:** render'ı `nohup &` ile değil, takip edilen arka plan görevi (run_in_background) olarak başlatmalarını açıkça yaz; yoksa oturum boşa düşünce render ölüyor.
+
+## İzleyiciyi tutma kuralları (2026-12-20, kullanıcı geri bildirimi)
+Sorun: hook ilk 3 sn'yi tutuyor, ortada "ben ne izliyorum" hissi, sonda "ee?" kalıyor.
+- Hook bir durum değil **soru / çelişki** açmalı ("yılan öldürene para verdi, daha çok yılan oldu"). Cevap sona saklanır.
+- Her 8–10 sn'de gerilim bir basamak artar (para artar, iş büyür, işler kötüleşir).
+- Ortada ikinci kanca: "Wait... if X, then where is Y coming from?" gibi.
+- Son cümle ilk sahneye bağlanır (döngü). İlk duygu net verilir: şok, haksızlık, merak.
+- **Her cümlede yeni görüntü ya da yeni kamera açısı.** Açı çeşitleri: yerden (ground), tepeden (height "top"), yatık (roll, değer kare başına dönme hızıdır: 0.3–0.5), dönen (orbit), ani zoom (punch).
+- 2D anlatım katmanları (compose.py `cutaways` / `overlays`): afiş, grafik, sayaç, damga, tanım kartı. Konuyu anlatan bilgi 2D ile verilir.
+- Konu yönü: Roblox karakterleriyle gerçek tarih / finans / felsefe olayları; Kubo olayı **yaşar**, anlatmaz.
