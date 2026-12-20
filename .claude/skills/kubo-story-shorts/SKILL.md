@@ -154,3 +154,5 @@ Hikâyeyi bozmadan, ~her 15–20 saniyede bir küçük nefes:
 - Ayna gerçek yansıma vermez (EEVEE yalnız ekrandakini yansıtır): aynanın gözünden çek (world az 180), kurguda `grades: (..., "mirror")` ters çevirir + çerçeve çizer.
 - Saç efekti önden görünmüyorsa `gray_strip: ["ad"]` ile ortadan şerit yap.
 - Geri dönüş / yağmur için kamera hilesi yerine kurgu: `grades: (a, b, "sepia" | "rain")`.
+- **Titreşen arka plan (Chest Bank'te bulundu):** İki yüzey aynı düzlemdeyse (ör. kapı camı ile çerçevesi) her karede hangisinin önde olduğu değişir ve cisimler "birbirinin üstüne çıkar". Yeni bir obje/dekor eklerken ön yüzü arkasındakinden en az 5 cm önde tut. Yarı saydam (BLENDED) iki obje üst üste görünmesin (ör. kavanoz + çim şeritleri): biri opak ya da DITHERED olsun. Kontrol: önizlemede ardışık 10 kare çizip A-B-A değişimini (kare k, k-1 ve k+1'den farklı ama onlar birbirine eşit) arka planda ara.
+- **Yardımcı render oturumları:** render'ı `nohup &` ile değil, takip edilen arka plan görevi (run_in_background) olarak başlatmalarını açıkça yaz; yoksa oturum boşa düşünce render ölüyor.
