@@ -229,7 +229,12 @@ def _chunk_times(chunks):
 
 
 def clean_word(w):
-    return w.replace("...", "").upper()
+    w = w.replace("...", "")
+    if _CFG is not None and _CFG.get("caption_mode") == "word":
+        w = w.strip(".,;:\"")  # tek kelimede virgül/nokta görünmesin; ? ve ! kalır
+    if _CFG is not None and _CFG.get("caption_case") == "lower":
+        return w.lower()
+    return w.upper()
 
 
 # ---------------------------------------------------------------- kare işleme
@@ -259,7 +264,10 @@ def _init(cfg):
     global _CFG, _CHUNKS
     _CFG = cfg
     words = json.load(open(cfg["words"]))
-    _CHUNKS = caption_chunks(words, phrases=cfg.get("caption_phrases"))
+    if cfg.get("caption_mode") == "word":  # kelime kelime: her ekranda tek kelime
+        _CHUNKS = _chunk_times([[w] for w in words])
+    else:
+        _CHUNKS = caption_chunks(words, phrases=cfg.get("caption_phrases"))
 
 
 def _frame_path(i):
@@ -397,6 +405,8 @@ def compose_frame(i):
                 for w in c["words"]:
                     active = w[1] <= t
                     col = YELLOW if (active and (t < w[2] + 0.05 or w is c["words"][-1])) else WHITE
+                    if cfg.get("caption_mode") == "word":
+                        col = cfg.get("caption_color", WHITE)
                     parts.append((clean_word(w[0]) + " ", col))
                 parts[-1] = (parts[-1][0].rstrip(), parts[-1][1])
                 im = block_img(parts, cfg.get("caption_size", 74))

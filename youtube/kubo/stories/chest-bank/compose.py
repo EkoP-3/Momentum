@@ -44,7 +44,9 @@ def config(clip):
         "music_vol": 0.22,
         "duck_ratio": 3,
         "caption_y": 340,
-        "caption_size": 52,
+        "caption_size": 72,
+        "caption_mode": "word",  # kelime kelime
+        "caption_case": "lower",
         "caption_phrases": PHRASES,
         "titles": [
             {"text": "EVERYONE CAN SEE YOUR MONEY \U0001f4b8", "start": 0.0, "end": 3.0, "y": 200, "size": 46},
