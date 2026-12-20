@@ -1404,7 +1404,7 @@ index 07ab880..19c05c0 100644
          if wings and p.get("path"):           # buzzing wings: flap on every frame of the path
              t_end = p["path"][-1][0]
 diff --git a/bounce/render/sets_school.py b/bounce/render/sets_school.py
-index 2b04b22..595e2aa 100644
+index 2b04b22..7b538cd 100644
 --- a/bounce/render/sets_school.py
 +++ b/bounce/render/sets_school.py
 @@ -61,7 +61,7 @@ def checker_mat(name, c1, c2, tile, rough=0.22):
@@ -1804,7 +1804,7 @@ index 2b04b22..595e2aa 100644
 -    def back(B):                                       # serving line wall (y = Y0): kitchen pass, menu board
 +    def back_dress(B):
          B.box((4.0, Y0 + 0.3, 6.0), (24.0, 0.3, 4.0), mat("kitchen", "#e8ecf2", 0.3))
-+        B.box((4.0, Y0 + 0.35, 6.0), (22.0, 0.2, 2.6), dark)                       # pass-through opening
++        B.box((4.0, Y0 + 0.42, 6.0), (22.0, 0.2, 2.6), dark)                       # pass-through opening (7 cm proud of the wall: was coplanar)
          for k in range(4):
              B.box((-6.0 + k * 6.5, Y0 + 0.6, 6.4), (5.6, 0.6, 0.15), steel)
 +        for k in range(3):                                                         # hanging ladles/pots
@@ -1961,9 +1961,9 @@ index 2b04b22..595e2aa 100644
      C.box((0, 0, H + 0.2), (X1 - X0 + 60, Y1 - Y0 + 60, 0.4), mat("ceiling", "#f4f4f6", 0.8))
 +    gridm = mat("grid", "#c7cad4", 0.8)
 +    for gx in range(-30, 31, 6):
-+        C.box((gx, 0, H - 0.03), (0.12, Y1 - Y0, 0.05), gridm)
++        C.box((gx, 0, H - 0.06), (0.16, Y1 - Y0, 0.1), gridm)
 +    for gy in range(-15, 16, 3):
-+        C.box((0, gy, H - 0.03), (X1 - X0, 0.12, 0.05), gridm)
++        C.box((0, gy, H - 0.06), (X1 - X0, 0.16, 0.1), gridm)
      panel = emit_mat("panel", "#fffaf0", 3.5 * lights)
      for gx in (-21.0, -7.0, 7.0, 21.0):
          for gy in (-8.0, 2.0, 11.0):
