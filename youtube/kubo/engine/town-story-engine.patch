@@ -74,7 +74,7 @@ index c747333..d370914 100644
                      g = 0.0
                      for (t0, val, dur) in sorted(a.bug_keys):
 diff --git a/bounce/core/propinfo.py b/bounce/core/propinfo.py
-index 505fd48..2e598ca 100644
+index 505fd48..01bf94b 100644
 --- a/bounce/core/propinfo.py
 +++ b/bounce/core/propinfo.py
 @@ -16,6 +16,12 @@ PROPS = {
@@ -113,16 +113,53 @@ index 505fd48..2e598ca 100644
      "medical_cabinet": dict(size=(4.1, 1.7, 5.2)),
      # the maze (2026-11-20)
      "maze_door":    dict(size=(7.4, 2.0, 36.0)),
-@@ -89,6 +104,8 @@ SEATS = {
+@@ -71,6 +86,20 @@ PROPS = {
+     "map_pile":     dict(size=(3.0, 2.0, 0.4)),
+     "pizza_box_open": dict(size=(2.4, 2.4, 2.6), hand=True),
+     "finish_ribbon": dict(size=(8.4, 0.6, 4.8)),
++    "airplane":     dict(size=(44.0, 38.0, 14.0)),
++    "cloud":        dict(size=(9.0, 4.0, 4.0)),
++    "gold_ticket":  dict(size=(2.4, 0.06, 1.2), hand=True),
++    "screen_21m":   dict(size=(17.0, 0.8, 8.0)),
++    "screen_1m":    dict(size=(17.0, 0.8, 8.0)),
++    "sign_250k":    dict(size=(5.4, 0.9, 2.9)),
++    "sign_3m":      dict(size=(5.4, 0.9, 2.9)),
++    "sign_sold0":   dict(size=(5.4, 0.9, 2.9)),
++    "letter":       dict(size=(1.7, 0.06, 1.15), hand=True),
++    "sandwich":     dict(size=(1.8, 1.4, 1.05), hand=True),
++    "suitcase_orange": dict(size=(2.2, 1.0, 3.4)),
++    "suitcase_blue":   dict(size=(2.2, 1.0, 3.4)),
++    "suitcase_green":  dict(size=(2.2, 1.0, 3.4)),
++    "suitcase_pink":   dict(size=(2.2, 1.0, 3.4)),
+ }
+ HAND = {k for k, v in PROPS.items() if v.get("hand")}
+ 
+@@ -80,6 +109,8 @@ SURFACES = {
+     "bedroom": {"desk": (8.7, -0.5, 11.6, 5.3, 3.15), "bed": (-11.4, -8.0, -5.4, 2.0, 2.5)},
+     "cafeteria": {"caf_table_l": (-26.0, 3.8, -17.0, 6.2, 3.1), "caf_table_r": (17.0, 3.8, 26.0, 6.2, 3.1)},
+     "map_room": {"desk": (-4.0, -4.4, 4.0, -1.6, 3.1)},
++    "airline_office": {"desk": (-4.5, -4.6, 4.5, -2.0, 3.1)},
++    "airport_gate": {"counter": (-15.8, -8.6, -8.2, -5.6, 3.5)},
+ }
+ 
+ 
+@@ -89,7 +120,15 @@ SEATS = {
      "park": {"bench%d" % (i + 1): (x, -4.6, 0.0, 1.45) for i, x in enumerate((-22.0, -6.0, 10.0, 34.0))},
      "school_front": {"bench": (30.0, 3.9, 0.0, 1.6)},
      "bedroom": {"bed": (-5.9, -3.0, -90.0, 2.5)},
 +    "cafeteria": {"caf_r1": (21.5, 6.95, 180.0, 1.6), "caf_r2": (17.0, 6.95, 180.0, 1.6),
 +                  "caf_l1": (-21.5, 6.95, 180.0, 1.6), "caf_l2": (-17.0, 6.95, 180.0, 1.6)},
      "map_room": {"chair": (0.0, -6.4, 0.0, 1.6)},
++    "airport_gate": dict({"gate%d" % (i + 1): (10.5 + i * 3.4, -6.9, 0.0, 1.65) for i in range(4)},
++                         belt=(33.0, -0.8, 0.0, 1.5)),
++    "plane_cabin": {"c%d" % (i * 2 + j + 1): (x, -2.8 - i * 7.0, 0.0, 1.6)
++                    for i in range(3) for j, x in enumerate((-4.6, 4.6))},
++    "plane_top": {"roof": (0.0, 0.0, 0.0, 0.0)},
++    "airline_office": {"boss": (0.0, -6.5, 0.0, 1.6)},
  }
  SWING_SEATS = ((-2.2, 0.0), (2.2, 0.0))       # seat offsets inside a swing_set prop; seat top 1.66
-@@ -106,6 +123,9 @@ def seat(set_name, name, props=()):
+ 
+@@ -106,6 +145,9 @@ def seat(set_name, name, props=()):
                  x, y = p["pos"][0] + ox * c - oy * s, p["pos"][1] + ox * s + oy * c
                  return dict(x=x, y=y, yaw=p.get("yaw", 0), h=1.66)
          raise ValueError("sit on %r: the beat has no swing_set prop" % name)
@@ -970,7 +1007,7 @@ index 58ae6df..083b205 100644
          opts = arg.split(":") if arg else []
          gatekeeper(k, pose=next((o for o in opts if o in ("down", "reach", "wide")), "down"), red="red" in opts)
 diff --git a/bounce/render/proplib.py b/bounce/render/proplib.py
-index 87e808e..31415ed 100644
+index 87e808e..87412a7 100644
 --- a/bounce/render/proplib.py
 +++ b/bounce/render/proplib.py
 @@ -165,10 +165,18 @@ def pizza_slice(k):
@@ -1065,7 +1102,7 @@ index 87e808e..31415ed 100644
  
  
  def soccer_ball(k):
-@@ -606,12 +645,234 @@ def finish_ribbon(k):
+@@ -606,12 +645,337 @@ def finish_ribbon(k):
          k.box((0.45, 0.22, 0.45), (x * 1.1, 0.02, 4.3), "#111827" if x % 2 else "#ffffff", rough=0.6, bevel=0.0)
  
  
@@ -1291,6 +1328,109 @@ index 87e808e..31415ed 100644
 +        k.sphere(0.13, (x + 0.1, 0.45, 0.42), "#6b4423", rough=0.9)
 +
 +
++def airplane(k):
++    """Airliner, nose toward +x, about 44 long, wings along y; z 0 = under the fuselage."""
++    W, N, G = "#f5f8fc", "#1d3f8a", "#f5b921"
++    k.cyl(3.0, 32.0, (0, 0, 3.0), W, rot=(0, 90, 0), sides=36, rough=0.3)
++    k.sphere(3.0, (16.0, 0, 3.0), W, scale=(1.8, 1, 1), rough=0.3)
++    k.cyl(3.0, 9.0, (-20.4, 0, 3.4), W, rot=(0, -90, 0), r2=1.0, sides=36, rough=0.3)
++    k.box((2.4, 3.4, 1.0), (18.6, 0, 4.4), "#0f172a", rough=0.2, bevel=0.3)
++    for s in (-1, 1):
++        k.box((31.0, 0.12, 0.5), (0, s * 3.0, 2.5), N, bevel=0)
++        for i in range(12):
++            k.box((0.9, 0.14, 1.0), (-12.0 + i * 2.3, s * 2.92, 4.1), "#1e3a5f", rough=0.2, bevel=0.03)
++        for i in range(6):
++            k.box((8.0 - i * 0.9, 3.05, 0.5 - i * 0.03), (1.0 - i * 1.5, s * (4.0 + i * 3.0), 1.9 + i * 0.12), W if i < 5 else N, bevel=0.03)
++        k.cyl(1.2, 4.2, (3.6, s * 8.0, 0.7), N, rot=(0, 90, 0), sides=24)
++        k.cyl(0.95, 0.2, (5.75, s * 8.0, 0.7), "#0f172a", rot=(0, 90, 0), sides=24)
++        k.box((3.6, 5.4, 0.35), (-21.5, s * 3.0, 4.6), W, bevel=0.03)
++    for i in range(4):
++        k.box((6.0 - i * 0.9, 0.5, 2.05), (-20.0 - i * 1.0, 0, 6.6 + i * 2.0), N if i < 3 else G, bevel=0.03)
++
++
++def cloud(k):
++    for (x, y, z, a, b, c) in ((0, 0, 1.4, 7.0, 4.0, 2.4), (1.8, 0.4, 2.7, 4.0, 3.2, 2.4), (-2.6, -0.3, 2.0, 3.6, 3.4, 2.2), (3.9, 0, 1.3, 3.0, 2.8, 1.6)):
++        k.box((a, b, c), (x, y, z), "#ffffff", rough=0.95, bevel=0.5)
++
++
++def gold_ticket(k):
++    k.box((2.4, 0.06, 1.2), (0, 0, 0.6), "#fbbf24", rough=0.25, emit=0.25, bevel=0.02)
++    for s in (-1, 1):
++        k.box((2.2, 0.03, 0.08), (0, s * 0.045, 1.08), "#b45309", bevel=0)
++        k.box((2.2, 0.03, 0.08), (0, s * 0.045, 0.12), "#b45309", bevel=0)
++        k.box((0.05, 0.03, 0.8), (s * 0.7, 0.045, 0.6), "#b45309", bevel=0)
++        k.box((1.0, 0.03, 0.2), (-0.15, s * 0.045, 0.75), "#7c2d12", bevel=0)
++        k.box((0.7, 0.03, 0.12), (-0.15, s * 0.045, 0.42), "#7c2d12", bevel=0)
++
++
++def _suitcase(k, c, c2):
++    k.box((2.2, 1.0, 2.6), (0, 0, 1.5), c, rough=0.4, bevel=0.18)
++    for x in (-0.6, 0, 0.6):
++        k.box((0.16, 1.08, 2.2), (x, 0, 1.5), c2, bevel=0.02)
++    k.box((0.9, 0.2, 0.14), (0, 0, 3.3), "#1f2937", bevel=0.03)
++    for s in (-1, 1):
++        k.box((0.12, 0.2, 0.6), (s * 0.4, 0, 3.0), "#1f2937", bevel=0.02)
++        k.cyl(0.16, 0.2, (s * 0.8, 0, 0.16), "#111827", rot=(90, 0, 0), sides=14)
++
++
++def suitcase_orange(k): _suitcase(k, "#f97316", "#c2560a")
++def suitcase_blue(k): _suitcase(k, "#2563eb", "#1d4fbf")
++def suitcase_green(k): _suitcase(k, "#16a34a", "#0f7a37")
++def suitcase_pink(k): _suitcase(k, "#ec4899", "#be2f78")
++
++
++def letter(k):
++    k.box((1.7, 0.06, 1.15), (0, 0, 0.58), "#f8fafc", bevel=0.02)
++    for s in (-1, 1):
++        k.box((1.05, 0.03, 0.07), (s * 0.42, 0.045, 0.82), "#94a3b8", rot=(0, s * 32, 0), bevel=0)
++    k.cyl(0.2, 0.05, (0, 0.06, 0.55), "#dc2626", rot=(90, 0, 0), sides=18, bevel=0)
++
++
++def sandwich(k):
++    k.box((1.7, 1.3, 0.26), (0, 0, 0.13), "#e0a458", bevel=0.08)
++    k.box((1.85, 1.45, 0.1), (0, 0, 0.31), "#4ade80", bevel=0.02)
++    k.box((1.6, 1.2, 0.14), (0, 0, 0.43), "#f87171", bevel=0.03)
++    k.box((1.8, 1.4, 0.08), (0, 0, 0.54), "#fde047", bevel=0.02)
++    k.box((1.6, 1.2, 0.1), (0, 0, 0.63), "#dc2626", bevel=0.03)
++    k.box((1.7, 1.3, 0.36), (0, 0, 0.86), "#e8b067", bevel=0.12)
++
++
++def _ftext(k, body, size, loc, color, emit=0.0):
++    t = _sign_text(k, body, size, loc, color)
++    t.rotation_euler = (math.radians(90), 0, math.radians(180))           # reads from the +y camera side
++    if emit:
++        t.data.materials.clear()
++        t.data.materials.append(_m(color, 0.5, emit))
++
++
++def _bigscreen(k, a, b, c="#ff4d4d"):
++    """Wall-size alert screen (17 x 8), bottom at z 0, facing +y."""
++    k.box((17.0, 0.4, 8.0), (0, 0, 4.0), "#16070b", bevel=0.05)
++    k.box((16.4, 0.1, 7.4), (0, 0.26, 4.0), "#3b0a12", emit=0.7, bevel=0)
++    for z in (0.55, 7.45):
++        k.box((16.0, 0.08, 0.3), (0, 0.36, z), c, emit=3.0, bevel=0)
++    _ftext(k, a, 3.6, (0, 0.4, 5.1), "#ffffff", 3.0)
++    _ftext(k, b, 1.9, (0, 0.4, 2.1), c, 3.0)
++
++
++def screen_21m(k): _bigscreen(k, "$21", "MILLION")
++def screen_1m(k): _bigscreen(k, "$1", "MILLION")
++
++
++def _pricesign(k, a, b, c):
++    """Price board for a counter top (5.2 x 2.6), facing +y."""
++    k.box((5.4, 0.3, 2.7), (0, 0, 1.55), "#f5b921", rough=0.3, bevel=0.1)
++    k.box((5.0, 0.12, 2.3), (0, 0.16, 1.55), "#16264f", bevel=0.02)
++    k.box((2.4, 0.9, 0.2), (0, 0, 0.1), "#f5b921", rough=0.3, bevel=0.04)
++    _ftext(k, a, 0.5, (0, 0.25, 2.3), "#ffffff", 0.8)
++    _ftext(k, b, 1.0, (0, 0.25, 1.25), c, 1.6)
++
++
++def sign_250k(k): _pricesign(k, "FOREVER TICKET", "$250,000", "#facc15")
++def sign_3m(k): _pricesign(k, "FOREVER TICKET", "$3,000,000", "#facc15")
++def sign_sold0(k): _pricesign(k, "TICKETS SOLD", "0", "#ff5a4d")
++
++
  BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
      "controller mug knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
      "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike "
@@ -1298,10 +1438,770 @@ index 87e808e..31415ed 100644
 -    "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed medical_cabinet maze_door maze_slab door_leaf "
 -    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon").split()}
 +    "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed bush medical_cabinet maze_door maze_slab door_leaf "
-+    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon trophy platform_sneakers step_ladder school_desk box_fan kiddie_pool money_jar_0 money_jar_1 money_jar_2 money_jar_3 shine_bucket shine_stool shine_sign sneaker_muddy").split()}
++    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon trophy platform_sneakers step_ladder school_desk box_fan kiddie_pool money_jar_0 money_jar_1 money_jar_2 money_jar_3 shine_bucket shine_stool shine_sign sneaker_muddy airplane cloud gold_ticket suitcase_orange suitcase_blue suitcase_green suitcase_pink letter sandwich screen_21m screen_1m sign_250k sign_3m sign_sold0").split()}
  
  
  def build(name, parent=None):
+diff --git a/bounce/render/setlib/airline_office.json b/bounce/render/setlib/airline_office.json
+new file mode 100644
+index 0000000..dca6327
+--- /dev/null
++++ b/bounce/render/setlib/airline_office.json
+@@ -0,0 +1,20 @@
++{
++  "use": "airline office, control room, boss, counting money, world map screens",
++  "look": "room",
++  "surface": "tile",
++  "stage": [
++    -10,
++    -1,
++    10,
++    8
++  ],
++  "spots": [
++    [
++      -7,
++      2,
++      30
++    ]
++  ],
++  "ambience": null,
++  "lanes": []
++}
+\ No newline at end of file
+diff --git a/bounce/render/setlib/airline_office.py b/bounce/render/setlib/airline_office.py
+new file mode 100644
+index 0000000..0509577
+--- /dev/null
++++ b/bounce/render/setlib/airline_office.py
+@@ -0,0 +1,87 @@
++"""airline_office: the airline's dark control room (metadata in airline_office.json).
++
++A desk faces the camera (top x -4.5..4.5, y -4.6..-2.0, z 3.1), seat "boss" behind it. The back wall is one huge
++world-map screen with route lines between two chart screens. Indoor: walls and ceiling are cutaways.
++"""
++import math
++
++import sets as S
++import sets_school as K
++from sets import Batch, mat, emit_mat, plane, cutaway
++
++X0, X1, Y0, Y1, H = -15.0, 15.0, -12.0, 12.0, 14.0
++LAND = ("..####......##.....#######....",
++        ".######..#..####.###########..",
++        "..#####....####.############..",
++        "...###......##.############...",
++        "....##.....####..#######.#....",
++        "....###....#####..##.##.......",
++        ".....###....###.......###.....",
++        ".....###....##..........###...",
++        ".....##......#..........###...",
++        "......#.......................")
++
++
++def build(rng, lk):
++    plane("ao_floor", X0 - 20, Y0 - 1, X1 + 20, Y1 + 20, 0.0, mat("ao_floor", "#2a3550", 0.35))
++    wall, dark = mat("ao_wall", "#33446b", 0.8), mat("ao_dark", "#111a2e", 0.5)
++    B = Batch("ao_back")
++    B.box((0, Y0 - 0.3, H / 2), (X1 - X0 + 1, 0.6, H), wall)
++    B.box((0, Y0 + 0.15, 8.6), (17.6, 0.3, 8.6), dark)
++    B.box((0, Y0 + 0.36, 8.6), (16.8, 0.16, 7.8), emit_mat("ao_sea", "#0c2f63", 0.9))
++    land, route, dot = emit_mat("ao_land", "#38bdf8", 1.1), emit_mat("ao_route", "#ff5a4d", 3.0), emit_mat("ao_dot", "#facc15", 3.0)
++    for r, row in enumerate(LAND):
++        for c, ch in enumerate(row):
++            if ch == "#":
++                B.box((7.9 - c * 0.545, Y0 + 0.5, 11.7 - r * 0.68), (0.46, 0.1, 0.58), land)
++    pts = [(4.9, 10.0), (0.9, 10.3), (-5.6, 9.6), (3.8, 7.0), (-5.0, 6.9), (0.9, 7.6), (6.2, 10.9)]
++    for (a, b) in ((0, 1), (0, 2), (0, 3), (1, 4), (2, 4), (1, 5), (0, 6), (3, 5)):
++        (xa, za), (xb, zb) = pts[a], pts[b]
++        n = 18
++        for k in range(n + 1):
++            u = k / n
++            B.box((xa + (xb - xa) * u, Y0 + 0.62, za + (zb - za) * u + 0.9 * math.sin(math.pi * u)), (0.2, 0.08, 0.14), route)
++    for (x, z) in pts:
++        B.box((x, Y0 + 0.7, z), (0.42, 0.1, 0.42), dot)
++    for s in (-1, 1):
++        B.box((s * 12.0, Y0 + 0.15, 8.6), (5.2, 0.3, 6.0), dark)
++        B.box((s * 12.0, Y0 + 0.36, 8.6), (4.6, 0.16, 5.4), emit_mat("ao_scr", "#101f3d", 0.8))
++    for k, h in enumerate((4.2, 3.6, 2.9, 1.9, 0.9)):                      # cash falling (screen left = +x side)
++        B.box((13.7 - k * 0.85, Y0 + 0.5, 6.2 + h / 2), (0.55, 0.1, h), emit_mat("ao_red%d" % (k > 2), ("#fbbf24", "#ef4444")[k > 2], 2.0))
++    for k, h in enumerate((0.7, 1.4, 2.4, 3.4, 4.4)):                      # cost rising
++        B.box((-10.3 - k * 0.85, Y0 + 0.5, 6.2 + h / 2), (0.55, 0.1, h), emit_mat("ao_red1", "#ef4444", 2.0))
++    ob = B.build()
++    ob.append(K.text("CASH", (12.0, Y0 + 0.6, 12.4), 0.9, "#ffffff", emit=1.5))
++    ob.append(K.text("COST", (-12.0, Y0 + 0.6, 12.4), 0.9, "#ffffff", emit=1.5))
++    cutaway(ob, (0, Y0, 0), (0, 1, 0))
++    for s in (-1, 1):
++        W = Batch("ao_side%d" % s)
++        W.box((s * (X1 + 0.3), 0, H / 2), (0.6, Y1 - Y0 - 0.1, H), wall)
++        for k in range(4):                                                # server racks
++            W.box((s * (X1 - 1.0), -8.0 + k * 4.6, 4.0), (1.8, 3.6, 8.0), dark)
++            for z in range(6):
++                W.box((s * (X1 - 1.95), -9.0 + k * 4.6 + (z * 7 % 5) * 0.45, 1.4 + z * 1.15), (0.1, 0.3, 0.2), emit_mat("ao_led%d" % (z % 3), ("#4ade80", "#38bdf8", "#facc15")[z % 3], 4.0))
++        cutaway(W.build(), (s * X1, 0, 0), (-s, 0, 0))
++    F = Batch("ao_front")
++    F.box((0, Y1 + 0.3, H / 2), (X1 - X0 + 1, 0.6, H), wall)
++    F.box((0, Y1 - 0.1, 4.5), (5.0, 0.3, 9.0), dark)
++    cutaway(F.build(), (0, Y1, 0), (0, -1, 0))
++    C = Batch("ao_ceiling")
++    C.box((0, 0, H + 0.2), (X1 - X0 + 1, Y1 - Y0 + 1, 0.4), dark)
++    for x in (-6, 6):
++        C.box((x, 0, H - 0.1), (0.5, 18.0, 0.16), emit_mat("ao_strip", "#9cc7ff", 2.5))
++    cutaway(C.build(shadows=False), (0, 0, H - 0.2), (0, 0, -1))
++    D = Batch("ao_desk")
++    D.box((0, -3.3, 2.95), (9.0, 2.6, 0.3), mat("ao_wood", "#7c4f2b", 0.45))
++    D.box((0, -2.15, 1.45), (8.6, 0.25, 2.7), mat("ao_wood2", "#5d3a1e", 0.5))
++    for s in (-1, 1):
++        D.box((s * 4.1, -3.4, 1.4), (0.4, 2.0, 2.8), mat("ao_wood2", "#5d3a1e", 0.5))
++    D.box((0, -2.0, 1.6), (3.6, 0.2, 0.9), mat("ao_gold", "#f0b429", 0.35))
++    D.box((0, -6.6, 1.45), (2.3, 2.1, 0.3), dark)
++    D.box((0, -7.6, 3.3), (2.3, 0.3, 3.6), dark)
++    D.box((0, -6.6, 0.7), (0.5, 0.5, 1.3), dark)
++    D.build()
++    K.text("BOSS", (0, -1.86, 1.6), 0.6, "#3b2408")
++    K.area_light((0, 1.0, H - 0.6), (12.0, 10.0), 900.0, "#dbe8ff", shadow=True, square=True)
++    S.point((0, -9.0, 9.0), "#4aa8ff", 500.0, 1.5)
++    S.point((0, 8.0, 7.0), "#ffe2b8", 260.0, 1.2)
+diff --git a/bounce/render/setlib/airport_gate.json b/bounce/render/setlib/airport_gate.json
+new file mode 100644
+index 0000000..e40605a
+--- /dev/null
++++ b/bounce/render/setlib/airport_gate.json
+@@ -0,0 +1,25 @@
++{
++  "use": "airport, gate, terminal, departures, baggage claim, carousel, airplane outside the window",
++  "look": "hall",
++  "surface": "tile",
++  "stage": [
++    -20,
++    -4,
++    40,
++    9
++  ],
++  "spots": [
++    [
++      -14,
++      9,
++      150
++    ],
++    [
++      16,
++      9,
++      200
++    ]
++  ],
++  "ambience": null,
++  "lanes": []
++}
+\ No newline at end of file
+diff --git a/bounce/render/setlib/airport_gate.py b/bounce/render/setlib/airport_gate.py
+new file mode 100644
+index 0000000..49fb280
+--- /dev/null
++++ b/bounce/render/setlib/airport_gate.py
+@@ -0,0 +1,144 @@
++"""airport_gate: departure hall with a glass wall onto the apron (saved set; metadata in airport_gate.json).
++
++Zones along x: check-in desk + jet bridge door (x -20..-8), open floor before the glass (x -8..8), waiting seats
++(x 9..21, seats gate1..gate4), baggage carousel (x 25..41, belt top z 1.5, seat "belt"). Camera on +y.
++Indoor: walls and ceiling are cutaways.
++"""
++import math
++
++import proplib
++import sets as S
++import sets_school as K
++from sets import Batch, mat, emit_mat, plane, cutaway, _noise_mat
++
++X0, X1, Y0, Y1, H = -26.0, 44.0, -13.0, 14.0, 15.0
++
++
++def _lib(name, x, y, z=0.0, yaw=0.0, scale=1.0):
++    r = proplib.build(name)
++    r.location, r.rotation_euler, r.scale = (x, y, z), (0, 0, math.radians(yaw)), (scale,) * 3
++    return r
++
++
++def build(rng, lk):
++    floor = _noise_mat("ag_floor", "#cfd6e0", "#c3cbd7", scale=9.0, rough=0.22, bump=0.02)
++    plane("ag_floor", X0 - 0.5, Y0 - 0.5, X1 + 30, Y1 + 30, 0.0, floor)
++    white, grey, dark = mat("ag_white", "#eef2f7", 0.6), mat("ag_grey", "#94a3b8", 0.5), mat("ag_dark", "#1e293b", 0.5)
++    navy, gold = mat("ag_navy", "#1d3f8a", 0.5), mat("ag_gold", "#f5b921", 0.35)
++    F = Batch("ag_floorline")                                           # navy runner with gold edges
++    F.box((8.5, 3.5, 0.03), (68.0, 5.0, 0.06), mat("ag_runner", "#27509f", 0.8))
++    F.box((8.5, 6.15, 0.05), (68.0, 0.3, 0.1), gold)
++    F.box((8.5, 0.85, 0.05), (68.0, 0.3, 0.1), gold)
++    F.build(shadows=False)
++    # apron outside the glass
++    plane("ag_apron", -260, -260, 260, Y0 - 0.6, -2.0, _noise_mat("ag_apron", "#8a929e", "#7d8591", scale=8.0, rough=0.9))
++    A = Batch("ag_outside")
++    A.box((0, -50.0, -1.9), (400.0, 1.2, 0.2), mat("ag_yline", "#facc15", 0.6))
++    A.box((0, -150.0, 2.0), (420.0, 20.0, 8.0), mat("ag_hill", "#6fae5c", 0.9))
++    for (x, h) in ((-70, 16), (-56, 24), (64, 20), (80, 30), (96, 15)):
++        A.box((x, -120.0, h / 2 - 2), (12.0, 10.0, h), mat("ag_far", "#a9bcd6", 0.9))
++    A.box((44.0, -92.0, 12.0), (5.0, 5.0, 28.0), white)                  # control tower
++    A.box((44.0, -92.0, 27.0), (10.0, 10.0, 4.0), dark)
++    A.box((44.0, -92.0, 29.6), (11.0, 11.0, 1.2), white)
++    A.build(shadows=False)
++    _lib("airplane", 2.0, -36.0, 2.6, 0.0, 1.15)
++    K.area_light((0.0, -36.0, 34.0), (70.0, 50.0), 26000.0, "#fff4e0", shadow=False)
++    # back wall: glass bays (x -8..22), solid at both ends
++    B = Batch("ag_back")
++    B.box((7.0, Y0, 0.6), (30.0, 0.7, 1.2), grey)
++    B.box((7.0, Y0, H - 1.0), (30.0, 0.7, 2.0), white)
++    for i in range(7):
++        B.box((-8.0 + i * 5.0, Y0, 7.1), (0.45, 0.55, 11.8), white)
++    B.box((7.0, Y0, 8.0), (30.0, 0.45, 0.3), white)
++    B.box((-17.1, Y0, H / 2), (18.0, 0.8, H), mat("ag_wall", "#dfe7f1", 0.8))
++    B.box((33.1, Y0, H / 2), (22.0, 0.8, H), mat("ag_wall", "#dfe7f1", 0.8))
++    B.box((-17.1, Y0 + 0.5, 11.6), (18.0, 0.3, 2.4), navy)
++    B.box((33.1, Y0 + 0.5, 11.6), (22.0, 0.3, 2.4), navy)
++    B.box((-19.5, Y0 + 0.5, 4.4), (5.6, 0.3, 8.8), dark)                 # jet bridge door
++    B.box((-19.5, Y0 + 0.72, 4.2), (4.6, 0.2, 8.0), emit_mat("ag_bridge", "#fff3d1", 1.1))
++    B.box((-12.0, Y0 + 0.5, 5.6), (6.4, 0.3, 4.4), emit_mat("ag_scr", "#0f2f6b", 0.8))
++    obs = B.build()
++    obs.append(K.text("GATE 21", (-17.1, Y0 + 0.75, 11.6), 1.9, "#ffffff", emit=1.6))
++    obs.append(K.text("BAGGAGE CLAIM", (33.1, Y0 + 0.75, 11.6), 1.7, "#ffffff", emit=1.6))
++    obs.append(K.text("BOARDING", (-12.0, Y0 + 0.75, 6.4), 0.95, "#facc15", emit=1.6))
++    obs.append(K.text("ALL DAY. EVERY DAY.", (-12.0, Y0 + 0.75, 4.9), 0.42, "#ffffff", emit=1.4))
++    cutaway(obs, (0, Y0, 0), (0, 1, 0))
++    # front wall: shops (seen in reverse shots)
++    FW = Batch("ag_front")
++    FW.box((9.0, Y1, H / 2), (X1 - X0, 0.8, H), mat("ag_wall", "#dfe7f1", 0.8))
++    shops = ((-16.0, "#7c4a21", "COFFEE"), (-2.0, "#0f766e", "SNACKS"), (12.0, "#be185d", "BAGS"), (28.0, "#4338ca", "BOOKS"))
++    for x, c, _ in shops:
++        FW.box((x, Y1 - 0.5, 4.2), (10.0, 0.3, 8.4), dark)
++        FW.box((x, Y1 - 0.72, 4.0), (9.0, 0.2, 7.0), emit_mat("ag_shop" + c, "#ffe7b8", 0.9))
++        FW.box((x, Y1 - 0.9, 9.6), (10.6, 0.8, 2.2), mat("ag_shop_s" + c, c, 0.5))
++        for k in range(4):
++            FW.box((x - 3.3 + k * 2.2, Y1 - 0.95, 2.6 + (k % 2) * 1.6), (1.3, 0.3, 1.1), mat("ag_item%d" % k, ("#ef4444", "#22c55e", "#3b82f6", "#f59e0b")[k], 0.5))
++    fo = FW.build()
++    for x, c, t in shops:
++        fo.append(K.text(t, (x, Y1 - 1.4, 9.6), 1.4, "#ffffff", rot=(math.radians(90), 0, 0), emit=1.6))
++    cutaway(fo, (0, Y1, 0), (0, -1, 0))
++    for x, n in ((X0, 1), (X1, -1)):
++        W = Batch("ag_side%d" % n)
++        W.box((x, 0.5, H / 2), (0.8, Y1 - Y0 - 0.2, H), mat("ag_wall", "#dfe7f1", 0.8))
++        W.box((x + n * 0.5, 0.5, 6.5), (0.3, 18.0, 7.0), navy)
++        W.box((x + n * 0.72, 0.5, 6.5), (0.2, 17.0, 6.0), emit_mat("ag_ad", "#5eb7ff", 0.9))
++        W.box((x + n * 0.9, 0.5, 5.2), (0.2, 6.0, 1.2), gold)
++        cutaway(W.build(), (x, 0, 0), (n, 0, 0))
++    # check-in desk
++    D = Batch("ag_desk")
++    D.box((-12.0, -7.2, 1.6), (7.0, 2.4, 3.2), navy)
++    D.box((-12.0, -7.1, 3.35), (7.6, 3.0, 0.3), white)
++    D.box((-12.0, -5.92, 1.7), (6.0, 0.2, 0.5), gold)
++    D.box((-13.8, -7.3, 4.3), (1.6, 0.25, 1.3), dark)
++    D.box((-13.8, -7.3, 3.6), (0.3, 0.3, 0.4), dark)
++    D.build()
++    for i, x in enumerate((-7.0, -4.4)):                                 # queue posts
++        P = Batch("ag_post%d" % i)
++        P.cone((x, -3.4, 0.02), 0.55, 0.45, 0.2, dark, sides=14)
++        P.cone((x, -3.4, 0.2), 0.12, 0.12, 2.9, gold, sides=10)
++        P.build()
++    B2 = Batch("ag_belt")
++    B2.box((-5.7, -3.4, 2.8), (2.4, 0.06, 0.25), mat("ag_redbelt", "#dc2626", 0.6))
++    B2.build()
++    # waiting seats
++    for i in range(4):
++        x = 10.5 + i * 3.4
++        C = Batch("ag_seat%d" % i)
++        C.box((x, -7.0, 1.45), (2.8, 2.3, 0.4), navy)
++        C.box((x, -8.1, 3.0), (2.8, 0.4, 2.8), navy)
++        C.box((x - 1.55, -7.0, 2.2), (0.22, 2.0, 0.22), grey)
++        C.box((x, -7.0, 0.65), (0.4, 1.6, 1.2), grey)
++        C.build()
++    # baggage carousel: two straights + round ends
++    C = Batch("ag_carousel")
++    cx, cy, L, W2 = 33.0, -3.0, 6.0, 3.6
++    steel, rubber = mat("ag_steel", "#b8c2cf", 0.3), mat("ag_rubber", "#2b3440", 0.7)
++    C.box((cx, cy, 0.6), (2 * L, 2 * W2, 1.2), steel)
++    C.box((cx, cy, 1.35), (2 * L, 2 * W2 - 0.4, 0.25), rubber)
++    for s in (-1, 1):
++        C.cone((cx + s * L, cy, 0.02), W2, W2, 1.17, steel, sides=28)
++        C.cone((cx + s * L, cy, 1.23), W2 - 0.2, W2 - 0.2, 0.23, rubber, sides=28)
++    C.box((cx, cy, 2.2), (2 * L - 1.0, 1.6, 1.6), white)
++    C.box((cx, cy, 3.15), (2 * L - 0.6, 2.0, 0.3), gold)
++    for k in range(-5, 6):
++        for s in (-1, 1):
++            C.box((cx + k * 1.15, cy + s * 2.1, 1.49), (0.1, 2.5, 0.05), mat("ag_slat", "#3d4855", 0.7))
++    C.build()
++    # ceiling, light strips, hanging departures board
++    T = Batch("ag_ceiling")
++    T.box((9.0, 0.5, H + 0.3), (X1 - X0 + 2, Y1 - Y0 + 2, 0.5), white)
++    for i in range(8):
++        T.box((-21.0 + i * 8.6, 0.5, H - 0.12), (0.9, 22.0, 0.16), emit_mat("ag_strip", "#ffffff", 3.0))
++    T.box((-1.0, -4.5, 13.0), (0.2, 0.2, 3.6), dark)
++    T.box((5.0, -4.5, 13.0), (0.2, 0.2, 3.6), dark)
++    T.box((2.0, -4.5, 10.6), (11.0, 0.7, 3.6), dark)
++    tob = T.build(shadows=False)
++    tob.append(K.text("DEPARTURES", (2.0, -4.05, 11.7), 0.75, "#ffffff", emit=1.6))
++    for r, (a, b) in enumerate((("LONDON", "KUBO"), ("TOKYO", "KUBO"), ("TORONTO", "KUBO"))):
++        tob.append(K.text(a, (6.8, -4.05, 10.8 - r * 0.7), 0.55, "#facc15", emit=1.6, align="LEFT"))
++        tob.append(K.text(b, (-2.8, -4.05, 10.8 - r * 0.7), 0.55, "#4ade80", emit=1.6, align="RIGHT"))
++    cutaway(tob, (0, 0, H - 5.8), (0, 0, -1))
++    K.area_light((-10.0, 2.0, H - 0.5), (18.0, 16.0), 1500.0, "#fff8ec", shadow=True, square=True)
++    K.area_light((14.0, 2.0, H - 0.5), (18.0, 16.0), 1500.0, "#fff8ec", shadow=True, square=True)
++    K.area_light((34.0, 2.0, H - 0.5), (16.0, 16.0), 1200.0, "#fff8ec", shadow=True, square=True)
++    S.point((0, 11.0, 8.0), "#ffffff", 300.0, 1.5)
+diff --git a/bounce/render/setlib/plane_cabin.json b/bounce/render/setlib/plane_cabin.json
+new file mode 100644
+index 0000000..447ef93
+--- /dev/null
++++ b/bounce/render/setlib/plane_cabin.json
+@@ -0,0 +1,20 @@
++{
++  "use": "airplane cabin, first class, seats, aisle, flight",
++  "look": "room",
++  "surface": "tile",
++  "stage": [
++    -1.8,
++    -20,
++    1.8,
++    10
++  ],
++  "spots": [
++    [
++      0,
++      -20,
++      0
++    ]
++  ],
++  "ambience": null,
++  "lanes": []
++}
+\ No newline at end of file
+diff --git a/bounce/render/setlib/plane_cabin.py b/bounce/render/setlib/plane_cabin.py
+new file mode 100644
+index 0000000..0777fc5
+--- /dev/null
++++ b/bounce/render/setlib/plane_cabin.py
+@@ -0,0 +1,85 @@
++"""plane_cabin: first class cabin (saved set; metadata in plane_cabin.json).
++
++The aisle runs along y (x -1.9..1.9), seats face +y (the cockpit). Seats: c1 (left, y -3), c2 (right, y -3),
++c3/c4 (y -10), c5/c6 (y -17). Side walls with windows, rounded ceiling, gold curtain at the back, cockpit bulkhead
++in front. Walls, bins and ceiling are cutaways, so side and top shots work.
++"""
++import math
++
++import sets as S
++import sets_school as K
++from sets import Batch, mat, emit_mat, plane, cutaway, _noise_mat
++
++HW, Y0, Y1, H = 8.2, -24.0, 13.0, 11.0
++
++
++def _seat(name, x, y, side):
++    C = Batch(name)
++    cream, shell, gold = mat("pc_cream", "#f3e6cf", 0.55), mat("pc_shell", "#24407e", 0.45), mat("pc_gold", "#f0b429", 0.3)
++    C.box((x, y, 1.25), (3.4, 2.9, 0.7), cream)
++    C.box((x, y - 1.65, 3.2), (3.4, 0.7, 4.0), cream)
++    C.box((x, y - 1.65, 5.6), (2.2, 0.8, 1.0), mat("pc_head", "#ffffff", 0.6))
++    C.box((x, y - 2.15, 2.9), (4.4, 0.35, 5.6), shell)
++    C.box((x, y - 0.1, 0.45), (3.0, 2.6, 0.86), shell)
++    for s in (-1, 1):
++        C.box((x + s * 2.02, y - 0.2, 1.7), (0.55, 3.3, 3.3), shell)
++        C.box((x + s * 2.02, y - 0.2, 3.42), (0.65, 3.4, 0.16), gold)
++    ob = C.build()
++    S.occluder(ob)
++
++
++def build(rng, lk):
++    plane("pc_floor", -HW - 1, Y0 - 1, HW + 1, Y1 + 1, 0.0, _noise_mat("pc_carpet", "#27407a", "#223a70", scale=22.0, rough=0.95, bump=0.1))
++    A = Batch("pc_aisle")
++    A.box((0, (Y0 + Y1) / 2, 0.03), (3.4, Y1 - Y0 - 0.4, 0.06), mat("pc_runner", "#8f1d2c", 0.9))
++    for s in (-1, 1):
++        A.box((s * 1.8, (Y0 + Y1) / 2, 0.06), (0.12, Y1 - Y0 - 0.4, 0.12), emit_mat("pc_led", "#ffd27a", 2.0))
++    A.build(shadows=False)
++    wall, trim = mat("pc_wall", "#eef1f6", 0.55), mat("pc_trim", "#cfd6e2", 0.45)
++    sky, cloud = emit_mat("pc_sky", "#7cc4ff", 1.25), emit_mat("pc_cloud", "#ffffff", 1.35)
++    L = Y1 - Y0
++    for s in (-1, 1):
++        W = Batch("pc_wall%d" % s)
++        W.box((s * (HW + 0.25), (Y0 + Y1) / 2, 4.0), (0.5, L, 8.0), wall)
++        W.box((s * (HW - 0.06), (Y0 + Y1) / 2, 1.0), (0.2, L, 0.3), mat("pc_gold", "#f0b429", 0.3))
++        y = Y0 + 2.0
++        k = 0
++        while y < Y1 - 1.0:
++            W.box((s * (HW - 0.08), y, 4.9), (0.24, 2.2, 3.0), trim)
++            W.box((s * (HW - 0.22), y, 4.9), (0.16, 1.6, 2.3), sky)
++            W.box((s * (HW - 0.33), y + 0.2 * ((k % 3) - 1), 4.2 + 0.3 * (k % 2)), (0.1, 1.0, 0.45), cloud)
++            y += 3.5
++            k += 1
++        for d, z, w in ((0.9, 8.7, 2.6), (1.5, 9.9, 3.4)):                 # overhead bins, stepped like a curved hull
++            W.box((s * (HW - d), (Y0 + Y1) / 2, z), (w, L - 0.3, 1.3), wall if d < 1 else trim)
++        for y in range(int(Y0) + 3, int(Y1), 4):
++            W.box((s * (HW - 2.26), y, 8.55), (0.12, 3.5, 0.9), trim)
++        W.box((s * (HW - 2.4), (Y0 + Y1) / 2, 8.0), (0.2, L - 0.5, 0.16), emit_mat("pc_strip", "#9fd4ff", 3.5))
++        cutaway(W.build(), (s * HW, 0, 0), (-s, 0, 0))
++    C = Batch("pc_ceiling")
++    C.box((0, (Y0 + Y1) / 2, H + 0.2), (2 * HW + 1, L, 0.4), wall)
++    C.box((0, (Y0 + Y1) / 2, H - 0.1), (2.2, L - 0.6, 0.14), emit_mat("pc_ceil", "#fff6e4", 2.2))
++    cutaway(C.build(shadows=False), (0, 0, H - 0.2), (0, 0, -1))
++    # back: bulkhead with a gold curtain
++    BK = Batch("pc_back")
++    BK.box((0, Y0 - 0.2, H / 2), (2 * HW + 1, 0.4, H), mat("pc_bulk", "#24407e", 0.6))
++    for i in range(9):
++        BK.box((-2.0 + i * 0.5, Y0 + 0.25 + 0.12 * (i % 2), 4.0), (0.48, 0.3, 8.0), mat("pc_curtain%d" % (i % 2), ("#d99a1c", "#c2850f")[i % 2], 0.8))
++    BK.box((0, Y0 + 0.4, 8.3), (5.4, 0.5, 0.5), mat("pc_gold", "#f0b429", 0.3))
++    bo = BK.build()
++    bo.append(K.text("FIRST CLASS", (0, Y0 + 0.5, 9.5), 1.0, "#ffe08a", emit=1.8))
++    cutaway(bo, (0, Y0, 0), (0, 1, 0))
++    # front: cockpit door
++    FR = Batch("pc_front")
++    FR.box((0, Y1 + 0.2, H / 2), (2 * HW + 1, 0.4, H), wall)
++    FR.box((0, Y1 - 0.1, 4.0), (4.2, 0.3, 8.0), mat("pc_bulk", "#24407e", 0.6))
++    FR.box((1.4, Y1 - 0.32, 4.0), (0.35, 0.2, 0.9), mat("pc_gold", "#f0b429", 0.3))
++    fo = FR.build()
++    fo.append(K.text("COCKPIT", (0, Y1 - 0.35, 8.9), 0.9, "#24407e", rot=(math.radians(90), 0, 0)))
++    cutaway(fo, (0, Y1, 0), (0, -1, 0))
++    for i, y in enumerate((-3.0, -10.0, -17.0)):
++        _seat("pc_seatL%d" % i, -4.6, y, -1)
++        _seat("pc_seatR%d" % i, 4.6, y, 1)
++    for y in (-16.0, -5.0, 6.0):
++        K.area_light((0, y, H - 0.5), (7.0, 8.0), 480.0, "#fff0d8", shadow=(y == -5.0), square=True)
++    S.point((0, 9.0, 6.0), "#ffffff", 160.0, 1.2)
+diff --git a/bounce/render/setlib/plane_top.json b/bounce/render/setlib/plane_top.json
+new file mode 100644
+index 0000000..a7d003d
+--- /dev/null
++++ b/bounce/render/setlib/plane_top.json
+@@ -0,0 +1,20 @@
++{
++  "use": "on top of a flying airplane above the clouds, sky, wing",
++  "look": "aerial",
++  "surface": "concrete",
++  "stage": [
++    -14,
++    -2,
++    14,
++    2
++  ],
++  "spots": [
++    [
++      -10,
++      0,
++      90
++    ]
++  ],
++  "ambience": null,
++  "lanes": []
++}
+\ No newline at end of file
+diff --git a/bounce/render/setlib/plane_top.py b/bounce/render/setlib/plane_top.py
+new file mode 100644
+index 0000000..a07b3db
+--- /dev/null
++++ b/bounce/render/setlib/plane_top.py
+@@ -0,0 +1,49 @@
++"""plane_top: the roof of an airliner above the clouds; z 0 = the top of the fuselage (metadata in plane_top.json).
++
++The plane flies toward +x; actors stand or sit on the roof around the origin (x -14..14, y -2..2). Seat "roof".
++Move "cloud" props from +x to -x in the beat for speed.
++"""
++import math
++
++import bpy
++import sets as S
++from sets import Batch, mat, emit_mat, plane, _noise_mat
++
++
++def build(rng, lk):
++    plane("pt_sea", -1200, -1200, 1200, 1200, -75.0, _noise_mat("pt_sea", "#58a9ea", "#6bb8f2", scale=5.0, rough=0.9))
++    white, navy, gold = mat("pt_white", "#f5f8fc", 0.3), mat("pt_navy", "#1d3f8a", 0.4), mat("pt_gold", "#f5b921", 0.35)
++    bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=6.0, depth=64.0, location=(-4.0, 0, -6.0), rotation=(0, math.radians(90), 0))
++    f = bpy.context.object
++    f.data.materials.append(white)
++    for p in f.data.polygons:
++        p.use_smooth = len(p.vertices) == 4
++    bpy.ops.mesh.primitive_uv_sphere_add(segments=40, ring_count=20, radius=5.98, location=(28.0, 0, -6.0))
++    n = bpy.context.object
++    n.scale = (1.7, 1, 1)
++    n.data.materials.append(white)
++    for p in n.data.polygons:
++        p.use_smooth = True
++    B = Batch("pt_plane")
++    for s in (-1, 1):
++        B.box((-2.0, s * 6.03, -4.6), (60.0, 0.14, 0.9), navy)
++        B.box((-2.0, s * 6.03, -6.2), (60.0, 0.12, 0.3), gold)
++        for k in range(8):                                               # swept wing in steps
++            B.box((-1.0 - k * 2.1, s * (8.0 + k * 4.0), -8.2 + k * 0.12), (13.0 - k * 1.05, 4.05, 0.8 - k * 0.04), white if k < 7 else navy)
++        B.box((3.6, s * 17.0, -9.7), (7.0, 3.0, 2.6), navy)               # engine
++        B.box((7.2, s * 17.0, -9.7), (0.4, 2.5, 2.1), mat("pt_dark", "#111827", 0.4))
++        for k in range(3):
++            B.box((-32.0 - k * 1.5, s * (6.0 + k * 3.0), -4.0), (6.0 - k, 3.05, 0.5), white)
++    for k in range(6):                                                   # tail fin in steps
++        B.box((-31.0 - k * 1.3, 0, 1.0 + k * 2.2), (9.0 - k * 0.9, 0.9, 2.25), navy if k % 3 else gold)
++    B.build()
++    c1, c2 = mat("pt_cloud", "#ffffff", 0.95), mat("pt_cloud2", "#e8f1fb", 0.95)
++    C = Batch("pt_clouds")
++    for i in range(110):
++        a, r = rng.uniform(0, 2 * math.pi), rng.uniform(55, 420)
++        x, y, z = r * math.cos(a), r * math.sin(a), rng.uniform(-62, -20)
++        s = rng.uniform(4, 9) * (1 + r / 260)
++        C.box((x, y, z), (s * 2.4, s * 1.6, s * 0.7), c1)
++        C.box((x + s * 0.5, y + s * 0.2, z + s * 0.45), (s * 1.3, s * 1.1, s * 0.7), c1)
++        C.box((x - s * 0.9, y - s * 0.1, z + s * 0.2), (s * 0.9, s * 1.2, s * 0.6), c2)
++    C.build(shadows=False)
+diff --git a/bounce/render/setlib/world_canada.json b/bounce/render/setlib/world_canada.json
+new file mode 100644
+index 0000000..e2720c0
+--- /dev/null
++++ b/bounce/render/setlib/world_canada.json
+@@ -0,0 +1,20 @@
++{
++  "use": "canada, snow, sandwich shop, maple flag, travel",
++  "look": "day",
++  "surface": "grass",
++  "stage": [
++    -10,
++    -6,
++    10,
++    8
++  ],
++  "spots": [
++    [
++      -8,
++      2,
++      30
++    ]
++  ],
++  "ambience": null,
++  "lanes": []
++}
+\ No newline at end of file
+diff --git a/bounce/render/setlib/world_canada.py b/bounce/render/setlib/world_canada.py
+new file mode 100644
+index 0000000..531c2c2
+--- /dev/null
++++ b/bounce/render/setlib/world_canada.py
+@@ -0,0 +1,45 @@
++"""world_canada: snowy pines around a log sandwich shop with a maple flag (metadata in world_canada.json)."""
++import math
++
++import sets as S
++import sets_school as K
++from sets import Batch, mat, emit_mat, plane, _noise_mat
++
++
++def build(rng, lk):
++    plane("wc_snow", -600, -600, 600, 600, 0.0, _noise_mat("snow", "#eef4ff", "#ffffff", scale=10.0, rough=0.55, bump=0.25, detail=5))
++    log, log2, snow = mat("wc_log", "#8a5a34", 0.75), mat("wc_log2", "#6f4526", 0.75), mat("snowcap", "#f7fbff", 0.5)
++    red, white = mat("wc_red", "#dc2626", 0.5), mat("wc_white", "#ffffff", 0.5)
++    B = Batch("wc_shop")
++    y0 = -17.0
++    for i in range(9):
++        B.box((-1.0, y0, 0.6 + i * 1.2), (22.0 + (i % 2) * 0.8, 10.0 + (i % 2) * 0.5, 1.16), log if i % 2 else log2)
++    B.box((-1.0, y0, 11.5), (25.0, 13.0, 0.8), log2)
++    B.box((-1.0, y0, 12.5), (25.6, 13.6, 1.2), snow)
++    B.box((-1.0, y0 + 5.6, 9.3), (16.0, 0.6, 2.8), red)
++    B.box((-1.0, y0 + 5.6, 4.6), (4.2, 0.5, 9.0 - 1.6), log2)
++    for x in (-7.2, 5.2):
++        B.box((x, y0 + 5.5, 4.6), (5.0, 0.5, 3.8), white)
++        B.box((x, y0 + 5.8, 4.6), (4.2, 0.2, 3.0), emit_mat("wc_win", "#ffd27a", 2.0))
++    B.build()
++    K.text("SANDWICHES", (-1.0, y0 + 6.05, 9.3), 1.75, "#ffffff", emit=1.4)
++    F = Batch("wc_flag")
++    fx, fy = 10.5, -8.0
++    F.cone((fx, fy, 0.05), 0.25, 0.2, 17.0, mat("wc_pole", "#cbd5e1", 0.3), sides=10)
++    F.box((fx - 5.0, fy, 14.0), (4.8, 0.2, 5.0), white)
++    F.box((fx - 1.4, fy, 14.0), (2.4, 0.2, 5.0), red)
++    F.box((fx - 8.6, fy, 14.0), (2.4, 0.2, 5.0), red)
++    for (dx, dz, w, h) in ((0, 0.3, 1.0, 2.8), (0, 0.1, 2.8, 0.9), (0, -0.6, 1.9, 0.8), (0, -1.6, 0.25, 1.4), (-1.1, 0.7, 0.6, 0.8), (1.1, 0.7, 0.6, 0.8)):
++        F.box((fx - 5.0 + dx, fy + 0.16 + 0.02 * abs(dx) + 0.01 * h, 14.2 + dz), (w, 0.14, h), red)
++    F.build()
++    leaf, tr = mat("wc_pine", "#2f6b4a", 0.85), mat("wc_trunk", "#5a3a24", 0.8)
++    P = Batch("wc_pines")
++    for (x, y, s) in ((-18, -12, 1.5), (-24, -20, 1.9), (19, -19, 1.8), (26, -12, 1.5), (-31, -8, 1.6), (33, -24, 2.1), (-13, -34, 2.2), (4, -36, 2.4), (15, -38, 2.3), (-36, -30, 2.4), (42, -36, 2.4), (-46, -14, 2.0), (50, -12, 2.0)):
++        P.box((x, y, 1.3 * s), (0.9 * s, 0.9 * s, 2.6 * s), tr)
++        for k in range(4):
++            w = (5.4 - k * 1.25) * s
++            P.box((x, y, (3.0 + k * 1.9) * s), (w, w, 1.3 * s), leaf)
++            P.box((x, y, (3.78 + k * 1.9) * s), (w * 0.94, w * 0.94, 0.4 * s), snow)
++    for (x, y, r) in ((-12.5, -4, 1.4), (12.5, -2.5, 1.2), (17, -7, 1.7)):
++        P.box((x, y, r * 0.4), (r * 2.4, r * 1.8, r * 0.8), snow)
++    P.build()
+diff --git a/bounce/render/setlib/world_london.json b/bounce/render/setlib/world_london.json
+new file mode 100644
+index 0000000..340b6b4
+--- /dev/null
++++ b/bounce/render/setlib/world_london.json
+@@ -0,0 +1,20 @@
++{
++  "use": "london, clock tower, red bus, phone box, travel",
++  "look": "day",
++  "surface": "concrete",
++  "stage": [
++    -12,
++    -4,
++    12,
++    8
++  ],
++  "spots": [
++    [
++      -9,
++      2,
++      30
++    ]
++  ],
++  "ambience": null,
++  "lanes": []
++}
+\ No newline at end of file
+diff --git a/bounce/render/setlib/world_london.py b/bounce/render/setlib/world_london.py
+new file mode 100644
+index 0000000..7c347d8
+--- /dev/null
++++ b/bounce/render/setlib/world_london.py
+@@ -0,0 +1,61 @@
++"""world_london: a square with a blocky clock tower, red bus and phone box (metadata in world_london.json)."""
++import math
++
++import sets as S
++import sets_school as K
++from sets import Batch, mat, emit_mat, plane, _noise_mat
++
++
++def build(rng, lk):
++    plane("wl_ground", -500, -500, 500, 500, 0.0, _noise_mat("wl_pave", "#a7a5a0", "#99978f", scale=14.0, rough=0.9, bump=0.1))
++    sand, sand2, dark = mat("wl_sand", "#d9b779", 0.8), mat("wl_sand2", "#c19c5e", 0.8), mat("wl_dark", "#2f3b45", 0.6)
++    red, glass, gold = mat("wl_red", "#d3202a", 0.4), mat("wl_glass", "#bfe0f2", 0.2), mat("wl_gold", "#f0b429", 0.35)
++    T = Batch("wl_tower")
++    tx, ty = 7.0, -34.0
++    T.box((tx, ty, 14.0), (8.0, 8.0, 28.0), sand)
++    for dx in (-3.6, -1.2, 1.2, 3.6):
++        T.box((tx + dx, ty + 4.1, 13.5), (0.7, 0.4, 25.0), sand2)
++    T.box((tx, ty, 28.5), (9.6, 9.6, 1.0), sand2)
++    T.box((tx, ty, 33.0), (9.0, 9.0, 8.0), sand)
++    T.box((tx, ty, 37.4), (10.2, 10.2, 0.9), sand2)
++    T.cone((tx, ty, 37.9), 7.0, 1.6, 8.0, dark, sides=4, rot=math.pi / 4)
++    T.cone((tx, ty, 45.9), 1.4, 0.0, 6.0, gold, sides=4, rot=math.pi / 4)
++    T.build()
++    face = S.box("wl_face", (tx, ty + 4.7, 33.0), (6.6, 0.3, 6.6), emit_mat("wl_face", "#fff7de", 1.0), bevel=0.8)
++    H = Batch("wl_hands")
++    H.box((tx, ty + 4.95, 34.2), (0.4, 0.12, 2.8), dark)
++    H.box((tx - 0.9, ty + 5.05, 33.0), (2.0, 0.12, 0.4), dark)
++    P = Batch("wl_parliament")
++    for i in range(9):
++        x = tx - 9.0 - i * 5.0
++        P.box((x, ty - 1.0, 7.0), (4.7, 7.0, 14.0), sand)
++        P.box((x, ty + 2.6, 7.0), (2.2, 0.3, 8.0), dark)
++        P.cone((x - 2.3, ty + 1.8, 14.0), 0.9, 0.0, 4.5, sand2, sides=4)
++    for i in range(6):
++        x = tx + 9.0 + i * 8.0
++        P.box((x, ty - 2.0, 8.0 + i % 2 * 2), (7.6, 8.0, 16.0 + i % 2 * 4), (sand2, mat("wl_brick", "#a55a44", 0.8))[i % 2])
++        for k in range(3):
++            P.box((x, ty + 2.2, 4.0 + k * 4.6), (4.6, 0.4, 2.4), glass)
++    H.build(); P.build()
++    B = Batch("wl_bus")                                                   # double-decker
++    bx, by = -11.0, -14.0
++    B.box((bx, by, 5.6), (15.0, 4.6, 9.0), red)
++    for z in (4.4, 8.2):
++        for k in range(5):
++            B.box((bx - 5.6 + k * 2.8, by + 2.4, z), (2.3, 0.3, 1.9), glass)
++    B.box((bx, by + 2.4, 6.3), (14.0, 0.25, 0.8), mat("wl_white", "#ffffff", 0.5))
++    for dx in (-4.6, 4.6):
++        B.box((bx + dx, by + 2.1, 1.1), (2.2, 0.9, 2.2), dark)
++    B.build()
++    b = Batch("wl_phone")
++    px, py = 6.5, -5.0
++    b.box((px, py, 0.3), (3.4, 3.4, 0.6), red)
++    b.box((px, py, 8.5), (3.6, 3.6, 1.2), red)
++    b.box((px, py, 4.3), (2.6, 2.6, 7.4), glass)
++    for sx in (-1, 1):
++        for sy in (-1, 1):
++            b.box((px + sx * 1.4, py + sy * 1.4, 4.2), (0.5, 0.5, 7.5), red)
++    for z in (2.6, 4.4, 6.2):
++        b.box((px, py + 1.42, z), (2.4, 0.2, 0.25), red)
++    b.build()
++    K.text("TELEPHONE", (px, py + 1.95, 8.5), 0.5, "#ffffff", emit=1.0)
+diff --git a/bounce/render/setlib/world_tokyo.json b/bounce/render/setlib/world_tokyo.json
+new file mode 100644
+index 0000000..36e3c28
+--- /dev/null
++++ b/bounce/render/setlib/world_tokyo.json
+@@ -0,0 +1,20 @@
++{
++  "use": "tokyo, japan, torii, pagoda, cherry blossom, sunset, travel",
++  "look": "dusk",
++  "surface": "grass",
++  "stage": [
++    -10,
++    -4,
++    10,
++    8
++  ],
++  "spots": [
++    [
++      -7,
++      2,
++      30
++    ]
++  ],
++  "ambience": null,
++  "lanes": []
++}
+\ No newline at end of file
+diff --git a/bounce/render/setlib/world_tokyo.py b/bounce/render/setlib/world_tokyo.py
+new file mode 100644
+index 0000000..3207e45
+--- /dev/null
++++ b/bounce/render/setlib/world_tokyo.py
+@@ -0,0 +1,53 @@
++"""world_tokyo: torii gate, five-storey pagoda, cherry trees and a snow-capped mountain at sunset (world_tokyo.json)."""
++import math
++
++import sets as S
++from sets import Batch, mat, emit_mat, plane, _noise_mat
++
++
++def build(rng, lk):
++    plane("wt_ground", -600, -600, 600, 600, 0.0, _noise_mat("wt_ground", "#8fae6a", "#83a35f", scale=18.0, rough=0.95, bump=0.15))
++    red, dark, stone = mat("wt_red", "#e0402a", 0.45), mat("wt_dark", "#2b2530", 0.6), mat("wt_stone", "#c9c2b8", 0.85)
++    B = Batch("wt_path")
++    for i in range(12):
++        B.box((0, 6 - i * 3.0, 0.06), (8.6, 2.8, 0.12), stone)
++    B.build()
++    T = Batch("wt_torii")
++    for s in (-1, 1):
++        T.cone((s * 6.0, -8.0, 0.05), 0.85, 0.7, 12.5, red, sides=16)
++        T.box((s * 6.0, -8.0, 0.5), (2.2, 2.2, 1.0), dark)
++    T.box((0, -8.0, 10.0), (14.6, 0.9, 1.0), red)
++    T.box((0, -8.0, 13.0), (17.0, 1.4, 1.1), red)
++    T.box((0, -8.0, 13.95), (19.0, 1.8, 0.7), dark)
++    T.box((0, -8.0, 11.5), (1.6, 0.8, 1.9), mat("wt_gold", "#f0b429", 0.35))
++    T.build()
++    P = Batch("wt_pagoda")
++    px, py, z = -13.0, -44.0, 0.0
++    for k in range(5):
++        w = 13.0 - k * 1.7
++        P.box((px, py, z + 2.6), (w, w, 5.2), mat("wt_wall", "#f3e2c8", 0.8))
++        for dx in (-0.36, 0, 0.36):
++            P.box((px + dx * w, py + w / 2 + 0.1, z + 2.6), (0.7, 0.4, 5.0), red)
++        P.cone((px, py, z + 5.2), w * 1.05, w * 0.55, 2.0, dark, sides=4, rot=math.pi / 4)
++        z += 6.6
++    P.cone((px, py, z), 0.7, 0.0, 9.0, mat("wt_gold", "#f0b429", 0.35), sides=8)
++    P.build()
++    M = Batch("wt_fuji")
++    M.cone((55.0, -330.0, 0.0), 190.0, 60.0, 92.0, mat("wt_mt", "#5a6fa8", 0.95), sides=20)
++    M.cone((55.0, -330.0, 91.0), 63.0, 22.0, 30.0, mat("wt_snow", "#ffffff", 0.9), sides=20)
++    M.build(shadows=False)
++    L1, L2, tr = mat("wt_pink", "#ff9cc2", 0.85), mat("wt_pink2", "#ffc0d9", 0.85), mat("wt_trunk", "#5b3a2e", 0.8)
++    C = Batch("wt_trees")
++    for (x, y, s) in ((-13, -13, 1.0), (13, -15, 1.1), (21, -28, 1.3), (-25, -26, 1.2), (28, -9, 1.0), (-28, -8, 1.0), (4, -52, 1.4), (17, -60, 1.5), (36, -48, 1.5), (-40, -44, 1.5)):
++        S._blocky_tree(C, x, y, s, L1, L2, tr)
++    C.build()
++    F = Batch("wt_lanterns")
++    for i in range(4):
++        for s in (-1, 1):
++            y = -1.0 - i * 9.0
++            if abs(y + 8.0) < 2:
++                continue
++            F.box((s * 5.6, y, 1.4), (0.5, 0.5, 2.8), stone)
++            F.box((s * 5.6, y, 3.4), (1.3, 1.3, 1.3), emit_mat("wt_lamp", "#ffd58a", 2.4))
++            F.box((s * 5.6, y, 4.25), (1.9, 1.9, 0.35), dark)
++    F.build()
 diff --git a/bounce/render/sets.py b/bounce/render/sets.py
 index 07ab880..b39f4ca 100644
 --- a/bounce/render/sets.py

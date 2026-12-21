@@ -1,0 +1,2715 @@
+{
+ "cast": {
+  "kubo": "kubo",
+  "milo": "milo",
+  "nora": "nora",
+  "zoe": "zoe",
+  "tess": "tess",
+  "grandma": "grandma",
+  "gary": "gary",
+  "theo": "theo",
+  "mia": "mia",
+  "ben": "ben",
+  "teacher": "teacher",
+  "boss": "principal",
+  "agent": "agent",
+  "pilot": "pilot",
+  "brick": "kai"
+ },
+ "beats": [
+  {
+   "text": "I bought ONE plane ticket...",
+   "set": "plane_top",
+   "place": {
+    "kubo": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "kubo",
+     "do": "hold",
+     "at": -0.4,
+     "item": "gold_ticket"
+    },
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "happy",
+     "at": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": [
+    {
+     "prop": "cloud",
+     "name": "cl1_0",
+     "pos": [
+      -44.38762907065119,
+      12.38973494774893,
+      -10.653577667163702
+     ],
+     "scale": 0.8,
+     "path": [
+      [
+       0,
+       -44.38762907065119,
+       12.38973494774893,
+       0,
+       -10.653577667163702
+      ],
+      [
+       5.0,
+       -174.3876290706512,
+       12.38973494774893,
+       0,
+       -10.653577667163702
+      ]
+     ]
+    },
+    {
+     "prop": "cloud",
+     "name": "cl1_1",
+     "pos": [
+      -20.93917169112694,
+      -41.83566313530987,
+      -5.010178704225238
+     ],
+     "scale": 1.7819115672673158,
+     "path": [
+      [
+       0,
+       -20.93917169112694,
+       -41.83566313530987,
+       0,
+       -5.010178704225238
+      ],
+      [
+       5.0,
+       -150.93917169112694,
+       -41.83566313530987,
+       0,
+       -5.010178704225238
+      ]
+     ]
+    },
+    {
+     "prop": "cloud",
+     "name": "cl1_2",
+     "pos": [
+      7.464680213626158,
+      -27.378945123872455,
+      -13.433050469559873
+     ],
+     "scale": 2.002918124703844,
+     "path": [
+      [
+       0,
+       7.464680213626158,
+       -27.378945123872455,
+       0,
+       -13.433050469559873
+      ],
+      [
+       5.0,
+       -122.53531978637385,
+       -27.378945123872455,
+       0,
+       -13.433050469559873
+      ]
+     ]
+    },
+    {
+     "prop": "cloud",
+     "name": "cl1_3",
+     "pos": [
+      25.193204814860643,
+      12.049120329831768,
+      -15.985257626542225
+     ],
+     "scale": 0.8,
+     "path": [
+      [
+       0,
+       25.193204814860643,
+       12.049120329831768,
+       0,
+       -15.985257626542225
+      ],
+      [
+       5.0,
+       -104.80679518513935,
+       12.049120329831768,
+       0,
+       -15.985257626542225
+      ]
+     ]
+    },
+    {
+     "prop": "cloud",
+     "name": "cl1_4",
+     "pos": [
+      47.34464632865762,
+      -49.975441164268176,
+      -9.424755574590947
+     ],
+     "scale": 2.134324834664707,
+     "path": [
+      [
+       0,
+       47.34464632865762,
+       -49.975441164268176,
+       0,
+       -9.424755574590947
+      ],
+      [
+       5.0,
+       -82.65535367134238,
+       -49.975441164268176,
+       0,
+       -9.424755574590947
+      ]
+     ]
+    },
+    {
+     "prop": "cloud",
+     "name": "cl1_5",
+     "pos": [
+      74.8171294913378,
+      -25.101239389207926,
+      -13.491082780130784
+     ],
+     "scale": 1.649694967352196,
+     "path": [
+      [
+       0,
+       74.8171294913378,
+       -25.101239389207926,
+       0,
+       -13.491082780130784
+      ],
+      [
+       5.0,
+       -55.182870508662205,
+       -25.101239389207926,
+       0,
+       -13.491082780130784
+      ]
+     ]
+    },
+    {
+     "prop": "cloud",
+     "name": "cl1_6",
+     "pos": [
+      97.26978995334213,
+      10.52481695075285,
+      -14.483804220085705
+     ],
+     "scale": 0.8,
+     "path": [
+      [
+       0,
+       97.26978995334213,
+       10.52481695075285,
+       0,
+       -14.483804220085705
+      ],
+      [
+       5.0,
+       -32.730210046657874,
+       10.52481695075285,
+       0,
+       -14.483804220085705
+      ]
+     ]
+    },
+    {
+     "prop": "cloud",
+     "name": "cl1_7",
+     "pos": [
+      113.06539890699261,
+      -25.045468352695245,
+      -9.5661666745393
+     ],
+     "scale": 1.5254651123806866,
+     "path": [
+      [
+       0,
+       113.06539890699261,
+       -25.045468352695245,
+       0,
+       -9.5661666745393
+      ],
+      [
+       5.0,
+       -16.934601093007387,
+       -25.045468352695245,
+       0,
+       -9.5661666745393
+      ]
+     ]
+    },
+    {
+     "prop": "cloud",
+     "name": "cl1_8",
+     "pos": [
+      135.9497468965822,
+      -32.39104020927262,
+      -9.382669169180314
+     ],
+     "scale": 1.2625372448052263,
+     "path": [
+      [
+       0,
+       135.9497468965822,
+       -32.39104020927262,
+       0,
+       -9.382669169180314
+      ],
+      [
+       5.0,
+       5.949746896582212,
+       -32.39104020927262,
+       0,
+       -9.382669169180314
+      ]
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "kubo",
+     "size": "medium",
+     "height": "ground",
+     "az": -15,
+     "move": "push"
+    },
+    {
+     "at": "w3",
+     "on": "kubo",
+     "size": 0.11,
+     "height": "high",
+     "az": 48,
+     "move": "orbit",
+     "amount": 0.25
+    }
+   ]
+  },
+  {
+   "text": "and it cost the airline 21 million dollars.",
+   "set": "airline_office",
+   "place": {
+    "boss": [
+     0,
+     0.8,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "boss",
+     "do": "pose",
+     "pose": "hold_forward",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "boss",
+     "do": "pose",
+     "pose": "hands_on_head",
+     "at": "w5",
+     "face": "shock"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": [
+    {
+     "prop": "screen_21m",
+     "pos": [
+      0,
+      -10.9,
+      5.6
+     ],
+     "show": "w5"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "boss",
+     "size": "medium",
+     "height": "chest",
+     "az": 22
+    },
+    {
+     "at": "w5",
+     "on": "boss",
+     "size": 0.36,
+     "height": "ground",
+     "az": 0,
+     "move": "push",
+     "amount": 0.15,
+     "punch": "w5"
+    }
+   ]
+  },
+  {
+   "text": "The airline needed cash.",
+   "set": "airline_office",
+   "place": {
+    "boss": [
+     0,
+     -6.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "boss",
+     "do": "sit",
+     "at": 0,
+     "on": "boss",
+     "seated": true,
+     "face": "worried"
+    },
+    {
+     "who": "boss",
+     "do": "pose",
+     "pose": "facepalm",
+     "at": "w2",
+     "face": "sad"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "boss",
+     "size": "wide",
+     "height": "high",
+     "az": -25,
+     "move": "push"
+    }
+   ]
+  },
+  {
+   "text": "So they sold a crazy ticket.",
+   "set": "airline_office",
+   "place": {
+    "boss": [
+     0,
+     0.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "boss",
+     "do": "hold",
+     "at": -0.4,
+     "item": "gold_ticket"
+    },
+    {
+     "who": "boss",
+     "do": "face",
+     "face": "grin",
+     "at": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "boss",
+     "size": "medium",
+     "height": "ground",
+     "az": -25
+    },
+    {
+     "at": "w4",
+     "on": "boss",
+     "size": "close",
+     "height": "chest",
+     "az": 15,
+     "punch": "w4"
+    }
+   ]
+  },
+  {
+   "text": "Pay once. Fly first class. Forever.",
+   "set": "plane_cabin",
+   "place": {
+    "kubo": [
+     -4.6,
+     -2.8,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "kubo",
+     "do": "sit",
+     "at": 0,
+     "on": "c1",
+     "seated": true,
+     "face": "smug"
+    },
+    {
+     "who": "kubo",
+     "do": "pose",
+     "pose": "arms_crossed",
+     "at": 0,
+     "face": "smug"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "kubo",
+     "size": "medium",
+     "height": "chest",
+     "az": 30,
+     "move": "push"
+    }
+   ]
+  },
+  {
+   "text": "250 thousand dollars.",
+   "set": "airport_gate",
+   "place": {
+    "kubo": [
+     -6.6,
+     -3.6,
+     130
+    ],
+    "tess": [
+     -14.7,
+     -9.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "tess",
+     "do": "face",
+     "face": "happy",
+     "at": 0
+    },
+    {
+     "who": "tess",
+     "do": "pose",
+     "pose": "point",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "shock",
+     "at": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": [
+    {
+     "prop": "sign_250k",
+     "pos": [
+      -10.8,
+      -6.7,
+      3.5
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": {
+      "x": -10.8,
+      "y": -6.7
+     },
+     "size": "medium",
+     "height": "ground",
+     "az": -8,
+     "move": "push"
+    },
+    {
+     "at": "w2",
+     "on": [
+      "tess",
+      "kubo"
+     ],
+     "size": "group",
+     "height": "chest",
+     "az": 12,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "I gave them everything I had.",
+   "set": "airport_gate",
+   "place": {
+    "kubo": [
+     -7.2,
+     -1.8,
+     5
+    ],
+    "tess": [
+     -14.7,
+     -9.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "kubo",
+     "do": "hold",
+     "at": -0.4,
+     "item": "gold_ticket"
+    },
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "sad",
+     "at": 0
+    },
+    {
+     "who": "tess",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "happy",
+     "at": "w3"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": [
+    {
+     "prop": "sign_250k",
+     "pos": [
+      -10.8,
+      -6.7,
+      3.5
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "kubo",
+     "size": "medium",
+     "height": "chest",
+     "az": -22
+    },
+    {
+     "at": "w3",
+     "on": "kubo",
+     "size": "close",
+     "height": "chest",
+     "az": 20,
+     "punch": "w3"
+    }
+   ]
+  },
+  {
+   "text": "Everybody laughed.",
+   "set": "airport_gate",
+   "place": {
+    "kubo": [
+     0,
+     2.2,
+     0
+    ],
+    "milo": [
+     -3.6,
+     0.6,
+     -35
+    ],
+    "nora": [
+     3.6,
+     0.6,
+     35
+    ],
+    "zoe": [
+     -1.9,
+     -2.6,
+     -10
+    ],
+    "theo": [
+     1.9,
+     -2.6,
+     10
+    ],
+    "mia": [
+     5.4,
+     -2.2,
+     35
+    ],
+    "brick": [
+     -5.4,
+     -2.2,
+     -35
+    ]
+   },
+   "do": [
+    {
+     "who": "kubo",
+     "do": "hold",
+     "at": -0.4,
+     "item": "gold_ticket"
+    },
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "sad",
+     "at": 0
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "pose": "point",
+     "at": -0.3,
+     "face": "happy"
+    },
+    {
+     "who": "nora",
+     "do": "pose",
+     "pose": "point",
+     "at": -0.26,
+     "face": "happy"
+    },
+    {
+     "who": "zoe",
+     "do": "pose",
+     "pose": "point",
+     "at": -0.21999999999999997,
+     "face": "happy"
+    },
+    {
+     "who": "theo",
+     "do": "pose",
+     "pose": "point",
+     "at": -0.18,
+     "face": "happy"
+    },
+    {
+     "who": "mia",
+     "do": "pose",
+     "pose": "point",
+     "at": -0.13999999999999999,
+     "face": "happy"
+    },
+    {
+     "who": "brick",
+     "do": "pose",
+     "pose": "point",
+     "at": -0.09999999999999998,
+     "face": "happy"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "kubo",
+      "milo",
+      "nora"
+     ],
+     "size": "group",
+     "height": "chest",
+     "az": 0,
+     "world_az": true,
+     "move": "push"
+    },
+    {
+     "at": "w1",
+     "on": "kubo",
+     "size": 0.1,
+     "height": "top",
+     "az": 0,
+     "move": "orbit",
+     "amount": 0.15
+    }
+   ]
+  },
+  {
+   "text": "Lil bro bought a ticket to nowhere.",
+   "set": "airport_gate",
+   "place": {
+    "milo": [
+     -1.6,
+     1.8,
+     -40
+    ],
+    "kubo": [
+     2.0,
+     0.6,
+     20
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "pose",
+     "pose": "point",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "milo",
+     "do": "hop",
+     "at": "w2"
+    },
+    {
+     "who": "kubo",
+     "do": "hold",
+     "at": -0.4,
+     "item": "gold_ticket"
+    },
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "sad",
+     "at": 0
+    },
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "smug",
+     "at": "w6"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "close",
+     "height": "chest",
+     "az": -10
+    },
+    {
+     "at": "w4",
+     "on": "kubo",
+     "size": "close",
+     "height": "chest",
+     "az": 12,
+     "move": "push"
+    }
+   ]
+  },
+  {
+   "text": "So I started flying.",
+   "set": "airport_gate",
+   "place": {
+    "kubo": [
+     11,
+     3.4,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "kubo",
+     "do": "run",
+     "at": 0,
+     "to": [
+      -9,
+      3.4
+     ]
+    },
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "happy",
+     "at": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": [
+    {
+     "prop": "suitcase_orange",
+     "pos": [
+      14.4,
+      3.4,
+      0
+     ],
+     "path": [
+      [
+       0,
+       14.4,
+       3.4,
+       90,
+       0
+      ],
+      [
+       2.0,
+       -5.6,
+       3.4,
+       90,
+       0
+      ]
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "kubo",
+     "size": "medium",
+     "height": "ground",
+     "az": 35,
+     "follow": true
+    },
+    {
+     "at": "w3",
+     "on": "kubo",
+     "size": "medium",
+     "height": "chest",
+     "az": -45,
+     "follow": true
+    }
+   ]
+  },
+  {
+   "text": "Monday, London.",
+   "set": "world_london",
+   "place": {
+    "kubo": [
+     0,
+     0.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "kubo",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "at": 0,
+     "face": "happy"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "kubo",
+     "size": "medium",
+     "height": "ground",
+     "az": -12,
+     "move": "push"
+    }
+   ]
+  },
+  {
+   "text": "Tuesday, Tokyo.",
+   "set": "world_tokyo",
+   "place": {
+    "kubo": [
+     0,
+     0.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "kubo",
+     "do": "jump",
+     "at": 0.05,
+     "dx": 0,
+     "dy": 0,
+     "height": 3.0
+    },
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "grin",
+     "at": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "kubo",
+     "size": "medium",
+     "height": "ground",
+     "az": 9,
+     "move": "pull"
+    }
+   ]
+  },
+  {
+   "text": "Wednesday, I flew to Canada...",
+   "set": "world_canada",
+   "place": {
+    "kubo": [
+     -1,
+     -1.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "kubo",
+     "do": "drop",
+     "at": 0.5,
+     "height": 16
+    },
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "happy",
+     "at": "w2"
+    },
+    {
+     "who": "kubo",
+     "do": "pose",
+     "pose": "flex_l",
+     "at": "w4",
+     "face": "smug"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": {
+      "x": -1,
+      "y": -1
+     },
+     "size": "wide",
+     "height": "chest",
+     "az": -18
+    },
+    {
+     "at": "w4",
+     "on": "kubo",
+     "size": "medium",
+     "height": "ground",
+     "az": 20
+    }
+   ]
+  },
+  {
+   "text": "for a sandwich.",
+   "set": "world_canada",
+   "place": {
+    "kubo": [
+     -1,
+     -1.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "kubo",
+     "do": "eat",
+     "at": 0,
+     "item": "sandwich",
+     "until": 1.2
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "kubo",
+     "size": "close",
+     "height": "chest",
+     "az": -15,
+     "punch": "w2"
+    }
+   ]
+  },
+  {
+   "text": "A hundred flights. A thousand flights. TEN thousand flights.",
+   "set": "plane_cabin",
+   "place": {
+    "kubo": [
+     -4.6,
+     -2.8,
+     0
+    ],
+    "nora": [
+     4.6,
+     -9.8,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "kubo",
+     "do": "sit",
+     "at": 0,
+     "on": "c1",
+     "seated": true,
+     "face": "smug"
+    },
+    {
+     "who": "nora",
+     "do": "sit",
+     "at": 0,
+     "on": "c4",
+     "seated": true,
+     "face": "neutral"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "kubo",
+     "size": "medium",
+     "height": "chest",
+     "az": 42
+    },
+    {
+     "at": "w4",
+     "on": "kubo",
+     "size": "medium",
+     "height": "high",
+     "az": -20
+    }
+   ]
+  },
+  {
+   "text": "I gave free seats to strangers.",
+   "set": "plane_cabin",
+   "place": {
+    "kubo": [
+     -1.5,
+     1.4,
+     55
+    ],
+    "grandma": [
+     1.5,
+     1.4,
+     -55
+    ],
+    "gary": [
+     -4.6,
+     -9.8,
+     0
+    ],
+    "zoe": [
+     4.6,
+     -9.8,
+     0
+    ],
+    "ben": [
+     -4.6,
+     -16.8,
+     0
+    ],
+    "mia": [
+     4.6,
+     -16.8,
+     0
+    ],
+    "theo": [
+     4.6,
+     -2.8,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "kubo",
+     "do": "give",
+     "at": 0,
+     "to": "grandma",
+     "item": "gold_ticket"
+    },
+    {
+     "who": "grandma",
+     "do": "face",
+     "face": "shock",
+     "at": 0
+    },
+    {
+     "who": "grandma",
+     "do": "face",
+     "face": "happy",
+     "at": "w3"
+    },
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "happy",
+     "at": 0
+    },
+    {
+     "who": "gary",
+     "do": "sit",
+     "at": 0,
+     "on": "c3",
+     "seated": true,
+     "face": "happy"
+    },
+    {
+     "who": "zoe",
+     "do": "sit",
+     "at": 0,
+     "on": "c4",
+     "seated": true,
+     "face": "happy"
+    },
+    {
+     "who": "ben",
+     "do": "sit",
+     "at": 0,
+     "on": "c5",
+     "seated": true,
+     "face": "happy"
+    },
+    {
+     "who": "mia",
+     "do": "sit",
+     "at": 0,
+     "on": "c6",
+     "seated": true,
+     "face": "happy"
+    },
+    {
+     "who": "theo",
+     "do": "sit",
+     "at": 0,
+     "on": "c2",
+     "seated": true,
+     "face": "happy"
+    },
+    {
+     "who": "theo",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "at": "w5",
+     "face": "happy"
+    },
+    {
+     "who": "zoe",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "at": "w5",
+     "face": "happy"
+    },
+    {
+     "who": "gary",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "at": "w5",
+     "face": "happy"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "kubo",
+      "grandma"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w5",
+     "on": [
+      "theo",
+      "gary",
+      "zoe"
+     ],
+     "size": "wide",
+     "height": "high",
+     "az": 0,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "The pilots knew my name.",
+   "set": "plane_cabin",
+   "place": {
+    "kubo": [
+     -0.6,
+     4.0,
+     0
+    ],
+    "pilot": [
+     0.8,
+     9.0,
+     180
+    ]
+   },
+   "do": [
+    {
+     "who": "pilot",
+     "do": "wave",
+     "at": 0
+    },
+    {
+     "who": "pilot",
+     "do": "face",
+     "face": "happy",
+     "at": 0
+    },
+    {
+     "who": "kubo",
+     "do": "wave",
+     "at": "w2"
+    },
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "happy",
+     "at": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "pilot",
+     "size": "medium",
+     "height": "chest",
+     "az": -22
+    },
+    {
+     "at": "w2",
+     "on": "kubo",
+     "size": "close",
+     "height": "chest",
+     "az": 28
+    }
+   ]
+  },
+  {
+   "text": "The airport was basically my house.",
+   "set": "airport_gate",
+   "place": {
+    "kubo": [
+     33,
+     -0.9,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "kubo",
+     "do": "sleep",
+     "at": 0,
+     "x": 33,
+     "y": -0.8,
+     "z": 1.6,
+     "yaw": 90,
+     "dur": 0.01
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": [
+    {
+     "prop": "suitcase_blue",
+     "name": "bag0",
+     "pos": [
+      28.0,
+      -0.7,
+      1.5
+     ],
+     "yaw": 0,
+     "path": [
+      [
+       0,
+       38.5,
+       -5.4,
+       0,
+       1.5
+      ],
+      [
+       3,
+       35.5,
+       -5.4,
+       0,
+       1.5
+      ]
+     ]
+    },
+    {
+     "prop": "suitcase_pink",
+     "name": "bag1",
+     "pos": [
+      32.0,
+      -0.9,
+      1.5
+     ],
+     "yaw": 8,
+     "path": [
+      [
+       0,
+       33.5,
+       -5.4,
+       8,
+       1.5
+      ],
+      [
+       3,
+       30.5,
+       -5.4,
+       8,
+       1.5
+      ]
+     ]
+    },
+    {
+     "prop": "suitcase_green",
+     "name": "bag2",
+     "pos": [
+      36.0,
+      -0.7,
+      1.5
+     ],
+     "yaw": 16,
+     "path": [
+      [
+       0,
+       28.5,
+       -5.4,
+       16,
+       1.5
+      ],
+      [
+       3,
+       25.5,
+       -5.4,
+       16,
+       1.5
+      ]
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "kubo",
+     "size": 0.32,
+     "height": "top",
+     "az": 0,
+     "move": "orbit",
+     "amount": 0.15
+    },
+    {
+     "at": "w3",
+     "on": "kubo",
+     "size": "medium",
+     "height": "high",
+     "az": -30,
+     "world_az": true,
+     "move": "push"
+    }
+   ]
+  },
+  {
+   "text": "But somebody at the airline was counting.",
+   "set": "airline_office",
+   "place": {
+    "boss": [
+     0,
+     -6.5,
+     0
+    ],
+    "agent": [
+     -4.6,
+     -7.6,
+     -10
+    ]
+   },
+   "do": [
+    {
+     "who": "boss",
+     "do": "sit",
+     "at": 0,
+     "on": "boss",
+     "seated": true,
+     "face": "sus"
+    },
+    {
+     "who": "agent",
+     "do": "pose",
+     "pose": "whisper",
+     "at": "w4",
+     "face": "sus"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "hall_night",
+   "shots": [
+    {
+     "at": 0,
+     "on": "boss",
+     "size": "wide",
+     "height": "high",
+     "az": 0,
+     "move": "push"
+    },
+    {
+     "at": "w4",
+     "on": "boss",
+     "size": "close",
+     "height": "chest",
+     "az": 12,
+     "roll": 0.3,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "One million dollars. Every year. For 21 years. All from one ticket.",
+   "set": "airline_office",
+   "place": {
+    "boss": [
+     0,
+     0.8,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "boss",
+     "do": "pose",
+     "pose": "think",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "boss",
+     "do": "pose",
+     "pose": "hands_on_head",
+     "at": "w8",
+     "face": "shock"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "hall_night",
+   "props": [
+    {
+     "prop": "screen_1m",
+     "pos": [
+      0,
+      -10.9,
+      5.6
+     ],
+     "hide": "w3"
+    },
+    {
+     "prop": "screen_21m",
+     "pos": [
+      0,
+      -10.9,
+      5.6
+     ],
+     "show": "w3"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "boss",
+     "size": 0.36,
+     "height": "ground",
+     "az": 0,
+     "move": "push",
+     "amount": 0.15
+    },
+    {
+     "at": "w3",
+     "on": "boss",
+     "size": "close",
+     "height": "chest",
+     "az": 10
+    },
+    {
+     "at": "w8",
+     "on": "boss",
+     "size": 0.36,
+     "height": "ground",
+     "az": 0,
+     "move": "pull",
+     "amount": 0.15
+    }
+   ]
+  },
+  {
+   "text": "They couldn't raise the price.",
+   "set": "airline_office",
+   "place": {
+    "boss": [
+     0,
+     0.6,
+     0
+    ],
+    "agent": [
+     -4.4,
+     1.4,
+     -40
+    ],
+    "teacher": [
+     4.4,
+     1.4,
+     40
+    ]
+   },
+   "do": [
+    {
+     "who": "boss",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "agent",
+     "do": "pose",
+     "pose": "shrug",
+     "at": "w2",
+     "face": "worried"
+    },
+    {
+     "who": "teacher",
+     "do": "pose",
+     "pose": "shrug",
+     "at": "w2",
+     "face": "worried"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "boss",
+      "agent",
+      "teacher"
+     ],
+     "size": "group",
+     "height": "chest",
+     "az": -15,
+     "world_az": true
+    },
+    {
+     "at": "w2",
+     "on": "boss",
+     "size": "medium",
+     "height": "high",
+     "az": 30
+    }
+   ]
+  },
+  {
+   "text": "I already paid.",
+   "set": "plane_cabin",
+   "place": {
+    "kubo": [
+     -4.6,
+     -2.8,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "kubo",
+     "do": "sit",
+     "at": 0,
+     "on": "c1",
+     "seated": true,
+     "face": "smug"
+    },
+    {
+     "who": "kubo",
+     "do": "hold",
+     "at": -0.4,
+     "item": "gold_ticket"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "kubo",
+     "size": "close",
+     "height": "chest",
+     "az": 14,
+     "punch": "w2"
+    }
+   ]
+  },
+  {
+   "text": "So they needed another way out.",
+   "set": "airline_office",
+   "place": {
+    "boss": [
+     1.4,
+     0.6,
+     50
+    ],
+    "agent": [
+     -1.8,
+     0.6,
+     -50
+    ]
+   },
+   "do": [
+    {
+     "who": "boss",
+     "do": "pose",
+     "pose": "whisper",
+     "at": 0,
+     "face": "sus"
+    },
+    {
+     "who": "agent",
+     "do": "face",
+     "face": "smug",
+     "at": "w3"
+    },
+    {
+     "who": "agent",
+     "do": "nod",
+     "at": "w3"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "hall_night",
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "boss",
+      "agent"
+     ],
+     "size": "medium",
+     "height": "ground",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w3",
+     "on": "agent",
+     "size": "close",
+     "height": "chest",
+     "az": 10,
+     "roll": -0.3,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "They started watching me.",
+   "set": "airport_gate",
+   "place": {
+    "kubo": [
+     8,
+     3.4,
+     90
+    ],
+    "agent": [
+     9.5,
+     -1.0,
+     20
+    ]
+   },
+   "do": [
+    {
+     "who": "kubo",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      1,
+      3.4
+     ]
+    },
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "happy",
+     "at": 0
+    },
+    {
+     "who": "agent",
+     "do": "hold",
+     "at": 0,
+     "item": "camera"
+    },
+    {
+     "who": "agent",
+     "do": "face",
+     "face": "sus",
+     "at": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "agent",
+     "size": "close",
+     "height": "chest",
+     "az": -12
+    },
+    {
+     "at": "w2",
+     "on": "kubo",
+     "size": "medium",
+     "height": "high",
+     "az": -50,
+     "follow": true
+    }
+   ]
+  },
+  {
+   "text": "Every flight.",
+   "set": "plane_cabin",
+   "place": {
+    "kubo": [
+     -4.6,
+     -2.8,
+     0
+    ],
+    "gary": [
+     4.6,
+     -9.8,
+     0
+    ],
+    "agent": [
+     -4.6,
+     -9.8,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "kubo",
+     "do": "sit",
+     "at": 0,
+     "on": "c1",
+     "seated": true,
+     "face": "happy"
+    },
+    {
+     "who": "gary",
+     "do": "sit",
+     "at": 0,
+     "on": "c4",
+     "seated": true,
+     "face": "neutral"
+    },
+    {
+     "who": "agent",
+     "do": "sit",
+     "at": 0,
+     "on": "c3",
+     "seated": true,
+     "face": "sus"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "kubo",
+     "size": "wide",
+     "height": "high",
+     "az": 25,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "Every seat.",
+   "set": "plane_cabin",
+   "place": {
+    "kubo": [
+     -4.6,
+     -2.8,
+     0
+    ],
+    "agent": [
+     -4.6,
+     -9.8,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "kubo",
+     "do": "sit",
+     "at": 0,
+     "on": "c1",
+     "seated": true,
+     "face": "worried"
+    },
+    {
+     "who": "agent",
+     "do": "sit",
+     "at": 0,
+     "on": "c3",
+     "seated": true,
+     "face": "sus"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "kubo",
+     "size": "medium",
+     "height": "chest",
+     "az": -35,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "Every name.",
+   "set": "airport_gate",
+   "place": {
+    "kubo": [
+     -12,
+     -3.6,
+     180
+    ],
+    "tess": [
+     -12,
+     -9.7,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "kubo",
+     "do": "pose",
+     "pose": "hold_forward",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "tess",
+     "do": "face",
+     "face": "sus",
+     "at": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "tess",
+     "size": "medium",
+     "height": "high",
+     "az": -30,
+     "move": "hold"
+    }
+   ]
+  },
+  {
+   "text": "Then one day, at the airport, somebody handed me a letter.",
+   "set": "airport_gate",
+   "place": {
+    "kubo": [
+     10,
+     3.4,
+     90
+    ],
+    "agent": [
+     -3.4,
+     3.4,
+     -90
+    ]
+   },
+   "do": [
+    {
+     "who": "kubo",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      0,
+      3.4
+     ]
+    },
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "happy",
+     "at": 0
+    },
+    {
+     "who": "agent",
+     "do": "face",
+     "face": "blank",
+     "at": 0
+    },
+    {
+     "who": "agent",
+     "do": "give",
+     "at": "w7",
+     "to": "kubo",
+     "item": "letter"
+    },
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "shock",
+     "at": "w10"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "kubo",
+     "size": "medium",
+     "height": "ground",
+     "az": -45,
+     "follow": true
+    },
+    {
+     "at": "w5",
+     "on": "agent",
+     "size": "medium",
+     "height": "chest",
+     "az": 48
+    },
+    {
+     "at": "w7",
+     "on": [
+      "kubo",
+      "agent"
+     ],
+     "size": "group",
+     "height": "chest",
+     "az": -25,
+     "world_az": true
+    },
+    {
+     "at": "w10",
+     "on": "kubo",
+     "size": "close",
+     "height": "chest",
+     "az": -42,
+     "punch": "w10"
+    }
+   ]
+  },
+  {
+   "text": "My forever ticket... was over.",
+   "set": "airport_gate",
+   "place": {
+    "kubo": [
+     0,
+     1.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "kubo",
+     "do": "hold",
+     "at": -0.4,
+     "item": "gold_ticket",
+     "until": "w3"
+    },
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "sad",
+     "at": 0
+    },
+    {
+     "who": "kubo",
+     "do": "pose",
+     "pose": "hands_on_face",
+     "at": "w4",
+     "face": "cry"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "hall_night",
+   "shots": [
+    {
+     "at": 0,
+     "on": "kubo",
+     "size": "close",
+     "height": "chest",
+     "az": -10,
+     "move": "push"
+    },
+    {
+     "at": "w3",
+     "on": "kubo",
+     "size": 0.09,
+     "height": "top",
+     "az": 20,
+     "move": "orbit",
+     "amount": 0.15
+    }
+   ]
+  },
+  {
+   "text": "They said I broke the rules.",
+   "set": "airport_gate",
+   "place": {
+    "kubo": [
+     2.6,
+     0.8,
+     50
+    ],
+    "agent": [
+     -2.6,
+     0.8,
+     -50
+    ]
+   },
+   "do": [
+    {
+     "who": "agent",
+     "do": "pose",
+     "pose": "point",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "kubo",
+     "do": "pose",
+     "pose": "shrug",
+     "at": "w3",
+     "face": "shock"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "agent",
+     "size": "close",
+     "height": "chest",
+     "az": 45
+    },
+    {
+     "at": "w3",
+     "on": "kubo",
+     "size": "medium",
+     "height": "chest",
+     "az": -42
+    }
+   ]
+  },
+  {
+   "text": "And the last time they sold that ticket? It was THREE million dollars.",
+   "set": "airport_gate",
+   "place": {
+    "boss": [
+     -14.7,
+     -9.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "boss",
+     "do": "hold",
+     "at": -0.4,
+     "item": "gold_ticket"
+    },
+    {
+     "who": "boss",
+     "do": "face",
+     "face": "grin",
+     "at": 0
+    },
+    {
+     "who": "boss",
+     "do": "pose",
+     "pose": "point",
+     "at": "w10",
+     "face": "smug"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": [
+    {
+     "prop": "sign_250k",
+     "pos": [
+      -10.8,
+      -6.7,
+      3.5
+     ],
+     "hide": "w10"
+    },
+    {
+     "prop": "sign_3m",
+     "pos": [
+      -10.8,
+      -6.7,
+      3.5
+     ],
+     "show": "w10"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "boss",
+     "size": "medium",
+     "height": "chest",
+     "az": -25,
+     "move": "push"
+    },
+    {
+     "at": "w5",
+     "on": {
+      "x": -12.4,
+      "y": -7.4
+     },
+     "size": "wide",
+     "height": "high",
+     "az": 25
+    },
+    {
+     "at": "w10",
+     "on": {
+      "x": -10.8,
+      "y": -6.7
+     },
+     "size": "medium",
+     "height": "ground",
+     "az": -6,
+     "punch": "w10"
+    }
+   ]
+  },
+  {
+   "text": "Guess how many people bought it?",
+   "set": "airport_gate",
+   "place": {
+    "boss": [
+     -14.7,
+     -9.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "boss",
+     "do": "pose",
+     "pose": "wave",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "boss",
+     "do": "face",
+     "face": "worried",
+     "at": "w3"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": [
+    {
+     "prop": "sign_3m",
+     "pos": [
+      -10.8,
+      -6.7,
+      3.5
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "boss",
+     "size": 0.25,
+     "height": "high",
+     "az": 35,
+     "move": "pull"
+    }
+   ]
+  },
+  {
+   "text": "Zero.",
+   "set": "airport_gate",
+   "place": {
+    "boss": [
+     -14.7,
+     -9.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "boss",
+     "do": "pose",
+     "pose": "facepalm",
+     "at": 0,
+     "face": "sad"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": [
+    {
+     "prop": "sign_sold0",
+     "pos": [
+      -10.8,
+      -6.7,
+      3.5
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": {
+      "x": -11.4,
+      "y": -6.7
+     },
+     "size": "medium",
+     "height": "ground",
+     "az": 4,
+     "punch": 0
+    }
+   ]
+  },
+  {
+   "text": "A real man actually did this.",
+   "set": "airport_gate",
+   "place": {
+    "kubo": [
+     2,
+     -8.6,
+     180
+    ]
+   },
+   "do": [
+    {
+     "who": "kubo",
+     "do": "alive",
+     "at": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "kubo",
+     "size": "medium",
+     "height": "chest",
+     "az": 165,
+     "move": "push"
+    },
+    {
+     "at": "w3",
+     "on": "kubo",
+     "size": "close",
+     "height": "chest",
+     "az": 48
+    }
+   ]
+  },
+  {
+   "text": "And it all started when...",
+   "set": "plane_top",
+   "place": {
+    "kubo": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "kubo",
+     "do": "hold",
+     "at": -0.4,
+     "item": "gold_ticket"
+    },
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "happy",
+     "at": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": [
+    {
+     "prop": "cloud",
+     "name": "cl2_0",
+     "pos": [
+      -34.52758873732901,
+      12.791309948237398,
+      -15.60414042591234
+     ],
+     "scale": 0.8,
+     "path": [
+      [
+       0,
+       -34.52758873732901,
+       12.791309948237398,
+       0,
+       -15.60414042591234
+      ],
+      [
+       5.0,
+       -164.527588737329,
+       12.791309948237398,
+       0,
+       -15.60414042591234
+      ]
+     ]
+    },
+    {
+     "prop": "cloud",
+     "name": "cl2_1",
+     "pos": [
+      -22.981536058092942,
+      -54.07795961266018,
+      0.7193997813704662
+     ],
+     "scale": 1.8036764817282651,
+     "path": [
+      [
+       0,
+       -22.981536058092942,
+       -54.07795961266018,
+       0,
+       0.7193997813704662
+      ],
+      [
+       5.0,
+       -152.98153605809296,
+       -54.07795961266018,
+       0,
+       0.7193997813704662
+      ]
+     ]
+    },
+    {
+     "prop": "cloud",
+     "name": "cl2_2",
+     "pos": [
+      1.6976374910697305,
+      -45.81398996442465,
+      -1.8639653271832426
+     ],
+     "scale": 1.697444820534404,
+     "path": [
+      [
+       0,
+       1.6976374910697305,
+       -45.81398996442465,
+       0,
+       -1.8639653271832426
+      ],
+      [
+       5.0,
+       -128.30236250893026,
+       -45.81398996442465,
+       0,
+       -1.8639653271832426
+      ]
+     ]
+    },
+    {
+     "prop": "cloud",
+     "name": "cl2_3",
+     "pos": [
+      21.900594443057667,
+      10.722678561165075,
+      -13.2452772585624
+     ],
+     "scale": 0.8,
+     "path": [
+      [
+       0,
+       21.900594443057667,
+       10.722678561165075,
+       0,
+       -13.2452772585624
+      ],
+      [
+       5.0,
+       -108.09940555694233,
+       10.722678561165075,
+       0,
+       -13.2452772585624
+      ]
+     ]
+    },
+    {
+     "prop": "cloud",
+     "name": "cl2_4",
+     "pos": [
+      50.67614497484959,
+      -59.81350426619074,
+      4.98790946186487
+     ],
+     "scale": 1.6530124569151852,
+     "path": [
+      [
+       0,
+       50.67614497484959,
+       -59.81350426619074,
+       0,
+       4.98790946186487
+      ],
+      [
+       5.0,
+       -79.32385502515041,
+       -59.81350426619074,
+       0,
+       4.98790946186487
+      ]
+     ]
+    },
+    {
+     "prop": "cloud",
+     "name": "cl2_5",
+     "pos": [
+      69.33825026471024,
+      -33.65666669937581,
+      -13.281513412142848
+     ],
+     "scale": 1.0329338285089829,
+     "path": [
+      [
+       0,
+       69.33825026471024,
+       -33.65666669937581,
+       0,
+       -13.281513412142848
+      ],
+      [
+       5.0,
+       -60.66174973528976,
+       -33.65666669937581,
+       0,
+       -13.281513412142848
+      ]
+     ]
+    },
+    {
+     "prop": "cloud",
+     "name": "cl2_6",
+     "pos": [
+      91.57872634516775,
+      10.27386051141471,
+      -13.339895546695018
+     ],
+     "scale": 0.8,
+     "path": [
+      [
+       0,
+       91.57872634516775,
+       10.27386051141471,
+       0,
+       -13.339895546695018
+      ],
+      [
+       5.0,
+       -38.42127365483225,
+       10.27386051141471,
+       0,
+       -13.339895546695018
+      ]
+     ]
+    },
+    {
+     "prop": "cloud",
+     "name": "cl2_7",
+     "pos": [
+      118.70147349393945,
+      -42.92709968925702,
+      -2.789792779470023
+     ],
+     "scale": 1.2833480885380746,
+     "path": [
+      [
+       0,
+       118.70147349393945,
+       -42.92709968925702,
+       0,
+       -2.789792779470023
+      ],
+      [
+       5.0,
+       -11.298526506060554,
+       -42.92709968925702,
+       0,
+       -2.789792779470023
+      ]
+     ]
+    },
+    {
+     "prop": "cloud",
+     "name": "cl2_8",
+     "pos": [
+      130.2862969496894,
+      -35.70514543540176,
+      -11.266052140270666
+     ],
+     "scale": 1.6122686150046415,
+     "path": [
+      [
+       0,
+       130.2862969496894,
+       -35.70514543540176,
+       0,
+       -11.266052140270666
+      ],
+      [
+       5.0,
+       0.2862969496893868,
+       -35.70514543540176,
+       0,
+       -11.266052140270666
+      ]
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "kubo",
+     "size": 0.11,
+     "height": "high",
+     "az": 48,
+     "move": "push",
+     "amount": 0.4
+    },
+    {
+     "at": "w3",
+     "on": "kubo",
+     "size": "medium",
+     "height": "ground",
+     "az": -15,
+     "move": "push"
+    }
+   ]
+  }
+ ]
+}
