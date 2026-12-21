@@ -32,6 +32,7 @@
      "who": "kubo",
      "do": "hold",
      "at": -0.4,
+     "pre": true,
      "item": "gold_ticket"
     },
     {
@@ -287,7 +288,7 @@
      "on": "kubo",
      "size": "medium",
      "height": "ground",
-     "az": -15,
+     "az": 22,
      "move": "push"
     },
     {
@@ -353,11 +354,11 @@
     {
      "at": "w5",
      "on": "boss",
-     "size": 0.36,
+     "size": 0.33,
      "height": "chest",
      "el": 15.0,
      "az": 0,
-     "move": "push",
+     "move": "hold",
      "amount": 0.15,
      "punch": "w5"
     }
@@ -420,6 +421,7 @@
      "who": "boss",
      "do": "hold",
      "at": -0.4,
+     "pre": true,
      "item": "gold_ticket"
     },
     {
@@ -439,7 +441,7 @@
      "on": "boss",
      "size": "medium",
      "height": "ground",
-     "az": -25
+     "az": 25
     },
     {
      "at": "w4",
@@ -581,6 +583,7 @@
      "who": "kubo",
      "do": "hold",
      "at": -0.4,
+     "pre": true,
      "item": "gold_ticket"
     },
     {
@@ -623,7 +626,7 @@
      "on": "kubo",
      "size": "medium",
      "height": "chest",
-     "az": -22
+     "az": 24
     },
     {
      "at": "w3",
@@ -2106,6 +2109,7 @@
      "who": "kubo",
      "do": "hold",
      "at": -0.4,
+     "pre": true,
      "item": "gold_ticket",
      "until": "w3"
     },
@@ -2134,7 +2138,7 @@
      "on": "kubo",
      "size": "medium",
      "height": "chest",
-     "az": -10,
+     "az": 22,
      "move": "push"
     },
     {
@@ -2439,6 +2443,7 @@
      "who": "kubo",
      "do": "hold",
      "at": -0.4,
+     "pre": true,
      "item": "gold_ticket"
     },
     {
@@ -2703,7 +2708,7 @@
      "on": "kubo",
      "size": "medium",
      "height": "ground",
-     "az": -15,
+     "az": 22,
      "move": "push"
     }
    ]
