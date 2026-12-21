@@ -70,7 +70,7 @@ beat("I bought ONE plane ticket...", "plane_top", {"kubo": [0, 0, 0]},
 beat("and it cost the airline 21 million dollars.", "airline_office", {"boss": [0, 0.8, 0]},
      [P("boss", "hold_forward", 0, "worried"), P("boss", "hands_on_head", "@21", "shock")],
      props=[{"prop": "screen_21m", "pos": [0, -10.9, 5.6], "show": "@21"}],
-     shots=[M("boss", 0, az=22), SCR("boss", "@21", punch="@21")])
+     shots=[M("boss", 0, az=22), SCR("boss", "@21", size=0.33, move="hold", punch="@21")])
 # 2 broke
 beat("The airline needed cash.", "airline_office", {"boss": [0, -6.5, 0]},
      [SEATED("boss", "boss", "worried"), P("boss", "facepalm", "@needed", "sad")],

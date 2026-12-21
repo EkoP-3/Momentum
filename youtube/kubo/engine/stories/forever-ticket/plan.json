@@ -354,11 +354,11 @@
     {
      "at": "w5",
      "on": "boss",
-     "size": 0.36,
+     "size": 0.33,
      "height": "chest",
      "el": 15.0,
      "az": 0,
-     "move": "push",
+     "move": "hold",
      "amount": 0.15,
      "punch": "w5"
     }
