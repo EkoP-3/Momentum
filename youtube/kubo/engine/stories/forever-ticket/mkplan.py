@@ -64,8 +64,8 @@ def clouds(seed=1, n=9, speed=26.0, dur=5.0):
 
 # 0 hook: standing on a flying plane with the golden ticket
 beat("I bought ONE plane ticket...", "plane_top", {"kubo": [0, 0, 0]},
-     [D("kubo", "hold", -0.4, item="gold_ticket"), F("kubo", "happy", 0)], props=clouds(1),
-     shots=[LOW("kubo", 0, az=-15, move="push"), dict(W("kubo", "@plane", az=48, h="high", move="orbit", amount=0.25), size=0.14)])
+     [D("kubo", "hold", -0.4, pre=True, item="gold_ticket"), F("kubo", "happy", 0)], props=clouds(1),
+     shots=[LOW("kubo", 0, az=22, move="push"), dict(W("kubo", "@plane", az=48, h="high", move="orbit", amount=0.25), size=0.14)])
 # 1 what it cost: the number is on the wall screen behind the boss
 beat("and it cost the airline 21 million dollars.", "airline_office", {"boss": [0, 0.8, 0]},
      [P("boss", "hold_forward", 0, "worried"), P("boss", "hands_on_head", "@21", "shock")],
@@ -77,8 +77,8 @@ beat("The airline needed cash.", "airline_office", {"boss": [0, -6.5, 0]},
      shots=[W("boss", 0, az=-25, h="high", move="push")])
 # 3 crazy ticket
 beat("So they sold a crazy ticket.", "airline_office", {"boss": [0, 0.6, 0]},
-     [D("boss", "hold", -0.4, item="gold_ticket"), F("boss", "grin", 0)],
-     shots=[LOW("boss", 0, az=-25), CL("boss", "@crazy", az=15, punch="@crazy")])
+     [D("boss", "hold", -0.4, pre=True, item="gold_ticket"), F("boss", "grin", 0)],
+     shots=[LOW("boss", 0, az=25), CL("boss", "@crazy", az=15, punch="@crazy")])
 # 4 terms (2D golden ticket in the edit)
 beat("Pay once. Fly first class. Forever.", "plane_cabin", {"kubo": [-4.6, -2.8, 0]},
      [SEATED("kubo", "c1", "smug")], shots=[M("kubo", 0, az=30, move="push")])
@@ -89,8 +89,8 @@ beat("250 thousand dollars.", "airport_gate", {"kubo": [-6.6, -3.6, 130], "tess"
      shots=[LOW(SPOT(-10.8, -6.7), 0, az=-8, move="push"), G(["tess", "kubo"], "@dollars", az=12)])
 # 6 everything
 beat("I gave them everything I had.", "airport_gate", {"kubo": [-7.2, -1.8, 5], "tess": [-14.7, -9.2, 0]},
-     [D("kubo", "hold", -0.4, item="gold_ticket"), F("kubo", "sad", 0), P("tess", "both_arms_up", 0, "happy"), F("kubo", "happy", "@everything")], props=[SIGN],
-     shots=[M("kubo", 0, az=-22), CL("kubo", "@everything", az=20, punch="@everything")])
+     [D("kubo", "hold", -0.4, pre=True, item="gold_ticket"), F("kubo", "sad", 0), P("tess", "both_arms_up", 0, "happy"), F("kubo", "happy", "@everything")], props=[SIGN],
+     shots=[M("kubo", 0, az=24), CL("kubo", "@everything", az=20, punch="@everything")])
 # 7 laughing
 KIDS = {"kubo": [0, 2.2, 0], "milo": [-3.6, 0.6, -35], "nora": [3.6, 0.6, 35], "zoe": [-1.9, -2.6, -10], "theo": [1.9, -2.6, 10], "mia": [5.4, -2.2, 35], "brick": [-5.4, -2.2, -35]}
 beat("Everybody laughed.", "airport_gate", KIDS,
@@ -179,8 +179,8 @@ beat("Then one day, at the airport, somebody handed me a letter.", "airport_gate
      shots=[LOW("kubo", 0, az=-45, follow=True), M("agent", "@airport", az=48), G(["kubo", "agent"], "@handed", az=-25), CL("kubo", "@letter", az=-42, punch="@letter")])
 # 28 over
 beat("My forever ticket... was over.", "airport_gate", {"kubo": [0, 1.0, 0]}, look="hall_night",
-     do=[D("kubo", "hold", -0.4, item="gold_ticket", until="@was"), F("kubo", "sad", 0), P("kubo", "hands_on_face", "@over", "cry")],
-     shots=[M("kubo", 0, az=-10, move="push"), dict(TOP("kubo", "@was", az=20, amount=0.15), size=0.13)])
+     do=[D("kubo", "hold", -0.4, pre=True, item="gold_ticket", until="@was"), F("kubo", "sad", 0), P("kubo", "hands_on_face", "@over", "cry")],
+     shots=[M("kubo", 0, az=22, move="push"), dict(TOP("kubo", "@was", az=20, amount=0.15), size=0.13)])
 # 29 rules
 beat("They said I broke the rules.", "airport_gate", {"kubo": [2.6, 0.8, 50], "agent": [-2.6, 0.8, -50]},
      [P("agent", "point", 0, "angry"), P("kubo", "shrug", "@broke", "shock")],
@@ -204,8 +204,8 @@ beat("A real man actually did this.", "airport_gate", {"kubo": [2, -8.6, 180]},
      [F("kubo", "smug", 0)], shots=[M("kubo", 0, az=165, move="push"), CL("kubo", "@actually", az=48)])
 # 34 loop
 beat("And it all started when...", "plane_top", {"kubo": [0, 0, 0]},
-     [D("kubo", "hold", -0.4, item="gold_ticket"), F("kubo", "happy", 0)], props=clouds(2),
-     shots=[dict(W("kubo", 0, az=48, h="high", move="push", amount=0.4), size=0.14), LOW("kubo", "@started", az=-15, move="push")])
+     [D("kubo", "hold", -0.4, pre=True, item="gold_ticket"), F("kubo", "happy", 0)], props=clouds(2),
+     shots=[dict(W("kubo", 0, az=48, h="high", move="push", amount=0.4), size=0.14), LOW("kubo", "@started", az=22, move="push")])
 
 json.dump({"cast": cast, "beats": B}, open(sys.argv[1], "w"), indent=1)
 print(len(B), "beats")
