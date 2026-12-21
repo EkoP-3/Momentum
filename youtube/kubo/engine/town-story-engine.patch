@@ -4064,7 +4064,7 @@ index 2b04b22..7b538cd 100644
      for x in (-40.0, 70.0):
          place("mailbox", (x, 4.2, 0.16), yaw=180, occ=True)
 diff --git a/bounce/tools/plan_story.py b/bounce/tools/plan_story.py
-index 5d795e3..9ad834c 100644
+index 5d795e3..fb22907 100644
 --- a/bounce/tools/plan_story.py
 +++ b/bounce/tools/plan_story.py
 @@ -26,7 +26,7 @@ plan.json
@@ -4159,6 +4159,15 @@ index 5d795e3..9ad834c 100644
      dur = S.duration
      busy, falls, walkers, reactions = set(), [], [], []
      for d in b.get("do", []):
+@@ -590,7 +616,7 @@ def build_beat(plan, i):
+             item = d.get("item", "phone")
+             hold_item(a, item, t, t_end)
+             if item not in ("phone", "camera") and d.get("arm") != "down":   # classic Roblox tool hold
+-                A.pose(a, t, {"rarm.swing": 88, "rarm.raise": -4}, face=d.get("face"))
++                A.pose(a, t - (0.6 if d.get("pre") else 0.0), {"rarm.swing": 88, "rarm.raise": -4}, face=d.get("face"))  # "pre": arm already up at the cut
+                 if t_end < dur - 0.2:
+                     A.pose(a, t_end, {"rarm.swing": 0, "rarm.raise": 0})
+         elif verb == "selfie":                       # arm up, flash, click, sinks a notch
 @@ -622,9 +648,15 @@ def build_beat(plan, i):
              if on == "floor":
                  st_ = dict(h=0.0)
