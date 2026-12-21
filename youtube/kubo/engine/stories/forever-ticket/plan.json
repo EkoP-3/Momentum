@@ -421,6 +421,7 @@
      "who": "boss",
      "do": "hold",
      "at": -0.4,
+     "pre": true,
      "item": "gold_ticket"
     },
     {
@@ -440,7 +441,7 @@
      "on": "boss",
      "size": "medium",
      "height": "ground",
-     "az": -25
+     "az": 25
     },
     {
      "at": "w4",
@@ -582,6 +583,7 @@
      "who": "kubo",
      "do": "hold",
      "at": -0.4,
+     "pre": true,
      "item": "gold_ticket"
     },
     {
@@ -624,7 +626,7 @@
      "on": "kubo",
      "size": "medium",
      "height": "chest",
-     "az": -22
+     "az": 24
     },
     {
      "at": "w3",

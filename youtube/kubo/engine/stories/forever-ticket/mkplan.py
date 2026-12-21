@@ -77,8 +77,8 @@ beat("The airline needed cash.", "airline_office", {"boss": [0, -6.5, 0]},
      shots=[W("boss", 0, az=-25, h="high", move="push")])
 # 3 crazy ticket
 beat("So they sold a crazy ticket.", "airline_office", {"boss": [0, 0.6, 0]},
-     [D("boss", "hold", -0.4, item="gold_ticket"), F("boss", "grin", 0)],
-     shots=[LOW("boss", 0, az=-25), CL("boss", "@crazy", az=15, punch="@crazy")])
+     [D("boss", "hold", -0.4, pre=True, item="gold_ticket"), F("boss", "grin", 0)],
+     shots=[LOW("boss", 0, az=25), CL("boss", "@crazy", az=15, punch="@crazy")])
 # 4 terms (2D golden ticket in the edit)
 beat("Pay once. Fly first class. Forever.", "plane_cabin", {"kubo": [-4.6, -2.8, 0]},
      [SEATED("kubo", "c1", "smug")], shots=[M("kubo", 0, az=30, move="push")])
@@ -89,8 +89,8 @@ beat("250 thousand dollars.", "airport_gate", {"kubo": [-6.6, -3.6, 130], "tess"
      shots=[LOW(SPOT(-10.8, -6.7), 0, az=-8, move="push"), G(["tess", "kubo"], "@dollars", az=12)])
 # 6 everything
 beat("I gave them everything I had.", "airport_gate", {"kubo": [-7.2, -1.8, 5], "tess": [-14.7, -9.2, 0]},
-     [D("kubo", "hold", -0.4, item="gold_ticket"), F("kubo", "sad", 0), P("tess", "both_arms_up", 0, "happy"), F("kubo", "happy", "@everything")], props=[SIGN],
-     shots=[M("kubo", 0, az=-22), CL("kubo", "@everything", az=20, punch="@everything")])
+     [D("kubo", "hold", -0.4, pre=True, item="gold_ticket"), F("kubo", "sad", 0), P("tess", "both_arms_up", 0, "happy"), F("kubo", "happy", "@everything")], props=[SIGN],
+     shots=[M("kubo", 0, az=24), CL("kubo", "@everything", az=20, punch="@everything")])
 # 7 laughing
 KIDS = {"kubo": [0, 2.2, 0], "milo": [-3.6, 0.6, -35], "nora": [3.6, 0.6, 35], "zoe": [-1.9, -2.6, -10], "theo": [1.9, -2.6, 10], "mia": [5.4, -2.2, 35], "brick": [-5.4, -2.2, -35]}
 beat("Everybody laughed.", "airport_gate", KIDS,
