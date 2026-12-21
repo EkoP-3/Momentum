@@ -358,7 +358,7 @@ def config(clip):
         "narration": os.path.join(clip, "audio", "final_audio.wav"),
         "music": os.path.join(PR, "music_numbers.m4a"),  # kullanıcının parçası (depoya eklenmez)
         "music_start": 0.0, "music_vol": 0.2, "duck_ratio": 3,
-        "caption_y": 340, "caption_y_at": [], "caption_size": 76, "caption_mode": "word", "caption_case": "lower",
+        "caption_y": 340, "caption_y_at": [(at("21", 1) - 0.02, s(2), 480), (s(19), t_yr, 480), (t_all, s(20), 480)], "caption_size": 76, "caption_mode": "word", "caption_case": "lower",
         "titles": [],
         "cutaways": [
             {"start": at("pay"), "end": s(5), "draw": ticket_cut(at("pay"), at("fly"), at("forever"))},
@@ -374,7 +374,7 @@ def config(clip):
         ],
         "overlays": [{"start": at("actually"), "end": s(34), "draw": true_story()}],
         "bubbles": [{"text": x, "start": a, "end": a + 1.1, "x": 360, "y": 860, "tilt": tl} for a, x, tl in BUB],
-        "hide_captions": [{"start": at("pay"), "end": s(5)}, {"start": t_th, "end": s(15)}],
+        "hide_captions": [{"start": at("pay"), "end": s(5)}, {"start": s(10), "end": s(12)}, {"start": at("canada") - 0.1, "end": s(13)}, {"start": t_th, "end": s(15)}],
         "grades": [],
         "punch": [at("21", 1), at("crazy"), at("forever", 1), t_ten, at("letter"), at("three"), at("zero")],
         "flash": [(at("21", 1), 0.12), (t_ten, 0.1), (at("three"), 0.1)],
