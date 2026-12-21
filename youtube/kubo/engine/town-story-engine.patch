@@ -1007,7 +1007,7 @@ index 58ae6df..083b205 100644
          opts = arg.split(":") if arg else []
          gatekeeper(k, pose=next((o for o in opts if o in ("down", "reach", "wide")), "down"), red="red" in opts)
 diff --git a/bounce/render/proplib.py b/bounce/render/proplib.py
-index 87e808e..87412a7 100644
+index 87e808e..08b6e08 100644
 --- a/bounce/render/proplib.py
 +++ b/bounce/render/proplib.py
 @@ -165,10 +165,18 @@ def pizza_slice(k):
@@ -1417,18 +1417,18 @@ index 87e808e..87412a7 100644
 +def screen_1m(k): _bigscreen(k, "$1", "MILLION")
 +
 +
-+def _pricesign(k, a, b, c):
++def _pricesign(k, a, b, c, big=1.0):
 +    """Price board for a counter top (5.2 x 2.6), facing +y."""
 +    k.box((5.4, 0.3, 2.7), (0, 0, 1.55), "#f5b921", rough=0.3, bevel=0.1)
 +    k.box((5.0, 0.12, 2.3), (0, 0.16, 1.55), "#16264f", bevel=0.02)
 +    k.box((2.4, 0.9, 0.2), (0, 0, 0.1), "#f5b921", rough=0.3, bevel=0.04)
 +    _ftext(k, a, 0.5, (0, 0.25, 2.3), "#ffffff", 0.8)
-+    _ftext(k, b, 1.0, (0, 0.25, 1.25), c, 1.6)
++    _ftext(k, b, big, (0, 0.25, 1.25), c, 1.6)
 +
 +
 +def sign_250k(k): _pricesign(k, "FOREVER TICKET", "$250,000", "#facc15")
 +def sign_3m(k): _pricesign(k, "FOREVER TICKET", "$3,000,000", "#facc15")
-+def sign_sold0(k): _pricesign(k, "TICKETS SOLD", "0", "#ff5a4d")
++def sign_sold0(k): _pricesign(k, "TICKETS SOLD", "0", "#ff5a4d", 1.75)
 +
 +
  BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
@@ -1596,10 +1596,10 @@ index 0000000..e40605a
 \ No newline at end of file
 diff --git a/bounce/render/setlib/airport_gate.py b/bounce/render/setlib/airport_gate.py
 new file mode 100644
-index 0000000..49fb280
+index 0000000..0d25331
 --- /dev/null
 +++ b/bounce/render/setlib/airport_gate.py
-@@ -0,0 +1,144 @@
+@@ -0,0 +1,142 @@
 +"""airport_gate: departure hall with a glass wall onto the apron (saved set; metadata in airport_gate.json).
 +
 +Zones along x: check-in desk + jet bridge door (x -20..-8), open floor before the glass (x -8..8), waiting seats
@@ -1691,8 +1691,6 @@ index 0000000..49fb280
 +    D.box((-12.0, -7.2, 1.6), (7.0, 2.4, 3.2), navy)
 +    D.box((-12.0, -7.1, 3.35), (7.6, 3.0, 0.3), white)
 +    D.box((-12.0, -5.92, 1.7), (6.0, 0.2, 0.5), gold)
-+    D.box((-13.8, -7.3, 4.3), (1.6, 0.25, 1.3), dark)
-+    D.box((-13.8, -7.3, 3.6), (0.3, 0.3, 0.4), dark)
 +    D.build()
 +    for i, x in enumerate((-7.0, -4.4)):                                 # queue posts
 +        P = Batch("ag_post%d" % i)
@@ -1773,10 +1771,10 @@ index 0000000..447ef93
 \ No newline at end of file
 diff --git a/bounce/render/setlib/plane_cabin.py b/bounce/render/setlib/plane_cabin.py
 new file mode 100644
-index 0000000..0777fc5
+index 0000000..91e6f39
 --- /dev/null
 +++ b/bounce/render/setlib/plane_cabin.py
-@@ -0,0 +1,85 @@
+@@ -0,0 +1,84 @@
 +"""plane_cabin: first class cabin (saved set; metadata in plane_cabin.json).
 +
 +The aisle runs along y (x -1.9..1.9), seats face +y (the cockpit). Seats: c1 (left, y -3), c2 (right, y -3),
@@ -1803,8 +1801,7 @@ index 0000000..0777fc5
 +    for s in (-1, 1):
 +        C.box((x + s * 2.02, y - 0.2, 1.7), (0.55, 3.3, 3.3), shell)
 +        C.box((x + s * 2.02, y - 0.2, 3.42), (0.65, 3.4, 0.16), gold)
-+    ob = C.build()
-+    S.occluder(ob)
++    C.build()
 +
 +
 +def build(rng, lk):

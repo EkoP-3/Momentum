@@ -293,7 +293,7 @@
     {
      "at": "w3",
      "on": "kubo",
-     "size": 0.11,
+     "size": 0.14,
      "height": "high",
      "az": 48,
      "move": "orbit",
@@ -354,7 +354,8 @@
      "at": "w5",
      "on": "boss",
      "size": 0.36,
-     "height": "ground",
+     "height": "chest",
+     "el": 15.0,
      "az": 0,
      "move": "push",
      "amount": 0.15,
@@ -467,13 +468,6 @@
      "at": 0,
      "on": "c1",
      "seated": true,
-     "face": "smug"
-    },
-    {
-     "who": "kubo",
-     "do": "pose",
-     "pose": "arms_crossed",
-     "at": 0,
      "face": "smug"
     }
    ],
@@ -1587,7 +1581,8 @@
      "at": 0,
      "on": "boss",
      "size": 0.36,
-     "height": "ground",
+     "height": "chest",
+     "el": 15.0,
      "az": 0,
      "move": "push",
      "amount": 0.15
@@ -1603,7 +1598,8 @@
      "at": "w8",
      "on": "boss",
      "size": 0.36,
-     "height": "ground",
+     "height": "chest",
+     "el": 15.0,
      "az": 0,
      "move": "pull",
      "amount": 0.15
@@ -2136,7 +2132,7 @@
     {
      "at": 0,
      "on": "kubo",
-     "size": "close",
+     "size": "medium",
      "height": "chest",
      "az": -10,
      "move": "push"
@@ -2144,7 +2140,7 @@
     {
      "at": "w3",
      "on": "kubo",
-     "size": 0.09,
+     "size": 0.13,
      "height": "top",
      "az": 20,
      "move": "orbit",
@@ -2265,7 +2261,7 @@
      "on": "boss",
      "size": "medium",
      "height": "chest",
-     "az": -25,
+     "az": 16,
      "move": "push"
     },
     {
@@ -2381,8 +2377,8 @@
       "x": -11.4,
       "y": -6.7
      },
-     "size": "medium",
-     "height": "ground",
+     "size": "close",
+     "height": "chest",
      "az": 4,
      "punch": 0
     }
@@ -2401,7 +2397,8 @@
    "do": [
     {
      "who": "kubo",
-     "do": "alive",
+     "do": "face",
+     "face": "smug",
      "at": 0
     }
    ],
@@ -2695,7 +2692,7 @@
     {
      "at": 0,
      "on": "kubo",
-     "size": 0.11,
+     "size": 0.14,
      "height": "high",
      "az": 48,
      "move": "push",
