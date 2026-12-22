@@ -379,6 +379,15 @@ def storm(flashes):
     return draw
 
 
+def lift(gamma=0.62):
+    """Karanlık çekimi aydınlatır (gölgeleri açar, parlak yerleri korur)."""
+    lut = [int(255 * (i / 255) ** gamma) for i in range(256)] * 3
+
+    def draw(base, lt, t):
+        return base.convert("RGB").point(lut).convert("RGBA")
+    return draw
+
+
 def _beat_starts():
     p = json.load(open(os.path.join(sys.argv[1], "plan.json")))
     out, k = [], 0
@@ -395,11 +404,11 @@ def config(clip):
     END = 64.35
     t_run, t_win, t_alc = at("run"), at("window"), at("alcatraz")
     BUB = [
-        (at("mine") - 0.05, "bro WHAT \U0001f480", -3, 900),
+        (at("even") - 0.05, "bro WHAT \U0001f480", -3, 900),
         (at("suit") + 0.02, "fit check \U0001f3a9", 3, 960),
         (at("believed") + 0.1, "aura +10,000", -3, 960),
         (at("poisson") - 0.1, "\U0001f41f\U0001f41f\U0001f41f", 3, 960),
-        (at("bribe") + 0.05, "tip included \U0001f62d", 3, 960),
+        (at("bribe") + 0.05, "tip included \U0001f62d", 3, 1120),
         (at("embarrassed") + 0.1, "lil bro got finessed \U0001f480", -3, 960),
         (at("guy") - 0.1, "not today unc", 3, 960),
         (t_win + 0.75, "just cleaning windows \U0001f9fd", -3, 1010),
@@ -415,13 +424,14 @@ def config(clip):
         "narration": os.path.join(clip, "audio", "final_audio.wav"),
         "music": os.path.join(PR, "music_numbers.m4a"),  # kullanıcının parçası (depoya eklenmez)
         "music_start": 0.0, "music_vol": 0.2, "duck_ratio": 3,
-        "caption_y": 340, "caption_y_at": [(s(34), s(35), 960)], "caption_size": 76, "caption_mode": "word", "caption_case": "lower",
+        "caption_y": 340, "caption_y_at": [(s(13), s(15), 780), (n2 - 0.02, s(21), 900), (s(21), s(22), 780), (s(34), s(35), 960)], "caption_size": 76, "caption_mode": "word", "caption_case": "lower",
         "titles": [],
         "cutaways": [
             {"start": s(2), "end": s(3), "draw": old_film(s(3) - s(2), 0.5, ("PARIS", "1925"))},
             {"start": at("papers"), "end": s(7), "draw": forged(at("papers") + 0.36)},
             {"start": tm, "end": at("morning") + 0.3, "draw": rail_map(at("morning") + 0.3 - tm)},
             {"start": n1, "end": n2, "draw": gazette([(n1, ["COW WINS", "PRIZE"], "Moo, says cow", "\U0001f404"), (n1 + 0.36, ["MAN FINDS", "NICE HAT"], "It fits", "\U0001f3a9")])},
+            {"start": s(27) + 3.1, "end": s(27) + 4.0, "draw": lift()},
             {"start": at("for", 4), "end": s(29), "draw": years_cut(s(29) - at("for", 4))},
             {"start": s(34), "end": s(35), "draw": storm([t_alc, t_alc + 0.62])},
             {"start": c, "end": s(36), "draw": case_file([c + 0.32, c + 0.62, c + 0.92, c + 1.2, c + 1.5])},

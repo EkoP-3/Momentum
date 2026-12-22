@@ -438,9 +438,10 @@ def compose_frame(i):
     base = _zoom(base, t)
     dx, dy = _shake(t)
     if dx or dy:
-        b2 = Image.new("RGBA", (W, H), (0, 0, 0, 255))
-        b2.paste(base, (dx, dy))
-        base = b2
+        m = int(max(abs(dx), abs(dy))) + 1          # kenarda siyah çizgi kalmasın: hafif büyütüp kaydır
+        big = base.resize((W + 2 * m, H + 2 * m), Image.BILINEAR)
+        x, y = m - int(dx), m - int(dy)
+        base = big.crop((x, y, x + W, y + H))
 
     # flaş
     for at, dur in cfg.get("flash", []):
