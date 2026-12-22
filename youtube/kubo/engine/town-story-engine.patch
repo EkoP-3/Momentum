@@ -330,7 +330,7 @@ index 48c947f..94fa64e 100644
          a = S.actor(_name(S), avatar=_pick(rng, avatars, avoid), x=x, y=y, yaw=yaw)
 diff --git a/bounce/moves/lively.py b/bounce/moves/lively.py
 new file mode 100644
-index 0000000..c468c2b
+index 0000000..f1ed3ea
 --- /dev/null
 +++ b/bounce/moves/lively.py
 @@ -0,0 +1,403 @@
@@ -654,13 +654,13 @@ index 0000000..c468c2b
 +
 +
 +def shake_hands(S, a, b, t, n=3, face="happy"):
-+    """Stand 2.8-3.4 studs apart. Right hands meet at t and pump n times."""
++    """Stand about 4.2 studs apart. Both turn the right shoulder in, so the right hands meet at t and pump n times."""
 +    _face_each(S, a, b, max(0.0, t - 0.4))
 +    per = 0.24
 +    t1 = t + n * per
 +    for p in (a, b):
 +        W._plant(p, max(0.0, t - 0.4))
-+        p.move(t - 0.22, 0.2, {"rarm.swing": 78.0, "rarm.raise": -14.0, "torso.pitch": 7.0, "head.nod": -5.0}, "out")
++        p.move(t - 0.22, 0.2, {"rarm.swing": 78.0, "rarm.raise": 0.0, "torso.twist": 42.0, "head.turn": -36.0, "torso.pitch": 4.0, "head.nod": -5.0}, "out")
 +        if face:
 +            p.face(t, face)
 +
@@ -738,7 +738,7 @@ index 0000000..c468c2b
 +    _rest(b, te + 5 * F)
 +    return te
 diff --git a/bounce/render/blender_render.py b/bounce/render/blender_render.py
-index 22d0662..d02521a 100644
+index 22d0662..8b4e7a3 100644
 --- a/bounce/render/blender_render.py
 +++ b/bounce/render/blender_render.py
 @@ -68,7 +68,8 @@ if FR:
@@ -1352,12 +1352,24 @@ index 22d0662..d02521a 100644
      bsets.update_effects(scn.frame_current, data, fr)
      bsets.update_cutaways(fr["cam"]["pos"], fr["cam"].get("target"))
      bsets.apply_shot_hides(fr.get("cut", 0), (scn.frame_current - 1) / data["fps"])   # per shot, never mid-shot
-@@ -613,6 +1119,15 @@ for _fi, _fr in enumerate(frames):
+@@ -613,6 +1119,27 @@ for _fi, _fr in enumerate(frames):
              HOLE_Z[(_n, _fi + 1)] = _ground_z(_st["loc"][0], _st["loc"][1])
  bpy.app.handlers.frame_change_pre.append(_apply_frame)
  
 +# last frame of every shot: held until the cut, so the blur never smears into the next camera
 +CUT_LAST = {i + 1 for i in range(len(frames) - 1) if frames[i].get("cut", 0) != frames[i + 1].get("cut", 0)}
++
++
++def _carry(fc):
++    """Camera curves: let a moving camera (whip) keep its speed through the last frame of a shot, so that frame is
++    blurred like the ones before it. Without this the held frame is one sharp still in the middle of the whip."""
++    v = {int(round(k.co[0])): k.co[1] for k in fc.keyframe_points}
++    for f in sorted(CUT_LAST):
++        if f in v and f - 1 in v and f - 1 not in CUT_LAST:
++            fc.keyframe_points.insert(f + BLUR, v[f] + BLUR * (v[f] - v[f - 1])).interpolation = "CONSTANT"
++            for k in fc.keyframe_points:
++                if abs(k.co[0] - f) < 1e-3:
++                    k.interpolation = "LINEAR"
 +
 +
 +def _interp(fc):
@@ -1368,23 +1380,27 @@ index 22d0662..d02521a 100644
  # linear interpolation between the per-frame keys (motion blur samples between frames)
  for ob in list(bpy.data.objects) + [cam.data]:
      ad = getattr(ob, "animation_data", None)
-@@ -621,8 +1136,7 @@ for ob in list(bpy.data.objects) + [cam.data]:
+@@ -621,8 +1148,9 @@ for ob in list(bpy.data.objects) + [cam.data]:
              for fc in ad.action.fcurves:
                  if fc.data_path == "hide_render":
                      continue
 -                for kp in fc.keyframe_points:
 -                    kp.interpolation = "LINEAR"
 +                _interp(fc)
++                if BLUR > 0 and ob in (cam, cam.data):
++                    _carry(fc)
          except AttributeError:  # Blender 5 layered actions
              for layer in ad.action.layers:
                  for strip in layer.strips:
-@@ -632,8 +1146,29 @@ for ob in list(bpy.data.objects) + [cam.data]:
+@@ -632,8 +1160,31 @@ for ob in list(bpy.data.objects) + [cam.data]:
                                  for kp in fc.keyframe_points:
                                      kp.interpolation = "CONSTANT"
                                  continue
 -                            for kp in fc.keyframe_points:
 -                                kp.interpolation = "LINEAR"
 +                            _interp(fc)
++                            if BLUR > 0 and ob in (cam, cam.data):
++                                _carry(fc)
 +
 +if os.environ.get("BQ_COUNTER_ONLY"):               # overlay pass: only the counters, on a transparent background
 +    keep = set()

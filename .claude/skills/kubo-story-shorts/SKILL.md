@@ -181,7 +181,7 @@ Motorda `moves/lively.py`. Hepsi isteğe bağlı; eski planlar aynı kalır. Yal
 | `throw` (item, to, at) | `to` karakterse yakalar, `[x,y,z]` ise yere düşer; `at` = elden çıkış anı (en az 0.7) |
 | `dance` (until, style, bpm) | groove, floss, robot, spin |
 | `laugh`, `panic` (until, reach) | karnını tutarak gülme; kollar havada sağa sola koşma |
-| `handshake` (to), `shove` (to, dist), `drag` (target, to) | ikili temas; tokalaşma için aralık 2.8-3.4 |
+| `handshake` (to), `shove` (to, dist), `drag` (target, to) | ikili temas; tokalaşma için aralık 4.2 |
 | `pose` / `point` + `"antic": true` | pozdan önce küçük ters hareket |
 
 Kamera (`shots` içinde): `"via": "whip"` veya `"fly"` (kesme yerine savrularak geçiş), `"handheld": 0.6-1.0`, `"track": "side|front|back|low"` (koşanla birlikte gider), `"crash"`, `"dutch"`. Plan düzeyinde `"blur": 0.4` hareket bulanıklığı açar.
