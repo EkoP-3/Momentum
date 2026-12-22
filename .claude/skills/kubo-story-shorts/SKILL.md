@@ -167,3 +167,26 @@ Sorun: hook ilk 3 sn'yi tutuyor, ortada "ben ne izliyorum" hissi, sonda "ee?" ka
 - **Her cümlede yeni görüntü ya da yeni kamera açısı.** Açı çeşitleri: yerden (ground), tepeden (height "top"), yatık (roll, değer kare başına dönme hızıdır: 0.3–0.5), dönen (orbit), ani zoom (punch).
 - 2D anlatım katmanları (compose.py `cutaways` / `overlays`): afiş, grafik, sayaç, damga, tanım kartı. Konuyu anlatan bilgi 2D ile verilir.
 - Konu yönü: Roblox karakterleriyle gerçek tarih / finans / felsefe olayları; Kubo olayı **yaşar**, anlatmaz.
+
+## Canlı hareket modülleri (2026-12-22)
+
+Motorda `moves/lively.py`. Hepsi isteğe bağlı; eski planlar aynı kalır. Yalnızca poz + yüz değişimiyle anlatma: her sahnede en az bir gerçek aksiyon olsun.
+
+| `do` | ne yapar |
+|---|---|
+| `dash` (to, skid, wind) | geri yaslanır, koşar, topukla kayarak durur, toz çıkar. `run` yerine bunu kullan |
+| `sneak` (to) | sinsi yürüyüş, sağa sola bakar |
+| `stumble` (dist) | tökezler, kollar pervane, toparlanır |
+| `push_along` (to, prop) | ağır eşyayı iter; `prop` = aynı sahnedeki eşyanın `name`'i |
+| `throw` (item, to, at) | `to` karakterse yakalar, `[x,y,z]` ise yere düşer; `at` = elden çıkış anı (en az 0.7) |
+| `dance` (until, style, bpm) | groove, floss, robot, spin |
+| `laugh`, `panic` (until, reach) | karnını tutarak gülme; kollar havada sağa sola koşma |
+| `handshake` (to), `shove` (to, dist), `drag` (target, to) | ikili temas; tokalaşma için aralık 2.8-3.4 |
+| `pose` / `point` + `"antic": true` | pozdan önce küçük ters hareket |
+
+Kamera (`shots` içinde): `"via": "whip"` veya `"fly"` (kesme yerine savrularak geçiş), `"handheld": 0.6-1.0`, `"track": "side|front|back|low"` (koşanla birlikte gider), `"crash"`, `"dutch"`. Plan düzeyinde `"blur": 0.4` hareket bulanıklığı açar.
+
+Hız ve kontrol:
+- Pozları render etmeden gör: `python bounce/tools/stickview.py <klip> <çıktı.jpg> 1,2,3 6 cam` (saniyeler sürer, siyah bantlar 9:16 kadrajın dışı).
+- Takip kamerası normalde geriden gelir; hızlı koşuda `"follow": 0.35` ver, yoksa karakter kadrajdan çıkar.
+- Render süresi çözünürlükten çok sete bağlı: `park` kare başına `baseplate`'in yaklaşık iki katı.
