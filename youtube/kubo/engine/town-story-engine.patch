@@ -117,13 +117,33 @@ index c747333..cac1cbb 100644
                      actors={a.name: a.avatar for a in self.actors},
                      captions=self.captions, effects=self.effects, props=self.props, events=self.events(),
 diff --git a/bounce/core/propinfo.py b/bounce/core/propinfo.py
-index 505fd48..8faa046 100644
+index 505fd48..92b0014 100644
 --- a/bounce/core/propinfo.py
 +++ b/bounce/core/propinfo.py
-@@ -11,11 +11,34 @@ Use in plan.json:
+@@ -11,11 +11,54 @@ Use in plan.json:
  # hold: the right arm points forward and the item sits upright in the fist, its front (+y) pointing away from the
  # body (grip computed by grip()). Optional per-item "grip" (x, y, z in arm space) / "hold_rot" overrides.
  PROPS = {
++    # Dance Plague episode (render/strasbourg_props.py)
++    "drum":         dict(size=(2.5, 2.5, 1.8), hand=True, grip=(-1.0, -0.9, -2.2)),
++    "drum_stand":   dict(size=(2.0, 2.0, 1.9)),
++    "drum_set":     dict(size=(2.5, 2.5, 3.6)),
++    "mallet":       dict(size=(0.6, 1.9, 0.6), hand=True, grip=(0.0, -0.05, -0.85)),
++    "wagon":        dict(size=(9.0, 4.6, 3.2)),
++    "board_1":      dict(size=(6.8, 1.6, 7.7)),
++    "board_35":     dict(size=(6.8, 1.6, 7.7)),
++    "board_400":    dict(size=(6.8, 1.6, 7.7)),
++    "focus":        dict(size=(2.6, 1.0, 1.8)),
++    "plank_big":    dict(size=(2.3, 9.0, 2.0)),
++    "basket_empty": dict(size=(2.3, 2.3, 0.8)),
++    "bread":        dict(size=(0.8, 1.9, 0.7), hand=True),
++    "mob_a":        dict(size=(9.0, 9.0, 6.6)),
++    "mob_b":        dict(size=(9.0, 9.0, 6.6)),
++    "mob_c":        dict(size=(9.0, 9.0, 6.6)),
++    "red_shoes":    dict(size=(2.0, 1.5, 1.2), hand=True),
++    "shoe_broken":  dict(size=(0.9, 1.7, 1.2)),
++    "scroll":       dict(size=(2.3, 0.2, 2.5), hand=True),
++    "pipe":         dict(size=(0.7, 2.8, 0.7), hand=True, grip=(0.0, 0.0, -0.9)),
 +    # Eiffel episode (render/paris_props.py)
 +    "sale_sign":    dict(size=(7.4, 0.9, 7.6)),
 +    "bolt":         dict(size=(1.6, 1.6, 2.0)),
@@ -155,7 +175,7 @@ index 505fd48..8faa046 100644
      "toothbrush":   dict(size=(0.18, 1.5, 0.2), hand=True),
      "ticket":       dict(size=(1.0, 0.04, 0.55), hand=True),
      "remote":       dict(size=(0.4, 1.3, 0.18), hand=True),
-@@ -29,6 +52,14 @@ PROPS = {
+@@ -29,6 +72,14 @@ PROPS = {
      "lamp_broken":  dict(size=(3.0, 2.4, 0.6)),
      "mud":          dict(size=(4.5, 3.5, 0.06)),
      "cookie_jar":   dict(size=(1.3, 1.3, 1.7)),
@@ -170,7 +190,7 @@ index 505fd48..8faa046 100644
      "plates_broken": dict(size=(3.2, 2.6, 0.2)),
      "plate_stack":  dict(size=(1.6, 1.6, 0.7)),
      "pizza_box":    dict(size=(2.4, 2.4, 0.5), hand=True),          # held flat, like a tray
-@@ -58,6 +89,7 @@ PROPS = {
+@@ -58,6 +109,7 @@ PROPS = {
      "slide":        dict(size=(3.0, 11.0, 6.4)),
      "jungle_gym":   dict(size=(6.4, 3.4, 5.0)),
      "exam_bed":     dict(size=(2.7, 6.1, 3.2)),
@@ -178,7 +198,7 @@ index 505fd48..8faa046 100644
      "medical_cabinet": dict(size=(4.1, 1.7, 5.2)),
      # the maze (2026-11-20)
      "maze_door":    dict(size=(7.4, 2.0, 36.0)),
-@@ -71,6 +103,20 @@ PROPS = {
+@@ -71,6 +123,20 @@ PROPS = {
      "map_pile":     dict(size=(3.0, 2.0, 0.4)),
      "pizza_box_open": dict(size=(2.4, 2.4, 2.6), hand=True),
      "finish_ribbon": dict(size=(8.4, 0.6, 4.8)),
@@ -199,7 +219,7 @@ index 505fd48..8faa046 100644
  }
  HAND = {k for k, v in PROPS.items() if v.get("hand")}
  
-@@ -80,6 +126,8 @@ SURFACES = {
+@@ -80,6 +146,8 @@ SURFACES = {
      "bedroom": {"desk": (8.7, -0.5, 11.6, 5.3, 3.15), "bed": (-11.4, -8.0, -5.4, 2.0, 2.5)},
      "cafeteria": {"caf_table_l": (-26.0, 3.8, -17.0, 6.2, 3.1), "caf_table_r": (17.0, 3.8, 26.0, 6.2, 3.1)},
      "map_room": {"desk": (-4.0, -4.4, 4.0, -1.6, 3.1)},
@@ -208,7 +228,7 @@ index 505fd48..8faa046 100644
  }
  
  
-@@ -89,7 +137,17 @@ SEATS = {
+@@ -89,7 +157,17 @@ SEATS = {
      "park": {"bench%d" % (i + 1): (x, -4.6, 0.0, 1.45) for i, x in enumerate((-22.0, -6.0, 10.0, 34.0))},
      "school_front": {"bench": (30.0, 3.9, 0.0, 1.6)},
      "bedroom": {"bed": (-5.9, -3.0, -90.0, 2.5)},
@@ -226,7 +246,7 @@ index 505fd48..8faa046 100644
  }
  SWING_SEATS = ((-2.2, 0.0), (2.2, 0.0))       # seat offsets inside a swing_set prop; seat top 1.66
  
-@@ -106,6 +164,9 @@ def seat(set_name, name, props=()):
+@@ -106,6 +184,9 @@ def seat(set_name, name, props=()):
                  x, y = p["pos"][0] + ox * c - oy * s, p["pos"][1] + ox * s + oy * c
                  return dict(x=x, y=y, yaw=p.get("yaw", 0), h=1.66)
          raise ValueError("sit on %r: the beat has no swing_set prop" % name)
@@ -330,10 +350,10 @@ index 48c947f..94fa64e 100644
          a = S.actor(_name(S), avatar=_pick(rng, avatars, avoid), x=x, y=y, yaw=yaw)
 diff --git a/bounce/moves/lively.py b/bounce/moves/lively.py
 new file mode 100644
-index 0000000..f1ed3ea
+index 0000000..8b6e30f
 --- /dev/null
 +++ b/bounce/moves/lively.py
-@@ -0,0 +1,403 @@
+@@ -0,0 +1,474 @@
 +"""LIVELY move family (Kubo): moves with anticipation and follow-through, new actions, two-person contact.
 +
 +Everything is opt-in (new verbs in tools/plan_story.py), old plans render exactly as before.
@@ -584,6 +604,23 @@ index 0000000..f1ed3ea
 +            m = [p[i] + (c[i] - p[i]) * u for i in range(3)]
 +            o = {"larm.swing": m[0], "rarm.swing": m[1], "head.turn": m[2], "torso.twist": -0.5 * m[2],
 +                 "root.z": 0.0}
++        elif style == "jig":                      # folk hop: a knee up on every beat, arms swinging high, body rocking
++            up = math.sin(math.pi * (ph % 1.0))
++            sd = 1.0 if int(ph) % 2 == 0 else -1.0
++            o = {"lleg.swing": (52.0 if sd > 0 else -14.0) * up, "rleg.swing": (52.0 if sd < 0 else -14.0) * up,
++                 "larm.swing": 96.0 - 58.0 * s, "rarm.swing": 96.0 + 58.0 * s, "arms.raise": 24.0, "torso.roll": 9.0 * s,
++                 "torso.pitch": 5.0 * math.cos(2 * math.pi * ph), "head.tilt": -11.0 * s, "root.z": 0.62 * up}
++        elif style == "kick":                     # hands up, legs flying out to the side
++            up = math.sin(math.pi * (ph % 1.0))
++            sd = 1.0 if int(ph) % 2 == 0 else -1.0
++            o = {"lleg.raise": 40.0 * up * (sd > 0), "rleg.raise": 40.0 * up * (sd < 0), "arms.swing": 158.0,
++                 "arms.raise": -12.0 + 16.0 * s, "torso.roll": 13.0 * s, "head.tilt": -12.0 * s, "root.z": 0.42 * up}
++        elif style == "tired":                    # cannot stop: head hanging, arms dangling, feet dragging on the beat
++            sd = 1.0 if int(ph) % 2 == 0 else -1.0
++            up = math.sin(math.pi * (ph % 1.0))
++            o = {"torso.pitch": 19.0 + 4.0 * math.cos(2 * math.pi * ph), "torso.roll": 10.0 * s, "head.nod": 22.0, "head.tilt": 13.0 * s,
++                 "larm.swing": 24.0 + 20.0 * s, "rarm.swing": 24.0 - 20.0 * s, "lleg.swing": 24.0 * up * (sd > 0),
++                 "rleg.swing": 24.0 * up * (sd < 0), "root.z": 0.14 * up}
 +        elif style == "spin":
 +            o = {"arms.raise": 46.0 + 14.0 * s, "arms.swing": 20.0, "torso.roll": 6.0 * s, "root.z": 0.10 * hopz}
 +        else:                                     # groove: step side to side, arms pump
@@ -595,6 +632,60 @@ index 0000000..f1ed3ea
 +        return {c: v * e for c, v in o.items()}
 +    a.layer(fn)
 +    return t1
++
++
++def drum(S, a, t0, t1, bpm=124.0, hit=None, wild=0.0):
++    """Both mallets on a drum in front of the belly, alternating on the half beat; the body bounces, the head bangs.
++    hit = sfx name per stroke (None = silent, the edit adds the drum). wild 0..1 = bigger strokes."""
++    W._plant(a, t0)
++    b = 30.0 / bpm
++    A.pose(a, max(0.0, t0 - 0.25), {"arms.swing": 62.0, "arms.raise": -10.0, "torso.pitch": 8.0})
++
++    def fn(actor, tt):
++        e = _env(tt, t0, t1, 0.1)
++        if not e:
++            return {}
++        ph = (tt - t0) / b
++        def st(q):                                # up slowly, down fast: one stroke per two half beats
++            u = ((ph + q) / 2.0) % 1.0
++            return math.sin(math.pi * u ** 1.9)
++        amp = 52.0 + 50.0 * wild
++        l, r = st(0.0), st(1.0)
++        return {"larm.swing": amp * l * e, "rarm.swing": amp * r * e, "torso.roll": (4.0 + 5.0 * wild) * (r - l) * e,
++                "torso.pitch": (3.0 + 6.0 * wild) * math.cos(math.pi * ph) * e, "head.nod": (7.0 + 12.0 * wild) * math.cos(math.pi * ph) * e,
++                "root.z": (0.08 + 0.2 * wild) * abs(math.sin(math.pi * ph / 2)) * e}
++    a.layer(fn)
++    if hit:
++        k = 0
++        while t0 + k * b < t1:
++            _sfx(S, t0 + k * b, hit, 0.35)
++            k += 1
++    return t1
++
++
++def tap(a, t0, t1, bpm=124.0, side="rleg", grow=1.0):
++    """The foot taps by itself; the upper body stays still (that is the scary part)."""
++    b = 60.0 / bpm
++
++    def fn(actor, tt):
++        if tt < t0 or tt > t1:
++            return {}
++        ph = (tt - t0) / b
++        u = ph % 1.0
++        k = min(1.0, 0.55 + 0.45 * grow * (tt - t0) / max(0.2, t1 - t0))
++        return {side + ".swing": 30.0 * k * max(0.0, math.sin(math.pi * u)), side + ".raise": 5.0 * k * max(0.0, math.sin(math.pi * u))}
++    a.layer(fn)
++    return t1
++
++
++def carry_rider(r, a, t0, t1, n=24):
++    """r stands on whatever a is pushing: same path, same steps."""
++    x0, y0, rx, ry = a.value("root.x", t0), a.value("root.y", t0), r.value("root.x", t0), r.value("root.y", t0)
++    r.hold(t0, ["root.x", "root.y"])
++    m = max(2, int((t1 - t0) * n))
++    for k in range(1, m + 1):
++        tt = t0 + (t1 - t0) * k / m
++        r.key(tt, {"root.x": rx + a.value("root.x", tt) - x0, "root.y": ry + a.value("root.y", tt) - y0}, "linear")
 +
 +
 +def laugh(a, t0, t1, scene=None):
@@ -738,7 +829,7 @@ index 0000000..f1ed3ea
 +    _rest(b, te + 5 * F)
 +    return te
 diff --git a/bounce/render/blender_render.py b/bounce/render/blender_render.py
-index 22d0662..8b4e7a3 100644
+index 22d0662..69862d3 100644
 --- a/bounce/render/blender_render.py
 +++ b/bounce/render/blender_render.py
 @@ -68,7 +68,8 @@ if FR:
@@ -1150,7 +1241,17 @@ index 22d0662..8b4e7a3 100644
  
  # hand props (phone / camera) on the right hand, shown in their windows; belly shell for heavy characters
  HELD = {}
-@@ -374,7 +727,9 @@ def _make_hole(aname):
+@@ -169,7 +522,8 @@ for aname, items in (data.get("held") or {}).items():
+     if arm is None:
+         continue
+     for kind, t0, t1 in items:
+-        HELD.setdefault(aname, []).append((_hand_item(kind, arm), t0, t1))
++        left = kind.startswith("L:")                      # "L:mallet" = in the left hand
++        HELD.setdefault(aname, []).append((_hand_item(kind[2:] if left else kind, rigs[aname]["parts"].get("Left Arm") if left else arm), t0, t1))
+ 
+ for aname, rig in rigs.items():
+     if any("girth" in fr["actors"].get(aname, {}) for fr in frames[:: max(1, len(frames) // 40)] + frames[-1:]):
+@@ -374,7 +728,9 @@ def _make_hole(aname):
  
  
  for aname in rigs:
@@ -1161,7 +1262,7 @@ index 22d0662..8b4e7a3 100644
          _make_hole(aname)
  
  GROUND = {}      # (round x, round y) -> top of the floor there (sidewalks and paths sit above z = 0)
-@@ -407,11 +762,15 @@ for name, rig in rigs.items():
+@@ -407,11 +763,15 @@ for name, rig in rigs.items():
  face_imgs = {}
  
  
@@ -1182,7 +1283,7 @@ index 22d0662..8b4e7a3 100644
  
  
  # ------------------------------------------------------------------ compositor: bloom + grade
-@@ -551,6 +910,11 @@ for i, fr in enumerate(frames):
+@@ -551,6 +911,11 @@ for i, fr in enumerate(frames):
          rig = rigs[name]
          r = rig["root"]
          r.location = st["loc"]
@@ -1194,7 +1295,7 @@ index 22d0662..8b4e7a3 100644
          r.rotation_euler = (0, 0, st["yaw"])
          r.keyframe_insert("location", frame=f)
          r.keyframe_insert("rotation_euler", frame=f)
-@@ -565,6 +929,147 @@ if dof_log:
+@@ -565,6 +930,147 @@ if dof_log:
      print("DOF (frame, framed h, px, f-stop):", dof_log[:: max(1, len(dof_log) // 8)])
  
  
@@ -1342,7 +1443,7 @@ index 22d0662..8b4e7a3 100644
  # visibility of children follows root via a handler (hide_render does not inherit)
  def _apply_frame(scn, *_):
      i = max(0, min(len(frames) - 1, scn.frame_current - 1))
-@@ -597,7 +1102,8 @@ def _apply_frame(scn, *_):
+@@ -597,7 +1103,8 @@ def _apply_frame(scn, *_):
          fn = st.get("face")
          if name in face_nodes:
              node, orig = face_nodes[name]
@@ -1352,7 +1453,7 @@ index 22d0662..8b4e7a3 100644
      bsets.update_effects(scn.frame_current, data, fr)
      bsets.update_cutaways(fr["cam"]["pos"], fr["cam"].get("target"))
      bsets.apply_shot_hides(fr.get("cut", 0), (scn.frame_current - 1) / data["fps"])   # per shot, never mid-shot
-@@ -613,6 +1119,27 @@ for _fi, _fr in enumerate(frames):
+@@ -613,6 +1120,27 @@ for _fi, _fr in enumerate(frames):
              HOLE_Z[(_n, _fi + 1)] = _ground_z(_st["loc"][0], _st["loc"][1])
  bpy.app.handlers.frame_change_pre.append(_apply_frame)
  
@@ -1380,7 +1481,7 @@ index 22d0662..8b4e7a3 100644
  # linear interpolation between the per-frame keys (motion blur samples between frames)
  for ob in list(bpy.data.objects) + [cam.data]:
      ad = getattr(ob, "animation_data", None)
-@@ -621,8 +1148,9 @@ for ob in list(bpy.data.objects) + [cam.data]:
+@@ -621,8 +1149,9 @@ for ob in list(bpy.data.objects) + [cam.data]:
              for fc in ad.action.fcurves:
                  if fc.data_path == "hide_render":
                      continue
@@ -1392,7 +1493,7 @@ index 22d0662..8b4e7a3 100644
          except AttributeError:  # Blender 5 layered actions
              for layer in ad.action.layers:
                  for strip in layer.strips:
-@@ -632,8 +1160,31 @@ for ob in list(bpy.data.objects) + [cam.data]:
+@@ -632,8 +1161,31 @@ for ob in list(bpy.data.objects) + [cam.data]:
                                  for kp in fc.keyframe_points:
                                      kp.interpolation = "CONSTANT"
                                  continue
@@ -2012,7 +2113,7 @@ index 0000000..b927c60
 +
 +BUILDERS = {n: f for n, f in globals().items() if callable(f) and not n.startswith("_") and n not in ("S", "Q")}
 diff --git a/bounce/render/proplib.py b/bounce/render/proplib.py
-index 87e808e..09d4ab1 100644
+index 87e808e..aba7bf3 100644
 --- a/bounce/render/proplib.py
 +++ b/bounce/render/proplib.py
 @@ -165,10 +165,18 @@ def pizza_slice(k):
@@ -2107,7 +2208,7 @@ index 87e808e..09d4ab1 100644
  
  
  def soccer_ball(k):
-@@ -606,15 +645,343 @@ def finish_ribbon(k):
+@@ -606,15 +645,345 @@ def finish_ribbon(k):
          k.box((0.45, 0.22, 0.45), (x * 1.1, 0.02, 4.3), "#111827" if x % 2 else "#ffffff", rough=0.6, bevel=0.0)
  
  
@@ -2450,6 +2551,8 @@ index 87e808e..09d4ab1 100644
 +    if name not in BUILDERS:
 +        import paris_props
 +        BUILDERS.update(paris_props.BUILDERS)
++        import strasbourg_props
++        BUILDERS.update(strasbourg_props.BUILDERS)
      k = Kit("prop_" + name)
      BUILDERS[name](k)
      if parent is not None:
@@ -3764,6 +3867,380 @@ index 0000000..a0d5586
 +    G.build()
 +    K.text("POISSON", (0, -9.1, 10.85), 1.55, "#ffd98a"); K.text("SCRAP METAL", (0, -9.1, 9.62), 0.72, "#fff4da")
 +    Q.tower("sy_tower", -34, -190, 0.0, 90.0)
+diff --git a/bounce/render/setlib/stras_hall.json b/bounce/render/setlib/stras_hall.json
+new file mode 100644
+index 0000000..91b7ee8
+--- /dev/null
++++ b/bounce/render/setlib/stras_hall.json
+@@ -0,0 +1,20 @@
++{
++ "use": "council hall 1518: doctors' table, books, jars, tall window",
++ "look": "room",
++ "surface": "wood",
++ "stage": [
++  -8,
++  -3,
++  8,
++  7
++ ],
++ "spots": [
++  [
++   -7,
++   3,
++   30
++  ]
++ ],
++ "ambience": null,
++ "lanes": []
++}
+\ No newline at end of file
+diff --git a/bounce/render/setlib/stras_hall.py b/bounce/render/setlib/stras_hall.py
+new file mode 100644
+index 0000000..8955103
+--- /dev/null
++++ b/bounce/render/setlib/stras_hall.py
+@@ -0,0 +1,73 @@
++"""stras_hall: the council hall where the doctors decide (metadata in stras_hall.json)."""
++import math
++
++import sets as S
++import sets_school as SK
++import paris_kit as Q
++import strasbourg_kit as K
++from sets import Batch, mat, emit_mat, _noise_mat
++
++
++def build(rng, lk):
++    night = Q.is_night(lk)
++    M = K.mats(True)
++    T, T2, gold = M["timb"], M["timb2"], mat("sh_gold", "#d9a53c", 0.35)
++    glow = emit_mat("sh_sky", "#ffdf9e" if not night else "#3a4f9a", 2.0)
++    bk = [mat("sh_b%d" % i, c, 0.8) for i, c in enumerate(("#8c2f2a", "#2f5a4a", "#34508a", "#a9762c", "#5b3a66", "#d8c9a4"))]
++
++    def back(B):
++        for cx in (-5.4, 0.0, 5.4):
++            B.box((cx, -8.9, 7.0), (3.9, 0.3, 8.4), T); B.box((cx, -8.72, 7.0), (3.3, 0.14, 7.8), glow)
++            for k in range(5):
++                B.box((cx - 1.65 + k * 0.825, -8.6, 7.0), (0.12, 0.1, 7.8), T)
++            for k in range(8):
++                B.box((cx, -8.58, 3.5 + k), (3.3, 0.08, 0.12), T)
++            for q, col in ((-0.83, "#c0392b"), (0.83, "#2f6db0")):
++                B.box((cx + q, -8.66, 8.0), (0.7, 0.06, 1.8), emit_mat("sh_g" + col[1:], col, 1.4))
++        for x in (-8.4, -2.7, 2.7, 8.4):
++            B.box((x, -8.7, 6.5), (0.7, 0.6, 13), T)
++        B.box((0, -8.75, 1.4), (19.6, 0.4, 2.8), T2); B.box((0, -8.5, 2.85), (19.8, 0.5, 0.26), T)
++
++    def side(B, s, X):
++        for z in (1.0, 3.2, 5.4, 7.6):
++            B.box((X - s * 0.9, -2.0, z), (1.7, 9.0, 0.22), T)
++            if z < 7:
++                y = -6.2
++                while y < 2.0:
++                    w = rng.uniform(0.3, 0.6)
++                    if rng.random() < 0.88:
++                        h = rng.uniform(1.2, 1.8)
++                        B.box((X - s * 1.0, y + w / 2, z + 0.11 + h / 2), (1.1, w - 0.04, h), rng.choice(bk))
++                    y += w
++        for y in (-6.6, 2.6):
++            B.box((X - s * 0.9, y, 4.2), (1.8, 0.3, 8.4), T)
++        B.box((X - s * 0.25, 5.6, 6.5), (0.3, 2.6, 7), M["shut"][1]); B.box((X - s * 0.45, 5.6, 6.5), (0.12, 1.9, 6.2), gold)
++    Q.room("sh", -10, 10, -9.0, 9.0, 13.0, _noise_mat("sh_pl", "#d9c39c", "#cdb48a", scale=5.0, rough=0.95), _noise_mat("sh_fl", "#8a5a36", "#774a2b", scale=8.0, rough=0.7), T, back, side)
++    B = Batch("sh_table")
++    for k in range(20):                                              # floor boards and a big rug
++        B.box((-9.5 + k, 0.0, 0.02 + 0.012 * (k % 2)), (0.95, 17.8, 0.05), mat("sh_fb%d" % (k % 3), ("#9b683f", "#8a5a36", "#a8744a")[k % 3], 0.7))
++    B.box((0, 2.2, 0.09), (9.0, 6.4, 0.08), M["shut"][1]); B.box((0, 2.2, 0.13), (8.2, 5.6, 0.08), gold); B.box((0, 2.2, 0.17), (7.7, 5.1, 0.08), M["shut"][2])
++    B.box((0, -3.6, 3.0), (11.0, 3.0, 0.36), T2)
++    for x in (-4.9, 0, 4.9):
++        B.box((x, -3.6, 1.4), (0.5, 2.2, 2.8), T)
++    B.box((0, -2.05, 2.4), (11.0, 0.14, 1.4), M["shut"][1]); B.box((0, -1.96, 1.85), (11.0, 0.06, 0.24), gold)
++    for x, n in ((-2.35, 3), (2.4, 2)):
++        for k in range(n):
++            B.box((x + 0.08 * (k % 2), -3.6, 3.36 + k * 0.36), (1.7, 1.2, 0.34), bk[k], yaw=k * 9)
++    for x, c in ((-1.45, "#59b36a"), (5.35, "#c8443c"), (1.5, "#4f86c6")):
++        B.cone((x, -3.3, 3.18), 0.34, 0.34, 0.85, mat("sh_j" + c[1:], c, 0.15), sides=10); B.cone((x, -3.3, 4.03), 0.2, 0.2, 0.24, T, sides=8)
++    B.box((0.0, -3.1, 3.24), (2.0, 1.4, 0.1), mat("sh_page", "#f2e5c4", 0.9)); B.box((0, -3.1, 3.3), (0.06, 1.4, 0.06), T)
++    for x in (-3.3, 3.5):
++        B.cone((x, -3.9, 3.18), 0.36, 0.2, 0.3, gold, sides=8); B.cone((x, -3.9, 3.45), 0.13, 0.13, 0.9, mat("sh_wax", "#fff3d6", 0.7), sides=8)
++        B.cone((x, -3.9, 4.35), 0.12, 0.0, 0.4, emit_mat("sh_fl", "#ffb347", 12.0), sides=6)
++    for q in (0, 90):
++        B.box((0, -1.0, 9.6), (6.0, 0.3, 0.3), T, yaw=q)
++    B.box((0, -1.0, 11.4), (0.12, 0.12, 3.4), M["iron"])
++    for k in range(4):
++        a = math.radians(k * 90)
++        x, y = 2.8 * math.cos(a), -1.0 + 2.8 * math.sin(a)
++        B.cone((x, y, 9.75), 0.14, 0.14, 0.7, mat("sh_wax", "#fff3d6", 0.7), sides=8); B.cone((x, y, 10.45), 0.13, 0.0, 0.42, emit_mat("sh_fl", "#ffb347", 12.0), sides=6)
++    B.build()
++    S.point((0, -3.4, 5.6), "#ffc676", 260.0, 0.5); S.point((0, -1, 9.2), "#ffd49a", 500.0, 1.4)
++    SK.area_light((0, 2.0, 12.4), (11.0, 9.0), 560.0 if not night else 220.0, "#ffe6c4" if not night else "#a9bcff", shadow=True, square=True)
++    S.point((0, -7.4, 7), "#ffd890", 380.0, 1.2)
+diff --git a/bounce/render/setlib/stras_road.json b/bounce/render/setlib/stras_road.json
+new file mode 100644
+index 0000000..81c0dc9
+--- /dev/null
++++ b/bounce/render/setlib/stras_road.json
+@@ -0,0 +1,20 @@
++{
++ "use": "mountain road with pines and snowy peaks",
++ "look": "day",
++ "surface": "dirt",
++ "stage": [
++  -8,
++  -3,
++  8,
++  7
++ ],
++ "spots": [
++  [
++   -7,
++   3,
++   30
++  ]
++ ],
++ "ambience": null,
++ "lanes": []
++}
+\ No newline at end of file
+diff --git a/bounce/render/setlib/stras_road.py b/bounce/render/setlib/stras_road.py
+new file mode 100644
+index 0000000..c0e1ed7
+--- /dev/null
++++ b/bounce/render/setlib/stras_road.py
+@@ -0,0 +1,35 @@
++"""stras_road: the road up to the shrine, pines and snowy peaks (metadata in stras_road.json)."""
++import paris_kit as Q
++import strasbourg_kit as K
++from sets import Batch, mat, plane, _noise_mat
++
++
++def build(rng, lk):
++    M = K.mats(Q.is_night(lk))
++    plane("sr_grass", -700, -700, 700, 700, 0.0, _noise_mat("sr_grass", "#6f9f58", "#5f8f4c", scale=9.0, rough=0.95, bump=0.15))
++    B = Batch("sr_path")
++    d = [mat("sr_d%d" % i, c, 0.95) for i, c in enumerate(("#c2a27a", "#b5956d", "#cbab84"))]
++    for k in range(60):
++        B.box((-120 + k * 4, 0.3, 0.05), (4.0, 7.4 + (k * 7 % 3) * 0.7, 0.1), d[k % 3])
++    for k in range(70):                                              # dry stone wall and grass tufts
++        x = -112 + k * 3.2
++        if k % 9 != 4:
++            B.box((x, -7.4, 0.8 + 0.1 * (k % 3)), (3.0, 1.2, 1.6 + 0.2 * (k % 3)), mat("sr_st%d" % (k % 2), ("#a7a6a0", "#8f908d")[k % 2], 0.95))
++        B.box((x + 1.0, 5.6 + rng.uniform(0, 2), 0.3), (0.5, 0.3, 0.7), M["leaf"], yaw=k * 40)
++        if k % 3 == 0:
++            B.box((x, -5.7, 0.35), (0.3, 0.3, 0.7), M["flow"][k % 3])
++    B.build()
++    P = Batch("sr_pines")
++    for k in range(120):
++        x, y = rng.uniform(-130, 130), -rng.uniform(12, 62)
++        K.pine(P, x, y, rng.uniform(1.1, 2.3), 0.0, k % 3)
++    for k in range(26):
++        x = rng.uniform(-110, 110)
++        K.pine(P, x, rng.uniform(48, 80), rng.uniform(1.2, 2.2), 0.0, k % 3)
++    P.build()
++    F = Batch("sr_mt")
++    for k, (x, y, r, h) in enumerate(((-120, -210, 70, 95), (-40, -240, 85, 125), (60, -220, 75, 105), (140, -200, 65, 85), (10, -170, 45, 55), (-190, -180, 70, 80), (210, -190, 70, 85))):
++        K.mountain(F, x, y, r, h, -4, 0.2 * k, k % 3)
++    F.build(shadows=False)
++    if Q.is_night(lk):
++        K.night_sky(rng)
+diff --git a/bounce/render/setlib/stras_shrine.json b/bounce/render/setlib/stras_shrine.json
+new file mode 100644
+index 0000000..70b9021
+--- /dev/null
++++ b/bounce/render/setlib/stras_shrine.json
+@@ -0,0 +1,20 @@
++{
++ "use": "mountain-top chapel with candles",
++ "look": "dusk",
++ "surface": "concrete",
++ "stage": [
++  -8,
++  -3,
++  8,
++  7
++ ],
++ "spots": [
++  [
++   -7,
++   3,
++   30
++  ]
++ ],
++ "ambience": null,
++ "lanes": []
++}
+\ No newline at end of file
+diff --git a/bounce/render/setlib/stras_shrine.py b/bounce/render/setlib/stras_shrine.py
+new file mode 100644
+index 0000000..5c91031
+--- /dev/null
++++ b/bounce/render/setlib/stras_shrine.py
+@@ -0,0 +1,57 @@
++"""stras_shrine: the little chapel of Saint Vitus on the mountain top (metadata in stras_shrine.json)."""
++import math
++
++import sets as S
++import paris_kit as Q
++import strasbourg_kit as K
++from sets import Batch, mat, emit_mat, plane, _noise_mat
++
++
++def build(rng, lk):
++    M = K.mats(True)
++    plane("sv_low", -700, -700, 700, 700, -40.0, mat("sv_low", "#5b7a63", 0.95))
++    B = Batch("sv_rock")
++    r = [mat("sv_r%d" % i, c, 0.95) for i, c in enumerate(("#b9ada0", "#a79b90", "#c8bdb0"))]
++    for k in range(10):
++        B.cone((0, -6, -4.0 * (k + 1) - 0.02), 34 + k * 5, 30 + k * 5, 4.0, r[k % 3], sides=10, rot=0.2 * k)
++    B.build()
++    plane("sv_top", -27, -29, 27, 21, 0.0, _noise_mat("sv_top", "#b7ab9d", "#a09487", scale=10.0, rough=0.95, bump=0.2))
++    C = Batch("sv_chapel")
++    st, st2, dk = mat("sv_s1", "#ddd2c0", 0.95), mat("sv_s2", "#c5b8a4", 0.95), mat("sv_dk", "#3a2630", 0.9)
++    glow = emit_mat("sv_glow", "#ffc56b", 3.2)
++    C.box((0, -15, 5.0), (15, 13, 10), st)
++    for x in (-7.4, 7.4):
++        for y in (-9.2, -15, -20.6):
++            C.box((x + (0.5 if x > 0 else -0.5), y, 4.2), (1.2, 1.4, 8.4), st2)
++    vs, fs = C.parts.setdefault(st, ([], []))
++    o = len(vs)
++    vs += [(-7.5, -21.5, 10), (7.5, -21.5, 10), (0, -21.5, 19), (-7.5, -8.5, 10), (7.5, -8.5, 10), (0, -8.5, 19)]
++    fs += [(o, o + 2, o + 1), (o + 3, o + 4, o + 5)]
++    for q in (-1, 1):
++        for k in range(9):                                           # stepped slate roof
++            u = k / 9
++            C.box((q * (8.2 - 8.2 * u - 0.45), -15, 9.6 + 9.8 * u + 0.4), (1.25, 14.6, 1.2), M["roofs"][k % 2])
++    for k, (w, h, m) in enumerate(((5.6, 7.2, st2), (4.5, 6.5, dk), (3.9, 6.1, glow))):
++        C.box((0, -8.4 + 0.14 * k, h / 2), (w, 0.4, h), m); C.cone((0, -8.4 + 0.14 * k, h), w * 0.7, 0.0, w * 0.55, m, sides=4, rot=math.pi / 4) if k == 0 else None
++    C.box((0, -8.1, 12.2), (3.0, 0.4, 3.0), st2); C.box((0, -7.95, 12.2), (2.3, 0.4, 2.3), glow); C.box((0, -7.72, 12.2), (0.24, 0.1, 2.3), dk); C.box((0, -7.72, 12.2), (2.3, 0.1, 0.24), dk)
++    for x in (-5.2, 5.2):
++        C.box((x, -8.4, 5.6), (1.8, 0.4, 4.4), st2); C.box((x, -8.25, 5.6), (1.2, 0.4, 3.8), glow); C.box((x, -8.0, 5.6), (0.14, 0.1, 3.8), dk)
++    C.box((0, -12, 21.4), (3.6, 3.6, 5.6), st); C.box((0, -10.15, 21.6), (1.7, 0.2, 2.9), dk); C.cone((0, -12, 24.2), 3.1, 0.0, 6.2, M["roofs"][0], sides=4, rot=math.pi / 4)
++    C.box((0, -10.0, 21.2), (0.9, 0.5, 1.1), mat("sv_bell", "#d9a53c", 0.3))
++    C.box((0, -12, 31.2), (0.3, 0.3, 3.0), dk); C.box((0, -12, 31.6), (1.5, 0.3, 0.3), dk)
++    for k in range(3):
++        C.box((0, -7.2 + k * 0.9, 0.75 - k * 0.25), (8.0 + k * 1.2, 1.0, 0.5 + 0.0 * k), st2)
++    for s in (-1, 1):                                                # candle rows along the way
++        for k in range(8):
++            x, y = s * (4.6 + 0.35 * (k % 2)), -4.6 + k * 1.55
++            h = 0.8 + 0.35 * ((k * 5) % 3)
++            C.cone((x, y, 0.0), 0.3, 0.24, h, mat("sv_wax", "#fff1d2", 0.7), sides=8); C.cone((x, y, h), 0.13, 0.0, 0.45, emit_mat("sv_fl", "#ffad42", 14.0), sides=6)
++        S.point((s * 4.6, 0.0, 2.4), "#ffb35c", 420.0, 1.2)
++        K.torch(C, s * 7.6, -5.4, M, 0.0, True, 4.8)
++        K.pine(C, s * 17, -13, 2.0, 0, 0); K.pine(C, s * 21, -4, 1.7, 0, 1); K.pine(C, s * 14, -23, 2.3, 0, 2)
++    C.build()
++    S.point((0, -6.4, 4.6), "#ffc070", 900.0, 1.4)
++    F = Batch("sv_mt")
++    for k, (x, y, rr, h) in enumerate(((-130, -190, 75, 95), (-45, -230, 85, 115), (75, -210, 80, 105), (165, -170, 70, 90), (-210, -110, 70, 80), (220, -90, 70, 85), (-150, 150, 80, 90), (0, 230, 90, 100), (150, 160, 80, 90))):
++        K.mountain(F, x, y, rr, h, -45, 0.2 * k, k % 3)
++    F.build(shadows=False)
+diff --git a/bounce/render/setlib/stras_square.json b/bounce/render/setlib/stras_square.json
+new file mode 100644
+index 0000000..7307ecb
+--- /dev/null
++++ b/bounce/render/setlib/stras_square.json
+@@ -0,0 +1,20 @@
++{
++ "use": "Strasbourg market square 1518: half-timbered houses, cathedral, well, stalls",
++ "look": "day",
++ "surface": "concrete",
++ "stage": [
++  -8,
++  -3,
++  8,
++  7
++ ],
++ "spots": [
++  [
++   -7,
++   3,
++   30
++  ]
++ ],
++ "ambience": null,
++ "lanes": []
++}
+\ No newline at end of file
+diff --git a/bounce/render/setlib/stras_square.py b/bounce/render/setlib/stras_square.py
+new file mode 100644
+index 0000000..510de22
+--- /dev/null
++++ b/bounce/render/setlib/stras_square.py
+@@ -0,0 +1,6 @@
++"""stras_square: Strasbourg market square, 1518 (metadata in stras_square.json)."""
++import strasbourg_kit as K
++
++
++def build(rng, lk):
++    K.town(rng, lk, 0.0)
+diff --git a/bounce/render/setlib/stras_stage.json b/bounce/render/setlib/stras_stage.json
+new file mode 100644
+index 0000000..4373dd6
+--- /dev/null
++++ b/bounce/render/setlib/stras_stage.json
+@@ -0,0 +1,20 @@
++{
++ "use": "the same square with the big dance stage (deck = z 0, ground 2.6 lower: place crowd with 4th value 2.6)",
++ "look": "day",
++ "surface": "wood",
++ "stage": [
++  -8,
++  -3,
++  8,
++  7
++ ],
++ "spots": [
++  [
++   -7,
++   3,
++   30
++  ]
++ ],
++ "ambience": null,
++ "lanes": []
++}
+\ No newline at end of file
+diff --git a/bounce/render/setlib/stras_stage.py b/bounce/render/setlib/stras_stage.py
+new file mode 100644
+index 0000000..22a7e8f
+--- /dev/null
++++ b/bounce/render/setlib/stras_stage.py
+@@ -0,0 +1,38 @@
++"""stras_stage: the square with the wooden dance stage; the deck is z 0, the crowd stands 2.6 lower (metadata in the json)."""
++import strasbourg_kit as K
++import paris_kit as Q
++from sets import Batch, mat
++
++X, Y0, Y1, Z = 13.0, -9.0, 6.5, -2.6
++
++
++def build(rng, lk):
++    M = K.town(rng, lk, Z)
++    B = Batch("ss_deck")
++    pl = [mat("ss_p%d" % i, c, 0.8) for i, c in enumerate(("#b98451", "#a87443", "#c4925f"))]
++    n = 20
++    w = 2 * X / n
++    for k in range(n):
++        B.box((-X + w * (k + 0.5), (Y0 + Y1) / 2, -0.15), (w - 0.06, Y1 - Y0, 0.3), pl[k % 3])
++    for k in range(18):                                              # skirt: red and cream cloth
++        q = 2 * X / 18
++        B.box((-X + q * (k + 0.5), Y1 + 0.06, -1.45), (q, 0.16, 2.3), M["shut"][1] if k % 2 else M["walls"][5])
++        B.box((-X + q * (k + 0.5), Y1 + 0.16, -0.45), (q * 0.98, 0.12, 0.34), mat("ss_gold", "#f0b83c", 0.4))
++    for s in (-1, 1):
++        B.box((s * (X + 0.05), (Y0 + Y1) / 2, -1.45), (0.2, Y1 - Y0, 2.3), M["timb"])
++        for y in (Y0 + 0.4, Y1 - 0.4):
++            B.box((s * (X - 0.4), y, 5.4), (0.6, 0.6, 10.8), M["timb"]); B.cone((s * (X - 0.4), y, 10.8), 0.55, 0.0, 1.1, mat("ss_gold", "#f0b83c", 0.4), sides=6)
++        for k in range(3):
++            B.box((s * (X + 0.9 + k * 0.9), 2.0, -0.65 - k * 0.65 - 0.3), (0.9, 3.4, 0.6 + 0.0 * k), M["timb2"])
++        B.box((s * 8.6, Y0 + 0.28, 6.0), (3.0, 0.14, 7.0), M["shut"][1]); B.box((s * 8.6, Y0 + 0.4, 6.0), (2.3, 0.12, 6.2), M["shut"][3])
++        B.box((s * 8.6, Y0 + 0.5, 6.4), (0.5, 0.12, 3.4), M["walls"][5]); B.box((s * 8.6, Y0 + 0.52, 7.0), (1.7, 0.12, 0.5), M["walls"][5])
++    B.box((0, Y0 + 0.4, 10.2), (2 * X, 0.5, 0.5), M["timb"])
++    K.bunting(B, (-X + 0.4, Y0 + 0.75, 10.0), (X - 0.4, Y0 + 0.75, 10.0), M, 22, 1.4)
++    for s in (-1, 1):
++        K.bunting(B, (s * (X - 0.4), Y0 + 0.4, 10.4), (s * (X - 0.4), Y1 - 0.4, 10.4), M, 12, 1.2)
++    B.build()
++    if Q.is_night(lk):
++        T = Batch("ss_torch")
++        for s in (-1, 1):
++            K.torch(T, s * (X - 1.6), Y0 + 1.2, M, 0.0, True, 4.6)
++        T.build()
 diff --git a/bounce/render/setlib/train_roof.json b/bounce/render/setlib/train_roof.json
 new file mode 100644
 index 0000000..df92e4e
@@ -4185,7 +4662,7 @@ index 0000000..3207e45
 +            F.box((s * 5.6, y, 4.25), (1.9, 1.9, 0.35), dark)
 +    F.build()
 diff --git a/bounce/render/sets.py b/bounce/render/sets.py
-index 07ab880..a45d416 100644
+index 07ab880..75887d6 100644
 --- a/bounce/render/sets.py
 +++ b/bounce/render/sets.py
 @@ -105,6 +105,9 @@ def look_for(set_name, override=None):
@@ -4198,6 +4675,15 @@ index 07ab880..a45d416 100644
      lk = {k: (dict(v) if isinstance(v, dict) else v) for k, v in LOOKS[base].items()}
      lk["name"] = base
      for k, v in (override or {}).items():
+@@ -553,7 +556,7 @@ def sky(scene, kind, lk):
+     L(py, comb.inputs["Y"])
+     dome = comb.outputs[0]
+     if kind == "night":
+-        col = ramp(z, [(0.0, "#0f2029"), (0.06, "#08141f"), (0.3, "#040c16"), (1.0, "#02060c")])
++        col = ramp(z, lk.get("sky") or [(0.0, "#0f2029"), (0.06, "#08141f"), (0.3, "#040c16"), (1.0, "#02060c")])
+         # big sparse grey 4-point stars + a few small dots
+         rot = nt.nodes.new("ShaderNodeVectorRotate")
+         rot.rotation_type = "Z_AXIS"
 @@ -1017,6 +1020,189 @@ def _driveway_set(rng):
          r = rng.uniform(110, 320)
          lowpoly_pine(T, math.cos(a) * r, math.sin(a) * r, rng.uniform(2.0, 3.6), leaf, trunk, rot=rng.uniform(0, 1))
@@ -6058,8 +6544,441 @@ index 2b04b22..7b538cd 100644
      place("park_bench", (30.0, 3.9, 0.16), yaw=180, occ=True)
      for x in (-40.0, 70.0):
          place("mailbox", (x, 4.2, 0.16), yaw=180, occ=True)
+diff --git a/bounce/render/strasbourg_kit.py b/bounce/render/strasbourg_kit.py
+new file mode 100644
+index 0000000..8c13bcc
+--- /dev/null
++++ b/bounce/render/strasbourg_kit.py
+@@ -0,0 +1,276 @@
++"""Strasbourg 1518 kit (Dance Plague episode): half-timbered gable houses, the one-spired cathedral, market stalls, well,
++bunting, pines, mountains. Shared by setlib/stras_*.py."""
++import math
++
++import sets as S
++import paris_kit as Q
++from sets import Batch, mat, emit_mat, plane, _noise_mat
++
++beam = Q.beam
++
++
++def mats(lit):
++    return dict(
++        walls=[mat("sk_w%d" % i, c, 0.9) for i, c in enumerate(("#f3e6c8", "#efd3a6", "#f2c9ae", "#dfe3cf", "#e9b98a", "#f6efdf"))],
++        timb=mat("sk_timb", "#5a3521", 0.8), timb2=mat("sk_timb2", "#74462b", 0.8), stone=mat("sk_stone", "#b8a48f", 0.95),
++        roofs=[mat("sk_r%d" % i, c, 0.85) for i, c in enumerate(("#b5482f", "#a33d2b", "#c25b36", "#94402f"))],
++        win=[emit_mat("sk_win_on", "#ffcf7a", 2.6), emit_mat("sk_win_on2", "#ffb55c", 1.7), mat("sk_win_off", "#2a3555", 0.2)] if lit
++        else [mat("sk_win_d", "#7fa6bd", 0.2), mat("sk_win_d2", "#93b6c6", 0.2)],
++        shut=[mat("sk_s%d" % i, c, 0.8) for i, c in enumerate(("#3f7a63", "#a8403a", "#3c638f", "#c98f35"))],
++        flow=[mat("sk_f%d" % i, c, 0.8) for i, c in enumerate(("#e8455a", "#ffd23f", "#f58ac0"))], leaf=mat("sk_leaf", "#4f9447", 0.9),
++        door=mat("sk_door", "#6b3f22", 0.8), iron=mat("sk_iron", "#2b2a2e", 0.5))
++
++
++def house(B, x, y, w, d, floors, facing, M, rng, z0=0.0, fh=5.4, shop=False):
++    """Gabled half-timbered house, gable to the street. facing 'y+' etc = street side, (x, y) = centre."""
++    ang = {"y+": 0, "x-": 90, "y-": 180, "x+": 270}[facing]
++    c, s = round(math.cos(math.radians(ang))), round(math.sin(math.radians(ang)))
++    P = lambda lx, ly, lz: (x + lx * c - ly * s, y + lx * s + ly * c, z0 + lz)  # noqa: E731
++
++    def bx(lx, ly, lz, sx, sy, sz, m):
++        B.box(P(lx, ly, lz), (sx, sy, sz) if c else (sy, sx, sz), m)
++    wall, roof, sh = rng.choice(M["walls"]), rng.choice(M["roofs"]), rng.choice(M["shut"])
++    T = M["timb"]
++    f0 = d / 2                                                       # street face of the ground floor
++    bx(0, 0, fh / 2, w - 0.6, d, fh, M["stone"] if rng.random() < 0.6 else wall)
++    dx = rng.choice((-1, 1)) * w * 0.22
++    bx(dx, f0 + 0.06, 2.1, 2.5, 0.3, 4.2, T); bx(dx, f0 + 0.16, 2.0, 1.9, 0.3, 3.8, M["door"]); bx(dx + 0.65, f0 + 0.36, 2.0, 0.18, 0.14, 0.18, M["iron"])
++    bx(-dx, f0 + 0.06, 2.9, 2.9, 0.26, 2.5, T); bx(-dx, f0 + 0.14, 2.9, 2.4, 0.26, 2.0, rng.choice(M["win"])); bx(-dx, f0 + 0.3, 2.9, 0.14, 0.08, 2.0, T)
++    if shop:
++        a = rng.choice(M["shut"])
++        for k in range(6):
++            bx(-dx - 1.75 + k * 0.7, f0 + 1.05, 4.85, 0.7, 2.0, 0.22, a if k % 2 else M["walls"][5])
++        bx(-dx, f0 + 0.9, 1.45, 3.6, 1.4, 0.24, M["timb2"])
++        for k in range(5):
++            bx(-dx - 1.3 + k * 0.65, f0 + 0.95, 1.82, 0.46, 0.7, 0.5, M["flow"][k % 3] if k % 2 else M["roofs"][2])
++    n = max(2, int(round(w / 3.2)))
++    st = (w - 0.4) / n
++    for f in range(1, floors):
++        z, out = f * fh, 0.42 * f                                    # each floor juts out a bit more
++        fc = f0 + out
++        bx(0, out / 2, z + fh / 2, w, d + out, fh, wall)
++        for zz in (0.22, fh - 0.2):
++            bx(0, fc + 0.05, z + zz, w + 0.16, 0.34, 0.44, T)
++        for k in range(n + 1):
++            bx(-w / 2 + 0.2 + k * st, fc + 0.05, z + fh / 2, 0.36, 0.3, fh - 0.6, T)
++        for k in range(int(w / 1.3)):                                # joist ends under the overhang
++            bx(-w / 2 + 0.6 + k * 1.3, fc - 0.05, z - 0.18, 0.34, 0.7, 0.34, M["timb2"])
++        for k in range(n):
++            lx = -w / 2 + 0.2 + st * (k + 0.5)
++            if n > 2 and k in (0, n - 1) and f % 2:                  # cross braces beside the windows
++                for q in (-1, 1):
++                    beam(B, P(lx - q * (st / 2 - 0.2), fc + 0.06, z + 0.5), P(lx + q * (st / 2 - 0.2), fc + 0.06, z + fh - 0.5), 0.28, T)
++                continue
++            bx(lx, fc + 0.06, z + 2.95, 1.9, 0.34, 2.8, T); bx(lx, fc + 0.15, z + 2.95, 1.5, 0.34, 2.4, rng.choice(M["win"]))
++            bx(lx, fc + 0.34, z + 2.95, 0.12, 0.06, 2.4, T); bx(lx, fc + 0.34, z + 3.2, 1.5, 0.05, 0.12, T)
++            if st > 3.0:
++                for q in (-1, 1):
++                    bx(lx + q * 1.22, fc + 0.2, z + 2.95, 0.5, 0.2, 2.5, sh)
++            if rng.random() < 0.6:
++                bx(lx, fc + 0.62, z + 1.25, 1.9, 0.6, 0.5, M["timb2"]); bx(lx, fc + 0.62, z + 1.62, 1.8, 0.55, 0.3, M["leaf"])
++                for q in range(4):
++                    bx(lx - 0.66 + q * 0.44, fc + 0.7, z + 1.86, 0.28, 0.4, 0.28, M["flow"][(q + k) % 3])
++    H, out = floors * fh, 0.42 * (floors - 1)
++    Rf = w * 0.86
++    yb, yf = -d / 2, f0 + out
++    vs, fs = B.parts.setdefault(wall, ([], []))                      # gable wall
++    o = len(vs)
++    vs += [P(-w / 2, yb, H), P(w / 2, yb, H), P(0, yb, H + Rf), P(-w / 2, yf, H), P(w / 2, yf, H), P(0, yf, H + Rf)]
++    fs += [(o, o + 2, o + 1), (o + 3, o + 4, o + 5), (o, o + 3, o + 5, o + 2), (o + 1, o + 2, o + 5, o + 4), (o, o + 1, o + 4, o + 3)]
++    L, vx = math.hypot(w / 2, Rf), 0.45
++    for q in (-1, 1):                                                # roof slabs with overhang
++        e0, e1 = P(q * (w / 2 + 0.5), yb - 0.3, H - Rf / w), P(0, yb - 0.3, H + Rf + 0.1)
++        g0, g1 = P(q * (w / 2 + 0.5), yf + 0.9, H - Rf / w), P(0, yf + 0.9, H + Rf + 0.1)
++        vs, fs = B.parts.setdefault(roof, ([], []))
++        o = len(vs)
++        for p in (e0, e1, g1, g0):
++            vs.append(p); vs.append((p[0], p[1], p[2] + vx))
++        fs += [(o, o + 2, o + 4, o + 6), (o + 1, o + 7, o + 5, o + 3), (o, o + 1, o + 3, o + 2), (o + 2, o + 3, o + 5, o + 4), (o + 4, o + 5, o + 7, o + 6), (o + 6, o + 7, o + 1, o)]
++        beam(B, P(q * (w / 2 + 0.3), yf + 0.95, H - 0.2), P(0, yf + 0.95, H + Rf), 0.4, T)
++        beam(B, P(q * w * 0.33, yf + 0.06, H + 0.1), P(0, yf + 0.06, H + Rf * 0.52), 0.26, T)
++    bx(0, yf + 0.05, H + 0.2, w, 0.34, 0.44, T); bx(0, yf + 0.05, H + Rf * 0.5, w * 0.48, 0.3, 0.34, T); bx(0, yf + 0.04, H + Rf * 0.72, 0.32, 0.28, Rf * 0.42, T)
++    bx(0, yf + 0.08, H + Rf * 0.26, 1.7, 0.34, 1.9, T); bx(0, yf + 0.16, H + Rf * 0.26, 1.25, 0.34, 1.45, rng.choice(M["win"]))
++    if rng.random() < 0.8:
++        bx(w * 0.25, -d * 0.12, H + Rf * 0.72, 1.3, 1.3, Rf * 0.8, M["stone"]); bx(w * 0.25, -d * 0.12, H + Rf * 1.13, 1.7, 1.7, 0.35, M["roofs"][1])
++
++
++def cathedral(name, cx, cy, z0, H, lit=False):
++    """Strasbourg cathedral, front toward +y: pink sandstone, rose window, two towers and only ONE spire."""
++    B = Batch(name)
++    m, md, ml = mat(name + "_a", "#cf8f7c", 0.95), mat(name + "_b", "#b27463", 0.95), mat(name + "_c", "#e3ab96", 0.95)
++    dk = mat(name + "_d", "#4c3440", 0.9)
++    gl = emit_mat(name + "_g", "#ffcf7a", 3.0) if lit else mat(name + "_g", "#5b7fb0", 0.2)
++    u = H / 60.0
++    b = lambda x, y, z, sx, sy, sz, mm: B.box((cx + x * u, cy + y * u, z0 + z * u), (sx * u, sy * u, sz * u), mm)  # noqa: E731
++    b(0, -16, 11, 20, 30, 22, md); b(0, 0, 14, 24, 6, 28, m)
++    for x in (-12, -4.2, 4.2, 12):                                   # buttresses with pinnacles
++        b(x, 3.4, 14.5, 1.6, 1.4, 29, ml); B.cone((cx + x * u, cy + 3.4 * u, z0 + 29 * u), 1.1 * u, 0, 4.4 * u, ml, sides=4, rot=math.pi / 4)
++    for x, w, h in ((0, 5.6, 9.0), (-8.1, 4.4, 7.0), (8.1, 4.4, 7.0)):   # portals
++        for k, mm in enumerate((ml, md, dk)):
++            q = 1 - 0.2 * k
++            b(x, 3.2 + 0.18 * k, h * q / 2, w * q, 0.6, h * q, mm)
++            B.cone((cx + x * u, cy + (3.1 + 0.18 * k) * u, z0 + h * q * u), w * q * 0.5 * u * 1.41, 0, w * 0.6 * q * u, mm, sides=4, rot=math.pi / 4) if k == 0 else None
++    for k, (r, mm) in enumerate(((4.0, ml), (3.4, dk), (3.0, gl))):   # rose window (octagon slabs)
++        for a in range(4):
++            pa = math.radians(a * 45)
++            beam(B, (cx - r * math.cos(pa) * u, cy + (3.2 + 0.16 * k) * u, z0 + (18.5 - r * math.sin(pa)) * u), (cx + r * math.cos(pa) * u, cy + (3.2 + 0.16 * k) * u, z0 + (18.5 + r * math.sin(pa)) * u), r * 0.8 * u, mm)
++    for a in range(8):
++        pa = math.radians(a * 45 + 22.5)
++        beam(B, (cx, cy + 5.1 * u, z0 + 18.5 * u), (cx + 3.4 * math.cos(pa) * u, cy + 5.1 * u, z0 + (18.5 + 3.4 * math.sin(pa)) * u), 0.26 * u, ml)
++    for x in (-8.1, 8.1):
++        for z in (14.5, 23.5):
++            b(x, 3.15, z, 2.6, 0.5, 6.4, dk); b(x, 3.35, z, 1.9, 0.5, 5.8, gl); b(x, 3.6, z, 0.24, 0.3, 5.8, ml)
++        b(x, 0, 33, 8, 6, 10, m); b(x, 3.15, 33, 3.4, 0.5, 7, dk)
++        for q in (-1, 1):
++            b(x + q * 3.8, 2.9, 33, 0.9, 0.9, 10.5, ml)
++    b(0, 0, 29, 25, 7, 1.0, ml); b(0, 0, 38.2, 25, 7, 0.9, ml)
++    X = -8.1                                                         # the one spire
++    b(X, 0, 43, 5.4, 5.4, 9, m)
++    for q in (-1, 1):
++        for r in (-1, 1):
++            b(X + q * 2.7, r * 2.7, 43.4, 1.1, 1.1, 10, ml)
++        b(X + q * 1.2, 2.75, 43, 1.0, 0.3, 6.5, dk)
++    for k in range(6):
++        w = 5.6 - k * 0.86
++        b(X, 0, 48.4 + k * 1.9, w, w, 1.95, m if k % 2 else ml)
++    B.cone((cx + X * u, cy, z0 + 59.4 * u), 0.8 * u, 0.0, 5.5 * u, ml, sides=4, rot=math.pi / 4)
++    b(X, 0, 66, 0.24, 0.24, 3, dk); b(X, 0, 66.4, 1.3, 0.24, 0.24, dk)
++    B.build()
++
++
++def well(B, x, y, M, z0=0.0):
++    for k in range(10):
++        a = math.radians(k * 36)
++        B.box((x + 1.9 * math.cos(a), y + 1.9 * math.sin(a), z0 + 1.1), (0.7, 1.35, 2.2), M["stone"], yaw=k * 36)
++    B.cone((x, y, z0 + 1.2), 1.6, 1.6, 0.2, mat("sk_water", "#3f7fa8", 0.1), sides=12)
++    for q in (-1, 1):
++        B.box((x + q * 1.9, y, z0 + 3.6), (0.36, 0.36, 5.4), M["timb"])
++    B.box((x, y, z0 + 5.4), (3.8, 0.34, 0.34), M["timb2"]); B.cone((x, y, z0 + 6.2), 3.5, 0.1, 2.2, M["roofs"][0], sides=4, rot=math.pi / 4)
++    B.box((x + 0.2, y, z0 + 4.4), (0.06, 0.06, 1.8), M["iron"]); B.cone((x + 0.2, y, z0 + 2.9), 0.36, 0.48, 0.75, M["timb2"], sides=8)
++
++
++def stall(B, x, y, yaw, M, rng, z0=0.0, stripe=1):
++    c, s = math.cos(math.radians(yaw)), math.sin(math.radians(yaw))
++
++    def bx(lx, ly, lz, sz, m):
++        B.box((x + lx * c - ly * s, y + lx * s + ly * c, z0 + lz), sz, m, yaw=yaw)
++    for q in (-1, 1):
++        for r in (-1, 1):
++            bx(q * 2.8, r * 1.3, 2.9 + (0.4 if r < 0 else 0), (0.3, 0.3, 5.8 + (0.8 if r < 0 else 0)), M["timb"])
++    bx(0, 0.2, 2.1, (6.0, 2.4, 0.3), M["timb2"]); bx(0, 1.3, 1.0, (5.8, 0.2, 2.0), M["timb"])
++    for k in range(8):
++        bx(-2.98 + k * 0.85, 0.1, 6.25, (0.85, 3.7, 0.26), M["shut"][stripe] if k % 2 else M["walls"][5])
++        bx(-2.98 + k * 0.85, 1.95, 5.9, (0.85, 0.14, 0.62), M["shut"][stripe] if k % 2 else M["walls"][5])
++    cols = [mat("sk_v%d" % i, k, 0.7) for i, k in enumerate(("#d9402f", "#f09a2a", "#7fb23c", "#e7c84a", "#8c4a86"))]
++    for k in range(5):
++        bx(-2.3 + k * 1.15, 0.35, 2.42, (0.95, 1.7, 0.34), M["timb"])
++        for i in range(3):
++            for j in range(4):
++                bx(-2.55 + k * 1.15 + i * 0.27, -0.2 + j * 0.38, 2.7 + rng.uniform(0, 0.08), (0.27, 0.32, 0.3), cols[k])
++
++
++def barrel(B, x, y, M, z0=0.0, s=1.0):
++    B.cone((x, y, z0), 0.75 * s, 0.95 * s, 1.15 * s, M["timb2"], sides=12); B.cone((x, y, z0 + 1.15 * s), 0.95 * s, 0.75 * s, 1.15 * s, M["timb2"], sides=12)
++    for z in (0.4, 1.85):
++        B.cone((x, y, z0 + z * s), 0.93 * s, 0.93 * s, 0.16 * s, M["iron"], sides=12)
++
++
++def bunting(B, p, q, M, n=16, sag=1.6):
++    pt = lambda u: tuple(p[i] + (q[i] - p[i]) * u - (sag * 4 * u * (1 - u) if i == 2 else 0) for i in range(3))  # noqa: E731
++    yaw = math.degrees(math.atan2(q[1] - p[1], q[0] - p[0]))
++    cols = M["shut"] + M["flow"]
++    for k in range(n):
++        a, b = pt(k / n), pt((k + 1) / n)
++        beam(B, a, b, 0.07, M["walls"][5])
++        m = [(a[i] + b[i]) / 2 for i in range(3)]
++        w = math.dist(a, b) * 0.72
++        for j in range(3):                                           # stepped triangle flag
++            B.box((m[0], m[1], m[2] - 0.24 - j * 0.36), (w * (1 - j * 0.32), 0.06, 0.36), cols[k % len(cols)], yaw=yaw)
++
++
++def torch(B, x, y, M, z0=0.0, lit=False, h=5.6):
++    B.box((x, y, z0 + h / 2), (0.3, 0.3, h), M["timb"]); B.cone((x, y, z0 + h), 0.3, 0.55, 0.7, M["iron"], sides=8)
++    if lit:
++        B.cone((x, y, z0 + h + 0.6), 0.42, 0.0, 1.3, emit_mat("sk_fire", "#ff9a3c", 9.0), sides=6)
++        S.point((x, y, z0 + h + 1.6), "#ff9d4a", 700.0, 0.5)
++
++
++def pine(B, x, y, s, z=0.0, tone=0):
++    lf = mat("sk_pine%d" % tone, ("#2f6b4a", "#3c7d55", "#28573f")[tone], 0.95)
++    B.box((x, y, z + 1.2 * s), (0.7 * s, 0.7 * s, 2.4 * s), mat("sk_trunk", "#5f4430", 0.9))
++    for k in range(4):
++        w = (4.6 - k * 1.15) * s
++        B.box((x, y, z + (2.6 + k * 1.75) * s), (w, w, 1.8 * s), lf, yaw=0)
++
++
++def mountain(B, x, y, r, h, z=0.0, rot=0.3, tone=0):
++    """Stepped blocky peak with a snow cap."""
++    a, b, sn = mat("sk_mt%d" % tone, ("#7486a0", "#8c9ab2", "#64789a")[tone], 0.95), mat("sk_mtb%d" % tone, ("#66788f", "#7d8ca6", "#586b8a")[tone], 0.95), mat("sk_snow", "#f5f8ff", 0.8)
++    n = 9
++    for k in range(n):
++        u = k / n
++        B.box((x, y, z + h * (u + 0.5 / n)), (2 * r * (1 - u) ** 1.15, 2 * r * (1 - u) ** 1.15, h / n + 0.02), sn if u > 0.62 else (a if k % 2 else b), yaw=rot * 57 + k * 5)
++
++
++def night_sky(rng, n=170):
++    """Block stars and a big square moon (Roblox night)."""
++    N = Batch("sk_stars")
++    st, mo = emit_mat("sk_star", "#fff6d8", 7.0), emit_mat("sk_moon", "#fff3cf", 5.0)
++    for _ in range(n):
++        a, e = rng.uniform(0, 2 * math.pi), rng.uniform(0.12, 1.25)
++        q = rng.uniform(0.9, 2.2)
++        N.box((420 * math.cos(a) * math.cos(e), 420 * math.sin(a) * math.cos(e), 420 * math.sin(e)), (q, q, q), st, yaw=45)
++    N.box((110, -390, 170), (34, 3, 34), mo, yaw=16)
++    N.build(shadows=False)
++
++
++def town(rng, lk, z0=0.0, side=24.0):
++    """The market square: houses on four sides, a gap toward the cathedral, well, stalls, barrels, bunting."""
++    lit = Q.is_night(lk)
++    M = mats(lit)
++    plane("sk_ground", -600, -600, 600, 600, z0, _noise_mat("sk_cobble", "#b3a08a", "#9a8672", scale=26.0, rough=0.95, bump=0.25))
++    C = Batch("sk_stones")                                           # scattered lighter setts
++    pv = [mat("sk_pv%d" % i, c, 0.95) for i, c in enumerate(("#c4b29b", "#a8947e", "#bca88f"))]
++    for _ in range(260):
++        C.box((round(rng.uniform(-23, 23) / 1.3) * 1.3, round(rng.uniform(-22, 26) / 1.0) * 1.0, z0 + 0.03), (1.15, 0.85, 0.06), rng.choice(pv))
++    C.build(shadows=False)
++    B = Batch("sk_houses")
++    for x, w, fl in ((-30.5, 11, 3), (-20.5, 9, 4), (-11.6, 8.4, 3), (11.8, 8.8, 3), (21, 9.4, 4), (31, 10.4, 3)):
++        house(B, x, -26, w, 11, fl, "y+", M, rng, z0, shop=abs(x) < 22)
++    opened = bool(lk.get("open"))                                    # "open": the camera side has no houses (wide shots)
++    for s in (-1, 1):
++        y = -15.5
++        for k in range(3 if opened else 5):
++            w = (9.6, 8.6, 10.4, 9.0, 9.8)[(k + (s > 0) * 2) % 5]
++            house(B, s * (side + 5.5), y + w / 2, w, 11, 3 + (k + (s > 0)) % 2, "x-" if s > 0 else "x+", M, rng, z0, shop=k % 2 == 0)
++            y += w + 0.2
++    for k, x in enumerate(() if opened else (-31, -21, -11.5, -2, 7.5, 17.5, 28)):
++        house(B, x, 42, 9.4, 11, 3 + k % 2, "y-", M, rng, z0, shop=k % 2 == 1)
++    for x, y, w, fl in ((-16, -41, 9, 4), (-25.5, -42, 9.4, 3), (-35, -40, 9, 4), (-44.5, -38, 9.4, 3), (-54, -36, 9, 4), (16.4, -41, 9, 3), (26, -42, 9.6, 4), (36, -40, 9, 3), (45.4, -38, 9, 4), (55, -36, 9.4, 3)):
++        house(B, x, y, w, 10, fl, "y+", M, rng, z0)                  # second row closes the horizon
++    B.build()
++    cathedral("sk_cath", 0, -88, z0, 62.0, lit)
++    F = Batch("sk_far")                                              # roofs behind
++    for _ in range(46):
++        x, y = rng.uniform(-120, 120), rng.uniform(-120, -44)
++        if abs(x) < 24:
++            continue
++        w, h = rng.uniform(8, 12), rng.uniform(12, 20)
++        F.box((x, y, z0 + h / 2), (w, w, h), rng.choice(M["walls"])); F.cone((x, y, z0 + h), w * 0.78, 0.4, w * 0.8, rng.choice(M["roofs"]), sides=4, rot=math.pi / 4)
++    F.build(shadows=False)
++    D = Batch("sk_dress")
++    well(D, -13.5, -13.5, M, z0)
++    stall(D, 14.5, -13.0, -8, M, rng, z0, 1); stall(D, -18.5, 4.0, 90, M, rng, z0, 2); stall(D, 19.0, 6, -90, M, rng, z0, 0)
++    for x, y, s in ((8.2, -17.6, 1), (6.4, -18.2, 1.1), (7.4, -15.9, 0.8), (-7.6, -18, 1), (-19, -11, 1.1), (20, -6.5, 1)):
++        barrel(D, x, y, M, z0, s)
++    for k, (a, b) in enumerate((((-20, -19.5, 17), (20, -19.5, 17)), ((-23, -4, 18), (23, -9, 17)), ((-23, 12, 17), (23, 6, 18)))):
++        bunting(D, (a[0], a[1], z0 + a[2]), (b[0], b[1], z0 + b[2]), M, 30, 4.0)
++    for x, y in ((-9.5, -19.6), (9.5, -19.6), (-17.8, -7), (17.8, -1)):
++        torch(D, x, y, M, z0, lit)
++    D.build()
++    if lit:
++        for x, y in ((-12, -17), (12, -17), (-19, 0), (19, 2)):
++            S.point((x, y, z0 + 7), "#ffc070", 900.0, 1.0)
++        S.point((0, -70, z0 + 12), "#ffb870", 8000.0, 4.0)
++        night_sky(rng)
++    return M
+diff --git a/bounce/render/strasbourg_props.py b/bounce/render/strasbourg_props.py
+new file mode 100644
+index 0000000..0cc8cbd
+--- /dev/null
++++ b/bounce/render/strasbourg_props.py
+@@ -0,0 +1,145 @@
++"""Props of the Dance Plague episode (sizes in core/propinfo.py). Base at z 0, front = +y."""
++import math
++
++from proplib import _ftext
++
++CREAM, INK, RED, GOLD, WOOD, DARK = "#f4ecd4", "#2a2118", "#c22b2b", "#f0b429", "#a8703f", "#5a3521"
++
++
++def _drum(k, z, r=1.15, h=1.7):
++    k.cyl(r, h, (0, 0, z + h / 2), "#c8412f", sides=20, rough=0.5, bevel=0.02)
++    for q in (0.1, h - 0.1):
++        k.cyl(r + 0.08, 0.24, (0, 0, z + q), GOLD, sides=20, rough=0.35, bevel=0.03)
++    k.cyl(r - 0.02, 0.08, (0, 0, z + h + 0.03), "#fff4da", sides=20, rough=0.8, bevel=0.02)
++    n = 10
++    for i in range(n):                                                # zigzag ropes
++        for q in (0, 1):
++            a = 2 * math.pi * (i + 0.25 + q * 0.5) / n
++            k.box((0.09, 0.09, h * 0.86), ((r + 0.03) * math.cos(a), (r + 0.03) * math.sin(a), z + h / 2), CREAM, rot=(0, (22 if q else -22), math.degrees(a) + 90), bevel=0)
++
++
++def drum(k): _drum(k, 0.0)
++
++
++def drum_stand(k):
++    for a in (45, 135, 225, 315):
++        r = math.radians(a)
++        k.box((0.24, 0.24, 2.0), (0.8 * math.cos(r), 0.8 * math.sin(r), 0.95), DARK, rot=(12 * math.sin(r), -12 * math.cos(r), 0), bevel=0.03)
++    k.box((1.9, 0.2, 0.2), (0, 0, 1.0), DARK, bevel=0.02); k.box((0.2, 1.9, 0.2), (0, 0, 1.0), DARK, bevel=0.02)
++
++
++def drum_set(k):
++    drum_stand(k); _drum(k, 1.75)
++
++
++def mallet(k):
++    k.cyl(0.09, 1.7, (0, 0.55, 0.25), WOOD, rot=(90, 0, 0), sides=10); k.sphere(0.3, (0, 1.45, 0.25), CREAM)
++
++
++def wagon(k):
++    """Two-wheeled hay cart: bed top at z 2.2, handle bar on the +x side at hand height."""
++    k.box((6.4, 3.6, 0.3), (0, 0, 1.95), WOOD, bevel=0.03)
++    for s in (-1, 1):
++        for i in range(2):
++            k.box((6.4, 0.2, 0.42), (0, s * 1.8, 2.45 + i * 0.52), (WOOD, "#b97f4b")[i], bevel=0.03)
++        for x in (-3.0, 0, 3.0):
++            k.box((0.26, 0.3, 1.3), (x, s * 1.86, 2.5), DARK, bevel=0.02)
++        k.box((3.2, 0.24, 0.24), (4.2, s * 1.2, 2.5), DARK, rot=(0, -10, 0), bevel=0.03)
++        for x in (-1.9, 1.9):
++            k.torus(1.25, 0.17, (x, s * 2.15, 1.42), DARK, rot=(90, 0, 0), seg=20, ring=8); k.cyl(0.3, 0.5, (x, s * 2.15, 1.42), GOLD, rot=(90, 0, 0), sides=10)
++            for a in range(4):
++                k.box((0.16, 0.14, 2.4), (x, s * 2.15, 1.42), WOOD, rot=(0, a * 45, 0), bevel=0)
++    k.box((0.26, 2.7, 0.26), (5.7, 0, 2.8), DARK, bevel=0.03)
++    for i in range(16):
++        k.box((1.5, 0.8, 0.34), (-2.3 + (i % 4) * 1.5, -1.1 + (i // 4) * 0.75, 2.2 + 0.05 * (i % 3)), ("#e6c14f", "#d9b040")[i % 2], rot=(0, 0, (i * 37) % 50 - 25), rough=0.95, bevel=0.04)
++
++
++def _board(k, n, c):
++    for s in (-1, 1):
++        k.box((0.4, 0.4, 7.2), (s * 2.7, 0, 3.6), DARK, bevel=0.05)
++    k.box((6.0, 0.3, 4.0), (0, 0.1, 5.2), WOOD, bevel=0.05); k.box((6.8, 1.6, 0.3), (0, 0.2, 7.5), "#a33d2b", bevel=0.05)
++    k.box((4.9, 0.08, 3.3), (0, 0.3, 5.2), CREAM, rot=(0, 1.5, 0), bevel=0.01)
++    for x in (-2.2, 2.2):
++        k.sphere(0.13, (x, 0.38, 6.6), RED)
++    _ftext(k, "DANCERS", 0.72, (0, 0.38, 6.25), INK); _ftext(k, n, 2.1 if len(n) < 3 else 1.8, (0, 0.38, 4.75), c, 1.2)
++
++
++def board_1(k): _board(k, "1", INK)
++def board_35(k): _board(k, "1+34", RED)
++def board_400(k): _board(k, "400?", RED)
++
++
++def _shoe(k, x, c, y=0.0, yaw=0):
++    k.box((0.86, 1.5, 0.22), (x, y, 0.11), DARK, rot=(0, 0, yaw), bevel=0.04); k.box((0.82, 1.42, 0.42), (x, y, 0.42), c, rot=(0, 0, yaw), bevel=0.1)
++    k.box((0.8, 0.8, 0.62), (x, y - 0.3, 0.86), c, rot=(0, 0, yaw), bevel=0.08); k.box((0.56, 0.5, 0.06), (x, y - 0.3, 1.19), INK, rot=(0, 0, yaw), bevel=0)
++    k.box((0.34, 0.2, 0.2), (x, y + 0.32, 0.7), GOLD, rot=(0, 0, yaw), rough=0.3, bevel=0.03)
++
++
++def red_shoes(k):
++    _shoe(k, -0.55, "#e02525"); _shoe(k, 0.55, "#e02525")
++
++
++def shoe_broken(k):
++    _shoe(k, 0, "#8a6a48"); k.box((0.7, 0.6, 0.12), (0.1, 0.95, 0.2), "#8a6a48", rot=(-28, 0, 12), bevel=0.03); k.box((0.3, 0.3, 0.05), (0.1, 0.55, 0.66), INK, bevel=0)
++
++
++def scroll(k):
++    k.box((1.9, 0.06, 2.3), (0, 0, 1.25), CREAM, bevel=0.01)
++    for z in (0.08, 2.42):
++        k.cyl(0.13, 2.3, (0, 0, z), WOOD, rot=(0, 90, 0), sides=10)
++    for s in (-1, 1):
++        _ftext(k, "THE CURE:", 0.26, (0, 0.06, 2.1), INK) if s > 0 else None
++    _ftext(k, "MORE", 0.62, (0, 0.06, 1.5), RED, 1.0); _ftext(k, "DANCING", 0.4, (0, 0.06, 0.85), RED, 1.0)
++
++
++def plank_big(k):
++    for i, x in enumerate((-0.78, 0, 0.78)):
++        k.box((0.74, 9.0, 0.34), (x, 0, 1.75), (WOOD, "#b98451", "#9a6438")[i], bevel=0.04)
++    for y in (-3.8, 0, 3.8):
++        k.box((2.2, 0.4, 0.4), (0, y, 1.36), DARK, bevel=0.03); k.box((0.4, 0.4, 1.2), (0, y, 0.6), DARK, bevel=0.03)
++
++
++def basket_empty(k):
++    k.cyl(0.9, 0.7, (0, 0, 0.35), "#c79a55", r2=1.15, sides=18, bevel=0.03); k.cyl(1.0, 0.05, (0, 0, 0.71), "#4a3118", sides=18, bevel=0); k.torus(1.14, 0.1, (0, 0, 0.7), "#a87a3c")
++    for a in (20, 140, 250):
++        k.box((0.16, 0.16, 0.08), (0.5 * math.cos(math.radians(a)), 0.5 * math.sin(math.radians(a)), 0.77), "#e6c98d", bevel=0)
++
++
++def bread(k):
++    k.box((0.75, 1.9, 0.6), (0, 0.3, 0.35), "#c98a45", rough=0.8, bevel=0.2)
++    for y in (-0.2, 0.3, 0.8):
++        k.box((0.6, 0.12, 0.06), (0, y, 0.67), "#f0cf94", rot=(0, 0, 18), bevel=0.02)
++
++
++def focus(k): k.box((0.02, 0.02, 0.02), (0, 0, -0.6), WOOD, bevel=0)               # invisible camera target (under the ground)
++
++
++def pipe(k):
++    k.cyl(0.13, 2.4, (0, 0.9, 0.3), WOOD, rot=(90, 0, 0), sides=12); k.cyl(0.13, 0.5, (0, 2.3, 0.3), GOLD, r2=0.36, rot=(-90, 0, 0), sides=14)
++
++
++def _mob(k, seed):
++    """Nine simple block people with their arms up, for far crowd shots."""
++    import random
++    r = random.Random(seed)
++    cols = ("#f07a1c", "#4f8a4a", "#7c3f52", "#4a6f93", "#c0504a", "#8a5fa8", "#2f6fae", "#c9a24a", "#e8dcc0")
++    for i in range(9):
++        x, y = (i % 3 - 1) * 3.4 + r.uniform(-0.6, 0.6), (i // 3 - 1) * 3.2 + r.uniform(-0.6, 0.6)
++        c, sk, ya, h = r.choice(cols), r.choice(("#f2c6a8", "#e0ac86", "#8d5a3b")), r.uniform(0, 360), r.uniform(0, 0.5)
++        ca, sa = math.cos(math.radians(ya)), math.sin(math.radians(ya))
++        q = lambda a, b, z: (x + a * ca - b * sa, y + a * sa + b * ca, z + h)  # noqa: E731
++        up = i % 2
++        k.box((0.95, 0.95, 2.0), q(-0.52, 0.5 * up, 1.0 + 0.3 * up), "#53422f", rot=(24 * up, 0, ya), bevel=0.05); k.box((0.95, 0.95, 2.0), q(0.52, 0, 1.0), "#53422f", rot=(0, 0, ya), bevel=0.05)
++        k.box((2.0, 1.0, 2.0), q(0, 0, 3.0), c, rot=(0, 8 * (1 if up else -1), ya), bevel=0.06); k.cyl(0.62, 1.15, q(0, 0, 4.6), sk, sides=14, bevel=0.1)
++        k.cyl(0.68, 0.45, q(0, -0.05, 5.1), r.choice(("#3a2517", "#5a3a22", "#f4ecd4", "#c22b2b")), sides=14, bevel=0.08)
++        for s in (-1, 1):
++            t = 150 if (up or s > 0) else 40
++            k.box((0.9, 0.9, 2.0), q(s * (1.5 + (0.35 if t > 90 else 0.2)), 0, 4.6 if t > 90 else 3.0), c, rot=(0, s * (12 if t > 90 else 30), ya), bevel=0.05)
++
++
++def mob_a(k): _mob(k, 3)
++def mob_b(k): _mob(k, 8)
++def mob_c(k): _mob(k, 15)
++
++
++BUILDERS = {n: f for n, f in globals().items() if callable(f) and not n.startswith("_") and n != "math"}
 diff --git a/bounce/tools/plan_story.py b/bounce/tools/plan_story.py
-index 5d795e3..400d099 100644
+index 5d795e3..58495b4 100644
 --- a/bounce/tools/plan_story.py
 +++ b/bounce/tools/plan_story.py
 @@ -26,11 +26,18 @@ plan.json
@@ -6074,7 +6993,7 @@ index 5d795e3..400d099 100644
  lie, sleep (on: bed), eat (item, until), ride (to, until), give (to, item). See STORY_PIPELINE "Using the set".
 +Lively (moves/lively.py): dash (to, skid, wind: wind-up + run + skid), sneak (to), stumble (dist),
 +push_along (to, prop: name of a beat prop that slides along), throw (item, to: actor or [x, y, z], arc; at = release),
-+dance (until, style groove|floss|robot|spin, bpm), laugh (until), panic (until, reach), handshake (to), shove (to, dist),
++dance (until, style groove|floss|robot|spin|jig|kick|tired, bpm), drum (until, bpm, wild), tap (until), laugh (until), panic (until, reach), handshake (to), shove (to, dist),
 +drag (target, to: [x, y]). pose/point take "antic": true (small move the other way first).
 +Shots also take: "via": "whip" | "fly" (moving transition into this shot), "whip_dir", "handheld": 1.0 (steps of a
 +followed actor bump it), "track": "side|front|back|low" (runs along), "crash": time, "dutch": deg.
@@ -6134,7 +7053,7 @@ index 5d795e3..400d099 100644
              return {}
 -        return {"root.z": h + 0.25 * math.sin(t * 2 * math.pi * 1.6) * min(1.0, h / 1.5)}
 +        fq, amp = getattr(actor, "fly_bob", (1.6, 0.25))   # float: slow dreamy bob; fly: bug buzz
-+        return {"root.z": h + amp * math.sin(t * 2 * math.pi * fq) * min(1.0, h / 1.5)}
++        return {"root.z": h + amp * math.sin(t * 2 * math.pi * fq) * max(0.0, min(1.0, h / 1.5))}
  
  
  def fly_to(a, t, h, dur=0.5):
@@ -6146,7 +7065,7 @@ index 5d795e3..400d099 100644
      cast = plan.p["cast"]
      who = set(b.get("place", {})) | {d["who"] for d in b.get("do", []) if "who" in d}
      actors = {}
-@@ -475,10 +486,34 @@ def build_beat(plan, i):
+@@ -475,15 +486,40 @@ def build_beat(plan, i):
              actors[name].bug_start = float(st)
              bug_to(actors[name], 0.0, float(st), 0.0)
      for name, h in (b.get("flying") or {}).items():     # "flying": {"fogg": 5} = starts the beat in the air
@@ -6181,7 +7100,13 @@ index 5d795e3..400d099 100644
      dur = S.duration
      busy, falls, walkers, reactions = set(), [], [], []
      for d in b.get("do", []):
-@@ -535,7 +570,67 @@ def build_beat(plan, i):
+         verb = d["do"]
+         t = at(d.get("at", 0.0))
++        t = 0.0 if t < 0.045 else t                  # "at": 0 = already so in the very first frame
+         if verb == "sfx":
+             S.effect(t, "sfx", name=d["name"], gain=d.get("gain", 0.8), dur=d.get("dur"))
+             continue
+@@ -535,7 +571,79 @@ def build_beat(plan, i):
              J.jump(a, t, dx=d.get("dx", 0.0), dy=d.get("dy", 0.0), height=d.get("height"), scene=S)
          elif verb == "hop":
              J.hop(a, t, scene=S)
@@ -6208,6 +7133,8 @@ index 5d795e3..400d099 100644
 +                        keys.append([tt - base, px + a.value("root.x", tt) - x0, py + a.value("root.y", tt) - y0,
 +                                     pr.get("yaw", 0)])
 +                    pr["path"] = keys
++            if d.get("rider"):                       # someone standing on it
++                LV.carry_rider(actors[d["rider"]], a, t, te)
 +        elif verb == "throw":
 +            to = d["to"]
 +            if isinstance(to, str):
@@ -6223,9 +7150,19 @@ index 5d795e3..400d099 100644
 +                     arc=d.get("arc"), spin=d.get("spin", 1.0), keep_to=at(d["until"]) if "until" in d else dur)
 +            reactions.append((t, a))
 +        elif verb == "dance":
-+            LV.dance(a, t, at(d["until"]) if "until" in d else dur, d.get("style", "groove"), d.get("bpm", 124.0))
++            t0_, te = t, (at(d["until"]) if "until" in d else dur)
++            if t < 0.05 and d.get("style") != "spin":    # already dancing when the shot opens / still dancing when it cuts
++                t0_ = -0.48 - 0.11 * (sum(map(ord, d["who"])) % 5)
++            LV.dance(a, t0_, te + (0.5 if te > dur - 0.05 and d.get("style") != "spin" else 0.0), d.get("style", "groove"), d.get("bpm", 124.0))
 +            if d.get("face"):
-+                a.face(t, d["face"])
++                a.face(0.0 if t < 0.05 else t, d["face"])
++        elif verb == "drum":                         # both mallets on a drum in front ("until", "bpm", "wild")
++            te = at(d["until"]) if "until" in d else dur
++            for q in ("mallet", "L:mallet"):
++                hold_item(a, q, 0.0, te)
++            LV.drum(S, a, t, te, d.get("bpm", 124.0), d.get("hit"), d.get("wild", 0.0))
++        elif verb == "tap":
++            LV.tap(a, t, at(d["until"]) if "until" in d else dur, d.get("bpm", 124.0), d.get("side", "rleg"))
 +        elif verb == "laugh":
 +            LV.laugh(a, t, at(d["until"]) if "until" in d else dur, scene=S)
 +            reactions.append((t, a))
@@ -6249,7 +7186,7 @@ index 5d795e3..400d099 100644
              A.pose(a, t, d["pose"], face=d.get("face"))
              reactions.append((t, a))
          elif verb == "look":
-@@ -590,7 +685,7 @@ def build_beat(plan, i):
+@@ -590,7 +698,7 @@ def build_beat(plan, i):
              item = d.get("item", "phone")
              hold_item(a, item, t, t_end)
              if item not in ("phone", "camera") and d.get("arm") != "down":   # classic Roblox tool hold
@@ -6258,7 +7195,7 @@ index 5d795e3..400d099 100644
                  if t_end < dur - 0.2:
                      A.pose(a, t_end, {"rarm.swing": 0, "rarm.raise": 0})
          elif verb == "selfie":                       # arm up, flash, click, sinks a notch
-@@ -622,9 +717,15 @@ def build_beat(plan, i):
+@@ -622,9 +730,15 @@ def build_beat(plan, i):
              if on == "floor":
                  st_ = dict(h=0.0)
              else:
@@ -6275,7 +7212,7 @@ index 5d795e3..400d099 100644
              if on.startswith("swing"):
                  done = U.hold_ropes(a, done)
              SI.sit_idle(a, done, at(d["until"]) if "until" in d else dur)
-@@ -637,7 +738,9 @@ def build_beat(plan, i):
+@@ -637,7 +751,9 @@ def build_beat(plan, i):
              else:
                  lx, ly = d.get("x", a.value("root.x", t)), d.get("y", a.value("root.y", t))
                  lz, lyaw = d.get("z", 0.0), d.get("yaw", 0.0)
@@ -6286,7 +7223,7 @@ index 5d795e3..400d099 100644
              if verb == "sleep":
                  U.sleep_layer(a, done, dur)
          elif verb == "eat":                          # pair with "hold" of a cookie / pizza_slice
-@@ -745,8 +848,49 @@ def build_beat(plan, i):
+@@ -745,8 +861,49 @@ def build_beat(plan, i):
          elif verb == "fly":                          # {"h": 5 (studs), "dur"}: hover with a buzz bob
              fly_to(a, t, d.get("h", 5.0), d.get("dur", 0.6))
              S.effect(t, "sfx", name="whoosh", gain=0.5)
@@ -6336,7 +7273,7 @@ index 5d795e3..400d099 100644
          elif verb == "hide":
              a.show(t, False)
          elif verb == "vanish":                       # gone forever: poof of sparkles and the person disappears
-@@ -802,6 +946,14 @@ def build_beat(plan, i):
+@@ -802,6 +959,14 @@ def build_beat(plan, i):
          S.props.append(dict(kind="sign", text=sg["text"], pos=pos, vis=vis, show=show, color=sg.get("color", "#facc15"),
                              size=sg.get("size", 1.0), name="sign"))
          S.effect(show, "sfx", name=sg.get("sfx", "ding"), gain=0.5)
@@ -6351,7 +7288,7 @@ index 5d795e3..400d099 100644
      for pr in b.get("props", []):
          if pr.get("prop"):                           # prop library: {"prop": "cookie_jar", "on": "dining_table", "x"}
              if pr.get("on"):
-@@ -819,6 +971,9 @@ def build_beat(plan, i):
+@@ -819,6 +984,9 @@ def build_beat(plan, i):
                  for k_ in range(len(lp["path"])):    # pad z with the prop's own height so 4-value keys keep it
                      if len(lp["path"][k_]) == 4:
                          lp["path"][k_] = lp["path"][k_] + (pz,)
@@ -6361,7 +7298,7 @@ index 5d795e3..400d099 100644
              if pr.get("show") is not None or pr.get("hide") is not None:      # {"show": "w3", "hide": "w9"}
                  sh = at(pr["show"]) if pr.get("show") is not None else 0.0
                  lp["vis"] = [[0.0, sh <= 0.0]] + ([[sh, True]] if sh > 0 else [])
-@@ -873,6 +1028,11 @@ def build_beat(plan, i):
+@@ -873,6 +1041,11 @@ def build_beat(plan, i):
                  subj = [_res(n) for n in on] if isinstance(on, list) else (_res(on) if on else group)
              t = at(sh.get("at", 0.0))
              t = 0.0 if t < 0.06 else t
@@ -6373,7 +7310,7 @@ index 5d795e3..400d099 100644
              subj_list = subj if isinstance(subj, list) else [subj]
              others = [x for x in actors.values() if x not in subj_list]
              c = None
-@@ -881,7 +1041,7 @@ def build_beat(plan, i):
+@@ -881,7 +1054,7 @@ def build_beat(plan, i):
                  c = C.shot(S, t, subj, size=sh.get("size", "medium"), height=sh.get("height", "chest"),
                             az=base_az + daz, move=sh.get("move", "push"), amount=sh.get("amount", 0.25),
                             follow=sh.get("follow", False), pose_t=at(sh["pose_at"]) if "pose_at" in sh else None,
@@ -6382,7 +7319,7 @@ index 5d795e3..400d099 100644
                  if not others or not _blocked(S, t, others):
                      break
                  S.cuts.pop()
-@@ -889,7 +1049,25 @@ def build_beat(plan, i):
+@@ -889,7 +1062,25 @@ def build_beat(plan, i):
              if c is None:
                  c = C.shot(S, t, subj, size=sh.get("size", "medium"), height=sh.get("height", "chest"),
                             az=base_az, move=sh.get("move", "push"), amount=sh.get("amount", 0.25),
