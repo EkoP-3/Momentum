@@ -1,0 +1,3700 @@
+{
+ "cast": {
+  "kubo": "kubo",
+  "poisson": "poisson",
+  "marcel": "marcel",
+  "rene": "rene",
+  "gendarme": "gendarme",
+  "fed": "fed",
+  "grandma": "grandma",
+  "nora": "nora",
+  "theo": "theo",
+  "suit": "kubo_suit",
+  "inmate": "kubo_prison",
+  "cop1": "gendarme",
+  "cop2": "gendarme",
+  "buyer": "marcel",
+  "third": "rene"
+ },
+ "beats": [
+  {
+   "text": "I sold the Eiffel Tower...",
+   "set": "eiffel_top",
+   "place": {
+    "suit": [
+     -1.6,
+     2.2,
+     -8
+    ]
+   },
+   "do": [
+    {
+     "who": "suit",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "at": 0,
+     "face": "grin"
+    },
+    {
+     "who": "suit",
+     "do": "pose",
+     "pose": "hips",
+     "at": "w4",
+     "face": "smug"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": {
+    "haze": {
+     "start": 160.0,
+     "scale": 420.0,
+     "max": 0.55
+    }
+   },
+   "props": [
+    {
+     "prop": "sale_sign",
+     "name": "sale_sign",
+     "pos": [
+      2.7,
+      0.6,
+      0
+     ],
+     "yaw": 6,
+     "scale": 0.82
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": {
+      "x": 1.0,
+      "y": 1.4
+     },
+     "size": 0.33,
+     "height": "chest",
+     "az": -10,
+     "el": -4,
+     "move": "push",
+     "amount": 0.15,
+     "world_az": true
+    },
+    {
+     "at": "w3",
+     "on": {
+      "x": 0,
+      "y": 0
+     },
+     "size": 0.085,
+     "height": "chest",
+     "az": -38,
+     "el": 24,
+     "move": "orbit",
+     "amount": 0.5,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "and it wasn't even mine.",
+   "set": "eiffel_top",
+   "place": {
+    "suit": [
+     -1.6,
+     2.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "suit",
+     "do": "pose",
+     "pose": "shrug",
+     "at": 0,
+     "face": "grin"
+    },
+    {
+     "who": "suit",
+     "do": "face",
+     "face": "sus",
+     "at": "w3"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": {
+    "haze": {
+     "start": 160.0,
+     "scale": 420.0,
+     "max": 0.55
+    }
+   },
+   "props": [
+    {
+     "prop": "sale_sign",
+     "name": "sale_sign",
+     "pos": [
+      2.7,
+      0.6,
+      0
+     ],
+     "yaw": 6,
+     "scale": 0.82
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "suit",
+     "size": "close",
+     "height": "chest",
+     "az": 16,
+     "punch": "w4"
+    }
+   ]
+  },
+  {
+   "text": "Paris, 1925.",
+   "set": "paris_plaza",
+   "place": {
+    "kubo": [
+     2.4,
+     -9,
+     0
+    ],
+    "grandma": [
+     -4.2,
+     -16,
+     180
+    ],
+    "theo": [
+     5.0,
+     -22,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "kubo",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      1.0,
+      4.0
+     ]
+    },
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "happy",
+     "at": 0
+    },
+    {
+     "who": "grandma",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      -4.2,
+      -30
+     ]
+    },
+    {
+     "who": "theo",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      4.6,
+      -6
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": {
+    "haze": {
+     "start": 140.0,
+     "scale": 420.0,
+     "max": 0.4
+    }
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": {
+      "x": 0,
+      "y": -6
+     },
+     "size": 0.13,
+     "height": "chest",
+     "az": 0,
+     "el": 3,
+     "move": "push",
+     "amount": 0.35,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "The tower was old, and super expensive to fix.",
+   "set": "paris_plaza",
+   "place": {
+    "kubo": [
+     0,
+     1.6,
+     0
+    ],
+    "gendarme": [
+     -7.0,
+     -5.0,
+     30
+    ]
+   },
+   "do": [
+    {
+     "who": "kubo",
+     "do": "pose",
+     "pose": "hips",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "kubo",
+     "do": "hop",
+     "at": "w3"
+    },
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "terror",
+     "at": "w3"
+    },
+    {
+     "who": "kubo",
+     "do": "pose",
+     "pose": "hands_on_head",
+     "at": "w5",
+     "face": "shock"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": {
+    "haze": {
+     "start": 140.0,
+     "scale": 420.0,
+     "max": 0.4
+    }
+   },
+   "props": [
+    {
+     "prop": "bolt",
+     "name": "bolt",
+     "pos": [
+      2.4,
+      1.6,
+      34
+     ],
+     "path": [
+      [
+       0,
+       2.4,
+       1.6,
+       0,
+       34
+      ],
+      [
+       "w3",
+       2.4,
+       1.6,
+       20,
+       0.0
+      ],
+      [
+       "w3+0.12",
+       2.7,
+       1.7,
+       40,
+       1.0
+      ],
+      [
+       "w3+0.26",
+       3.0,
+       1.8,
+       80,
+       0.0
+      ]
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "kubo",
+     "size": "medium",
+     "height": "chest",
+     "az": -22
+    },
+    {
+     "at": "w3",
+     "on": {
+      "x": 1.4,
+      "y": 1.6
+     },
+     "size": 0.3,
+     "height": "chest",
+     "az": -18,
+     "el": 26,
+     "move": "push",
+     "amount": 0.15,
+     "world_az": true,
+     "punch": "w3"
+    },
+    {
+     "at": "w5",
+     "on": "kubo",
+     "size": 0.2,
+     "height": "chest",
+     "az": 8,
+     "el": -9,
+     "move": "push",
+     "amount": 0.15,
+     "world_az": true
+    },
+    {
+     "at": "w8",
+     "on": "kubo",
+     "size": "close",
+     "height": "chest",
+     "az": -14
+    }
+   ]
+  },
+  {
+   "text": "And that gave me a terrible idea.",
+   "set": "garret",
+   "place": {
+    "kubo": [
+     0.6,
+     0.4,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "kubo",
+     "do": "hold",
+     "at": -0.4,
+     "pre": true,
+     "item": "newspaper"
+    },
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "neutral",
+     "at": 0
+    },
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "evil",
+     "at": "w5"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "kubo",
+     "size": "medium",
+     "height": "chest",
+     "az": 24
+    },
+    {
+     "at": "w5",
+     "on": "kubo",
+     "size": "close",
+     "height": "chest",
+     "az": 22,
+     "roll": 0.27,
+     "move": "hold",
+     "punch": "w6"
+    }
+   ]
+  },
+  {
+   "text": "I put on a suit.",
+   "set": "garret",
+   "place": {
+    "suit": [
+     0.6,
+     0.6,
+     -150
+    ]
+   },
+   "do": [
+    {
+     "who": "suit",
+     "do": "turn",
+     "at": 0.1,
+     "yaw": 0
+    },
+    {
+     "who": "suit",
+     "do": "pose",
+     "pose": "hips",
+     "at": "w4",
+     "face": "smug"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "suit",
+     "size": 0.62,
+     "height": "chest",
+     "az": 0,
+     "el": -6,
+     "move": "pull",
+     "amount": 0.15,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "I printed fake government papers.",
+   "set": "garret",
+   "place": {
+    "suit": [
+     -4.6,
+     -0.3,
+     172
+    ]
+   },
+   "do": [
+    {
+     "who": "suit",
+     "do": "pose",
+     "pose": "scrub",
+     "at": 0,
+     "face": "grin"
+    },
+    {
+     "who": "suit",
+     "do": "turn",
+     "at": "w3",
+     "yaw": 20
+    },
+    {
+     "who": "suit",
+     "do": "hold",
+     "at": "w3",
+     "item": "gov_paper"
+    },
+    {
+     "who": "suit",
+     "do": "face",
+     "face": "smug",
+     "at": "w3"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "suit",
+     "size": 0.5,
+     "height": "chest",
+     "az": 48,
+     "el": 16,
+     "move": "push",
+     "amount": 0.15,
+     "world_az": true
+    },
+    {
+     "at": "w3",
+     "on": "suit",
+     "size": 0.7,
+     "height": "chest",
+     "az": 38,
+     "el": 20,
+     "move": "push",
+     "amount": 0.15,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "And I invited the scrap metal dealers to a fancy hotel.",
+   "set": "hotel_salon",
+   "place": {
+    "poisson": [
+     0,
+     -7.5,
+     0
+    ],
+    "marcel": [
+     -3.6,
+     -8.6,
+     0
+    ],
+    "rene": [
+     1.9,
+     -9.4,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "poisson",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      0,
+      3.2
+     ]
+    },
+    {
+     "who": "marcel",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      -3.6,
+      2.0
+     ]
+    },
+    {
+     "who": "rene",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      3.6,
+      2.0
+     ]
+    },
+    {
+     "who": "poisson",
+     "do": "face",
+     "face": "happy",
+     "at": 0
+    },
+    {
+     "who": "marcel",
+     "do": "face",
+     "face": "smug",
+     "at": 0
+    },
+    {
+     "who": "rene",
+     "do": "face",
+     "face": "happy",
+     "at": 0
+    },
+    {
+     "who": "poisson",
+     "do": "pose",
+     "pose": "hips",
+     "at": "w9",
+     "face": "smug"
+    },
+    {
+     "who": "rene",
+     "do": "look",
+     "at": "w9",
+     "turn": 35,
+     "nod": -14
+    },
+    {
+     "who": "marcel",
+     "do": "look",
+     "at": "w9",
+     "turn": -35,
+     "nod": -14
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": {
+      "x": 0,
+      "y": -3
+     },
+     "size": 0.2,
+     "height": "chest",
+     "az": 0,
+     "el": 9,
+     "move": "pull",
+     "amount": 0.3,
+     "world_az": true
+    },
+    {
+     "at": "w4",
+     "on": [
+      "poisson",
+      "marcel",
+      "rene"
+     ],
+     "size": "medium",
+     "height": "ground",
+     "az": -24,
+     "world_az": true,
+     "move": "hold"
+    },
+    {
+     "at": "w9",
+     "on": {
+      "x": 0,
+      "y": -1
+     },
+     "size": 0.17,
+     "height": "chest",
+     "az": 18,
+     "el": 3,
+     "move": "orbit",
+     "amount": 0.4,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "I told them: the tower is coming down.",
+   "set": "hotel_salon",
+   "place": {
+    "suit": [
+     -3.6,
+     -1.0,
+     10
+    ],
+    "poisson": [
+     2.5999999999999996,
+     1.0,
+     60
+    ],
+    "marcel": [
+     6.2,
+     0.8,
+     60
+    ],
+    "rene": [
+     9.799999999999999,
+     1.0,
+     60
+    ]
+   },
+   "do": [
+    {
+     "who": "suit",
+     "do": "point",
+     "at": 0,
+     "xy": [
+      -7.4,
+      -2.4
+     ]
+    },
+    {
+     "who": "suit",
+     "do": "face",
+     "face": "talk",
+     "at": 0
+    },
+    {
+     "who": "suit",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "at": "w7",
+     "face": "talk"
+    },
+    {
+     "who": "poisson",
+     "do": "face",
+     "face": "neutral",
+     "at": 0
+    },
+    {
+     "who": "poisson",
+     "do": "shock",
+     "at": "w7"
+    },
+    {
+     "who": "marcel",
+     "do": "shock",
+     "at": "w7"
+    },
+    {
+     "who": "rene",
+     "do": "shock",
+     "at": "w7"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": [
+    {
+     "prop": "easel_tower",
+     "name": "easel",
+     "pos": [
+      -7.4,
+      -2.4,
+      0
+     ],
+     "yaw": -14
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "suit",
+      "prop:easel"
+     ],
+     "size": 0.5,
+     "height": "chest",
+     "az": -8,
+     "el": 5,
+     "move": "push",
+     "amount": 0.15,
+     "world_az": true
+    },
+    {
+     "at": "w7",
+     "on": [
+      "poisson",
+      "marcel",
+      "rene"
+     ],
+     "size": 0.42,
+     "height": "chest",
+     "az": 32,
+     "el": 5,
+     "move": "push",
+     "amount": 0.15,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "It's for sale.",
+   "set": "hotel_salon",
+   "place": {
+    "suit": [
+     -3.6,
+     -1.0,
+     6
+    ]
+   },
+   "do": [
+    {
+     "who": "suit",
+     "do": "pose",
+     "pose": "hold_forward",
+     "at": 0,
+     "face": "smug"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": [
+    {
+     "prop": "easel_tower",
+     "name": "easel",
+     "pos": [
+      -7.4,
+      -2.4,
+      0
+     ],
+     "yaw": -14
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "suit",
+     "size": "close",
+     "height": "chest",
+     "az": -22,
+     "punch": "w2"
+    }
+   ]
+  },
+  {
+   "text": "But shhh... it's a secret.",
+   "set": "hotel_salon",
+   "place": {
+    "suit": [
+     -0.4,
+     0.6,
+     20
+    ],
+    "poisson": [
+     3.2,
+     1.2,
+     70
+    ],
+    "marcel": [
+     4.6,
+     -1.8,
+     60
+    ],
+    "rene": [
+     -4.0,
+     -1.6,
+     -50
+    ]
+   },
+   "do": [
+    {
+     "who": "suit",
+     "do": "pose",
+     "pose": "whisper",
+     "at": "w1",
+     "face": "sus"
+    },
+    {
+     "who": "poisson",
+     "do": "face",
+     "face": "shock",
+     "at": 0
+    },
+    {
+     "who": "poisson",
+     "do": "pose",
+     "pose": "cover",
+     "at": "w4",
+     "face": "shock"
+    },
+    {
+     "who": "marcel",
+     "do": "pose",
+     "pose": "cover",
+     "at": "w4",
+     "face": "shock"
+    },
+    {
+     "who": "rene",
+     "do": "pose",
+     "pose": "cover",
+     "at": "w4",
+     "face": "shock"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": {
+    "night": true,
+    "exposure": 0.25,
+    "ambient": {
+     "color": "#8a92e6",
+     "strength": 1.0
+    }
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "suit",
+     "size": "close",
+     "height": "chest",
+     "az": -14,
+     "roll": -0.27,
+     "move": "push"
+    },
+    {
+     "at": "w2",
+     "on": [
+      "suit",
+      "poisson",
+      "marcel",
+      "rene"
+     ],
+     "size": 0.4,
+     "height": "chest",
+     "az": 8,
+     "el": 13,
+     "move": "push",
+     "amount": 0.15,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "They believed me.",
+   "set": "hotel_salon",
+   "place": {
+    "poisson": [
+     0,
+     0.8,
+     0
+    ],
+    "marcel": [
+     -3.4,
+     0,
+     0
+    ],
+    "rene": [
+     3.4,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "poisson",
+     "do": "jump",
+     "at": 0.05,
+     "dx": 0,
+     "dy": 0,
+     "height": 1.6
+    },
+    {
+     "who": "marcel",
+     "do": "jump",
+     "at": 0.13,
+     "dx": 0,
+     "dy": 0,
+     "height": 1.6
+    },
+    {
+     "who": "rene",
+     "do": "jump",
+     "at": 0.21000000000000002,
+     "dx": 0,
+     "dy": 0,
+     "height": 1.6
+    },
+    {
+     "who": "poisson",
+     "do": "face",
+     "face": "joy",
+     "at": 0
+    },
+    {
+     "who": "marcel",
+     "do": "face",
+     "face": "joy",
+     "at": 0
+    },
+    {
+     "who": "rene",
+     "do": "face",
+     "face": "joy",
+     "at": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "poisson",
+      "marcel",
+      "rene"
+     ],
+     "size": 0.4,
+     "height": "chest",
+     "az": 0,
+     "el": 2,
+     "move": "push",
+     "amount": 0.15,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "But I only needed ONE.",
+   "set": "hotel_salon",
+   "place": {
+    "poisson": [
+     0,
+     0.8,
+     0
+    ],
+    "marcel": [
+     -4.2,
+     -0.4,
+     0
+    ],
+    "rene": [
+     4.2,
+     -0.4,
+     0
+    ],
+    "suit": [
+     -2.4,
+     7.4,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "suit",
+     "do": "face",
+     "face": "evil",
+     "at": 0
+    },
+    {
+     "who": "suit",
+     "do": "pose",
+     "pose": "think",
+     "at": 0,
+     "face": "evil"
+    },
+    {
+     "who": "poisson",
+     "do": "face",
+     "face": "happy",
+     "at": 0
+    },
+    {
+     "who": "poisson",
+     "do": "wave",
+     "at": "w3"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": {
+    "night": true,
+    "exposure": 0.25,
+    "ambient": {
+     "color": "#8a92e6",
+     "strength": 1.0
+    }
+   },
+   "props": [
+    {
+     "prop": "lightdisc",
+     "name": "spot",
+     "pos": [
+      0,
+      0.8,
+      0.14
+     ],
+     "path": [
+      [
+       0,
+       0,
+       0.8,
+       0,
+       0.14,
+       90
+      ]
+     ],
+     "show": "w4"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "suit",
+     "size": 0.62,
+     "height": "chest",
+     "az": 14,
+     "el": 9,
+     "move": "push",
+     "amount": 0.15,
+     "world_az": true
+    },
+    {
+     "at": "w3",
+     "on": "poisson",
+     "size": 0.27,
+     "height": "chest",
+     "az": 0,
+     "el": 46,
+     "move": "push",
+     "amount": 0.15,
+     "world_az": true,
+     "punch": "w4",
+     "punch_amount": 0.4
+    }
+   ]
+  },
+  {
+   "text": "His name was Poisson.",
+   "set": "scrapyard",
+   "place": {
+    "poisson": [
+     0,
+     -1.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "poisson",
+     "do": "pose",
+     "pose": "hips",
+     "at": 0,
+     "face": "smug"
+    },
+    {
+     "who": "poisson",
+     "do": "nod",
+     "at": "w3"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "poisson",
+     "size": 0.36,
+     "height": "chest",
+     "az": -10,
+     "el": -2,
+     "move": "push",
+     "amount": 0.4,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "That's French for fish. And he took the bait.",
+   "set": "scrapyard",
+   "place": {
+    "poisson": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "poisson",
+     "do": "face",
+     "face": "neutral",
+     "at": 0
+    },
+    {
+     "who": "poisson",
+     "do": "look",
+     "at": "w3",
+     "turn": -28,
+     "nod": -8
+    },
+    {
+     "who": "poisson",
+     "do": "face",
+     "face": "sparkle",
+     "at": "w3"
+    },
+    {
+     "who": "poisson",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "at": "w6",
+     "face": "joy"
+    },
+    {
+     "who": "poisson",
+     "do": "float",
+     "at": "w8",
+     "h": 13.4,
+     "dur": 0.55,
+     "bob": 0.0,
+     "face": "scream"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": [
+    {
+     "prop": "fish_hook",
+     "name": "hook",
+     "pos": [
+      1.5,
+      0.3,
+      14
+     ],
+     "path": [
+      [
+       0,
+       1.5,
+       0.3,
+       0,
+       13
+      ],
+      [
+       "w3",
+       1.5,
+       0.3,
+       0,
+       3.4
+      ],
+      [
+       "w8",
+       1.15,
+       0.5,
+       0,
+       3.4
+      ],
+      [
+       "w8+0.55",
+       1.15,
+       0.5,
+       0,
+       16.8
+      ]
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "poisson",
+     "size": "medium",
+     "height": "chest",
+     "az": 14
+    },
+    {
+     "at": "w3",
+     "on": "poisson",
+     "size": "close",
+     "height": "chest",
+     "az": -18
+    },
+    {
+     "at": "w6",
+     "on": "poisson",
+     "size": 0.2,
+     "height": "chest",
+     "az": 6,
+     "el": 4,
+     "move": "hold",
+     "amount": 0.15,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "He paid me for the tower.",
+   "set": "hotel_salon",
+   "place": {
+    "poisson": [
+     11.5,
+     -4.4,
+     90
+    ],
+    "suit": [
+     3.7,
+     -4.4,
+     -90
+    ]
+   },
+   "do": [
+    {
+     "who": "poisson",
+     "do": "sit",
+     "at": 0,
+     "on": "t1",
+     "seated": true,
+     "face": "happy"
+    },
+    {
+     "who": "suit",
+     "do": "sit",
+     "at": 0,
+     "on": "t2",
+     "seated": true,
+     "face": "love"
+    },
+    {
+     "who": "suit",
+     "do": "pose",
+     "pose": "hands_on_face",
+     "at": "w5",
+     "face": "sparkle"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": [
+    {
+     "prop": "cash_case",
+     "name": "cash",
+     "pos": [
+      7.6,
+      -3.9,
+      3.16
+     ],
+     "yaw": 0
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "suit",
+      "poisson"
+     ],
+     "size": 0.44,
+     "height": "chest",
+     "az": 0,
+     "el": 12,
+     "move": "push",
+     "amount": 0.15,
+     "world_az": true
+    },
+    {
+     "at": "w5",
+     "on": "suit",
+     "size": "close",
+     "height": "chest",
+     "az": 50
+    }
+   ]
+  },
+  {
+   "text": "He even paid me a BRIBE.",
+   "set": "hotel_salon",
+   "place": {
+    "poisson": [
+     2.4,
+     1.0,
+     55
+    ],
+    "suit": [
+     -2.4,
+     1.0,
+     -55
+    ]
+   },
+   "do": [
+    {
+     "who": "poisson",
+     "do": "hold",
+     "at": -0.4,
+     "pre": true,
+     "item": "envelope"
+    },
+    {
+     "who": "poisson",
+     "do": "face",
+     "face": "sus",
+     "at": 0
+    },
+    {
+     "who": "suit",
+     "do": "face",
+     "face": "shock",
+     "at": "w5"
+    },
+    {
+     "who": "suit",
+     "do": "hop",
+     "at": "w5"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "suit",
+      "poisson"
+     ],
+     "size": 0.5,
+     "height": "chest",
+     "az": 0,
+     "el": 4,
+     "move": "push",
+     "amount": 0.15,
+     "world_az": true
+    },
+    {
+     "at": "w5",
+     "on": "poisson",
+     "size": 0.72,
+     "height": "chest",
+     "az": 14,
+     "el": 8,
+     "move": "push",
+     "amount": 0.15,
+     "world_az": true,
+     "punch": "w5"
+    }
+   ]
+  },
+  {
+   "text": "I grabbed the cash",
+   "set": "hotel_salon",
+   "place": {
+    "suit": [
+     -8,
+     1.4,
+     -90
+    ],
+    "poisson": [
+     -12.0,
+     -2.4,
+     -70
+    ]
+   },
+   "do": [
+    {
+     "who": "suit",
+     "do": "run",
+     "at": 0,
+     "to": [
+      8,
+      2.6
+     ]
+    },
+    {
+     "who": "suit",
+     "do": "face",
+     "face": "laugh",
+     "at": 0
+    },
+    {
+     "who": "suit",
+     "do": "hold",
+     "at": -0.4,
+     "pre": true,
+     "item": "case_shut"
+    },
+    {
+     "who": "poisson",
+     "do": "wave",
+     "at": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "suit",
+     "size": 0.4,
+     "height": "chest",
+     "az": -48,
+     "el": 3,
+     "move": "hold",
+     "amount": 0.15,
+     "world_az": true,
+     "follow": true
+    }
+   ]
+  },
+  {
+   "text": "and jumped on a train.",
+   "set": "train_roof",
+   "place": {
+    "suit": [
+     1.0,
+     0.3,
+     -35
+    ]
+   },
+   "do": [
+    {
+     "who": "suit",
+     "do": "face",
+     "face": "scream",
+     "at": 0
+    },
+    {
+     "who": "suit",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "at": 0,
+     "face": "scream"
+    },
+    {
+     "who": "suit",
+     "do": "land",
+     "at": 0.05,
+     "dur": 0.4
+    },
+    {
+     "who": "suit",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "at": "w4",
+     "face": "joy"
+    },
+    {
+     "who": "suit",
+     "do": "sfx",
+     "at": 0.4,
+     "name": "thud"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "flying": {
+    "suit": 10
+   },
+   "stuck": [
+    "suit"
+   ],
+   "props": [
+    {
+     "prop": "country_strip",
+     "name": "strip",
+     "pos": [
+      60,
+      0,
+      -11
+     ],
+     "yaw": 0,
+     "path": [
+      [
+       0,
+       60,
+       0,
+       0,
+       -11
+      ],
+      [
+       4.0,
+       -124.0,
+       0,
+       0,
+       -11
+      ]
+     ]
+    },
+    {
+     "prop": "puff",
+     "name": "puff0",
+     "pos": [
+      44,
+      0,
+      3.6
+     ],
+     "yaw": 0,
+     "path": [
+      [
+       0,
+       44,
+       0,
+       0,
+       3.6
+      ],
+      [
+       4.0,
+       -60.0,
+       0,
+       0,
+       3.6
+      ]
+     ],
+     "scale": 1.0
+    },
+    {
+     "prop": "puff",
+     "name": "puff1",
+     "pos": [
+      32,
+      -2.5,
+      4.2
+     ],
+     "yaw": 0,
+     "path": [
+      [
+       0,
+       32,
+       -2.5,
+       0,
+       4.2
+      ],
+      [
+       4.0,
+       -72.0,
+       -2.5,
+       0,
+       4.2
+      ]
+     ],
+     "scale": 1.28
+    },
+    {
+     "prop": "puff",
+     "name": "puff2",
+     "pos": [
+      20,
+      -4.5,
+      4.8
+     ],
+     "yaw": 0,
+     "path": [
+      [
+       0,
+       20,
+       -4.5,
+       0,
+       4.8
+      ],
+      [
+       4.0,
+       -84.0,
+       -4.5,
+       0,
+       4.8
+      ]
+     ],
+     "scale": 1.56
+    },
+    {
+     "prop": "puff",
+     "name": "puff3",
+     "pos": [
+      8,
+      -5.5,
+      5.4
+     ],
+     "yaw": 0,
+     "path": [
+      [
+       0,
+       8,
+       -5.5,
+       0,
+       5.4
+      ],
+      [
+       4.0,
+       -96.0,
+       -5.5,
+       0,
+       5.4
+      ]
+     ],
+     "scale": 1.84
+    },
+    {
+     "prop": "puff",
+     "name": "puff4",
+     "pos": [
+      -4,
+      -7,
+      6.0
+     ],
+     "yaw": 0,
+     "path": [
+      [
+       0,
+       -4,
+       -7,
+       0,
+       6.0
+      ],
+      [
+       4.0,
+       -108.0,
+       -7,
+       0,
+       6.0
+      ]
+     ],
+     "scale": 2.12
+    },
+    {
+     "prop": "puff",
+     "name": "puff5",
+     "pos": [
+      -16,
+      -8,
+      6.6
+     ],
+     "yaw": 0,
+     "path": [
+      [
+       0,
+       -16,
+       -8,
+       0,
+       6.6
+      ],
+      [
+       4.0,
+       -120.0,
+       -8,
+       0,
+       6.6
+      ]
+     ],
+     "scale": 2.4000000000000004
+    },
+    {
+     "prop": "puff",
+     "name": "puff6",
+     "pos": [
+      -28,
+      -9,
+      7.199999999999999
+     ],
+     "yaw": 0,
+     "path": [
+      [
+       0,
+       -28,
+       -9,
+       0,
+       7.199999999999999
+      ],
+      [
+       4.0,
+       -132.0,
+       -9,
+       0,
+       7.199999999999999
+      ]
+     ],
+     "scale": 2.68
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": {
+      "x": 7,
+      "y": 0
+     },
+     "size": 0.115,
+     "height": "chest",
+     "az": -34,
+     "el": 12,
+     "move": "orbit",
+     "amount": 0.35,
+     "world_az": true
+    },
+    {
+     "at": "w4",
+     "on": "suit",
+     "size": 0.5,
+     "height": "chest",
+     "az": -40,
+     "el": 2,
+     "move": "push",
+     "amount": 0.15,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "Every morning, I checked the newspaper.",
+   "set": "vienna_cafe",
+   "place": {
+    "suit": [
+     0,
+     -1.7,
+     0
+    ],
+    "grandma": [
+     9.5,
+     -3.6,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "suit",
+     "do": "sit",
+     "at": 0,
+     "on": "cafe",
+     "seated": true,
+     "face": "worried"
+    },
+    {
+     "who": "suit",
+     "do": "hold",
+     "at": -0.4,
+     "pre": true,
+     "item": "newspaper"
+    },
+    {
+     "who": "grandma",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      -14,
+      -3.6
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": {
+      "x": 0,
+      "y": -5
+     },
+     "size": 0.17,
+     "height": "chest",
+     "az": -16,
+     "el": 10,
+     "move": "push",
+     "amount": 0.35,
+     "world_az": true
+    },
+    {
+     "at": "w3",
+     "on": "suit",
+     "size": "close",
+     "height": "chest",
+     "az": 24
+    }
+   ]
+  },
+  {
+   "text": "No police. No story. Nothing.",
+   "set": "vienna_cafe",
+   "place": {
+    "suit": [
+     0,
+     -1.7,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "suit",
+     "do": "sit",
+     "at": 0,
+     "on": "cafe",
+     "seated": true,
+     "face": "worried"
+    },
+    {
+     "who": "suit",
+     "do": "look",
+     "at": 0,
+     "turn": 40
+    },
+    {
+     "who": "suit",
+     "do": "look",
+     "at": "w1",
+     "turn": -40
+    },
+    {
+     "who": "suit",
+     "do": "face",
+     "face": "sus",
+     "at": "w1"
+    },
+    {
+     "who": "suit",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "at": "w4",
+     "face": "joy"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "suit",
+     "size": "medium",
+     "height": "chest",
+     "az": -12
+    },
+    {
+     "at": "w2",
+     "on": "suit",
+     "size": "close",
+     "height": "chest",
+     "az": 18
+    },
+    {
+     "at": "w4",
+     "on": "suit",
+     "size": 0.4,
+     "height": "chest",
+     "az": 0,
+     "el": 18,
+     "move": "push",
+     "amount": 0.15,
+     "world_az": true,
+     "punch": "w4"
+    }
+   ]
+  },
+  {
+   "text": "He was too embarrassed to tell anybody.",
+   "set": "scrapyard",
+   "place": {
+    "poisson": [
+     0,
+     -1,
+     0
+    ],
+    "rene": [
+     -5.0,
+     0.6,
+     -80
+    ]
+   },
+   "do": [
+    {
+     "who": "poisson",
+     "do": "pose",
+     "pose": "hands_on_face",
+     "at": 0,
+     "face": "blushing"
+    },
+    {
+     "who": "rene",
+     "do": "pose",
+     "pose": "shrug",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "poisson",
+     "do": "pose",
+     "pose": "cover",
+     "at": "w5",
+     "face": "sob"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "poisson",
+      "rene"
+     ],
+     "size": 0.42,
+     "height": "chest",
+     "az": 0,
+     "el": 5,
+     "move": "push",
+     "amount": 0.15,
+     "world_az": true
+    },
+    {
+     "at": "w5",
+     "on": "poisson",
+     "size": "close",
+     "height": "chest",
+     "az": -16,
+     "punch": "w6"
+    }
+   ]
+  },
+  {
+   "text": "So I did the dumbest thing possible.",
+   "set": "vienna_cafe",
+   "place": {
+    "suit": [
+     -3.4,
+     1.4,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "suit",
+     "do": "pose",
+     "pose": "hips",
+     "at": 0,
+     "face": "sus"
+    },
+    {
+     "who": "suit",
+     "do": "face",
+     "face": "evil",
+     "at": "w4"
+    },
+    {
+     "who": "suit",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "at": "w6",
+     "face": "grin"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "suit",
+     "size": "medium",
+     "height": "chest",
+     "az": -25,
+     "move": "push"
+    },
+    {
+     "at": "w4",
+     "on": "suit",
+     "size": "close",
+     "height": "chest",
+     "az": 12,
+     "roll": 0.32999999999999996,
+     "move": "hold",
+     "punch": "w6"
+    }
+   ]
+  },
+  {
+   "text": "I went back...",
+   "set": "paris_plaza",
+   "place": {
+    "suit": [
+     -2.6,
+     5.5,
+     170
+    ]
+   },
+   "do": [
+    {
+     "who": "suit",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      -0.4,
+      -8
+     ]
+    },
+    {
+     "who": "suit",
+     "do": "face",
+     "face": "smug",
+     "at": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": {
+    "base": "night",
+    "ambient": {
+     "color": "#7c84e0",
+     "strength": 0.75
+    },
+    "haze": {
+     "color": "#16264a",
+     "start": 130.0,
+     "scale": 320.0,
+     "max": 0.5
+    }
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": {
+      "x": 0,
+      "y": 0
+     },
+     "size": 0.15,
+     "height": "chest",
+     "az": 4,
+     "el": 2,
+     "move": "push",
+     "amount": 0.35,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "and tried to sell it AGAIN.",
+   "set": "paris_plaza",
+   "place": {
+    "suit": [
+     -0.4,
+     1.0,
+     -20
+    ],
+    "buyer": [
+     3.6,
+     1.2,
+     50
+    ]
+   },
+   "do": [
+    {
+     "who": "suit",
+     "do": "pose",
+     "pose": "hold_forward",
+     "at": 0,
+     "face": "grin"
+    },
+    {
+     "who": "buyer",
+     "do": "face",
+     "face": "sus",
+     "at": 0
+    },
+    {
+     "who": "suit",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "at": "w5",
+     "face": "grin"
+    },
+    {
+     "who": "buyer",
+     "do": "pose",
+     "pose": "arms_crossed",
+     "at": "w3",
+     "face": "sus"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": {
+    "base": "night",
+    "ambient": {
+     "color": "#7c84e0",
+     "strength": 0.75
+    },
+    "haze": {
+     "color": "#16264a",
+     "start": 130.0,
+     "scale": 320.0,
+     "max": 0.5
+    }
+   },
+   "props": [
+    {
+     "prop": "sale_sign",
+     "name": "sale_sign",
+     "pos": [
+      -4.4,
+      -1.6,
+      0
+     ],
+     "yaw": -8,
+     "scale": 0.8
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": {
+      "x": -0.9,
+      "y": 0.4
+     },
+     "size": 0.31,
+     "height": "chest",
+     "az": -6,
+     "el": 2,
+     "move": "push",
+     "amount": 0.15,
+     "world_az": true
+    },
+    {
+     "at": "w5",
+     "on": "suit",
+     "size": "medium",
+     "height": "chest",
+     "az": 18,
+     "punch": "w5"
+    }
+   ]
+  },
+  {
+   "text": "But this guy?",
+   "set": "paris_plaza",
+   "place": {
+    "buyer": [
+     4.2,
+     1.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "buyer",
+     "do": "pose",
+     "pose": "arms_crossed",
+     "at": 0,
+     "face": "sus"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": {
+    "base": "night",
+    "ambient": {
+     "color": "#7c84e0",
+     "strength": 0.75
+    },
+    "haze": {
+     "color": "#16264a",
+     "start": 130.0,
+     "scale": 320.0,
+     "max": 0.5
+    }
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "buyer",
+     "size": "close",
+     "height": "chest",
+     "az": -12,
+     "roll": -0.27,
+     "move": "hold",
+     "punch": "w2"
+    }
+   ]
+  },
+  {
+   "text": "He went straight to the police.",
+   "set": "paris_plaza",
+   "place": {
+    "buyer": [
+     -6,
+     0.6,
+     90
+    ],
+    "gendarme": [
+     6.5,
+     1.0,
+     60
+    ]
+   },
+   "do": [
+    {
+     "who": "buyer",
+     "do": "run",
+     "at": 0,
+     "to": [
+      3.0,
+      0.8
+     ]
+    },
+    {
+     "who": "buyer",
+     "do": "face",
+     "face": "scream",
+     "at": 0
+    },
+    {
+     "who": "gendarme",
+     "do": "shock",
+     "at": "w5"
+    },
+    {
+     "who": "gendarme",
+     "do": "point",
+     "at": "w5",
+     "xy": [
+      -10,
+      6
+     ]
+    },
+    {
+     "who": "gendarme",
+     "do": "face",
+     "face": "furious",
+     "at": "w5"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": {
+    "base": "night",
+    "ambient": {
+     "color": "#7c84e0",
+     "strength": 0.75
+    },
+    "haze": {
+     "color": "#16264a",
+     "start": 130.0,
+     "scale": 320.0,
+     "max": 0.5
+    }
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "buyer",
+     "size": "medium",
+     "height": "ground",
+     "az": -28,
+     "follow": true
+    },
+    {
+     "at": "w5",
+     "on": "gendarme",
+     "size": "close",
+     "height": "chest",
+     "az": -24,
+     "punch": "w5"
+    }
+   ]
+  },
+  {
+   "text": "RUN!",
+   "set": "paris_roofs",
+   "place": {
+    "suit": [
+     -44,
+     1.6,
+     -90
+    ],
+    "cop1": [
+     -51.5,
+     2.6,
+     -90
+    ],
+    "cop2": [
+     -55.5,
+     0.4,
+     -90
+    ]
+   },
+   "do": [
+    {
+     "who": "suit",
+     "do": "run",
+     "at": 0,
+     "to": [
+      62,
+      1.6
+     ]
+    },
+    {
+     "who": "cop1",
+     "do": "run",
+     "at": 0,
+     "to": [
+      55,
+      2.6
+     ]
+    },
+    {
+     "who": "cop2",
+     "do": "run",
+     "at": 0,
+     "to": [
+      -26.5,
+      0.4
+     ],
+     "stop": true
+    },
+    {
+     "who": "suit",
+     "do": "face",
+     "face": "terror",
+     "at": 0
+    },
+    {
+     "who": "cop1",
+     "do": "face",
+     "face": "furious",
+     "at": 0
+    },
+    {
+     "who": "cop2",
+     "do": "face",
+     "face": "angry",
+     "at": 0
+    },
+    {
+     "who": "suit",
+     "do": "leap",
+     "at": 0,
+     "x": -24.6
+    },
+    {
+     "who": "suit",
+     "do": "leap",
+     "at": 0,
+     "x": -0.6
+    },
+    {
+     "who": "suit",
+     "do": "leap",
+     "at": 0,
+     "x": 23.4
+    },
+    {
+     "who": "cop1",
+     "do": "leap",
+     "at": 0,
+     "x": -24.6
+    },
+    {
+     "who": "cop1",
+     "do": "leap",
+     "at": 0,
+     "x": -0.6
+    },
+    {
+     "who": "cop1",
+     "do": "leap",
+     "at": 0,
+     "x": 23.4
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": {
+    "ambient": {
+     "color": "#7f88e0",
+     "strength": 0.85
+    },
+    "haze": {
+     "start": 60.0,
+     "scale": 160.0,
+     "max": 0.6
+    }
+   },
+   "props": [
+    {
+     "prop": "searchbeam",
+     "name": "sweep",
+     "pos": [
+      40,
+      -60,
+      -30
+     ],
+     "path": [
+      [
+       0,
+       40,
+       -60,
+       40,
+       -30,
+       34
+      ],
+      [
+       2.6,
+       40,
+       -60,
+       78,
+       -30,
+       26
+      ],
+      [
+       5.3,
+       40,
+       -60,
+       20,
+       -30,
+       34
+      ]
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "suit",
+     "size": 0.34,
+     "height": "chest",
+     "az": -60,
+     "el": 5,
+     "move": "hold",
+     "amount": 0.15,
+     "world_az": true,
+     "follow": true
+    },
+    {
+     "at": 0.95,
+     "on": [
+      "suit",
+      "cop1"
+     ],
+     "size": 0.2,
+     "height": "chest",
+     "az": 0,
+     "el": 6,
+     "move": "hold",
+     "amount": 0.15,
+     "world_az": true,
+     "follow": true
+    },
+    {
+     "at": 2.15,
+     "on": "suit",
+     "size": 0.16,
+     "height": "chest",
+     "az": 14,
+     "el": 74,
+     "move": "hold",
+     "amount": 0.15,
+     "world_az": true,
+     "follow": true
+    },
+    {
+     "at": 3.1,
+     "on": "suit",
+     "size": 0.5,
+     "height": "chest",
+     "az": -78,
+     "el": -2,
+     "move": "hold",
+     "amount": 0.15,
+     "world_az": true,
+     "follow": true
+    },
+    {
+     "at": 4.0,
+     "on": "suit",
+     "size": 0.13,
+     "height": "chest",
+     "az": -20,
+     "el": 14,
+     "move": "orbit",
+     "amount": 0.4,
+     "world_az": true,
+     "follow": true
+    }
+   ]
+  },
+  {
+   "text": "I got away. For ten years.",
+   "set": "train_roof",
+   "place": {
+    "suit": [
+     0,
+     0,
+     -30
+    ]
+   },
+   "do": [
+    {
+     "who": "suit",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "at": 0,
+     "face": "laugh"
+    },
+    {
+     "who": "suit",
+     "do": "pose",
+     "pose": "hips",
+     "at": "w3",
+     "face": "smug"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": [
+    {
+     "prop": "country_strip",
+     "name": "strip",
+     "pos": [
+      60,
+      0,
+      -11
+     ],
+     "yaw": 0,
+     "path": [
+      [
+       0,
+       60,
+       0,
+       0,
+       -11
+      ],
+      [
+       4.0,
+       -124.0,
+       0,
+       0,
+       -11
+      ]
+     ]
+    },
+    {
+     "prop": "puff",
+     "name": "puff0",
+     "pos": [
+      44,
+      0,
+      3.6
+     ],
+     "yaw": 0,
+     "path": [
+      [
+       0,
+       44,
+       0,
+       0,
+       3.6
+      ],
+      [
+       4.0,
+       -60.0,
+       0,
+       0,
+       3.6
+      ]
+     ],
+     "scale": 1.0
+    },
+    {
+     "prop": "puff",
+     "name": "puff1",
+     "pos": [
+      32,
+      -2.5,
+      4.2
+     ],
+     "yaw": 0,
+     "path": [
+      [
+       0,
+       32,
+       -2.5,
+       0,
+       4.2
+      ],
+      [
+       4.0,
+       -72.0,
+       -2.5,
+       0,
+       4.2
+      ]
+     ],
+     "scale": 1.28
+    },
+    {
+     "prop": "puff",
+     "name": "puff2",
+     "pos": [
+      20,
+      -4.5,
+      4.8
+     ],
+     "yaw": 0,
+     "path": [
+      [
+       0,
+       20,
+       -4.5,
+       0,
+       4.8
+      ],
+      [
+       4.0,
+       -84.0,
+       -4.5,
+       0,
+       4.8
+      ]
+     ],
+     "scale": 1.56
+    },
+    {
+     "prop": "puff",
+     "name": "puff3",
+     "pos": [
+      8,
+      -5.5,
+      5.4
+     ],
+     "yaw": 0,
+     "path": [
+      [
+       0,
+       8,
+       -5.5,
+       0,
+       5.4
+      ],
+      [
+       4.0,
+       -96.0,
+       -5.5,
+       0,
+       5.4
+      ]
+     ],
+     "scale": 1.84
+    },
+    {
+     "prop": "puff",
+     "name": "puff4",
+     "pos": [
+      -4,
+      -7,
+      6.0
+     ],
+     "yaw": 0,
+     "path": [
+      [
+       0,
+       -4,
+       -7,
+       0,
+       6.0
+      ],
+      [
+       4.0,
+       -108.0,
+       -7,
+       0,
+       6.0
+      ]
+     ],
+     "scale": 2.12
+    },
+    {
+     "prop": "puff",
+     "name": "puff5",
+     "pos": [
+      -16,
+      -8,
+      6.6
+     ],
+     "yaw": 0,
+     "path": [
+      [
+       0,
+       -16,
+       -8,
+       0,
+       6.6
+      ],
+      [
+       4.0,
+       -120.0,
+       -8,
+       0,
+       6.6
+      ]
+     ],
+     "scale": 2.4000000000000004
+    },
+    {
+     "prop": "puff",
+     "name": "puff6",
+     "pos": [
+      -28,
+      -9,
+      7.199999999999999
+     ],
+     "yaw": 0,
+     "path": [
+      [
+       0,
+       -28,
+       -9,
+       0,
+       7.199999999999999
+      ],
+      [
+       4.0,
+       -132.0,
+       -9,
+       0,
+       7.199999999999999
+      ]
+     ],
+     "scale": 2.68
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "suit",
+     "size": 0.34,
+     "height": "chest",
+     "az": -30,
+     "el": 4,
+     "move": "orbit",
+     "amount": 0.4,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "Then they caught me printing fake money.",
+   "set": "garret",
+   "place": {
+    "suit": [
+     -3.0,
+     0.4,
+     10
+    ],
+    "fed": [
+     6.2,
+     1.6,
+     75
+    ]
+   },
+   "do": [
+    {
+     "who": "suit",
+     "do": "pose",
+     "pose": "scrub",
+     "at": 0,
+     "face": "grin"
+    },
+    {
+     "who": "suit",
+     "do": "shock",
+     "at": "w2"
+    },
+    {
+     "who": "suit",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "at": "w2+0.3",
+     "face": "terror"
+    },
+    {
+     "who": "fed",
+     "do": "pose",
+     "pose": "hips",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "fed",
+     "do": "point",
+     "at": "w2",
+     "xy": [
+      -3,
+      0.4
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": {
+    "night": true,
+    "exposure": 0.25,
+    "ambient": {
+     "color": "#8a92e6",
+     "strength": 1.0
+    }
+   },
+   "props": [
+    {
+     "prop": "bill_pile",
+     "name": "bills",
+     "pos": [
+      -3.2,
+      3.0,
+      0
+     ]
+    },
+    {
+     "prop": "bill_pile",
+     "name": "bills2",
+     "pos": [
+      0.4,
+      -3.2,
+      0
+     ],
+     "yaw": 40
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": {
+      "x": -3.1,
+      "y": 1.2
+     },
+     "size": 0.44,
+     "height": "chest",
+     "az": -20,
+     "el": 16,
+     "move": "push",
+     "amount": 0.15,
+     "world_az": true
+    },
+    {
+     "at": "w2",
+     "on": "fed",
+     "size": "close",
+     "height": "chest",
+     "az": -30
+    },
+    {
+     "at": "w3",
+     "on": "suit",
+     "size": 0.5,
+     "height": "chest",
+     "az": 16,
+     "el": 2,
+     "move": "push",
+     "amount": 0.15,
+     "world_az": true,
+     "punch": "w3"
+    },
+    {
+     "at": "w5",
+     "on": {
+      "x": -2.2,
+      "y": 0.6
+     },
+     "size": 0.3,
+     "height": "chest",
+     "az": 24,
+     "el": 24,
+     "move": "pull",
+     "amount": 0.15,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "They locked me up.",
+   "set": "jail_cell",
+   "place": {
+    "inmate": [
+     0.0,
+     1.9,
+     0
+    ],
+    "fed": [
+     -4.2,
+     6.2,
+     150
+    ]
+   },
+   "do": [
+    {
+     "who": "inmate",
+     "do": "pose",
+     "pose": "hold_forward",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "fed",
+     "do": "face",
+     "face": "smug",
+     "at": 0
+    },
+    {
+     "who": "inmate",
+     "do": "face",
+     "face": "cry",
+     "at": "w3"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": {
+    "night": true,
+    "exposure": 0.25,
+    "ambient": {
+     "color": "#8a92e6",
+     "strength": 1.0
+    }
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": {
+      "x": 0,
+      "y": 1.9
+     },
+     "size": 0.3,
+     "height": "chest",
+     "az": 0,
+     "el": 4,
+     "move": "push",
+     "amount": 0.4,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "So I tied some bedsheets together...",
+   "set": "jail_cell",
+   "place": {
+    "inmate": [
+     -0.8,
+     0.6,
+     178
+    ]
+   },
+   "do": [
+    {
+     "who": "inmate",
+     "do": "pose",
+     "pose": "scrub",
+     "at": 0,
+     "face": "sus"
+    },
+    {
+     "who": "inmate",
+     "do": "face",
+     "face": "evil",
+     "at": "w4"
+    },
+    {
+     "who": "inmate",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "at": "w5",
+     "face": "grin"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": {
+    "night": true,
+    "exposure": 0.25,
+    "ambient": {
+     "color": "#8a92e6",
+     "strength": 1.0
+    }
+   },
+   "props": [
+    {
+     "prop": "sheet_rope",
+     "name": "rope_in",
+     "pos": [
+      1.4,
+      0.8,
+      0.3
+     ],
+     "scale": 0.42,
+     "path": [
+      [
+       0,
+       1.6,
+       2.6,
+       0,
+       0.3,
+       90,
+       0.42
+      ]
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": {
+      "x": -0.2,
+      "y": 0.4
+     },
+     "size": 0.42,
+     "height": "chest",
+     "az": 168,
+     "el": 17,
+     "move": "push",
+     "amount": 0.15,
+     "world_az": true
+    },
+    {
+     "at": "w4",
+     "on": "inmate",
+     "size": "close",
+     "height": "chest",
+     "az": -16
+    }
+   ]
+  },
+  {
+   "text": "and climbed out the window.",
+   "set": "prison_wall",
+   "place": {
+    "inmate": [
+     0,
+     -0.5,
+     180
+    ]
+   },
+   "do": [
+    {
+     "who": "inmate",
+     "do": "climb_down",
+     "at": 0,
+     "h": 14.4,
+     "n": 5,
+     "dur": 1.75,
+     "from": 21.6
+    },
+    {
+     "who": "inmate",
+     "do": "hold",
+     "at": "w4+0.8",
+     "item": "rag"
+    },
+    {
+     "who": "inmate",
+     "do": "pose",
+     "pose": "scrub",
+     "at": "w4+0.85",
+     "face": "smug"
+    },
+    {
+     "who": "inmate",
+     "do": "turn",
+     "at": "w4+1.1",
+     "yaw": -50
+    },
+    {
+     "who": "inmate",
+     "do": "face",
+     "face": "evil",
+     "at": "w4+1.7"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "flying": {
+    "inmate": 21.6
+   },
+   "stuck": [
+    "inmate"
+   ],
+   "props": [
+    {
+     "prop": "sheet_rope",
+     "name": "rope",
+     "pos": [
+      0.0,
+      -1.0,
+      2.6
+     ]
+    },
+    {
+     "prop": "searchbeam",
+     "name": "beam",
+     "pos": [
+      -16,
+      34,
+      3
+     ],
+     "path": [
+      [
+       0,
+       -16,
+       34,
+       150,
+       3,
+       20
+      ],
+      [
+       "w4",
+       -16,
+       34,
+       165,
+       3,
+       22
+      ],
+      [
+       "w4+0.7",
+       -16,
+       34,
+       205,
+       3,
+       20
+      ],
+      [
+       "w4+1.9",
+       -16,
+       34,
+       205,
+       3,
+       20
+      ],
+      [
+       "w4+2.3",
+       -16,
+       34,
+       245,
+       3,
+       14
+      ]
+     ]
+    },
+    {
+     "prop": "lightdisc",
+     "name": "disc",
+     "pos": [
+      -20,
+      -1.35,
+      17
+     ],
+     "path": [
+      [
+       0,
+       -26,
+       -1.35,
+       0,
+       22
+      ],
+      [
+       "w4",
+       -13,
+       -1.35,
+       0,
+       19
+      ],
+      [
+       "w4+0.7",
+       0,
+       -1.35,
+       0,
+       17.4
+      ],
+      [
+       "w4+1.9",
+       0,
+       -1.35,
+       0,
+       16.6
+      ],
+      [
+       "w4+2.3",
+       22,
+       -1.35,
+       0,
+       12
+      ]
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": {
+      "x": 0,
+      "y": -1
+     },
+     "size": 0.1,
+     "height": "chest",
+     "az": -16,
+     "el": -4,
+     "move": "hold",
+     "amount": 0.15,
+     "world_az": true
+    },
+    {
+     "at": "w3",
+     "on": "inmate",
+     "size": 0.3,
+     "height": "chest",
+     "az": 34,
+     "el": 34,
+     "move": "hold",
+     "amount": 0.15,
+     "world_az": true,
+     "follow": true
+    },
+    {
+     "at": "w4+0.6",
+     "on": "inmate",
+     "size": 0.34,
+     "height": "chest",
+     "az": -42,
+     "el": 4,
+     "move": "hold",
+     "amount": 0.15,
+     "world_az": true
+    },
+    {
+     "at": "w4+1.45",
+     "on": "inmate",
+     "size": 0.56,
+     "height": "chest",
+     "az": -40,
+     "el": 3,
+     "move": "push",
+     "amount": 0.15,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "Four weeks later, they got me again.",
+   "set": "prison_wall",
+   "place": {
+    "inmate": [
+     0,
+     4.2,
+     0
+    ],
+    "fed": [
+     4.0,
+     4.0,
+     60
+    ],
+    "cop1": [
+     -4.0,
+     4.0,
+     -60
+    ]
+   },
+   "do": [
+    {
+     "who": "inmate",
+     "do": "wave",
+     "at": 0
+    },
+    {
+     "who": "inmate",
+     "do": "face",
+     "face": "smug",
+     "at": 0
+    },
+    {
+     "who": "inmate",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "at": "w4",
+     "face": "terror"
+    },
+    {
+     "who": "fed",
+     "do": "point",
+     "at": "w4",
+     "xy": [
+      0,
+      4.2
+     ]
+    },
+    {
+     "who": "fed",
+     "do": "face",
+     "face": "smug",
+     "at": "w4"
+    },
+    {
+     "who": "cop1",
+     "do": "point",
+     "at": "w4",
+     "xy": [
+      0,
+      4.2
+     ]
+    },
+    {
+     "who": "cop1",
+     "do": "face",
+     "face": "furious",
+     "at": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "inmate",
+     "size": "close",
+     "height": "chest",
+     "az": 18
+    },
+    {
+     "at": "w3",
+     "on": [
+      "inmate",
+      "fed",
+      "cop1"
+     ],
+     "size": 0.33,
+     "height": "chest",
+     "az": 0,
+     "el": 16,
+     "move": "push",
+     "amount": 0.15,
+     "world_az": true,
+     "punch": "w4"
+    }
+   ]
+  },
+  {
+   "text": "This time? ALCATRAZ.",
+   "set": "alcatraz",
+   "place": {
+    "inmate": [
+     1.7,
+     0,
+     180
+    ],
+    "fed": [
+     -2.6,
+     0,
+     180
+    ]
+   },
+   "do": [
+    {
+     "who": "inmate",
+     "do": "face",
+     "face": "shock",
+     "at": 0
+    },
+    {
+     "who": "fed",
+     "do": "face",
+     "face": "smug",
+     "at": 0
+    },
+    {
+     "who": "inmate",
+     "do": "shock",
+     "at": "w2"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": {
+    "ambient": {
+     "color": "#7f88e0",
+     "strength": 0.85
+    },
+    "haze": {
+     "start": 60.0,
+     "scale": 160.0,
+     "max": 0.6
+    }
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "inmate",
+      "fed"
+     ],
+     "size": 0.46,
+     "height": "chest",
+     "az": 196,
+     "el": 5,
+     "move": "hold",
+     "amount": 0.15,
+     "world_az": true
+    },
+    {
+     "at": "w2",
+     "on": {
+      "x": -0.4,
+      "y": 0
+     },
+     "size": 0.19,
+     "height": "chest",
+     "az": 0,
+     "el": 5,
+     "move": "push",
+     "amount": 0.45,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "A real man actually did all of this.",
+   "set": "alcatraz",
+   "place": {
+    "inmate": [
+     1.7,
+     0,
+     0
+    ],
+    "fed": [
+     -2.6,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "inmate",
+     "do": "pose",
+     "pose": "shrug",
+     "at": 0,
+     "face": "grin"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": {
+    "ambient": {
+     "color": "#7f88e0",
+     "strength": 0.85
+    },
+    "haze": {
+     "start": 60.0,
+     "scale": 160.0,
+     "max": 0.6
+    }
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "inmate",
+     "size": 0.4,
+     "height": "chest",
+     "az": 10,
+     "el": 4,
+     "move": "push",
+     "amount": 0.15,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "So if anybody asks what I did for a living...",
+   "set": "jail_cell",
+   "place": {
+    "inmate": [
+     0.0,
+     1.9,
+     0
+    ],
+    "fed": [
+     4.4,
+     6.0,
+     -150
+    ]
+   },
+   "do": [
+    {
+     "who": "inmate",
+     "do": "pose",
+     "pose": "hold_forward",
+     "at": 0,
+     "face": "sus"
+    },
+    {
+     "who": "inmate",
+     "do": "look",
+     "at": "w2",
+     "turn": 22,
+     "nod": 6
+    },
+    {
+     "who": "inmate",
+     "do": "look",
+     "at": "w6",
+     "turn": 0,
+     "nod": 0
+    },
+    {
+     "who": "inmate",
+     "do": "face",
+     "face": "evil",
+     "at": "w6"
+    },
+    {
+     "who": "fed",
+     "do": "face",
+     "face": "sus",
+     "at": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": {
+    "night": true,
+    "exposure": 0.25,
+    "ambient": {
+     "color": "#8a92e6",
+     "strength": 1.0
+    }
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": {
+      "x": 1.6,
+      "y": 3.2
+     },
+     "size": 0.3,
+     "height": "chest",
+     "az": -26,
+     "el": 8,
+     "move": "push",
+     "amount": 0.15,
+     "world_az": true
+    },
+    {
+     "at": "w3",
+     "on": "inmate",
+     "size": "close",
+     "height": "chest",
+     "az": 0,
+     "punch": "w9"
+    }
+   ]
+  }
+ ]
+}

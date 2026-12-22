@@ -74,10 +74,32 @@ index c747333..d370914 100644
                      g = 0.0
                      for (t0, val, dur) in sorted(a.bug_keys):
 diff --git a/bounce/core/propinfo.py b/bounce/core/propinfo.py
-index 505fd48..01bf94b 100644
+index 505fd48..8faa046 100644
 --- a/bounce/core/propinfo.py
 +++ b/bounce/core/propinfo.py
-@@ -16,6 +16,12 @@ PROPS = {
+@@ -11,11 +11,34 @@ Use in plan.json:
+ # hold: the right arm points forward and the item sits upright in the fist, its front (+y) pointing away from the
+ # body (grip computed by grip()). Optional per-item "grip" (x, y, z in arm space) / "hold_rot" overrides.
+ PROPS = {
++    # Eiffel episode (render/paris_props.py)
++    "sale_sign":    dict(size=(7.4, 0.9, 7.6)),
++    "bolt":         dict(size=(1.6, 1.6, 2.0)),
++    "gov_paper":    dict(size=(1.7, 0.06, 2.2), hand=True),
++    "newspaper":    dict(size=(2.2, 0.08, 2.6), hand=True),
++    "cash_case":    dict(size=(3.2, 2.4, 2.4)),
++    "case_shut":    dict(size=(2.4, 0.8, 1.9), hand=True),
++    "envelope":     dict(size=(1.7, 0.08, 1.1), hand=True),
++    "easel_tower":  dict(size=(4.2, 1.6, 7.2)),
++    "fish_hook":    dict(size=(1.6, 0.5, 34.0)),
++    "country_strip": dict(size=(420.0, 10.0, 10.0)),
++    "puff":         dict(size=(4.0, 3.0, 3.0)),
++    "searchbeam":   dict(size=(2.0, 2.0, 2.0)),
++    "lightdisc":    dict(size=(9.0, 0.1, 9.0)),
++    "sheet_rope":   dict(size=(1.0, 0.6, 20.0)),
++    "bill_pile":    dict(size=(3.6, 2.4, 1.7)),
++    "rag":          dict(size=(1.0, 0.12, 0.9), hand=True),
+     # hand props
+     "controller":   dict(size=(1.4, 0.8, 0.45), hand=True),
      "mug":          dict(size=(0.9, 0.7, 0.9), hand=True),
      "knife":        dict(size=(0.25, 2.0, 0.12), hand=True),
      "soda":         dict(size=(0.55, 0.55, 1.0), hand=True),
@@ -90,7 +112,7 @@ index 505fd48..01bf94b 100644
      "toothbrush":   dict(size=(0.18, 1.5, 0.2), hand=True),
      "ticket":       dict(size=(1.0, 0.04, 0.55), hand=True),
      "remote":       dict(size=(0.4, 1.3, 0.18), hand=True),
-@@ -29,6 +35,14 @@ PROPS = {
+@@ -29,6 +52,14 @@ PROPS = {
      "lamp_broken":  dict(size=(3.0, 2.4, 0.6)),
      "mud":          dict(size=(4.5, 3.5, 0.06)),
      "cookie_jar":   dict(size=(1.3, 1.3, 1.7)),
@@ -105,7 +127,7 @@ index 505fd48..01bf94b 100644
      "plates_broken": dict(size=(3.2, 2.6, 0.2)),
      "plate_stack":  dict(size=(1.6, 1.6, 0.7)),
      "pizza_box":    dict(size=(2.4, 2.4, 0.5), hand=True),          # held flat, like a tray
-@@ -58,6 +72,7 @@ PROPS = {
+@@ -58,6 +89,7 @@ PROPS = {
      "slide":        dict(size=(3.0, 11.0, 6.4)),
      "jungle_gym":   dict(size=(6.4, 3.4, 5.0)),
      "exam_bed":     dict(size=(2.7, 6.1, 3.2)),
@@ -113,7 +135,7 @@ index 505fd48..01bf94b 100644
      "medical_cabinet": dict(size=(4.1, 1.7, 5.2)),
      # the maze (2026-11-20)
      "maze_door":    dict(size=(7.4, 2.0, 36.0)),
-@@ -71,6 +86,20 @@ PROPS = {
+@@ -71,6 +103,20 @@ PROPS = {
      "map_pile":     dict(size=(3.0, 2.0, 0.4)),
      "pizza_box_open": dict(size=(2.4, 2.4, 2.6), hand=True),
      "finish_ribbon": dict(size=(8.4, 0.6, 4.8)),
@@ -134,7 +156,7 @@ index 505fd48..01bf94b 100644
  }
  HAND = {k for k, v in PROPS.items() if v.get("hand")}
  
-@@ -80,6 +109,8 @@ SURFACES = {
+@@ -80,6 +126,8 @@ SURFACES = {
      "bedroom": {"desk": (8.7, -0.5, 11.6, 5.3, 3.15), "bed": (-11.4, -8.0, -5.4, 2.0, 2.5)},
      "cafeteria": {"caf_table_l": (-26.0, 3.8, -17.0, 6.2, 3.1), "caf_table_r": (17.0, 3.8, 26.0, 6.2, 3.1)},
      "map_room": {"desk": (-4.0, -4.4, 4.0, -1.6, 3.1)},
@@ -143,7 +165,7 @@ index 505fd48..01bf94b 100644
  }
  
  
-@@ -89,7 +120,15 @@ SEATS = {
+@@ -89,7 +137,17 @@ SEATS = {
      "park": {"bench%d" % (i + 1): (x, -4.6, 0.0, 1.45) for i, x in enumerate((-22.0, -6.0, 10.0, 34.0))},
      "school_front": {"bench": (30.0, 3.9, 0.0, 1.6)},
      "bedroom": {"bed": (-5.9, -3.0, -90.0, 2.5)},
@@ -155,11 +177,13 @@ index 505fd48..01bf94b 100644
 +    "plane_cabin": {"c%d" % (i * 2 + j + 1): (x, -2.8 - i * 7.0, 0.0, 1.6)
 +                    for i in range(3) for j, x in enumerate((-4.6, 4.6))},
 +    "plane_top": {"roof": (0.0, 0.0, 0.0, 0.0)},
++    "hotel_salon": {"t1": (11.5, -4.4, 90.0, 1.65), "t2": (3.7, -4.4, -90.0, 1.65)},
++    "vienna_cafe": {"cafe": (0.0, -1.7, 0.0, 1.55)},
 +    "airline_office": {"boss": (0.0, -6.5, 0.0, 1.6)},
  }
  SWING_SEATS = ((-2.2, 0.0), (2.2, 0.0))       # seat offsets inside a swing_set prop; seat top 1.66
  
-@@ -106,6 +145,9 @@ def seat(set_name, name, props=()):
+@@ -106,6 +164,9 @@ def seat(set_name, name, props=()):
                  x, y = p["pos"][0] + ox * c - oy * s, p["pos"][1] + ox * s + oy * c
                  return dict(x=x, y=y, yaw=p.get("yaw", 0), h=1.66)
          raise ValueError("sit on %r: the beat has no swing_set prop" % name)
@@ -1006,8 +1030,482 @@ index 58ae6df..083b205 100644
      elif style == "gatekeeper":                      # "gatekeeper", "gatekeeper:reach", "gatekeeper:wide:red"
          opts = arg.split(":") if arg else []
          gatekeeper(k, pose=next((o for o in opts if o in ("down", "reach", "wide")), "down"), red="red" in opts)
+diff --git a/bounce/render/paris_kit.py b/bounce/render/paris_kit.py
+new file mode 100644
+index 0000000..e78fd2e
+--- /dev/null
++++ b/bounce/render/paris_kit.py
+@@ -0,0 +1,256 @@
++"""Paris 1925 kit (Eiffel episode): lattice tower, haussmann facades, lamps, trees, chimneys, shared by setlib/paris_*.py etc."""
++import math
++
++import bpy
++import sets as S
++import sets_school as K
++from sets import Batch, mat, emit_mat, plane, _noise_mat
++
++
++def is_night(lk):
++    return lk["name"] in ("night", "hall_night") or bool(lk.get("night"))
++
++
++def beam(B, p, q, w, m):
++    """Square-section beam between two points (any direction), added to a Batch."""
++    d = [q[i] - p[i] for i in range(3)]
++    L = math.sqrt(sum(v * v for v in d)) or 1.0
++    d = [v / L for v in d]
++    up = (0, 0, 1) if abs(d[2]) < 0.9 else (1, 0, 0)
++    a = [d[1] * up[2] - d[2] * up[1], d[2] * up[0] - d[0] * up[2], d[0] * up[1] - d[1] * up[0]]
++    n = math.sqrt(sum(v * v for v in a))
++    a = [v / n * w / 2 for v in a]
++    b = [d[1] * a[2] - d[2] * a[1], d[2] * a[0] - d[0] * a[2], d[0] * a[1] - d[1] * a[0]]
++    vs, fs = B.parts.setdefault(m, ([], []))
++    o = len(vs)
++    for e in (p, q):
++        for s, t in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
++            vs.append(tuple(e[i] + a[i] * s + b[i] * t for i in range(3)))
++    for f in ((0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7), (3, 2, 1, 0), (4, 5, 6, 7)):
++        fs.append(tuple(o + i for i in f))
++
++
++PROFILE = [(0.0, 0.190), (0.06, 0.160), (0.12, 0.128), (0.175, 0.106), (0.26, 0.078), (0.35, 0.058), (0.50, 0.036), (0.66, 0.024), (0.836, 0.015)]
++LEG = [(0.0, 0.076), (0.175, 0.056), (0.35, 0.050)]
++
++
++def _lerp(tab, h):
++    for (a, va), (b, vb) in zip(tab, tab[1:]):
++        if h <= b:
++            return va + (vb - va) * (h - a) / (b - a)
++    return tab[-1][1]
++
++
++def tower(name, cx, cy, z0, H, lit=False, top=True, thick=1.0, color="#8a5a3c", dark="#6b432c"):
++    """The Eiffel Tower in blocky lattice: four braced legs, arches, two decks, the trunk, the cabin and the flag."""
++    B = Batch(name)
++    m, md = mat(name + "_iron", color, 0.55), mat(name + "_iron2", dark, 0.6)
++    glow = emit_mat(name + "_lamp", "#ffd27a", 6.0)
++    G = Batch(name + "_lamps")
++    P = lambda x, y, h: (cx + x * H, cy + y * H, z0 + h * H)  # noqa: E731
++    t0 = 0.0075 * H * thick
++
++    def panel(x0, x1, y0, y1, h0, X0, X1, Y0, Y1, h1, w):
++        lo = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
++        hi = [(X0, Y0), (X1, Y0), (X1, Y1), (X0, Y1)]
++        for i in range(4):
++            j = (i + 1) % 4
++            beam(B, P(*lo[i], h0), P(*hi[i], h1), w, m)
++            beam(B, P(*hi[i], h1), P(*hi[j], h1), w * 0.7, md)
++            beam(B, P(*lo[i], h0), P(*hi[j], h1), w * 0.5, md)
++            beam(B, P(*lo[j], h0), P(*hi[i], h1), w * 0.5, md)
++            if lit:
++                p = P(*hi[i], h1)
++                s = 0.0042 * H
++                G.box((p[0] + (1 if hi[i][0] > 0 else -1) * w * 0.7, p[1] + (1 if hi[i][1] > 0 else -1) * w * 0.7, p[2]), (s, s, s), glow)
++
++    hs = [0.175 * i / 5 for i in range(6)] + [0.175 + 0.175 * i / 5 for i in range(1, 6)]
++    for sx in (-1, 1):
++        for sy in (-1, 1):
++            B.box((cx + sx * 0.152 * H, cy + sy * 0.152 * H, z0 + 0.006 * H), (0.095 * H, 0.095 * H, 0.012 * H), mat(name + "_base", "#b9ad98", 0.9))
++            for h0, h1 in zip(hs, hs[1:]):
++                a0, l0, a1, l1 = _lerp(PROFILE, h0), _lerp(LEG, h0), _lerp(PROFILE, h1), _lerp(LEG, h1)
++                panel(*sorted((sx * a0, sx * (a0 - l0))), *sorted((sy * a0, sy * (a0 - l0))), h0,
++                      *sorted((sx * a1, sx * (a1 - l1))), *sorted((sy * a1, sy * (a1 - l1))), h1, t0)
++    n = 13
++    for i in range(n):                                                    # trunk
++        h0, h1 = 0.35 + 0.486 * i / n, 0.35 + 0.486 * (i + 1) / n
++        a, b = _lerp(PROFILE, h0), _lerp(PROFILE, h1)
++        panel(-a, a, -a, a, h0, -b, b, -b, b, h1, t0 * 0.8)
++    for h, w, th in ((0.175, 0.118, 0.020), (0.35, 0.068, 0.014)):          # decks
++        B.box(P(0, 0, h + th / 2)[:3], (2 * w * H, 2 * w * H, th * H), m)
++        B.box(P(0, 0, h + th * 1.45)[:3], (2 * w * H * 0.97, 2 * w * H * 0.97, th * H * 0.9), md)
++        if lit:
++            for s in (-1, 1):
++                G.box(P(0, s * (w + 0.0012), h + th * 0.5), (2 * w * H * 0.96, 0.002 * H, th * 0.3 * H), glow)
++                G.box(P(s * (w + 0.0012), 0, h + th * 0.5), (0.002 * H, 2 * w * H * 0.96, th * 0.3 * H), glow)
++    r = 0.106                                                              # arches under the first deck
++    for ax in (0, 1):
++        for s in (-1, 1):
++            pts = []
++            for k in range(15):
++                a = math.pi * k / 14
++                x, h = r * math.cos(a), 0.05 + 0.115 * math.sin(a)
++                y = s * (_lerp(PROFILE, h) - 0.004)
++                pts.append(P(x, y, h) if ax == 0 else P(y, x, h))
++            for p, q in zip(pts, pts[1:]):
++                beam(B, p, q, t0 * 1.1, m)
++    if top:
++        B.box(P(0, 0, 0.842), (0.052 * H, 0.052 * H, 0.012 * H), m)
++        B.box(P(0, 0, 0.862), (0.034 * H, 0.034 * H, 0.030 * H), md)
++        B.cone(P(0, 0, 0.877), 0.020 * H, 0.006 * H, 0.022 * H, m, sides=8)
++        beam(B, P(0, 0, 0.89), P(0, 0, 1.0), 0.005 * H, md)
++        if lit:
++            G.box(P(0, 0, 0.862), (0.0355 * H, 0.0355 * H, 0.008 * H), glow)
++            G.box(P(0, 0, 1.0), (0.007 * H,) * 3, emit_mat(name + "_tip", "#ff5a4d", 8.0))
++    B.build()
++    if lit:
++        G.build(shadows=False)
++
++
++def facade_mats(lit):
++    return dict(
++        walls=[mat("ph_w%d" % i, c, 0.85) for i, c in enumerate(("#eadcbf", "#e3cfaa", "#f0e6d0", "#d9c3a0", "#e8d3c0"))],
++        trim=mat("ph_trim", "#f8f1e0", 0.8), roof=mat("ph_roof", "#5f6f82", 0.5), roof2=mat("ph_roof2", "#4d5b6d", 0.5),
++        iron=mat("ph_iron", "#1f2430", 0.5), pot=mat("ph_pot", "#c4694a", 0.8), brick=mat("ph_chim", "#b98a6a", 0.9),
++        win=[emit_mat("ph_win_on", "#ffd58a", 2.4), mat("ph_win_off", "#26344f", 0.2), emit_mat("ph_win_on2", "#ffbe6b", 1.6)] if lit
++        else [mat("ph_win_d", "#6f93b5", 0.15), mat("ph_win_d2", "#87a9c6", 0.15), mat("ph_win_d", "#6f93b5", 0.15)],
++        shut=[mat("ph_shut%d" % i, c, 0.7) for i, c in enumerate(("#5d7f8f", "#6b8a6f", "#8a6f6b"))],
++        awn=[mat("ph_awn%d" % i, c, 0.8) for i, c in enumerate(("#b9383a", "#2f6d5a", "#2d4c8a", "#c98a2d"))])
++
++
++def house(B, x, y, z0, w, d, floors, facing, M, rng, shop=True, fh=5.2):
++    """Haussmann house: facing 'y+', 'y-', 'x+', 'x-' = side with windows. (x, y) = centre, w along the facade."""
++    ang = {"y+": 0, "x-": 90, "y-": 180, "x+": 270}[facing]
++    c, s = round(math.cos(math.radians(ang))), round(math.sin(math.radians(ang)))
++
++    def bx(lx, ly, lz, sx, sy, sz, m):                                       # local: +y = street side
++        B.box((x + lx * c - ly * s, y + lx * s + ly * c, z0 + lz), (sx, sy, sz) if c else (sy, sx, sz), m)
++    wall = rng.choice(M["walls"])
++    H = floors * fh
++    bx(0, 0, H / 2, w, d, H, wall)
++    bx(0, 0.12, H + 0.25, w + 0.5, d + 0.6, 0.5, M["trim"])
++    bx(0, -0.5, H + 2.0, w - 0.4, d - 1.4, 3.2, M["roof"])
++    bx(0, -0.9, H + 4.1, w - 1.8, d - 3.4, 1.1, M["roof2"])
++    n = max(2, int(w / 3.4))
++    st = w / n
++    for f in range(floors):
++        zc = f * fh + fh * 0.52
++        if f == 0 and shop:
++            bx(0, d / 2 + 0.08, 2.3, w - 1.0, 0.2, 3.7, M["iron"])
++            bx(0, d / 2 + 0.2, 2.2, w - 1.8, 0.16, 2.7, M["win"][0])
++            a = rng.choice(M["awn"])
++            bx(0, d / 2 + 0.95, 4.5, w - 0.8, 1.7, 0.35, a)
++            bx(0, d / 2 + 1.75, 4.15, w - 0.8, 0.14, 0.6, M["trim"])
++            continue
++        for k in range(n):
++            lx = -w / 2 + st * (k + 0.5)
++            bx(lx, d / 2 + 0.06, zc, 1.75, 0.2, 3.3, M["trim"])
++            bx(lx, d / 2 + 0.14, zc, 1.25, 0.2, 2.8, rng.choice(M["win"]))
++            bx(lx, d / 2 + 0.27, zc, 0.1, 0.06, 2.8, M["trim"])
++            sh = M["shut"][int(abs(x * 7 + y * 3)) % 3]
++            for q in (-1, 1):
++                bx(lx + q * 1.22, d / 2 + 0.12, zc, 0.5, 0.22, 2.9, sh)
++        if f in (1, floors - 1):
++            bx(0, d / 2 + 0.6, zc - 1.72, w - 0.6, 1.1, 0.18, M["trim"])
++            bx(0, d / 2 + 1.08, zc - 0.72, w - 0.6, 0.08, 0.1, M["iron"])
++            for k in range(int(w / 0.7)):
++                bx(-w / 2 + 0.6 + k * 0.7, d / 2 + 1.08, zc - 1.2, 0.08, 0.06, 0.95, M["iron"])
++    for k in range(n):
++        if k % 2 == 0:                                                    # dormers
++            lx = -w / 2 + st * (k + 0.5)
++            bx(lx, d / 2 - 1.0, H + 1.9, 1.7, 1.2, 2.2, M["trim"])
++            bx(lx, d / 2 - 0.36, H + 1.8, 1.05, 0.16, 1.5, rng.choice(M["win"]))
++    for q in (-1, 1):
++        if rng.random() < 0.8:
++            chimney(B, x + (q * (w / 2 - 1.4)) * c, y + (q * (w / 2 - 1.4)) * s, z0 + H + 3.4, M, rng)
++
++
++def chimney(B, x, y, z, M, rng, h=3.4, w=2.4):
++    B.box((x, y, z + h / 2), (w, 1.3, h), M["brick"])
++    B.box((x, y, z + h + 0.15), (w + 0.4, 1.7, 0.3), M["trim"])
++    for k in range(3):
++        B.cone((x - w / 2 + 0.45 + k * (w - 0.9) / 2, y, z + h + 0.3), 0.27, 0.2, 0.9, M["pot"], sides=8)
++
++
++def lamp(B, x, y, z=0.0, lit=False):
++    iron = mat("pk_iron", "#1d3a36", 0.45)
++    B.cone((x, y, z), 0.7, 0.45, 0.8, iron, sides=8)
++    B.cone((x, y, z + 0.8), 0.22, 0.14, 6.4, iron, sides=8)
++    B.box((x, y, z + 7.1), (1.6, 0.16, 0.16), iron)
++    B.cone((x, y, z + 7.2), 0.36, 0.62, 1.3, emit_mat("pk_lamp%d" % lit, "#ffe2a0", 9.0 if lit else 1.2), sides=6)
++    B.cone((x, y, z + 8.5), 0.75, 0.1, 0.6, iron, sides=6)
++
++
++def tree(B, x, y, s=1.0, z=0.0, rng=None):
++    tr, l1, l2 = mat("pk_trunk", "#6b4a33", 0.9), mat("pk_leaf", "#4f9447", 0.9), mat("pk_leaf2", "#66ac52", 0.9)
++    B.box((x, y, z + 2.2 * s), (0.7 * s, 0.7 * s, 4.4 * s), tr)
++    for dx, dy, dz, q, m in ((0, 0, 6.0, 4.4, l1), (1.0, 0.6, 7.6, 3.0, l2), (-1.1, -0.4, 7.3, 2.8, l2), (0.1, 0.2, 9.0, 2.4, l1)):
++        B.box((x + dx * s, y + dy * s, z + dz * s), (q * s, q * s, q * 0.78 * s), m, yaw=12 * dx)
++
++
++def old_car(name, x, y, yaw=0.0, color="#20406e"):
++    """1920s car, about 11 x 4.6 studs, nose toward local +x."""
++    B = Batch(name)
++    c, s = math.cos(math.radians(yaw)), math.sin(math.radians(yaw))
++
++    def bx(lx, ly, lz, sz, m):
++        B.box((x + lx * c - ly * s, y + lx * s + ly * c, lz), sz, m, yaw=yaw)
++    body, blk, gold = mat(name + "_b", color, 0.3), mat("oc_blk", "#15171c", 0.4), mat("oc_gold", "#d8b45a", 0.3)
++    glass = mat("oc_glass", "#bcd9ea", 0.1)
++    bx(-1.2, 0, 2.0, (5.4, 3.6, 1.7), body); bx(3.0, 0, 1.95, (3.2, 2.5, 1.5), body)
++    bx(-1.4, 0, 3.7, (4.6, 3.3, 1.7), glass); bx(-1.4, 0, 4.7, (5.2, 3.8, 0.3), blk)
++    for px in (-3.6, -1.4, 0.8):
++        for py in (-1.6, 1.6):
++            bx(px, py, 3.7, (0.22, 0.22, 1.8), blk)
++    bx(4.68, 0, 1.95, (0.2, 2.2, 1.4), gold); bx(0, 0, 1.0, (9.4, 3.2, 0.3), blk)
++    for px in (-3.3, 3.3):
++        for py in (-1.85, 1.85):
++            bx(px, py, 2.05, (2.7, 0.6, 0.25), blk)
++    B.build()
++    for px in (-3.3, 3.3):
++        for py in (-1.85, 1.85):
++            for r, w, m in ((1.05, 0.42, blk), (0.62, 0.48, gold)):
++                bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=r, depth=w, location=(x + px * c - py * s, y + px * s + py * c, 1.05),
++                                                    rotation=(math.pi / 2, 0, math.radians(yaw)))
++                bpy.context.object.data.materials.append(m)
++    for py in (-1.0, 1.0):
++        bpy.ops.mesh.primitive_uv_sphere_add(segments=16, ring_count=8, radius=0.42, location=(x + 4.9 * c - py * s, y + 4.9 * s + py * c, 2.6))
++        bpy.context.object.data.materials.append(emit_mat("oc_lamp", "#fff0b8", 3.0))
++
++
++def city(name, rng, z0, r0, r1, n, lit, skip=lambda x, y: False):
++    """Far-below Paris: blocks with zinc roofs, seen from the tower."""
++    B = Batch(name)
++    M = facade_mats(lit)
++    for _ in range(n):
++        a, r = rng.uniform(0, 2 * math.pi), math.sqrt(rng.uniform((r0 / r1) ** 2, 1)) * r1
++        x, y = round(r * math.cos(a) / 17) * 17, round(r * math.sin(a) / 17) * 17
++        if skip(x, y):
++            continue
++        w, d, h = rng.uniform(10, 14), rng.uniform(10, 14), rng.uniform(9, 17)
++        B.box((x, y, z0 + h / 2), (w, d, h), rng.choice(M["walls"]))
++        B.box((x, y, z0 + h + 1.1), (w - 1.0, d - 1.0, 2.2), rng.choice((M["roof"], M["roof2"])))
++        if lit:
++            for q in range(2):
++                B.box((x - 2.5 + q * 5, y + d / 2 + 0.1, z0 + h * 0.5), (1.6, 0.2, 2.4), M["win"][0])
++        for q in (-1, 1):
++            B.box((x + q * w * 0.3, y, z0 + h + 3.0), (1.6, 0.9, 1.8), M["brick"])
++    B.build(shadows=False)
++
++
++def room(name, X0, X1, Y0, Y1, H, wall, floor_m, ceil_m, back=None, side=None, front=None):
++    """Four cutaway walls + ceiling; back/side/front(B) add dressing that hides together with that wall."""
++    plane(name + "_floor", X0 - 30, Y0 - 0.5, X1 + 30, Y1 + 45, 0.0, floor_m)
++    B = Batch(name + "_back"); B.box((0.5 * (X0 + X1), Y0 - 0.3, H / 2), (X1 - X0 + 1.2, 0.6, H), wall)
++    ex = (back(B) if back else None) or []
++    S.cutaway(B.build() + ex, (0, Y0, 0), (0, 1, 0))
++    for s, X in ((-1, X0), (1, X1)):
++        W = Batch(name + "_side%d" % s); W.box((X + s * 0.3, 0.5 * (Y0 + Y1), H / 2), (0.6, Y1 - Y0 - 0.02, H), wall)
++        ex = (side(W, s, X) if side else None) or []
++        S.cutaway(W.build() + ex, (X, 0, 0), (-s, 0, 0))
++    F = Batch(name + "_front"); F.box((0.5 * (X0 + X1), Y1 + 0.3, H / 2), (X1 - X0 + 1.2, 0.6, H), wall)
++    ex = (front(F) if front else None) or []
++    S.cutaway(F.build() + ex, (0, Y1, 0), (0, -1, 0))
++    C = Batch(name + "_ceil"); C.box((0.5 * (X0 + X1), 0.5 * (Y0 + Y1), H + 0.2), (X1 - X0 + 1.2, Y1 - Y0 + 1.2, 0.4), ceil_m)
++    S.cutaway(C.build(shadows=False), (0, 0, H - 0.2), (0, 0, -1))
+diff --git a/bounce/render/paris_props.py b/bounce/render/paris_props.py
+new file mode 100644
+index 0000000..b927c60
+--- /dev/null
++++ b/bounce/render/paris_props.py
+@@ -0,0 +1,206 @@
++"""Props of the Eiffel episode (sizes in core/propinfo.py). Base at z 0, front = +y, like render/proplib.py."""
++import math
++import random
++
++import bpy
++import sets as S
++import paris_kit as Q
++from proplib import _ftext
++
++CREAM, INK, RED, GOLD = "#f4ecd4", "#2a2118", "#c22b2b", "#f0b429"
++
++
++def _mini_tower(k, x, y, z, h, c="#8a5a3c", dy=0.0):
++    """Flat stepped tower silhouette (paintings, bait)."""
++    z0 = z
++    for w, hh in ((0.62, 0.07), (0.50, 0.07), (0.40, 0.07), (0.33, 0.04), (0.24, 0.1), (0.17, 0.12), (0.115, 0.15), (0.07, 0.18), (0.03, 0.2)):
++        k.box((w * h, 0.06 + dy, hh * h + 0.01), (x, y, z0 + hh * h / 2), c, bevel=0)
++        z0 += hh * h
++
++
++def sale_sign(k):
++    for s in (-1, 1):
++        k.box((0.36, 0.36, 7.0), (s * 2.9, 0, 3.5), "#6d4a30", bevel=0.05)
++        k.sphere(0.32, (s * 2.9, 0, 7.15), GOLD)
++    k.box((7.4, 0.34, 3.5), (0, 0.1, 4.9), GOLD, rough=0.3, bevel=0.12)
++    k.box((6.9, 0.2, 3.0), (0, 0.24, 4.9), RED, bevel=0.04)
++    _ftext(k, "FOR SALE", 1.42, (0, 0.38, 5.35), "#ffffff", 0.7)
++    _ftext(k, "1 TOWER, LIGHTLY USED", 0.45, (0, 0.38, 4.1), "#ffe08a", 0.7)
++
++
++def bolt(k):
++    k.cyl(0.8, 0.55, (0, 0, 0.3), "#8a5a3c", sides=6, rough=0.45, bevel=0.06)
++    k.cyl(0.42, 1.5, (0, 0, 1.2), "#b0774f", sides=16, rough=0.4)
++    for i in range(5):
++        k.torus(0.43, 0.05, (0, 0, 0.8 + i * 0.26), "#6b432c", seg=16, ring=6)
++
++
++def _lines(k, w, z0, n, dz, x=0.0, y=0.045, c=INK):
++    for i in range(n):
++        k.box((w * (1.0 if i % 3 != 2 else 0.7), 0.012, 0.05), (x, y, z0 - i * dz), c, bevel=0)
++
++
++def gov_paper(k):
++    k.box((1.7, 0.05, 2.2), (0, 0, 1.1), CREAM, bevel=0.01)
++    k.box((1.5, 0.02, 0.06), (0, 0.03, 2.04), "#2b4fa8", bevel=0)
++    _ftext(k, "TOP SECRET", 0.22, (0, 0.05, 1.8), RED)
++    _lines(k, 1.25, 1.52, 5, 0.15)
++    k.cyl(0.3, 0.05, (0.42, 0.04, 0.4), RED, rot=(90, 0, 0), sides=14, bevel=0)
++    k.cyl(0.2, 0.07, (0.42, 0.04, 0.4), "#e25a4a", rot=(90, 0, 0), sides=14, bevel=0)
++    _mini_tower(k, -0.4, 0.03, 0.12, 0.62, "#2b4fa8", dy=-0.02)
++
++
++def newspaper(k):
++    for s in (-1, 1):
++        k.box((1.12, 0.05, 2.6), (s * 0.55, 0.05 - 0.0, 1.3), "#ece6d6", rot=(0, 0, s * -9), bevel=0.01)
++    for s in (-1, 1):                                                       # both sides printed (the reader and the camera)
++        for q in (-1, 1):
++            y = 0.05 + q * 0.04
++            k.box((0.95, 0.012, 0.22), (s * 0.55, y, 2.35), INK, rot=(0, 0, s * -9), bevel=0)
++            k.box((0.9, 0.012, 0.75), (s * 0.55, y, 1.72), "#8d8778", rot=(0, 0, s * -9), bevel=0)
++            for i in range(6):
++                k.box((0.9 if i % 3 else 0.65, 0.012, 0.05), (s * 0.55, y, 1.15 - i * 0.16), "#5c574c", rot=(0, 0, s * -9), bevel=0)
++
++
++def _bills(k, x, y, z, nx, ny, nz):
++    for i in range(nx):
++        for j in range(ny):
++            for q in range(nz):
++                k.box((0.62, 0.36, 0.2), (x + i * 0.68, y + j * 0.42, z + q * 0.21), ("#4fae6a", "#5fbf78")[(i + j + q) % 2], bevel=0.01)
++                k.box((0.16, 0.37, 0.205), (x + i * 0.68, y + j * 0.42, z + q * 0.21), CREAM, bevel=0)
++
++
++def cash_case(k):
++    k.box((3.2, 2.2, 0.8), (0, 0, 0.4), "#6d4022", bevel=0.08)
++    k.box((2.9, 1.9, 0.1), (0, 0, 0.8), "#3a2415", bevel=0)
++    _bills(k, -1.05, -0.65, 0.92, 4, 4, 1)
++    _bills(k, -0.7, -0.4, 1.13, 3, 2, 1)
++    k.box((3.2, 0.5, 2.1), (0, -1.3, 1.75), "#7c4b2a", rot=(12, 0, 0), bevel=0.08)
++    k.box((2.8, 0.08, 1.7), (0, -1.02, 1.78), "#a8322f", rot=(12, 0, 0), bevel=0)
++    for s in (-1, 1):
++        k.box((0.3, 0.1, 0.36), (s * 0.9, 1.12, 0.6), GOLD, rough=0.25, bevel=0.02)
++
++
++def case_shut(k):
++    k.box((2.4, 0.8, 1.6), (0, 0, 0.8), "#6d4022", bevel=0.09)
++    for s in (-1, 1):
++        k.box((0.26, 0.86, 1.64), (s * 0.75, 0, 0.8), "#4b2b17", bevel=0.02)
++        k.box((0.2, 0.9, 0.24), (s * 0.4, 0, 1.45), GOLD, rough=0.25, bevel=0.02)
++    k.torus(0.3, 0.07, (0, 0, 1.66), "#3a2415", rot=(90, 0, 0))
++    for i, x in enumerate((-0.8, -0.1, 0.55)):
++        k.box((0.5, 0.5, 0.06), (x, 0.1, 1.62), "#5fbf78", rot=(0, 18 * (i - 1), 10 * i), bevel=0)
++
++
++def envelope(k):
++    k.box((1.7, 0.09, 1.1), (0, 0, 0.55), "#fff7e4", bevel=0.02)
++    _ftext(k, "BRIBE", 0.46, (0, 0.075, 0.52), RED)
++    for i in range(3):
++        k.box((0.36, 0.04, 0.5), (-0.5 + i * 0.5, 0, 1.15), "#5fbf78", rot=(0, (i - 1) * 9, 0), bevel=0)
++
++
++def easel_tower(k):
++    for s in (-1, 1):
++        k.box((0.2, 0.2, 7.2), (s * 1.3, -0.1, 3.5), "#8a5d3b", rot=(-5, s * 6, 0), bevel=0.03)
++    k.box((0.2, 0.2, 7.0), (0, -1.0, 3.3), "#6d4a30", rot=(12, 0, 0), bevel=0.03)
++    k.box((4.0, 0.3, 0.24), (0, 0.2, 2.0), "#8a5d3b", bevel=0.03)
++    k.box((4.2, 0.24, 4.9), (0, 0.12, 4.6), GOLD, rough=0.3, bevel=0.08)
++    k.box((3.7, 0.12, 4.4), (0, 0.22, 4.6), "#a9d4ee", bevel=0)
++    k.box((3.7, 0.1, 0.9), (0, 0.25, 2.86), "#79b05c", bevel=0)
++    _mini_tower(k, 0, 0.32, 2.95, 3.5)
++    k.box((1.9, 0.08, 0.75), (0.75, 0.42, 3.2), RED, rot=(0, -10, 0), bevel=0.02)
++    t = _ftext(k, "SALE", 0.55, (0.75, 0.5, 3.2), "#ffffff", 0.6)
++
++
++def fish_hook(k):
++    m = "#c9d1db"
++    for i in range(11):                                                    # the J bend
++        a = math.radians(180 + i * 20)
++        b = math.radians(180 + (i + 1) * 20)
++        p, q = (0.65 * math.cos(a), 0.65 * math.sin(a)), (0.65 * math.cos(b), 0.65 * math.sin(b))
++        L = math.dist(p, q)
++        k.box((L + 0.08, 0.2, 0.2), ((p[0] + q[0]) / 2, 0, 0.75 + (p[1] + q[1]) / 2), m, rot=(0, -math.degrees(math.atan2(q[1] - p[1], q[0] - p[0])), 0), rough=0.2, bevel=0.04)
++    k.box((0.2, 0.2, 2.6), (-0.65, 0, 2.0), m, rough=0.2, bevel=0.04)
++    k.torus(0.22, 0.07, (-0.65, 0, 3.45), m, rot=(90, 0, 0), rough=0.2)
++    k.box((0.07, 0.07, 32), (-0.65, 0, 19.6), "#ffffff", emit=0.6, bevel=0)
++    _mini_tower(k, 0.62, 0, 0.75, 1.9, GOLD, dy=0.1)
++
++
++def country_strip(k):
++    """Everything that rushes past the train: poles, trees, fences, field stripes, houses (one moving piece)."""
++    r = random.Random(5)
++    B = S.Batch("cs")
++    fld = [S.mat("cs_f%d" % i, c, 0.95) for i, c in enumerate(("#e0c25a", "#6fae4c", "#a6c45a", "#d9a65a", "#5f9b46"))]
++    pole, wire = S.mat("cs_pole", "#5a4433", 0.9), S.mat("cs_white", "#fff6e6", 0.7)
++    for i in range(30):
++        x = -210 + i * 14
++        for y0, y1 in ((-14, -34), (-34, -70), (-70, -130), (14, 34), (34, 90)):
++            if r.random() < 0.8:
++                B.box((x + (i % 2), (y0 + y1) / 2, 0.06 + 0.02 * (i % 3)), (13.4, abs(y1 - y0) - 1.2, 0.12), r.choice(fld))
++        if i % 2 == 0:
++            B.box((x, -8.5, 9), (0.6, 0.6, 18), pole); B.box((x, -8.5, 16.6), (0.3, 4.0, 0.3), pole)
++        for y in (-11.5, 11.5):
++            for q in range(5):
++                B.box((x + q * 2.8, y, 1.1), (0.3, 0.2, 2.2), wire)
++            B.box((x + 5.6, y, 1.5), (14, 0.12, 0.25), wire)
++        if r.random() < 0.65:
++            Q.tree(B, x, -r.uniform(18, 60), r.uniform(1.1, 2.0))
++        if r.random() < 0.3:
++            Q.tree(B, x + 5, r.uniform(22, 40), 1.2)
++    for x in (-120, -40, 30, 110, 170):
++        y = -r.uniform(40, 58)
++        B.box((x, y, 4), (11, 8, 8), wire); B.cone((x, y, 8), 8.6, 0.4, 5.5, S.mat("cs_roof", "#c0563c", 0.8), sides=4, rot=math.pi / 4)
++    for o in B.build():
++        o.parent = k.root
++
++
++def puff(k):
++    for x, y, z, r in ((0, 0, 1.2, 1.2), (1.1, 0.3, 1.5, 0.9), (-1.0, -0.2, 1.4, 1.0), (0.2, 0.4, 2.1, 0.9)):
++        k.sphere(r, (x, y, z), "#f4f1ee", rough=1.0, emit=0.25)
++
++
++def _add(k, ob, m):
++    ob.data.materials.append(m)
++    ob.parent = k.root
++    ob.visible_shadow = False
++
++
++def searchbeam(k):
++    """Light cone from the origin along local +y (use yaw/pitch keys in a path to sweep it)."""
++    m = S.emit_mat("sb_beam", "#fff4c8", 0.9, alpha=0.08)
++    m["no_haze"] = True
++    bpy.ops.mesh.primitive_cone_add(vertices=32, radius1=5.2, radius2=0.5, depth=60, end_fill_type="NOTHING", location=(0, 30, 0), rotation=(math.pi / 2, 0, 0))
++    _add(k, bpy.context.object, m)
++    k.cyl(0.9, 1.4, (0, -0.4, 0), "#2b303a", rot=(90, 0, 0), sides=20)
++
++
++def lightdisc(k):
++    m = S.emit_mat("sb_disc", "#fff4c8", 1.0, alpha=0.15)
++    m["no_haze"] = True
++    bpy.ops.mesh.primitive_circle_add(vertices=48, radius=4.4, fill_type="NGON", location=(0, 0, 0), rotation=(-math.pi / 2, 0, 0))
++    _add(k, bpy.context.object, m)
++
++
++def sheet_rope(k):
++    cols = ("#f8f6ef", "#e8eef6", "#f3e9d8")
++    for i in range(7):
++        z = 20 - i * 2.9
++        k.cyl(0.24, 2.5, (0, 0, z - 1.45), cols[i % 3], r2=0.24, sides=10, rough=0.95)
++        k.sphere(0.44, (0, 0, z - 2.85), cols[i % 3], scale=(1.1, 0.9, 0.7), rough=0.95)
++        k.box((0.5, 0.1, 0.55), (0.42, 0.05, z - 3.0), cols[(i + 1) % 3], rot=(0, 28, 0), rough=0.95, bevel=0.02)
++
++
++def bill_pile(k):
++    r = random.Random(3)
++    _bills(k, -1.3, -0.7, 0.12, 5, 4, 3)
++    _bills(k, -0.95, -0.5, 0.75, 4, 3, 2)
++    _bills(k, -0.6, -0.3, 1.17, 2, 2, 2)
++    for _ in range(14):
++        k.box((0.62, 0.34, 0.03), (r.uniform(-2.4, 2.4), r.uniform(-1.6, 1.8), 0.04 + 0.01 * _), "#5fbf78", rot=(0, 0, r.uniform(0, 180)), bevel=0)
++
++
++def rag(k):
++    k.box((1.0, 0.12, 0.85), (0, 0, 0.42), "#facc15", rot=(6, 4, 0), rough=0.95, bevel=0.04)
++    k.box((0.8, 0.16, 0.25), (0.08, 0.02, 0.1), "#f59e0b", rot=(0, -10, 0), rough=0.95, bevel=0.04)
++
++
++BUILDERS = {n: f for n, f in globals().items() if callable(f) and not n.startswith("_") and n not in ("S", "Q")}
 diff --git a/bounce/render/proplib.py b/bounce/render/proplib.py
-index 87e808e..08b6e08 100644
+index 87e808e..09d4ab1 100644
 --- a/bounce/render/proplib.py
 +++ b/bounce/render/proplib.py
 @@ -165,10 +165,18 @@ def pizza_slice(k):
@@ -1102,7 +1600,7 @@ index 87e808e..08b6e08 100644
  
  
  def soccer_ball(k):
-@@ -606,12 +645,337 @@ def finish_ribbon(k):
+@@ -606,15 +645,343 @@ def finish_ribbon(k):
          k.box((0.45, 0.22, 0.45), (x * 1.1, 0.02, 4.3), "#111827" if x % 2 else "#ffffff", rough=0.6, bevel=0.0)
  
  
@@ -1442,6 +1940,12 @@ index 87e808e..08b6e08 100644
  
  
  def build(name, parent=None):
++    if name not in BUILDERS:
++        import paris_props
++        BUILDERS.update(paris_props.BUILDERS)
+     k = Kit("prop_" + name)
+     BUILDERS[name](k)
+     if parent is not None:
 diff --git a/bounce/render/setlib/airline_office.json b/bounce/render/setlib/airline_office.json
 new file mode 100644
 index 0000000..dca6327
@@ -1742,6 +2246,665 @@ index 0000000..0d25331
 +    K.area_light((14.0, 2.0, H - 0.5), (18.0, 16.0), 1500.0, "#fff8ec", shadow=True, square=True)
 +    K.area_light((34.0, 2.0, H - 0.5), (16.0, 16.0), 1200.0, "#fff8ec", shadow=True, square=True)
 +    S.point((0, 11.0, 8.0), "#ffffff", 300.0, 1.5)
+diff --git a/bounce/render/setlib/alcatraz.json b/bounce/render/setlib/alcatraz.json
+new file mode 100644
+index 0000000..671a011
+--- /dev/null
++++ b/bounce/render/setlib/alcatraz.json
+@@ -0,0 +1,20 @@
++{
++ "use": "a stormy sea at night with the prison island; a boat deck at the origin (z 0 = deck)",
++ "look": "night",
++ "surface": "wood",
++ "stage": [
++  -5,
++  -2,
++  5,
++  2
++ ],
++ "spots": [
++  [
++   -4,
++   0,
++   30
++  ]
++ ],
++ "ambience": null,
++ "lanes": []
++}
+\ No newline at end of file
+diff --git a/bounce/render/setlib/alcatraz.py b/bounce/render/setlib/alcatraz.py
+new file mode 100644
+index 0000000..2caa32e
+--- /dev/null
++++ b/bounce/render/setlib/alcatraz.py
+@@ -0,0 +1,55 @@
++"""alcatraz: a stormy sea at night with the prison island; a boat deck at the origin (z 0 = deck) (metadata in alcatraz.json)."""
++import math
++
++import bpy
++import sets as S
++import sets_school as K
++import paris_kit as Q
++from sets import Batch, mat, emit_mat, plane, _noise_mat
++
++
++def build(rng, lk):
++    night = Q.is_night(lk)
++    plane("al_sea", -900, -900, 900, 900, -2.2, _noise_mat("al_sea", "#16425c", "#0f3349", scale=2.2, rough=0.18, bump=0.5))
++    W = Batch("al_waves")
++    for _ in range(420):
++        x, y = rng.uniform(-150, 150), rng.uniform(-72, 40)
++        if abs(x) < 9 and abs(y) < 5:
++            continue
++        s = rng.uniform(0.8, 2.6)
++        W.box((x, y, -2.15), (s * 2.2, 0.35 * s, 0.24), mat("al_foam%d" % (s > 1.7), ("#2f6f8e", "#a9d3e2")[s > 1.7], 0.4), yaw=rng.uniform(-14, 14))
++    W.build(shadows=False)
++    rocks = [mat("al_r%d" % i, c, 0.95) for i, c in enumerate(("#5b5f6b", "#6d7180", "#4a4e5a"))]
++    I = Batch("al_island")
++    for k, (w, d, z, h) in enumerate(((120, 46, -3, 6), (108, 40, 2, 6), (96, 34, 7, 6), (84, 28, 12, 5))):
++        I.box((0, -110, z + h / 2 - 1), (w, d, h), rocks[k % 3])
++        for j in range(26):
++            a = rng.uniform(0, 6.28)
++            I.box((w / 2 * math.cos(a), -110 + d / 2 * math.sin(a), z + rng.uniform(0, h - 1)), (rng.uniform(5, 12), rng.uniform(5, 10), rng.uniform(3, h)), rng.choice(rocks), yaw=rng.uniform(0, 90))
++    wall, trim, lit, dk = mat("al_wall", "#cfc4ae", 0.85), mat("al_trim", "#a99d88", 0.85), emit_mat("al_lit", "#ffd27a", 4.0), mat("al_dk", "#1d2433", 0.4)
++    for bx, w, h in ((0, 56, 20), (-32, 16, 13), (33, 18, 12)):
++        I.box((bx, -110, 16 + h / 2), (w, 18, h), wall); I.box((bx, -110, 16 + h + 0.5), (w + 1.6, 19.6, 1.0), trim)
++        for r in range(int(h / 5)):
++            for c in range(int(w / 4)):
++                I.box((bx - w / 2 + 2.4 + c * 4, -100.9, 19 + r * 5.2), (1.7, 0.3, 3.0), lit if (c * 5 + r * 3) % 4 == 0 else dk)
++    I.cone((-46, -106, 16), 3.0, 2.0, 26, mat("al_white", "#f4efe2", 0.7), sides=16); I.cone((-46, -106, 42), 3.0, 3.0, 0.7, trim, sides=16)
++    I.cone((-46, -106, 42.7), 1.7, 1.7, 3.4, emit_mat("al_beacon", "#fff3c0", 9.0), sides=12); I.cone((-46, -106, 46.1), 2.4, 0.2, 2.4, mat("al_red", "#b3302e", 0.6), sides=16)
++    for s in (-1, 1):
++        for q in (-1, 1):
++            Q.beam(I, (46 + s * 3.5, -108 + q * 3.5, 14), (46 + s * 2.2, -108 + q * 2.2, 34), 0.5, trim)
++    I.cone((46, -108, 34), 4.6, 4.6, 7.5, trim, sides=16); I.cone((46, -108, 41.5), 4.9, 0.4, 2.6, rocks[2], sides=16)
++    for x in (-24, -8, 8, 24):
++        Q.beam(I, (x, -103, 36), (x, -103, 41), 0.6, dk)
++    I.build()
++    K.text("ALCATRAZ", (0, -102, 44.5), 10.5, "#ff5a4d", emit=3.5, extrude=0.6)
++    B = Batch("al_boat")
++    hull, wood = mat("al_hull", "#f0ece0", 0.5), mat("al_deck", "#9a6b43", 0.7)
++    B.box((0, 0, -0.2), (14, 6.0, 0.4), wood); B.box((0, 0, -1.6), (14.6, 6.6, 2.4), hull); B.box((0, 0, -2.0), (14.8, 6.8, 0.6), mat("al_red", "#b3302e", 0.6))
++    B.cone((7.3, 0, -2.8), 3.0, 3.6, 2.6, hull, sides=4, rot=0)
++    for s in (-1, 1):
++        for k in range(8):
++            B.box((-6.6 + k * 1.9, s * 3.0, 0.8), (0.16, 0.16, 1.6), hull)
++        if s < 0:
++            B.box((0, s * 3.0, 1.65), (14, 0.2, 0.2), hull)
++    B.build()
++    S.point((-3.5, 3.0, 7.0), "#ffd9a0", 420.0, 0.8); S.point((0, -4.5, 6.0), "#bcd0ff", 420.0, 0.8); S.point((0, -88, 16), "#ffcf80", 5000.0, 3.0)
+diff --git a/bounce/render/setlib/eiffel_top.json b/bounce/render/setlib/eiffel_top.json
+new file mode 100644
+index 0000000..d93dcb3
+--- /dev/null
++++ b/bounce/render/setlib/eiffel_top.json
+@@ -0,0 +1,20 @@
++{
++ "use": "the top balcony of the Eiffel Tower, Paris far below; z 0 = the deck",
++ "look": "dusk",
++ "surface": "wood",
++ "stage": [
++  -6,
++  0,
++  6,
++  5
++ ],
++ "spots": [
++  [
++   -5,
++   2,
++   30
++  ]
++ ],
++ "ambience": null,
++ "lanes": []
++}
+\ No newline at end of file
+diff --git a/bounce/render/setlib/eiffel_top.py b/bounce/render/setlib/eiffel_top.py
+new file mode 100644
+index 0000000..b8cc9c4
+--- /dev/null
++++ b/bounce/render/setlib/eiffel_top.py
+@@ -0,0 +1,68 @@
++"""eiffel_top: the top balcony of the Eiffel Tower, Paris far below; z 0 = the deck (metadata in eiffel_top.json)."""
++import math
++
++import bpy
++import sets as S
++import sets_school as K
++import paris_kit as Q
++from sets import Batch, mat, emit_mat, plane, _noise_mat
++
++
++def build(rng, lk):
++    night = Q.is_night(lk)
++    Z = -150.0
++    river = lambda x: 62 + 16 * math.sin(x / 70.0)  # noqa: E731
++    plane("et_ground", -900, -900, 900, 900, Z, _noise_mat("et_ground", "#b9ae98", "#a59a84", scale=6.0, rough=0.95))
++    W = Batch("et_river")
++    for i in range(-40, 41):
++        W.box((i * 14, -river(i * 14) - 20, Z + 0.3), (14.2, 30, 0.6), mat("et_water", "#3f86b8", 0.12))
++        if i % 6 == 0:
++            W.box((i * 14, -river(i * 14) - 20, Z + 2.2), (7, 38, 1.4), mat("et_bridge", "#d8ccb2", 0.8))
++    W.box((0, 110, Z + 0.25), (46, 190, 0.5), mat("et_park", "#6fae57", 0.9))
++    for k in range(9):
++        for s in (-1, 1):
++            Q.tree(W, s * 27, 30 + k * 20, 1.3, Z)
++    W.build()
++    Q.city("et_city", rng, Z, 46, 520, 1500, night, skip=lambda x, y: abs(-river(x) - 20 - y) < 27 or (abs(x) < 38 and y > -10))
++    Q.tower("et_tower", 0, 0, Z, 178.0, lit=night, top=False)
++    iron, dark, gold = mat("et_iron", "#8a5a3c", 0.55), mat("et_dark", "#5d3a27", 0.6), mat("et_gold", "#f0b429", 0.35)
++    B = Batch("et_deck")
++    B.box((0, 0, -0.3), (15.0, 13.0, 0.6), mat("et_plank", "#a9764f", 0.8))
++    for k in range(13):
++        B.box((-7.2 + k * 1.2, 0, 0.012), (0.05, 12.6, 0.02), dark)
++    B.box((0, 0, -0.95), (15.6, 13.6, 0.7), iron)
++    for s in (-1, 1):
++        for k in range(5):
++            Q.beam(B, (s * 7.4, -6 + k * 3, -1.2), (s * 2.6, -2.4 + k * 1.2, -8), 0.35, iron)
++            Q.beam(B, (-6.8 + k * 3.4, s * 6.4, -1.2), (-2.4 + k * 1.2, s * 2.6, -8), 0.35, iron)
++    B.box((0, -3.6, 3.4), (7.4, 4.4, 6.8), iron)
++    B.box((0, -3.6, 7.0), (8.4, 5.4, 0.5), dark)
++    B.cone((0, -3.6, 7.25), 3.6, 1.0, 2.6, iron, sides=8, rot=math.pi / 8)
++    B.cone((0, -3.6, 9.85), 1.0, 0.8, 1.6, gold, sides=8)
++    B.cone((0, -3.6, 11.4), 0.3, 0.1, 13.0, dark, sides=6)
++    for x in (-2.4, 2.4):
++        B.box((x, -1.38, 3.6), (1.7, 0.16, 3.4), emit_mat("et_cabwin", "#ffe0a0", 1.6))
++        B.box((x, -1.28, 3.6), (0.12, 0.1, 3.4), dark)
++    B.box((0, -1.38, 2.6), (1.9, 0.16, 5.2), dark)
++    for k in range(3):                                                    # tricolour flag, stepped so it seems to wave
++        for j in range(3):
++            B.box((0.75 + k * 1.3 + j * 0.43, -3.6 + 0.16 * math.sin(k * 3 + j), 21.6 + 0.12 * math.sin(k * 3 + j)), (0.44, 0.1, 2.5),
++                  mat("et_flag%d" % k, ("#2b4fa8", "#ffffff", "#d3303a")[k], 0.7))
++    B.build()
++
++    def rail(name, pts, cut=None):
++        R = Batch(name)
++        for (p, q) in pts:
++            n = int(max(abs(q[0] - p[0]), abs(q[1] - p[1])) / 0.95)
++            for i in range(n + 1):
++                u = i / n
++                R.box((p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u, 1.15), (0.12, 0.12, 2.3), iron)
++            for z in (0.25, 1.3, 2.35):
++                R.box(((p[0] + q[0]) / 2, (p[1] + q[1]) / 2, z), (abs(q[0] - p[0]) + 0.2, abs(q[1] - p[1]) + 0.2, 0.16), dark if z < 2 else gold)
++        ob = R.build()
++        if cut:
++            S.cutaway(ob, *cut)
++    rail("et_rail_b", [((-7.3, -6.3), (7.3, -6.3))], ((0, -6.3, 0), (0, 1, 0)))
++    rail("et_rail_l", [((-7.3, -6.0), (-7.3, 6.0))], ((-7.3, 0, 0), (1, 0, 0)))
++    rail("et_rail_r", [((7.3, -6.0), (7.3, 6.0))], ((7.3, 0, 0), (-1, 0, 0)))
++    rail("et_rail_f", [((-7.3, 6.3), (7.3, 6.3))], ((0, 6.3, 0), (0, -1, 0)))
+diff --git a/bounce/render/setlib/garret.json b/bounce/render/setlib/garret.json
+new file mode 100644
+index 0000000..e684ae4
+--- /dev/null
++++ b/bounce/render/setlib/garret.json
+@@ -0,0 +1,20 @@
++{
++ "use": "a Paris attic room: printing press, drying papers, mirror, round window with the tower",
++ "look": "room",
++ "surface": "wood",
++ "stage": [
++  -6,
++  -1,
++  6,
++  6
++ ],
++ "spots": [
++  [
++   -6,
++   3,
++   30
++  ]
++ ],
++ "ambience": null,
++ "lanes": []
++}
+\ No newline at end of file
+diff --git a/bounce/render/setlib/garret.py b/bounce/render/setlib/garret.py
+new file mode 100644
+index 0000000..5b69474
+--- /dev/null
++++ b/bounce/render/setlib/garret.py
+@@ -0,0 +1,82 @@
++"""garret: a Paris attic room: printing press, drying papers, mirror, round window with the tower (metadata in garret.json)."""
++import math
++
++import bpy
++import sets as S
++import sets_school as K
++import paris_kit as Q
++from sets import Batch, mat, emit_mat, plane, _noise_mat
++
++
++def build(rng, lk):
++    night = Q.is_night(lk)
++    wood, dark, plaster = mat("ga_wood", "#8a5d3b", 0.7), mat("ga_dark", "#4a3122", 0.7), _noise_mat("ga_plaster", "#b79f86", "#a98f77", scale=5.0, rough=0.95)
++    sky = emit_mat("ga_sky%d" % night, "#18264f" if night else "#ffd9a0", 1.0 if night else 1.5)
++
++    def back(B):
++        B.box((-0.2, -7.9, 6.2), (6.2, 0.25, 6.2), dark)
++        B.box((-0.2, -7.76, 6.2), (5.4, 0.12, 5.4), sky)
++        g = mat("ga_sil", "#3b2b3f" if not night else "#0b1226", 0.9)
++        for k, (w, h) in enumerate(((2.0, 0.35), (1.5, 0.35), (1.15, 0.35), (0.85, 0.4), (0.6, 0.5), (0.42, 0.6), (0.28, 0.8), (0.14, 0.9))):   # tower silhouette in the window
++            z = 3.75 + sum((0.35, 0.35, 0.35, 0.4, 0.5, 0.6, 0.8, 0.9)[:k])
++            B.box((0.5, -7.66, z + h / 2), (w, 0.06, h), g)
++        for x in (-2.6, -1.7, 1.9, 2.4):
++            B.box((x, -7.65, 3.9), (0.9, 0.05, 0.7 + 0.25 * (x % 1)), g)
++        for x in (-2.9, -0.95, 1.0, 2.5):
++            B.box((x if abs(x) > 2 else x - 0.2, -7.55, 6.2), (0.22, 0.14, 5.4), wood)
++        B.box((-0.2, -7.54, 6.2), (5.4, 0.12, 0.22), wood)
++        for x in (-8.6, -5.2, 4.8, 8.6):
++            B.box((x, -7.8, 5.5), (0.5, 0.35, 11), dark)
++        for k in range(8):                                                 # drying line with printed sheets
++            x = -8.0 + k * 2.3
++            B.box((x, -5.6, 8.35 - 0.12 * math.sin(k)), (1.25, 0.05, 1.7), mat("ga_sheet", "#f4ecd4", 0.9))
++            B.box((x, -5.56, 8.75), (0.9, 0.03, 0.12), dark)
++            for j in range(3):
++                B.box((x, -5.56, 8.4 - j * 0.22), (0.9, 0.03, 0.05), dark)
++            B.box((x + 0.35, -5.55, 7.8), (0.3, 0.03, 0.3), mat("ga_seal", "#c22b2b", 0.8))
++            B.box((x, -5.55, 9.25), (0.16, 0.14, 0.3), wood)
++        B.box((0, -5.6, 9.2), (19, 0.05, 0.05), dark)
++
++    def side(B, s, X):
++        for y in (-5, 0, 5):
++            B.box((X - s * 0.2, y, 5.5), (0.4, 0.5, 11), dark)
++        if s < 0:
++            for z in (3.6, 5.6):
++                B.box((X + 0.8, 1.5, z), (1.5, 5.5, 0.2), wood)
++                for k in range(6):
++                    B.box((X + 0.8, -0.6 + k * 0.85, z + 0.55), (0.9, 0.5, 0.9), mat("ga_tin%d" % (k % 4), ("#c94f3d", "#3f7d5a", "#d9a441", "#3f5f94")[k % 4], 0.6))
++    Q.room("ga", -9.5, 9.5, -8.0, 8.0, 11.0, plaster, _noise_mat("ga_floor", "#8c6039", "#7a5230", scale=8.0, rough=0.7), dark, back, side)
++    P = Batch("ga_press")                                                   # iron hand press (screen right = -x)
++    iron, brass = mat("ga_iron", "#2b3038", 0.35), mat("ga_brass", "#d8a93f", 0.3)
++    px, py = -5.4, -3.6
++    P.box((px, py, 0.3), (4.4, 3.2, 0.6), iron)
++    for s in (-1, 1):
++        P.box((px + s * 1.7, py, 3.2), (0.6, 0.9, 5.6), iron)
++        P.box((px + s * 1.7, py, 6.2), (0.9, 1.2, 0.5), brass)
++    P.box((px, py, 5.9), (4.2, 0.9, 0.8), iron)
++    P.box((px, py, 4.6), (0.5, 0.5, 2.2), brass)
++    P.box((px, py, 3.55), (2.7, 2.2, 0.4), iron)
++    P.box((px, py + 0.4, 2.5), (2.9, 4.0, 0.35), iron)
++    P.box((px, py + 1.4, 2.73), (1.9, 2.0, 0.12), mat("ga_sheet", "#f4ecd4", 0.9))
++    P.box((px, py + 1.4, 1.3), (0.5, 0.5, 2.2), iron)
++    P.build()
++    for r, t, m in ((1.5, 0.22, brass), (0.35, 0.4, iron)):
++        bpy.ops.mesh.primitive_torus_add(major_radius=r, minor_radius=t / 1.6, major_segments=30, minor_segments=8, location=(px + 2.35, py, 3.6), rotation=(0, math.pi / 2, 0))
++        bpy.context.object.data.materials.append(m)
++    T = Batch("ga_table")
++    T.box((5.6, -4.4, 3.0), (4.6, 2.4, 0.3), wood)
++    for sx in (-1, 1):
++        for sy in (-1, 1):
++            T.box((5.6 + sx * 2.0, -4.4 + sy * 0.9, 1.45), (0.35, 0.35, 2.9), dark)
++    for k in range(5):
++        T.box((4.4 + 0.05 * (k % 2), -4.3, 3.2 + k * 0.12), (1.5, 1.1, 0.11), mat("ga_pp%d" % (k % 2), ("#f4ecd4", "#e6dabb")[k % 2], 0.9), yaw=k * 7)
++    T.cone((6.9, -4.5, 3.15), 0.5, 0.4, 0.3, brass, sides=12)
++    T.cone((6.9, -4.5, 3.45), 0.1, 0.1, 1.0, brass, sides=8)
++    T.cone((6.9, -4.5, 4.4), 0.7, 0.4, 0.8, emit_mat("ga_lamp", "#ffcf7a", 5.0), sides=12)
++    T.box((8.2, 1.6, 1.0), (2.0, 5.6, 2.0), mat("ga_trunk", "#6d4527", 0.7))
++    T.box((8.2, 1.6, 2.1), (2.2, 5.8, 0.3), dark)
++    T.build()
++    S.point((6.9, -3.2, 5.6), "#ffc676", 420.0, 0.5)
++    S.point((-3.0, 3.5, 8.6), "#ffdcae", 420.0 if not night else 260.0, 1.5)
++    K.area_light((0, 1.0, 10.4), (10.0, 8.0), 420.0 if not night else 170.0, "#ffe9cc" if not night else "#a9bcff", shadow=True, square=True)
++    S.point((-0.2, -6.6, 6.2), "#ffc27a" if not night else "#6f8cff", 420.0, 1.0)
+diff --git a/bounce/render/setlib/hotel_salon.json b/bounce/render/setlib/hotel_salon.json
+new file mode 100644
+index 0000000..99dae2a
+--- /dev/null
++++ b/bounce/render/setlib/hotel_salon.json
+@@ -0,0 +1,20 @@
++{
++ "use": "a grand hotel salon: columns, chandelier, red carpet, tea table (seats t1, t2)",
++ "look": "room",
++ "surface": "carpet",
++ "stage": [
++  -10,
++  -3,
++  10,
++  7
++ ],
++ "spots": [
++  [
++   -9,
++   3,
++   40
++  ]
++ ],
++ "ambience": null,
++ "lanes": []
++}
+\ No newline at end of file
+diff --git a/bounce/render/setlib/hotel_salon.py b/bounce/render/setlib/hotel_salon.py
+new file mode 100644
+index 0000000..039bf85
+--- /dev/null
++++ b/bounce/render/setlib/hotel_salon.py
+@@ -0,0 +1,79 @@
++"""hotel_salon: a grand hotel salon: columns, chandelier, red carpet, tea table (seats t1, t2) (metadata in hotel_salon.json)."""
++import math
++
++import bpy
++import sets as S
++import sets_school as K
++import paris_kit as Q
++from sets import Batch, mat, emit_mat, plane, _noise_mat
++
++
++def build(rng, lk):
++    night = Q.is_night(lk)
++    cream, gold, red = mat("hs_cream", "#f0e2c6", 0.7), mat("hs_gold", "#e0ac3b", 0.28), mat("hs_red", "#9c1f2e", 0.85)
++    red2, white = mat("hs_red2", "#7c1523", 0.9), mat("hs_white", "#fffaf0", 0.6)
++    glow = emit_mat("hs_glow", "#fff0c4", 1.0 if night else 1.8)
++
++    def back(B):
++        for x in (-10.5, -3.5, 3.5, 10.5):
++            B.box((x, -10.8, 6.6), (4.2, 0.2, 9.6), gold)
++            B.box((x, -10.7, 6.6), (3.6, 0.16, 9.0), emit_mat("hs_win%d" % night, "#26407a" if night else "#cfe6f7", 0.8 if night else 1.3))
++            for k in (-0.6, 0.6):
++                B.box((x + k, -10.55, 6.6), (0.14, 0.14, 9.0), white)
++            for z in (4.2, 6.6, 9.0):
++                B.box((x, -10.54, z), (3.6, 0.12, 0.14), white)
++            for s in (-1, 1):
++                for j in range(3):
++                    B.box((x + s * (1.75 + j * 0.34), -10.35 + 0.08 * (j % 2), 6.7), (0.36, 0.4, 9.8), red if j % 2 else red2)
++            B.box((x, -10.2, 11.5), (5.4, 0.7, 1.0), red); B.box((x, -9.82, 11.0), (5.4, 0.1, 0.2), gold)
++        for x in (-7, 0, 7):
++            B.box((x, -10.7, 7.6), (1.5, 0.2, 2.6), gold); B.box((x, -10.55, 7.6), (1.1, 0.14, 2.2), (mat("hs_pic", "#476b8f", 0.8)))
++        B.box((0, -10.75, 1.0), (30.5, 0.22, 2.0), white); B.box((0, -10.6, 2.05), (30.5, 0.24, 0.2), gold)
++        B.box((0, -10.6, 13.4), (30.5, 0.5, 0.5), gold)
++
++    def side(B, s, X):
++        for y in (-7, 0, 7):
++            B.box((X - s * 0.12, y, 6.4), (0.2, 4.0, 8.2), gold); B.box((X - s * 0.2, y, 6.4), (0.16, 3.5, 7.7), white)
++        B.box((X - s * 0.15, 0, 1.0), (0.22, 21.6, 2.0), white); B.box((X - s * 0.2, 0, 2.05), (0.24, 21.6, 0.2), gold)
++    Q.room("hs", -15.5, 15.5, -11.0, 11.0, 14.0, cream, K.checker_mat("hs_floor", "#f3ead8", "#3a3340", 2.6), cream, back, side)
++    B = Batch("hs_carpet")
++    B.box((0, 0.4, 0.05), (18, 9.5, 0.1), red); B.box((0, 0.4, 0.03), (19, 10.5, 0.06), gold)
++    B.build()
++    C = Batch("hs_columns")
++    for x in (-13.4, 13.4):
++        for y in (-8.2, 4.5):
++            C.box((x, y, 0.5), (2.2, 2.2, 1.0), white); C.cone((x, y, 1.0), 0.85, 0.75, 11.6, mat("hs_marble", "#e7d8c6", 0.25), sides=20)
++            C.box((x, y, 12.8), (2.3, 2.3, 0.5), gold)
++    for s in (-1, 1):                                                       # potted palms
++        C.cone((s * 10.4, -8.6, 0.0), 0.8, 1.0, 1.5, gold, sides=12)
++        for k in range(9):
++            a = k * 0.7
++            Q.beam(C, (s * 10.4, -8.6, 1.5), (s * 10.4 + 1.7 * math.cos(a), -8.6 + 1.2 * math.sin(a), 4.6 + 0.8 * (k % 3)), 0.34, mat("hs_palm%d" % (k % 2), ("#3f8f4c", "#2f7440")[k % 2], 0.8))
++    C.build()
++    H = Batch("hs_chandelier")
++    Q.beam(H, (0, -1.5, 14.0), (0, -1.5, 11.6), 0.14, gold)
++    for r, z, n in ((2.6, 10.6, 12), (1.5, 11.5, 8)):
++        for k in range(n):
++            a, b = 2 * math.pi * k / n, 2 * math.pi * (k + 1) / n
++            Q.beam(H, (r * math.cos(a), -1.5 + r * math.sin(a), z), (r * math.cos(b), -1.5 + r * math.sin(b), z), 0.2, gold)
++            H.cone((r * math.cos(a), -1.5 + r * math.sin(a), z + 0.1), 0.12, 0.1, 0.5, white, sides=6)
++            H.cone((r * math.cos(a), -1.5 + r * math.sin(a), z + 0.6), 0.16, 0.02, 0.45, emit_mat("hs_flame", "#ffe39a", 9.0), sides=6)
++            if k % 2 == 0:
++                Q.beam(H, (r * math.cos(a), -1.5 + r * math.sin(a), z), (0, -1.5, 12.6), 0.1, gold)
++                H.cone((r * math.cos(a), -1.5 + r * math.sin(a), z - 0.8), 0.02, 0.14, 0.6, mat("hs_crystal", "#dff1ff", 0.05), sides=6)
++    S.cutaway(H.build(shadows=False), (0, 0, 9.4), (0, 0, -1))
++    T = Batch("hs_table")
++    T.cone((7.6, -4.4, 2.95), 2.3, 2.3, 0.2, white, sides=28); T.cone((7.6, -4.4, 1.7), 2.36, 2.28, 1.3, white, sides=28)
++    T.cone((7.6, -4.4, 0.0), 1.0, 0.3, 1.7, gold, sides=12)
++    for s in (-1, 1):
++        x = 7.6 + s * 3.9
++        T.box((x, -4.4, 1.45), (2.2, 2.2, 0.35), red); T.box((x + s * 1.0, -4.4, 3.3), (0.3, 2.2, 3.4), red); T.box((x + s * 1.02, -4.4, 5.1), (0.34, 2.4, 0.3), gold)
++        for q in (-1, 1):
++            for w in (-1, 1):
++                T.box((x + q * 0.9, -4.4 + w * 0.9, 0.65), (0.2, 0.2, 1.3), gold)
++        T.cone((7.6 + s * 1.3, -3.6, 3.15), 0.34, 0.3, 0.05, gold, sides=12); T.cone((7.6 + s * 1.3, -3.6, 3.2), 0.16, 0.24, 0.32, white, sides=12)
++    T.cone((7.6, -5.4, 3.15), 0.35, 0.42, 0.7, white, sides=12); T.cone((7.6, -5.4, 3.85), 0.42, 0.05, 0.25, gold, sides=12)
++    T.build()
++    K.area_light((0, 0.0, 13.2), (14.0, 12.0), 260.0 if night else 1050.0, "#ffe6b8", shadow=True, square=True)
++    S.point((0, -1.5, 9.6), "#ffd68a", 300.0 if night else 700.0, 1.2)
++    S.point((0, 9.0, 7.0), "#ffe9cc", 110.0 if night else 380.0, 1.5)
+diff --git a/bounce/render/setlib/jail_cell.json b/bounce/render/setlib/jail_cell.json
+new file mode 100644
+index 0000000..505f63b
+--- /dev/null
++++ b/bounce/render/setlib/jail_cell.json
+@@ -0,0 +1,20 @@
++{
++ "use": "a brick prison cell with a barred window; bars at y = 3.4, corridor beyond",
++ "look": "hall_night",
++ "surface": "concrete",
++ "stage": [
++  -4,
++  -3,
++  4,
++  2
++ ],
++ "spots": [
++  [
++   -3,
++   0,
++   30
++  ]
++ ],
++ "ambience": null,
++ "lanes": []
++}
+\ No newline at end of file
+diff --git a/bounce/render/setlib/jail_cell.py b/bounce/render/setlib/jail_cell.py
+new file mode 100644
+index 0000000..a012703
+--- /dev/null
++++ b/bounce/render/setlib/jail_cell.py
+@@ -0,0 +1,38 @@
++"""jail_cell: a brick prison cell with a barred window; bars at y = 3.4, corridor beyond (metadata in jail_cell.json)."""
++import math
++
++import bpy
++import sets as S
++import sets_school as K
++import paris_kit as Q
++from sets import Batch, mat, emit_mat, plane, _noise_mat
++
++
++def build(rng, lk):
++    night = Q.is_night(lk)
++    brick = S._brick_mat("jc_brick", "#7d8290", "#6b707e", "#9aa0ac", scale=1.4)
++    iron, dark = mat("jc_iron", "#4a515e", 0.35), mat("jc_dark", "#23262e", 0.6)
++
++    def back(B):
++        B.box((2.4, -4.9, 7.3), (3.6, 0.3, 3.2), dark); B.box((2.4, -4.76, 7.3), (3.0, 0.12, 2.6), emit_mat("jc_sky", "#3b5fc4", 1.5))
++        for k in range(5):
++            B.box((1.2 + k * 0.6, -4.6, 7.3), (0.16, 0.16, 2.8), iron)
++        for k in range(23):                                                  # tally marks
++            B.box((-4.6 + (k % 12) * 0.3 + (k // 5) * 0.12, -4.96, 6.9 - (k // 12) * 1.2), (0.07, 0.05, 0.8), mat("jc_chalk", "#e8e8ee", 0.9))
++    Q.room("jc", -7.0, 7.0, -5.0, 14.0, 11.0, brick, _noise_mat("jc_floor", "#7e828c", "#70747e", scale=6.0, rough=0.9), dark, back)
++    B = Batch("jc_bunk")
++    B.box((-5.2, -2.0, 2.0), (3.0, 5.6, 0.3), iron); B.box((-5.2, -2.0, 2.4), (2.8, 5.4, 0.5), mat("jc_matt", "#d8d4c6", 0.95)); B.box((-5.2, -4.1, 2.85), (2.0, 1.1, 0.4), mat("jc_pil", "#ffffff", 0.95))
++    for s in (-1, 1):
++        for q in (-1, 1):
++            B.box((-5.2 + s * 1.35, -2.0 + q * 2.6, 1.6), (0.25, 0.25, 3.2), iron)
++    B.box((5.4, -3.6, 0.9), (1.6, 1.6, 1.8), mat("jc_bucket", "#8b93a2", 0.4))
++    B.build()
++    R = Batch("jc_bars")
++    for k in range(10):
++        R.cone((-6.9 + k * 1.535 - 0.0, 3.4, 0), 0.13, 0.13, 11, iron, sides=10)
++    for z in (0.4, 5.9, 10.4):
++        R.box((0, 3.4, z), (14, 0.34, 0.34), iron)
++    R.build()
++    S.point((2.4, -3.4, 7.3), "#7fa0ff", 380.0, 0.8)
++    S.point((0, 7.5, 8.5), "#ffd9a0", 520.0, 1.0)
++    K.area_light((0, 0, 10.6), (6.0, 6.0), 170.0, "#cfdcff", shadow=True, square=True)
+diff --git a/bounce/render/setlib/paris_plaza.json b/bounce/render/setlib/paris_plaza.json
+new file mode 100644
+index 0000000..acdca0e
+--- /dev/null
++++ b/bounce/render/setlib/paris_plaza.json
+@@ -0,0 +1,20 @@
++{
++ "use": "a Paris avenue leading to the Eiffel Tower, 1925 cars, lamps, poster column",
++ "look": "day",
++ "surface": "concrete",
++ "stage": [
++  -8,
++  -3,
++  8,
++  7
++ ],
++ "spots": [
++  [
++   -7,
++   3,
++   30
++  ]
++ ],
++ "ambience": null,
++ "lanes": []
++}
+\ No newline at end of file
+diff --git a/bounce/render/setlib/paris_plaza.py b/bounce/render/setlib/paris_plaza.py
+new file mode 100644
+index 0000000..79a0ade
+--- /dev/null
++++ b/bounce/render/setlib/paris_plaza.py
+@@ -0,0 +1,50 @@
++"""paris_plaza: a Paris avenue leading to the Eiffel Tower, 1925 cars, lamps, poster column (metadata in paris_plaza.json)."""
++import math
++
++import bpy
++import sets as S
++import sets_school as K
++import paris_kit as Q
++from sets import Batch, mat, emit_mat, plane, _noise_mat
++
++
++def build(rng, lk):
++    night = Q.is_night(lk)
++    plane("pp_ground", -600, -600, 600, 600, 0.0, _noise_mat("pp_cobble", "#a59c93", "#938a82", scale=22.0, rough=0.9, bump=0.12))
++    B = Batch("pp_walk")
++    for s in (-1, 1):
++        B.box((s * 15.0, -46, 0.15), (10.0, 118, 0.3), mat("pp_walk", "#cfc6b6", 0.9))
++        B.box((s * 9.9, -46, 0.17), (0.4, 118, 0.34), mat("pp_kerb", "#8f877b", 0.9))
++    B.box((0, -104, 0.12), (70, 26, 0.24), mat("pp_lawn", "#69a854", 0.9))
++    for s in (-1, 1):
++        for k in range(6):
++            Q.lamp(B, s * 11.2, -4 - k * 17, 0.3, night)
++            Q.tree(B, s * 13.6, -13 - k * 17, 1.0, 0.3)
++    B.build()
++    M = Q.facade_mats(night)
++    H = Batch("pp_houses")
++    for s in (-1, 1):
++        y = 12.0
++        for k in range(6):
++            w = (15, 18, 14, 17, 16, 18)[(k + (s > 0) * 2) % 6]
++            Q.house(H, s * 26.0, y - w / 2, 0.3, w - 0.3, 12.0, 4 + (k + (s > 0)) % 2, "x-" if s > 0 else "x+", M, rng)
++            y -= w
++    H.build()
++    Q.tower("pp_tower", 0, -140, 0.0, 112.0, lit=night, thick=1.15)
++    C = Batch("pp_column")                                                # Morris column
++    g = mat("pp_green", "#1e5a45", 0.45)
++    C.cone((9.6, -6.6, 0.3), 1.7, 1.6, 1.0, g, sides=16)
++    C.cone((9.6, -6.6, 1.3), 1.45, 1.45, 6.0, mat("pp_poster0", "#efe2c2", 0.8), sides=16)
++    C.cone((9.6, -6.6, 7.3), 2.0, 1.9, 0.6, g, sides=16)
++    C.cone((9.6, -6.6, 7.9), 1.7, 0.2, 1.8, g, sides=16)
++    for a, z, col in ((60, 4.9, "#c9423a"), (100, 3.6, "#2c5aa0"), (128, 5.4, "#e0a030"), (75, 2.6, "#3f7d5a")):
++        r = math.radians(a)
++        C.box((9.6 + 1.42 * math.cos(r), -6.6 + 1.42 * math.sin(r), z), (1.25, 0.16, 1.8), mat("pp_post" + col[1:], col, 0.8), yaw=a - 90)
++    C.build()
++    Q.old_car("pp_car1", -6.6, -11.5, 90, "#24508a")
++    Q.old_car("pp_car2", 6.4, -31, -90, "#7d2230")
++    if night:
++        for s in (-1, 1):
++            for k in range(3):
++                S.point((s * 11.2, -3 - k * 17, 8.4), "#ffcf80", 900.0, 0.6)
++        S.point((0, -100, 30), "#ffc070", 9000.0, 4.0)
+diff --git a/bounce/render/setlib/paris_roofs.json b/bounce/render/setlib/paris_roofs.json
+new file mode 100644
+index 0000000..fc0e77d
+--- /dev/null
++++ b/bounce/render/setlib/paris_roofs.json
+@@ -0,0 +1,20 @@
++{
++ "use": "moonlit Paris rooftops for a chase along x (gaps at x = -22, 2, 26); z 0 = the roofs",
++ "look": "night",
++ "surface": "metal",
++ "stage": [
++  -50,
++  -3,
++  50,
++  3
++ ],
++ "spots": [
++  [
++   -40,
++   0,
++   90
++  ]
++ ],
++ "ambience": null,
++ "lanes": []
++}
+\ No newline at end of file
+diff --git a/bounce/render/setlib/paris_roofs.py b/bounce/render/setlib/paris_roofs.py
+new file mode 100644
+index 0000000..cf5b316
+--- /dev/null
++++ b/bounce/render/setlib/paris_roofs.py
+@@ -0,0 +1,56 @@
++"""paris_roofs: moonlit Paris rooftops for a chase along x (gaps at x = -22, 2, 26); z 0 = the roofs (metadata in paris_roofs.json)."""
++import math
++
++import bpy
++import sets as S
++import sets_school as K
++import paris_kit as Q
++from sets import Batch, mat, emit_mat, plane, _noise_mat
++
++
++def build(rng, lk):
++    night = Q.is_night(lk)
++    Z = -38.0
++    plane("ro_street", -700, -700, 700, 700, Z, mat("ro_street", "#3a3f55", 0.9))
++    M = Q.facade_mats(True)
++    zinc, zinc2, seam = mat("ro_zinc", "#7f93ad", 0.4), mat("ro_zinc2", "#6e829c", 0.45), mat("ro_seam", "#a9bbd1", 0.35)
++    for i, (x0, x1) in enumerate(((-60, -24), (-20, 0), (4, 24), (28, 70))):
++        B = Batch("ro_front%d" % i)
++        c, w = (x0 + x1) / 2, x1 - x0
++        B.box((c, -1.0, Z / 2 - 0.3), (w, 13.0, -Z - 0.6), M["walls"][i])
++        B.box((c, -1.0, -0.15), (w + 0.5, 14.0, 0.3), zinc if i % 2 else zinc2)
++        for k in range(int(w / 2) + 1):
++            B.box((x0 + k * 2.0, -1.0, 0.06), (0.12, 13.9, 0.12), seam)
++        for s in (-1, 1):
++            B.box((c, -1.0 + s * 7.0, -0.1), (w + 0.6, 0.3, 0.6), M["trim"])
++        for f in range(6):
++            for k in range(int(w / 4)):
++                B.box((x0 + 2.4 + k * 4.0, 5.56, -4.0 - f * 5.4), (1.8, 0.14, 3.2), M["trim"]); B.box((x0 + 2.4 + k * 4.0, 5.66, -4.0 - f * 5.4), (1.25, 0.14, 2.7), rng.choice(M["win"]))
++            B.box((c, 6.0, -6.0 - f * 5.4), (w - 0.6, 1.0, 0.18), M["trim"])
++        for k in range(max(1, int(w / 13))):
++            Q.chimney(B, x0 + 5 + k * 12.5, -5.2, 0.0, M, rng, h=3.6 + (k + i) % 2)
++        gx = x0 + w * 0.55
++        B.box((gx, -4.6, 0.5), (3.4, 2.6, 1.0), M["trim"]); B.box((gx, -4.6, 1.05), (3.0, 2.2, 0.16), emit_mat("ro_sky", "#ffd58a", 3.0))
++        B.build()
++        S.point((gx, -4.0, 2.4), "#ffc676", 260.0, 0.6)
++    F = Batch("ro_far")
++    for row, (y, dz) in enumerate(((-26, -5), (-45, 2), (-68, -2), (-95, 4))):
++        x = -110 + row * 5
++        while x < 120:
++            w = rng.uniform(12, 20)
++            Q.house(F, x + w / 2, y, Z, w - 0.4, 12, 6 + (row + int(x)) % 2, "y+", M, rng, shop=False)
++            x += w + (2.5 if rng.random() < 0.3 else 0)
++    F.build()
++    Q.tower("ro_tower", 10, -190, Z, 150.0, lit=True, thick=1.2)
++    bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=16, radius=15, location=(-52, -260, 92))
++    m = emit_mat("ro_moon", "#fff3cf", 1.6); m["no_haze"] = True
++    bpy.context.object.data.materials.append(m)
++    L = Batch("ro_laundry")
++    for (x, y) in ((8, -3.2), (18, -3.2)):
++        L.box((x, y, 2.6), (0.2, 0.2, 5.2), M["iron"])
++    L.box((13, -3.2, 5.0), (10, 0.06, 0.06), M["iron"])
++    for k, c in enumerate(("#e86a5a", "#ffffff", "#5aa0d8", "#f2c84b", "#ffffff")):
++        L.box((9.6 + k * 1.75, -3.2, 4.0), (1.3, 0.08, 1.9), mat("ro_l%d" % k, c, 0.9))
++    L.build()
++    for x in (-46, -30, -10, 14, 36, 56):
++        S.point((x, 9.0, 6.5), "#c4ccff", 520.0, 1.5)
 diff --git a/bounce/render/setlib/plane_cabin.json b/bounce/render/setlib/plane_cabin.json
 new file mode 100644
 index 0000000..447ef93
@@ -1941,6 +3104,321 @@ index 0000000..a07b3db
 +        C.box((x + s * 0.5, y + s * 0.2, z + s * 0.45), (s * 1.3, s * 1.1, s * 0.7), c1)
 +        C.box((x - s * 0.9, y - s * 0.1, z + s * 0.2), (s * 0.9, s * 1.2, s * 0.6), c2)
 +    C.build(shadows=False)
+diff --git a/bounce/render/setlib/prison_wall.json b/bounce/render/setlib/prison_wall.json
+new file mode 100644
+index 0000000..f7a9ff2
+--- /dev/null
++++ b/bounce/render/setlib/prison_wall.json
+@@ -0,0 +1,20 @@
++{
++ "use": "the outside of a brick jail at night: barred windows, one open (x 0, z 24), street below",
++ "look": "night",
++ "surface": "concrete",
++ "stage": [
++  -12,
++  1,
++  12,
++  7
++ ],
++ "spots": [
++  [
++   -9,
++   3,
++   30
++  ]
++ ],
++ "ambience": null,
++ "lanes": []
++}
+\ No newline at end of file
+diff --git a/bounce/render/setlib/prison_wall.py b/bounce/render/setlib/prison_wall.py
+new file mode 100644
+index 0000000..8c937e4
+--- /dev/null
++++ b/bounce/render/setlib/prison_wall.py
+@@ -0,0 +1,37 @@
++"""prison_wall: the outside of a brick jail at night: barred windows, one open (x 0, z 24), street below (metadata in prison_wall.json)."""
++import math
++
++import bpy
++import sets as S
++import sets_school as K
++import paris_kit as Q
++from sets import Batch, mat, emit_mat, plane, _noise_mat
++
++
++def build(rng, lk):
++    night = Q.is_night(lk)
++    plane("pw_ground", -400, -400, 400, 400, 0.0, _noise_mat("pw_street", "#565b6b", "#4b5060", scale=8.0, rough=0.9))
++    brick = S._brick_mat("pw_brick", "#a35d4a", "#8f4f3f", "#c9b5a6", scale=1.2)
++    iron, trim, dark = mat("pw_iron", "#2b303a", 0.4), mat("pw_trim", "#cbbfa9", 0.85), mat("pw_dark", "#171b26", 0.6)
++    B = Batch("pw_wall")
++    B.box((0, -8.0, 24), (70, 12, 48), brick)
++    B.box((0, -1.8, 0.9), (70.4, 0.7, 1.8), trim); B.box((0, -1.9, 46.4), (71, 1.4, 1.2), trim)
++    lit = emit_mat("pw_lit", "#ffcf80", 2.0)
++    for r in range(5):
++        for c in range(-4, 5):
++            x, z = c * 7.0, 7.5 + r * 8.2
++            if c == 0 and r == 2:
++                continue
++            B.box((x, -1.96, z), (3.4, 0.3, 4.4), trim); B.box((x, -1.86, z), (2.7, 0.3, 3.7), lit if (c * 3 + r * 5) % 7 == 0 else dark)
++            for k in range(4):
++                B.box((x - 0.99 + k * 0.66, -1.62, z), (0.14, 0.14, 3.7), iron)
++    B.box((0, -1.96, 23.9), (3.6, 0.3, 4.6), trim); B.box((0, -1.86, 23.9), (2.9, 0.3, 3.9), lit)
++    for k, a in ((0, -0.5), (3, 0.5)):                                       # cut and bent bars
++        Q.beam(B, (-0.99 + k * 0.66, -1.62, 22.0), (-0.99 + k * 0.66 + a * 0.6, -1.1, 23.2), 0.14, iron)
++        Q.beam(B, (-0.99 + k * 0.66, -1.62, 25.8), (-0.99 + k * 0.66 + a * 0.6, -1.1, 24.8), 0.14, iron)
++    B.box((0, 3.5, 0.2), (70, 7.0, 0.4), mat("pw_walk", "#8a8f9c", 0.9))
++    Q.lamp(B, -9, 5, 0.4, True); Q.lamp(B, 9, 5, 0.4, True)
++    B.build()
++    Q.old_car("pw_car", 8.0, 12.0, 0, "#15171c")
++    S.point((-9, 5.4, 8.6), "#ffd08a", 900.0, 0.6); S.point((9, 5.4, 8.6), "#ffd08a", 900.0, 0.6)
++    S.point((0, 5.0, 25.0), "#ffd9a0", 420.0, 1.0)
+diff --git a/bounce/render/setlib/scrapyard.json b/bounce/render/setlib/scrapyard.json
+new file mode 100644
+index 0000000..99842a6
+--- /dev/null
++++ b/bounce/render/setlib/scrapyard.json
+@@ -0,0 +1,20 @@
++{
++ "use": "the scrap metal yard of Monsieur Poisson: rusty heaps, crane, gate sign",
++ "look": "day",
++ "surface": "dirt",
++ "stage": [
++  -8,
++  -3,
++  8,
++  7
++ ],
++ "spots": [
++  [
++   -7,
++   3,
++   30
++  ]
++ ],
++ "ambience": null,
++ "lanes": []
++}
+\ No newline at end of file
+diff --git a/bounce/render/setlib/scrapyard.py b/bounce/render/setlib/scrapyard.py
+new file mode 100644
+index 0000000..a0d5586
+--- /dev/null
++++ b/bounce/render/setlib/scrapyard.py
+@@ -0,0 +1,50 @@
++"""scrapyard: the scrap metal yard of Monsieur Poisson: rusty heaps, crane, gate sign (metadata in scrapyard.json)."""
++import math
++
++import bpy
++import sets as S
++import sets_school as K
++import paris_kit as Q
++from sets import Batch, mat, emit_mat, plane, _noise_mat
++
++
++def build(rng, lk):
++    night = Q.is_night(lk)
++    plane("sy_ground", -500, -500, 500, 500, 0.0, _noise_mat("sy_dirt", "#a9875f", "#93734f", scale=9.0, rough=0.95, bump=0.15))
++    cols = [mat("sy_m%d" % i, c, 0.5) for i, c in enumerate(("#9a4f2c", "#7f8790", "#b5653a", "#5b636d", "#c08a4a", "#6e3f2b", "#4b7a86"))]
++    H = Batch("sy_heaps")
++    for cx, cy, r, n in ((-14, -17, 8, 130), (15, -20, 9, 150), (0, -30, 10, 150), (-26, -5, 7, 90), (27, -6, 7, 90)):
++        for _ in range(n):
++            a, u = rng.uniform(0, 6.28), rng.random() ** 0.6
++            x, y = cx + r * u * math.cos(a), cy + r * u * math.sin(a)
++            z = max(0.4, (1 - u) * r * 0.95 * rng.uniform(0.35, 1.0))
++            if rng.random() < 0.45:
++                L = rng.uniform(1.5, 4.5)
++                b, t = rng.uniform(0, 6.28), rng.uniform(-0.6, 0.6)
++                Q.beam(H, (x, y, z), (x + L * math.cos(b), y + L * math.sin(b), max(0.2, z + L * t)), rng.uniform(0.25, 0.6), rng.choice(cols))
++            else:
++                H.box((x, y, z), (rng.uniform(0.7, 2.4), rng.uniform(0.7, 2.4), rng.uniform(0.3, 1.8)), rng.choice(cols), yaw=rng.uniform(0, 90))
++    H.build()
++    C = Batch("sy_crane")
++    y = mat("sy_yellow", "#e2a427", 0.5)
++    for sx in (-1, 1):
++        for sy in (-1, 1):
++            Q.beam(C, (11 + sx * 1.6, -27 + sy * 1.6, 0), (11 + sx * 1.0, -27 + sy * 1.0, 24), 0.4, y)
++    for k in range(8):
++        for sx in (-1, 1):
++            Q.beam(C, (11 - sx * 1.5, -25.4 + k * 0.05, k * 3), (11 + sx * 1.4, -25.5, k * 3 + 3), 0.22, y)
++    Q.beam(C, (16, -27, 24), (-10, -24, 27), 0.9, y); Q.beam(C, (11, -27, 30), (-9, -24, 27.4), 0.2, cols[3]); Q.beam(C, (11, -27, 24), (11, -27, 30), 0.6, y)
++    Q.beam(C, (-7, -24.3, 26.6), (-7, -24.3, 15), 0.14, cols[3]); C.box((-7, -24.3, 14.4), (4.0, 1.2, 1.2), cols[0], yaw=20)
++    C.box((14.4, -27, 23), (3.4, 3, 3), cols[3])
++    C.build()
++    G = Batch("sy_gate")
++    wd = mat("sy_wood", "#5a3d28", 0.85)
++    for s in (-1, 1):
++        G.box((s * 9.0, -9.5, 5.5), (1.0, 1.0, 11.0), wd)
++    G.box((0, -9.5, 10.4), (19.4, 0.5, 3.0), mat("sy_board", "#23402f", 0.7)); G.box((0, -9.4, 10.4), (18.8, 0.46, 2.5), mat("sy_board2", "#2f5a41", 0.7))
++    for s in (-1, 1):
++        for k in range(9):
++            G.box((s * (10.4 + k * 1.75), -9.5, 2.4), (1.5, 0.3, 4.8 + 0.3 * (k % 3)), wd)
++    G.build()
++    K.text("POISSON", (0, -9.1, 10.85), 1.55, "#ffd98a"); K.text("SCRAP METAL", (0, -9.1, 9.62), 0.72, "#fff4da")
++    Q.tower("sy_tower", -34, -190, 0.0, 90.0)
+diff --git a/bounce/render/setlib/train_roof.json b/bounce/render/setlib/train_roof.json
+new file mode 100644
+index 0000000..df92e4e
+--- /dev/null
++++ b/bounce/render/setlib/train_roof.json
+@@ -0,0 +1,20 @@
++{
++ "use": "the roof of a steam train wagon; z 0 = the roof, the train runs toward +x",
++ "look": "day",
++ "surface": "metal",
++ "stage": [
++  -13,
++  -2,
++  13,
++  2
++ ],
++ "spots": [
++  [
++   -10,
++   0,
++   90
++  ]
++ ],
++ "ambience": null,
++ "lanes": []
++}
+\ No newline at end of file
+diff --git a/bounce/render/setlib/train_roof.py b/bounce/render/setlib/train_roof.py
+new file mode 100644
+index 0000000..a8ded97
+--- /dev/null
++++ b/bounce/render/setlib/train_roof.py
+@@ -0,0 +1,45 @@
++"""train_roof: the roof of a steam train wagon; z 0 = the roof, the train runs toward +x (metadata in train_roof.json)."""
++import math
++
++import bpy
++import sets as S
++import sets_school as K
++import paris_kit as Q
++from sets import Batch, mat, emit_mat, plane, _noise_mat
++
++
++def build(rng, lk):
++    night = Q.is_night(lk)
++    Z = -11.0
++    plane("tr_ground", -900, -900, 900, 900, Z, _noise_mat("tr_grass", "#86b257", "#79a54c", scale=3.0, rough=0.95))
++    green, dark, gold = mat("tr_green", "#1f5a45", 0.4), mat("tr_dark", "#1a1d23", 0.45), mat("tr_gold", "#e0ac3b", 0.3)
++    red, win = mat("tr_red", "#a3262e", 0.4), emit_mat("tr_win", "#ffdf9c", 1.6)
++    B = Batch("tr_track")
++    B.box((0, 0, Z + 0.3), (700, 9, 0.6), mat("tr_ballast", "#8d857b", 0.95))
++    for s in (-1, 1):
++        B.box((0, s * 2.3, Z + 1.0), (700, 0.35, 0.5), mat("tr_rail", "#b8bec6", 0.25))
++    L = 29.0
++    for cx in (-31.0, 0.0):
++        B.box((cx, 0, -5.4), (L, 6.8, 6.6), green)
++        B.box((cx, 0, -1.7), (L + 0.6, 7.6, 0.8), dark)
++        B.box((cx, 0, -1.0), (L + 0.4, 6.6, 0.7), mat("tr_roof", "#59626e", 0.6))
++        B.box((cx, 0, -0.35), (L + 0.2, 5.0, 0.7), mat("tr_roof2", "#6b7582", 0.6))
++        for s in (-1, 1):
++            B.box((cx, s * 3.45, -7.6), (L - 0.2, 0.14, 0.4), gold); B.box((cx, s * 3.45, -2.6), (L - 0.2, 0.14, 0.3), gold)
++            for k in range(8):
++                B.box((cx - 12 + k * 3.45, s * 3.46, -4.8), (2.4, 0.2, 2.7), win); B.box((cx - 12 + k * 3.45, s * 3.42, -4.8), (2.8, 0.16, 3.1), dark)
++        for k in range(5):
++            B.box((cx - 11 + k * 5.5, 0 if k % 2 else 1.5, 0.12), (1.0, 1.0, 0.24), dark)
++    B.box((19.6, 0, -4.4), (8.4, 6.4, 6.2), dark); B.box((19.6, 0, -1.0), (9.4, 7.4, 0.6), red)            # tender + cab
++    B.box((26.5, 0, -3.4), (5.0, 6.8, 8.2), red); B.box((26.5, 0, 1.0), (6.2, 7.8, 0.6), dark)
++    B.box((38.0, 0, -8.0), (20, 5.2, 1.2), red); B.box((49.0, 0, -8.6), (1.6, 6.4, 1.8), red)
++    B.cone((44.2, 0, -1.9), 1.0, 1.35, 4.4, dark, sides=16); B.cone((36.0, 0, -1.9), 1.0, 0.7, 2.0, gold, sides=16); B.cone((40.0, 0, -1.9), 0.7, 0.5, 1.4, gold, sides=12)
++    B.build()
++    bpy.ops.mesh.primitive_cylinder_add(vertices=28, radius=2.9, depth=20, location=(38.6, 0, -4.6), rotation=(0, math.pi / 2, 0)); bpy.context.object.data.materials.append(dark)
++    for x in (31, 36, 41, 46):
++        bpy.ops.mesh.primitive_cylinder_add(vertices=28, radius=2.97, depth=0.3, location=(x, 0, -4.6), rotation=(0, math.pi / 2, 0)); bpy.context.object.data.materials.append(gold)
++    for cx, xs, r in ((38.0, (-7, -2, 3), 2.0), (0, (-10.6, -7.6, 7.6, 10.6), 1.2), (-31, (-10.6, -7.6, 7.6, 10.6), 1.2), (19.6, (-2.6, 2.6), 1.2)):
++        for q in xs:
++            for s in (-1, 1):
++                for rr, w, m in ((r, 0.5, dark), (r * 0.72, 0.56, red)):
++                    bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=rr, depth=w, location=(cx + q, s * 2.6, Z + 1.2 + r), rotation=(math.pi / 2, 0, 0)); bpy.context.object.data.materials.append(m)
+diff --git a/bounce/render/setlib/vienna_cafe.json b/bounce/render/setlib/vienna_cafe.json
+new file mode 100644
+index 0000000..6f3c9ce
+--- /dev/null
++++ b/bounce/render/setlib/vienna_cafe.json
+@@ -0,0 +1,20 @@
++{
++ "use": "a pastel Vienna square with a cafe terrace (seat cafe)",
++ "look": "day",
++ "surface": "concrete",
++ "stage": [
++  -8,
++  -2,
++  8,
++  7
++ ],
++ "spots": [
++  [
++   -7,
++   3,
++   30
++  ]
++ ],
++ "ambience": null,
++ "lanes": []
++}
+\ No newline at end of file
+diff --git a/bounce/render/setlib/vienna_cafe.py b/bounce/render/setlib/vienna_cafe.py
+new file mode 100644
+index 0000000..9f8faf5
+--- /dev/null
++++ b/bounce/render/setlib/vienna_cafe.py
+@@ -0,0 +1,51 @@
++"""vienna_cafe: a pastel Vienna square with a cafe terrace (seat cafe) (metadata in vienna_cafe.json)."""
++import math
++
++import bpy
++import sets as S
++import sets_school as K
++import paris_kit as Q
++from sets import Batch, mat, emit_mat, plane, _noise_mat
++
++
++def build(rng, lk):
++    night = Q.is_night(lk)
++    plane("vc_ground", -500, -500, 500, 500, 0.0, _noise_mat("vc_cobble", "#b7ab9b", "#a5998a", scale=22.0, rough=0.9, bump=0.12))
++    M = Q.facade_mats(night)
++    M["walls"] = [mat("vc_w%d" % i, c, 0.85) for i, c in enumerate(("#f3c9b8", "#f6e2a8", "#bfe0d2", "#c9d3f0", "#f5d3dd"))]
++    B = Batch("vc_houses")
++    x = -46
++    for k, w in enumerate((16, 14, 20, 15, 17, 14)):
++        Q.house(B, x + w / 2, -19 - (0 if k == 2 else 1.5), 0, w - 0.2, 12, 3 + k % 2, "y+", M, rng, shop=(k != 2)); x += w
++    B.build()
++    C = Batch("vc_front")
++    C.box((-6, -12.6, 2.6), (17, 0.5, 5.2), mat("vc_wood", "#5a3423", 0.6))
++    for k in range(4):
++        C.box((-12 + k * 4.0, -12.3, 2.6), (3.0, 0.2, 3.8), emit_mat("vc_glow", "#ffe2a4", 1.7)); C.box((-12 + k * 4.0, -12.18, 2.6), (0.14, 0.14, 3.8), mat("vc_wood", "#5a3423", 0.6))
++    for k in range(17):
++        C.box((-14 + k * 1.0, -10.8, 5.7), (1.0, 3.6, 0.25), mat("vc_a%d" % (k % 2), ("#c4353c", "#fff6e6")[k % 2], 0.8)); C.box((-14 + k * 1.0, -9.02, 5.35), (1.0, 0.12, 0.7), mat("vc_a%d" % (k % 2), ("#c4353c", "#fff6e6")[k % 2], 0.8))
++    C.box((-6, -12.2, 7.4), (11, 0.4, 1.8), mat("vc_sign", "#23402f", 0.6))
++    C.build()
++    K.text("CAFE WIEN", (-6, -11.9, 7.4), 1.3, "#ffd98a")
++    T = Batch("vc_tables")
++    white, iron = mat("vc_white", "#fffaf0", 0.5), mat("vc_iron", "#2c3a36", 0.45)
++    for tx, ty in ((2.5, -1.4), (-7.5, -5.6), (8.4, -6.4)):
++        T.cone((tx, ty, 2.9), 1.35, 1.35, 0.16, white, sides=22); T.cone((tx, ty, 0.1), 0.16, 0.16, 2.8, iron, sides=8); T.cone((tx, ty, 0), 0.8, 0.5, 0.15, iron, sides=14)
++        T.cone((tx - 0.4, ty + 0.3, 3.06), 0.36, 0.32, 0.05, white, sides=14); T.cone((tx - 0.4, ty + 0.3, 3.1), 0.18, 0.26, 0.34, mat("vc_cup", "#d94f4f", 0.4), sides=14)
++        T.box((tx + 0.4, ty - 0.1, 3.2), (0.7, 0.5, 0.26), mat("vc_cake", "#5a2f1c", 0.6)); T.box((tx + 0.4, ty - 0.1, 3.36), (0.7, 0.5, 0.08), white)
++    for tx, ty in ((0, -1.7), (-10, -5.6), (-5, -5.6), (10.9, -6.4)):
++        T.box((tx, ty, 1.42), (1.9, 1.8, 0.22), iron); T.box((tx, ty - 0.95, 3.0), (1.9, 0.18, 3.0), iron)
++        for q in (-1, 1):
++            for w in (-1, 1):
++                T.box((tx + q * 0.8, ty + w * 0.75, 0.68), (0.16, 0.16, 1.36), iron)
++    for tx, ty, c in ((-7.5, -5.6, "#c4353c"), (8.4, -6.4, "#2f6d5a")):
++        T.cone((tx, ty, 3.0), 0.12, 0.12, 6.4, white, sides=8); T.cone((tx, ty, 8.2), 4.2, 0.3, 1.7, mat("vc_par" + c[1:], c, 0.8), sides=10)
++    for s in (-13.5, 14.5):
++        Q.lamp(T, s, -3.0, 0, night)
++    T.build()
++    D = Batch("vc_dome")
++    D.box((16, -52, 14), (22, 16, 28), mat("vc_w5", "#efe3cb", 0.85)); D.cone((16, -52, 28), 9, 9, 7, mat("vc_w5", "#efe3cb", 0.85), sides=20)
++    for k, (r0, r1, h) in enumerate(((9.8, 9.0, 3), (9.0, 7.0, 3.4), (7.0, 3.6, 3), (3.6, 0.6, 1.6))):
++        D.cone((16, -52, 35 + (0, 3, 6.4, 9.4)[k]), r0, r1, h, mat("vc_copper", "#5fae95", 0.6), sides=20)
++    D.cone((16, -52, 46), 0.7, 0.05, 7, mat("tr_gold", "#e0ac3b", 0.3), sides=8)
++    D.build()
 diff --git a/bounce/render/setlib/world_canada.json b/bounce/render/setlib/world_canada.json
 new file mode 100644
 index 0000000..e2720c0
@@ -2200,10 +3678,20 @@ index 0000000..3207e45
 +            F.box((s * 5.6, y, 4.25), (1.9, 1.9, 0.35), dark)
 +    F.build()
 diff --git a/bounce/render/sets.py b/bounce/render/sets.py
-index 07ab880..b39f4ca 100644
+index 07ab880..a45d416 100644
 --- a/bounce/render/sets.py
 +++ b/bounce/render/sets.py
-@@ -1017,6 +1017,189 @@ def _driveway_set(rng):
+@@ -105,6 +105,9 @@ def look_for(set_name, override=None):
+         base = json.load(open(jp, encoding="utf8")).get("look", base)
+     if isinstance(override, str):
+         base, override = override, None
++    elif override and "base" in override:            # {"base": "night", ...}: another look with some keys replaced
++        override = dict(override)
++        base = override.pop("base")
+     lk = {k: (dict(v) if isinstance(v, dict) else v) for k, v in LOOKS[base].items()}
+     lk["name"] = base
+     for k, v in (override or {}).items():
+@@ -1017,6 +1020,189 @@ def _driveway_set(rng):
          r = rng.uniform(110, 320)
          lowpoly_pine(T, math.cos(a) * r, math.sin(a) * r, rng.uniform(2.0, 3.6), leaf, trunk, rot=rng.uniform(0, 1))
      T.build()
@@ -2393,7 +3881,7 @@ index 07ab880..b39f4ca 100644
  
  
  SCHOOL_SETS = ("school_hall", "cafeteria", "bedroom", "park", "school_front")
-@@ -1283,6 +1466,17 @@ def prop(p, fps=24):
+@@ -1283,6 +1469,17 @@ def prop(p, fps=24):
              if len(key) > 6:                  # 7th value: scale (creatures that grow / shrink)
                  r.scale = (key[6],) * 3
                  r.keyframe_insert("scale", frame=f)
@@ -2411,7 +3899,7 @@ index 07ab880..b39f4ca 100644
          wings = [o for o in _all_children(r) if o.name.startswith("bugwing")]
          if wings and p.get("path"):           # buzzing wings: flap on every frame of the path
              t_end = p["path"][-1][0]
-@@ -1293,6 +1487,25 @@ def prop(p, fps=24):
+@@ -1293,6 +1490,25 @@ def prop(p, fps=24):
                      w.rotation_euler = (0, math.radians(-sx * (30 + 25 * math.sin(i / fps * 2 * math.pi * rate))),
                                          math.radians(sx * 10))           # V-shaped, beating around 30 deg up
                      w.keyframe_insert("rotation_euler", frame=i + 1)
@@ -4064,7 +5552,7 @@ index 2b04b22..7b538cd 100644
      for x in (-40.0, 70.0):
          place("mailbox", (x, 4.2, 0.16), yaw=180, occ=True)
 diff --git a/bounce/tools/plan_story.py b/bounce/tools/plan_story.py
-index 5d795e3..fb22907 100644
+index 5d795e3..cfbc49b 100644
 --- a/bounce/tools/plan_story.py
 +++ b/bounce/tools/plan_story.py
 @@ -26,7 +26,7 @@ plan.json
@@ -4196,7 +5684,7 @@ index 5d795e3..fb22907 100644
              if verb == "sleep":
                  U.sleep_layer(a, done, dur)
          elif verb == "eat":                          # pair with "hold" of a cookie / pizza_slice
-@@ -745,8 +779,26 @@ def build_beat(plan, i):
+@@ -745,8 +779,49 @@ def build_beat(plan, i):
          elif verb == "fly":                          # {"h": 5 (studs), "dur"}: hover with a buzz bob
              fly_to(a, t, d.get("h", 5.0), d.get("dur", 0.6))
              S.effect(t, "sfx", name="whoosh", gain=0.5)
@@ -4210,6 +5698,29 @@ index 5d795e3..fb22907 100644
 +            px, py = a.value("root.x", t), a.value("root.y", t)
 +            S.effect(t + 0.1, "sparkle", pos=(px, py, 1.0), n=5, area=1.4)
 +            S.effect(t, "sfx", name=d.get("sound", "sparkle"), gain=0.6)
++        elif verb == "leap":                         # hop over a gap mid-run (list after the run): {"x": edge, "h": 2.6}
++            tt = 0.0                                 # takes off when root.x passes x, the run cycle goes on in the air
++            sg = 1 if a.value("root.x", dur) > a.value("root.x", 0.0) else -1
++            while tt < dur and (a.value("root.x", tt) - d["x"]) * sg < 0:
++                tt += 1 / 48.0
++            if tt < dur:
++                a.fly_bob = (0.0, 0.0)
++                fly_to(a, tt, d.get("h", 2.6), 0.2)
++                fly_to(a, tt + 0.22, 0.0, 0.24)
++                a.move(tt, 0.12, {"arms.raise": 75.0, "torso.pitch": -6.0}, ease="snap")
++                a.move(tt + 0.34, 0.16, {"arms.raise": 0.0, "torso.pitch": 8.0}, ease="smooth")
++                S.effect(tt, "sfx", name="whoosh", gain=0.4)
++                S.effect(tt + 0.46, "dust", pos=(a.value("root.x", tt + 0.46), a.value("root.y", tt + 0.46), 0.0), n=6, spread=1.4)
++        elif verb == "climb_down":                   # hand over hand down a rope: {"h": end height, "n": pulls}; start height
++            a.fly_bob = (0.0, 0.0)                   # comes from the beat's "flying"
++            h0, n = d["from"], d.get("n", 5)
++            step = d.get("dur", 1.6) / n
++            a.move(max(0.0, t - 0.01), 0.02, {"larm.swing": 165.0, "rarm.swing": 150.0, "legs.swing": 14.0, "head.nod": -6.0}, ease="smooth")
++            for k in range(n):
++                fly_to(a, t + k * step, h0 + (d["h"] - h0) * (k + 1) / n, step * 0.8)
++                a.move(t + k * step, step * 0.7, {"larm.swing": 172.0 if k % 2 else 128.0, "rarm.swing": 128.0 if k % 2 else 172.0,
++                                                 "lleg.swing": 26.0 if k % 2 else -4.0, "rleg.swing": -4.0 if k % 2 else 26.0,
++                                                 "torso.roll": 5.0 if k % 2 else -5.0}, ease="smooth")
 +        elif verb == "glide":                        # move through the air to [x, y] (no walk cycle)
 +            gd = d.get("dur", 1.0)
 +            a.move(t, gd, {"root.x": d["to"][0], "root.y": d["to"][1]}, ease="smooth")
@@ -4223,7 +5734,7 @@ index 5d795e3..fb22907 100644
          elif verb == "hide":
              a.show(t, False)
          elif verb == "vanish":                       # gone forever: poof of sparkles and the person disappears
-@@ -802,6 +854,14 @@ def build_beat(plan, i):
+@@ -802,6 +877,14 @@ def build_beat(plan, i):
          S.props.append(dict(kind="sign", text=sg["text"], pos=pos, vis=vis, show=show, color=sg.get("color", "#facc15"),
                              size=sg.get("size", 1.0), name="sign"))
          S.effect(show, "sfx", name=sg.get("sfx", "ding"), gain=0.5)
@@ -4238,7 +5749,7 @@ index 5d795e3..fb22907 100644
      for pr in b.get("props", []):
          if pr.get("prop"):                           # prop library: {"prop": "cookie_jar", "on": "dining_table", "x"}
              if pr.get("on"):
-@@ -819,6 +879,9 @@ def build_beat(plan, i):
+@@ -819,6 +902,9 @@ def build_beat(plan, i):
                  for k_ in range(len(lp["path"])):    # pad z with the prop's own height so 4-value keys keep it
                      if len(lp["path"][k_]) == 4:
                          lp["path"][k_] = lp["path"][k_] + (pz,)
@@ -4248,7 +5759,7 @@ index 5d795e3..fb22907 100644
              if pr.get("show") is not None or pr.get("hide") is not None:      # {"show": "w3", "hide": "w9"}
                  sh = at(pr["show"]) if pr.get("show") is not None else 0.0
                  lp["vis"] = [[0.0, sh <= 0.0]] + ([[sh, True]] if sh > 0 else [])
-@@ -881,7 +944,7 @@ def build_beat(plan, i):
+@@ -881,7 +967,7 @@ def build_beat(plan, i):
                  c = C.shot(S, t, subj, size=sh.get("size", "medium"), height=sh.get("height", "chest"),
                             az=base_az + daz, move=sh.get("move", "push"), amount=sh.get("amount", 0.25),
                             follow=sh.get("follow", False), pose_t=at(sh["pose_at"]) if "pose_at" in sh else None,
@@ -4257,7 +5768,7 @@ index 5d795e3..fb22907 100644
                  if not others or not _blocked(S, t, others):
                      break
                  S.cuts.pop()
-@@ -889,7 +952,8 @@ def build_beat(plan, i):
+@@ -889,7 +975,8 @@ def build_beat(plan, i):
              if c is None:
                  c = C.shot(S, t, subj, size=sh.get("size", "medium"), height=sh.get("height", "chest"),
                             az=base_az, move=sh.get("move", "push"), amount=sh.get("amount", 0.25),
