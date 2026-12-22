@@ -424,7 +424,7 @@ def config(clip):
         "narration": os.path.join(clip, "audio", "final_audio.wav"),
         "music": os.path.join(PR, "music_numbers.m4a"),  # kullanıcının parçası (depoya eklenmez)
         "music_start": 0.0, "music_vol": 0.2, "duck_ratio": 3,
-        "caption_y": 340, "caption_y_at": [(s(13), s(15), 780), (n2 - 0.02, s(21), 900), (s(21), s(22), 780), (s(34), s(35), 960)], "caption_size": 76, "caption_mode": "word", "caption_case": "lower",
+        "caption_y": 340, "caption_y_at": [(s(13), s(15), 780), (n2 - 0.02, s(21), 900), (s(21), s(22), 780), (s(34), s(35), 960)], "caption_size": 62, "caption_mode": "word", "caption_case": "lower",
         "titles": [],
         "cutaways": [
             {"start": s(2), "end": s(3), "draw": old_film(s(3) - s(2), 0.5, ("PARIS", "1925"))},
