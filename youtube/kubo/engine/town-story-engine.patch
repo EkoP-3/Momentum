@@ -2363,7 +2363,7 @@ index 0000000..d93dcb3
 \ No newline at end of file
 diff --git a/bounce/render/setlib/eiffel_top.py b/bounce/render/setlib/eiffel_top.py
 new file mode 100644
-index 0000000..b8cc9c4
+index 0000000..98f7de6
 --- /dev/null
 +++ b/bounce/render/setlib/eiffel_top.py
 @@ -0,0 +1,68 @@
@@ -2381,7 +2381,7 @@ index 0000000..b8cc9c4
 +    night = Q.is_night(lk)
 +    Z = -150.0
 +    river = lambda x: 62 + 16 * math.sin(x / 70.0)  # noqa: E731
-+    plane("et_ground", -900, -900, 900, 900, Z, _noise_mat("et_ground", "#b9ae98", "#a59a84", scale=6.0, rough=0.95))
++    plane("et_ground", -4000, -4000, 4000, 4000, Z, _noise_mat("et_ground", "#b9ae98", "#a59a84", scale=6.0, rough=0.95))
 +    W = Batch("et_river")
 +    for i in range(-40, 41):
 +        W.box((i * 14, -river(i * 14) - 20, Z + 0.3), (14.2, 30, 0.6), mat("et_water", "#3f86b8", 0.12))
@@ -2392,7 +2392,7 @@ index 0000000..b8cc9c4
 +        for s in (-1, 1):
 +            Q.tree(W, s * 27, 30 + k * 20, 1.3, Z)
 +    W.build()
-+    Q.city("et_city", rng, Z, 46, 520, 1500, night, skip=lambda x, y: abs(-river(x) - 20 - y) < 27 or (abs(x) < 38 and y > -10))
++    Q.city("et_city", rng, Z, 46, 760, 2600, night, skip=lambda x, y: abs(-river(x) - 20 - y) < 27 or (abs(x) < 38 and y > -10))
 +    Q.tower("et_tower", 0, 0, Z, 178.0, lit=night, top=False)
 +    iron, dark, gold = mat("et_iron", "#8a5a3c", 0.55), mat("et_dark", "#5d3a27", 0.6), mat("et_gold", "#f0b429", 0.35)
 +    B = Batch("et_deck")

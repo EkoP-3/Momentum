@@ -57,7 +57,7 @@ def moving(prop, name, x, y, z, v, dur=4.0, yaw=0, **k):
 
 
 SALE = {"prop": "sale_sign", "name": "sale_sign", "pos": [2.7, 0.6, 0], "yaw": 6, "scale": 0.82}
-DUSK = {"haze": {"start": 160.0, "scale": 420.0, "max": 0.55}}
+DUSK = {"haze": {"start": 230.0, "scale": 620.0, "max": 0.88}}
 DAY = {"haze": {"start": 140.0, "scale": 420.0, "max": 0.4}}
 HNIGHT = {"night": True, "exposure": 0.25, "ambient": {"color": "#8a92e6", "strength": 1.0}}
 PNIGHT = {"base": "night", "ambient": {"color": "#7c84e0", "strength": 0.75}, "haze": {"color": "#16264a", "start": 130.0, "scale": 320.0, "max": 0.5}}

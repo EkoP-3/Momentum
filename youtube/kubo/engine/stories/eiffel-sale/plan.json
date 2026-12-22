@@ -49,9 +49,9 @@
    ],
    "look": {
     "haze": {
-     "start": 160.0,
-     "scale": 420.0,
-     "max": 0.55
+     "start": 230.0,
+     "scale": 620.0,
+     "max": 0.88
     }
    },
    "props": [
@@ -129,9 +129,9 @@
    ],
    "look": {
     "haze": {
-     "start": 160.0,
-     "scale": 420.0,
-     "max": 0.55
+     "start": 230.0,
+     "scale": 620.0,
+     "max": 0.88
     }
    },
    "props": [
