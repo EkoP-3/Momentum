@@ -275,7 +275,7 @@ def config(clip):
             {"start": t_q, "end": s(38), "draw": unsolved(t_q + 0.25, at("happened") + 0.12)},
         ],
         "overlays": [{"start": s(32) + 0.2, "end": s(34), "draw": days([s(32) + 0.25, s(33) + 0.02, at("days") - 0.05])}],
-        "bubbles": [{"text": x, "start": a, "end": a + 1.1, "x": 360, "y": y, "tilt": tl} for a, x, tl, y in BUB],
+        "bubbles": [{"text": x, "start": a, "end": min([a + 1.1] + [c for c in cuts if c - a > 0.6]), "x": 360, "y": y, "tilt": tl} for a, x, tl, y in BUB],
         "hide_captions": [{"start": s(2), "end": s(3)}, {"start": t_map, "end": s(30)}, {"start": t_q, "end": s(38)}],
         "grades": [],
         "punch": [at("drum"), at("danced"), at("still"), t_more, t_fast, at("hundreds"), t_snap, t_mov],
