@@ -247,7 +247,7 @@ def feet(t0, t1, kind, g):
 def config(clip):
     st = _beat_starts()
     s = lambda i: st[i]  # noqa: E731
-    END = 79.55
+    END = 79.17
     t_fast, t_thr, t_stop, t_snap, t_mov = at("faster"), at("threw") + 0.75, at("stopped"), at("snapped"), at("moving")
     t_more, t_map, t_q = at("more", 2), at("left"), at("what")
     BUB = [
