@@ -93,7 +93,7 @@ EASEL = {"prop": "easel_tower", "name": "easel", "pos": [-7.4, -2.4, 0], "yaw": 
 beat("And I invited the scrap metal dealers to a fancy hotel.", "hotel_salon", {"poisson": [0, -7.5, 0], "marcel": [-3.6, -8.6, 0], "rene": [1.9, -9.4, 0]},
      [D("poisson", "walk", 0, to=[0, 3.2]), D("marcel", "walk", 0, to=[-3.6, 2.0]), D("rene", "walk", 0, to=[3.6, 2.0]), F("poisson", "happy", 0), F("marcel", "smug", 0), F("rene", "happy", 0),
       P("poisson", "hips", "@fancy", "smug"), D("rene", "look", "@fancy", turn=35, nod=-14), D("marcel", "look", "@fancy", turn=-35, nod=-14)],
-     shots=[S_({"x": 0, "y": -3}, 0.2, 0, az=0, el=9, move="pull", amount=0.3), LOW(["poisson", "marcel", "rene"], "@scrap", az=-24, world_az=True, move="hold"), S_({"x": 0, "y": -1}, 0.17, "@fancy", az=18, el=3, move="orbit", amount=0.4)])
+     shots=[S_({"x": 0, "y": -3}, 0.2, 0, az=0, el=9, move="pull", amount=0.3), LOW(["poisson", "marcel", "rene"], "@scrap", az=-24, world_az=True, move="hold"), S_({"x": 0, "y": 1}, 0.27, "@fancy", az=22, el=8, move="push", amount=0.4)])
 beat("I told them: the tower is coming down.", "hotel_salon", dict({"suit": [-3.6, -1.0, 10]}, **{k: [v[0] + 1.2, v[1] + 1.6, 60] for k, v in TRIO.items()}),
      [D("suit", "point", 0, xy=[-7.4, -2.4]), F("suit", "talk", 0), P("suit", "both_arms_up", "@down", "talk"), F("poisson", "neutral", 0), D("poisson", "shock", "@down"), D("marcel", "shock", "@down"), D("rene", "shock", "@down")], props=[EASEL],
      shots=[S_(["suit", "prop:easel"], 0.5, 0, az=-8, el=5), S_(["poisson", "marcel", "rene"], 0.42, "@down", az=32, el=5)])
