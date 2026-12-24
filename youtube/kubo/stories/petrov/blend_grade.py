@@ -5,7 +5,7 @@ from multiprocessing import Pool
 from PIL import Image
 C,O=[os.path.abspath(x) for x in sys.argv[1:3]]
 sys.path.insert(0,C+'/../../tools'); import plan_story
-D={0,1,7,21,22,23,24,25,26,27,30,34,35,36}; w={}; src={}
+D={32}; w={}; src={}
 for i,s in enumerate(plan_story.Plan(C).segments()):
     a,b=plan_story.frames_of(s[1],s[2])
     fs=sorted(glob.glob(f'{C}/segs/{i}/frames/*.png'))
