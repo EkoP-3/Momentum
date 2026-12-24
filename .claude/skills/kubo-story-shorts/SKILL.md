@@ -190,3 +190,13 @@ Hız ve kontrol:
 - Pozları render etmeden gör: `python bounce/tools/stickview.py <klip> <çıktı.jpg> 1,2,3 6 cam` (saniyeler sürer, siyah bantlar 9:16 kadrajın dışı).
 - Takip kamerası normalde geriden gelir; hızlı koşuda `"follow": 0.35` ver, yoksa karakter kadrajdan çıkar.
 - Render süresi çözünürlükten çok sete bağlı: `park` kare başına `baseplate`'in yaklaşık iki katı.
+
+## Bölüm standardı (2026-12-24, kullanıcı onayı)
+
+- **Seri:** "Kubo gerçek tarihin içinde". Kubo her bölümde olayın içindeki acemi; asıl kahraman gerçek kişi. Konu ciddi ve merak uyandırıcı olsun (saçma bulunan: Emu Savaşı).
+- **Süre 45–55 sn**, yaklaşık 900 karakter senaryo. Aksiyon hızlı kesilir, duygusal anlar 1.5–2 sn tutulur.
+- **Ses:** ElevenLabs "Revenant", model `eleven_v4`; bölüm başına yaklaşık 470 kredi. Metin kesinleşmeden okutma, tekrar okutma. Aylık bütçe en çok 10.000 kredi.
+- **Müzik:** kullanıcının parçası (`pet-rock/audio/music_numbers.m4a`, depoya eklenmez). Gerilimin zirvesinde sustur, sonuçla geri getir (`petrov/compose.py` içindeki `music_env`).
+- Oturan karaktere adlı poz (`think`, `whisper`...) verme, ayağa kalkar. Yalnız kol/kafa kanallı sözlük poz kullan: `{"rarm.swing": 118, "rarm.twist": 30}`.
+- Sahnede değişen eşya/ekran için `path` ile zıplatma, `show` / `hide` kullan; yoksa bulanıklıkta ara kareler görünür.
+- Ekranda yazı olan setlerde altyazı ekranın üstüne binmesin (`caption_y` 205).
