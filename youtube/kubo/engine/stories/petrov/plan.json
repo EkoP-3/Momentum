@@ -1,0 +1,7870 @@
+{
+ "cast": {
+  "kubo": "kubo_83",
+  "kub": "kubo",
+  "pet": "petrov",
+  "civ": "petrov_civ",
+  "o1": "op_a",
+  "o2": "op_b",
+  "o3": "op_c",
+  "gen": "general",
+  "zoe": "zoe",
+  "ben": "ben",
+  "lily": "lily",
+  "theo": "theo",
+  "nora": "nora",
+  "gary": "gary"
+ },
+ "blur": 0.4,
+ "belly": false,
+ "beats": [
+  {
+   "text": "This man has minutes to decide if the world ends.",
+   "set": "bunker",
+   "place": {
+    "o1": [
+     -7.2,
+     -4.6,
+     0
+    ],
+    "o2": [
+     7.2,
+     -4.6,
+     0
+    ],
+    "pet": [
+     0,
+     -1.7,
+     0
+    ],
+    "kubo": [
+     2.5,
+     -4.6,
+     10
+    ]
+   },
+   "do": [
+    {
+     "who": "pet",
+     "do": "sit",
+     "at": 0,
+     "on": "petrov",
+     "seated": true,
+     "face": "neutral",
+     "table": true
+    },
+    {
+     "who": "pet",
+     "do": "face",
+     "face": "shock",
+     "at": 0.2
+    },
+    {
+     "who": "o1",
+     "do": "sit",
+     "at": 0,
+     "on": "op1",
+     "seated": true
+    },
+    {
+     "who": "o2",
+     "do": "sit",
+     "at": 0,
+     "on": "op2",
+     "seated": true
+    },
+    {
+     "who": "o1",
+     "do": "face",
+     "face": "terror",
+     "at": 0
+    },
+    {
+     "who": "o2",
+     "do": "face",
+     "face": "shock",
+     "at": 0
+    },
+    {
+     "who": "kubo",
+     "do": "jump",
+     "at": 0.2
+    },
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "shock",
+     "at": 0.2
+    },
+    {
+     "who": "kubo",
+     "do": "pose",
+     "pose": "hands_on_head",
+     "at": "w5",
+     "face": "shock"
+    },
+    {
+     "who": "pet",
+     "do": "face",
+     "face": "terror",
+     "at": "w8"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": {
+    "base": "hall",
+    "alarm": true,
+    "exposure": 0.12,
+    "contrast": 0.08,
+    "ambient": {
+     "color": "#c9b2d6",
+     "strength": 0.62
+    }
+   },
+   "props": [
+    {
+     "prop": "scr_map",
+     "name": "scr_map",
+     "pos": [
+      0,
+      -13.1,
+      3.55
+     ],
+     "yaw": 0,
+     "hide": 0.17
+    },
+    {
+     "prop": "scr_launch",
+     "name": "scr_launch",
+     "pos": [
+      0,
+      -13.1,
+      3.55
+     ],
+     "yaw": 0,
+     "show": 0.17
+    },
+    {
+     "prop": "red_phone",
+     "name": "red_phone",
+     "pos": [
+      -2.3,
+      1.35,
+      3.11
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "handset_down",
+     "name": "handset_down",
+     "pos": [
+      -2.3,
+      1.25,
+      4.18
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "logbook",
+     "name": "logbook",
+     "pos": [
+      2.3,
+      1.45,
+      3.11
+     ],
+     "yaw": 6,
+     "scale": 0.8
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "pet",
+      "kubo"
+     ],
+     "size": 0.4,
+     "height": "chest",
+     "az": -6,
+     "el": 3,
+     "move": "push",
+     "amount": 0.35,
+     "world_az": true,
+     "handheld": 1.0
+    },
+    {
+     "at": "w5",
+     "on": {
+      "x": 0,
+      "y": -4
+     },
+     "size": 0.24,
+     "height": "chest",
+     "az": 6,
+     "el": 7,
+     "move": "orbit",
+     "amount": 0.2,
+     "world_az": true,
+     "handheld": 0.8
+    },
+    {
+     "at": "w8",
+     "on": "pet",
+     "size": "close",
+     "height": "chest",
+     "az": 6,
+     "amount": 0.45,
+     "handheld": 1.2
+    }
+   ]
+  },
+  {
+   "text": "Nineteen eighty-three.",
+   "set": "bunker_gate",
+   "place": {
+    "o3": [
+     6.6,
+     -1.6,
+     0
+    ]
+   },
+   "do": [],
+   "life": [
+    0,
+    0
+   ],
+   "look": {
+    "base": "night",
+    "night": true,
+    "exposure": 0.16,
+    "ambient": {
+     "color": "#7c86e6",
+     "strength": 0.9
+    },
+    "haze": {
+     "color": "#1a2650",
+     "start": 50.0,
+     "scale": 190.0,
+     "max": 0.7
+    },
+    "sun": {
+     "energy": 2.6
+    },
+    "sky": [
+     [
+      0.0,
+      "#3a4a8c"
+     ],
+     [
+      0.15,
+      "#26326e"
+     ],
+     [
+      0.5,
+      "#151d4c"
+     ],
+     [
+      1.0,
+      "#0b1030"
+     ]
+    ]
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": {
+      "x": 0,
+      "y": -9
+     },
+     "size": 0.16,
+     "height": "chest",
+     "az": -22,
+     "el": 7,
+     "move": "push",
+     "amount": 0.4,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "A secret Soviet bunker.",
+   "set": "bunker_gate",
+   "place": {
+    "kubo": [
+     0.6,
+     5.4,
+     180
+    ],
+    "o3": [
+     6.6,
+     -1.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "kubo",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      0.4,
+      -2.0
+     ],
+     "stop": false
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": {
+    "base": "night",
+    "night": true,
+    "exposure": 0.16,
+    "ambient": {
+     "color": "#7c86e6",
+     "strength": 0.9
+    },
+    "haze": {
+     "color": "#1a2650",
+     "start": 50.0,
+     "scale": 190.0,
+     "max": 0.7
+    },
+    "sun": {
+     "energy": 2.6
+    },
+    "sky": [
+     [
+      0.0,
+      "#3a4a8c"
+     ],
+     [
+      0.15,
+      "#26326e"
+     ],
+     [
+      0.5,
+      "#151d4c"
+     ],
+     [
+      1.0,
+      "#0b1030"
+     ]
+    ]
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "kubo",
+     "size": 0.3,
+     "height": "chest",
+     "az": 8,
+     "el": 4,
+     "move": "push",
+     "amount": 0.3,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "I'm the new guy.",
+   "set": "bunker",
+   "place": {
+    "o1": [
+     -7.2,
+     -4.6,
+     0
+    ],
+    "o2": [
+     7.2,
+     -4.6,
+     0
+    ],
+    "kubo": [
+     0,
+     6.4,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "o1",
+     "do": "sit",
+     "at": 0,
+     "on": "op1",
+     "seated": true
+    },
+    {
+     "who": "o2",
+     "do": "sit",
+     "at": 0,
+     "on": "op2",
+     "seated": true
+    },
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "happy",
+     "at": 0
+    },
+    {
+     "who": "kubo",
+     "do": "wave",
+     "at": 0.1
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": {
+    "base": "hall",
+    "exposure": 0.1,
+    "ambient": {
+     "color": "#dbe8f4",
+     "strength": 0.6
+    }
+   },
+   "props": [
+    {
+     "prop": "scr_map",
+     "name": "scr_map",
+     "pos": [
+      0,
+      -13.1,
+      3.55
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "red_phone",
+     "name": "red_phone",
+     "pos": [
+      -2.3,
+      1.35,
+      3.11
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "handset_down",
+     "name": "handset_down",
+     "pos": [
+      -2.3,
+      1.25,
+      4.18
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "logbook",
+     "name": "logbook",
+     "pos": [
+      2.3,
+      1.45,
+      3.11
+     ],
+     "yaw": 6,
+     "scale": 0.8
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "kubo",
+     "size": 0.52,
+     "height": "chest",
+     "az": -10,
+     "el": 2,
+     "move": "push",
+     "amount": 0.2,
+     "world_az": true,
+     "handheld": 0.6
+    }
+   ]
+  },
+  {
+   "text": "He's Stanislav Petrov.",
+   "set": "bunker",
+   "place": {
+    "o1": [
+     -7.2,
+     -4.6,
+     0
+    ],
+    "o2": [
+     7.2,
+     -4.6,
+     0
+    ],
+    "pet": [
+     0,
+     -1.7,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "pet",
+     "do": "sit",
+     "at": 0,
+     "on": "petrov",
+     "seated": true,
+     "face": "neutral",
+     "table": true
+    },
+    {
+     "who": "pet",
+     "do": "nod",
+     "at": "w2"
+    },
+    {
+     "who": "o1",
+     "do": "sit",
+     "at": 0,
+     "on": "op1",
+     "seated": true
+    },
+    {
+     "who": "o2",
+     "do": "sit",
+     "at": 0,
+     "on": "op2",
+     "seated": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": {
+    "base": "hall",
+    "exposure": 0.1,
+    "ambient": {
+     "color": "#dbe8f4",
+     "strength": 0.6
+    }
+   },
+   "props": [
+    {
+     "prop": "scr_map",
+     "name": "scr_map",
+     "pos": [
+      0,
+      -13.1,
+      3.55
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "red_phone",
+     "name": "red_phone",
+     "pos": [
+      -2.3,
+      1.35,
+      3.11
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "handset_down",
+     "name": "handset_down",
+     "pos": [
+      -2.3,
+      1.25,
+      4.18
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "logbook",
+     "name": "logbook",
+     "pos": [
+      2.3,
+      1.45,
+      3.11
+     ],
+     "yaw": 6,
+     "scale": 0.8
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "pet",
+     "size": 0.6,
+     "height": "chest",
+     "az": -12,
+     "el": 3,
+     "move": "push",
+     "amount": 0.35,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "His only job?",
+   "set": "bunker",
+   "place": {
+    "o1": [
+     -7.2,
+     -4.6,
+     0
+    ],
+    "o2": [
+     7.2,
+     -4.6,
+     0
+    ],
+    "pet": [
+     0,
+     -1.7,
+     0
+    ],
+    "kubo": [
+     2.8,
+     -4.2,
+     5
+    ]
+   },
+   "do": [
+    {
+     "who": "pet",
+     "do": "sit",
+     "at": 0,
+     "on": "petrov",
+     "seated": true,
+     "face": "neutral",
+     "table": true
+    },
+    {
+     "who": "kubo",
+     "do": "pose",
+     "pose": "shrug",
+     "at": 0.1,
+     "face": "sus"
+    },
+    {
+     "who": "o1",
+     "do": "sit",
+     "at": 0,
+     "on": "op1",
+     "seated": true
+    },
+    {
+     "who": "o2",
+     "do": "sit",
+     "at": 0,
+     "on": "op2",
+     "seated": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": {
+    "base": "hall",
+    "exposure": 0.1,
+    "ambient": {
+     "color": "#dbe8f4",
+     "strength": 0.6
+    }
+   },
+   "props": [
+    {
+     "prop": "scr_map",
+     "name": "scr_map",
+     "pos": [
+      0,
+      -13.1,
+      3.55
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "red_phone",
+     "name": "red_phone",
+     "pos": [
+      -2.3,
+      1.35,
+      3.11
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "handset_down",
+     "name": "handset_down",
+     "pos": [
+      -2.3,
+      1.25,
+      4.18
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "logbook",
+     "name": "logbook",
+     "pos": [
+      2.3,
+      1.45,
+      3.11
+     ],
+     "yaw": 6,
+     "scale": 0.8
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "pet",
+      "kubo"
+     ],
+     "size": 0.36,
+     "height": "chest",
+     "az": -12,
+     "el": 5,
+     "move": "push",
+     "amount": 0.2,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "Watch for American missiles.",
+   "set": "orbit",
+   "place": {
+    "kubo": [
+     0,
+     60,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "kubo",
+     "do": "hide",
+     "at": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": {
+    "base": "night",
+    "night": true,
+    "bloom": 0.35,
+    "sat": 1.05,
+    "dof": [
+     [
+      18.0,
+      0.0
+     ],
+     [
+      10.0,
+      0.0
+     ],
+     [
+      5.5,
+      0.0
+     ]
+    ],
+    "exposure": 0.05,
+    "haze": null,
+    "ambient": {
+     "color": "#5a78c8",
+     "strength": 0.5
+    },
+    "sun": {
+     "energy": 4.6,
+     "elev": 34.0,
+     "az": -48.0,
+     "color": "#fff2d8"
+    },
+    "sky": [
+     [
+      0.0,
+      "#03050f"
+     ],
+     [
+      0.5,
+      "#02040c"
+     ],
+     [
+      1.0,
+      "#01020a"
+     ]
+    ]
+   },
+   "props": [
+    {
+     "prop": "satellite",
+     "name": "satellite",
+     "pos": [
+      0,
+      0,
+      5
+     ],
+     "yaw": 14
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:satellite",
+     "size": 0.3,
+     "height": "chest",
+     "az": -24,
+     "el": 16,
+     "move": "orbit",
+     "amount": 0.34,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "Then the siren screams.",
+   "set": "bunker",
+   "place": {
+    "o1": [
+     -7.2,
+     -4.6,
+     0
+    ],
+    "o2": [
+     7.2,
+     -4.6,
+     0
+    ],
+    "pet": [
+     0,
+     -1.7,
+     0
+    ],
+    "kubo": [
+     2.5,
+     -4.6,
+     10
+    ]
+   },
+   "do": [
+    {
+     "who": "pet",
+     "do": "sit",
+     "at": 0,
+     "on": "petrov",
+     "seated": true,
+     "face": "shock",
+     "table": true
+    },
+    {
+     "who": "o1",
+     "do": "sit",
+     "at": 0,
+     "on": "op1",
+     "seated": true
+    },
+    {
+     "who": "o2",
+     "do": "sit",
+     "at": 0,
+     "on": "op2",
+     "seated": true
+    },
+    {
+     "who": "o1",
+     "do": "face",
+     "face": "shock",
+     "at": 0
+    },
+    {
+     "who": "o2",
+     "do": "face",
+     "face": "scream",
+     "at": 0
+    },
+    {
+     "who": "kubo",
+     "do": "jump",
+     "at": "w2"
+    },
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "scream",
+     "at": 0
+    },
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "scream",
+     "at": "w2+0.6"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": {
+    "base": "hall",
+    "alarm": true,
+    "exposure": 0.12,
+    "contrast": 0.08,
+    "ambient": {
+     "color": "#c9b2d6",
+     "strength": 0.62
+    }
+   },
+   "props": [
+    {
+     "prop": "scr_map",
+     "name": "scr_map",
+     "pos": [
+      0,
+      -13.1,
+      3.55
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "red_phone",
+     "name": "red_phone",
+     "pos": [
+      -2.3,
+      1.35,
+      3.11
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "handset_down",
+     "name": "handset_down",
+     "pos": [
+      -2.3,
+      1.25,
+      4.18
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "logbook",
+     "name": "logbook",
+     "pos": [
+      2.3,
+      1.45,
+      3.11
+     ],
+     "yaw": 6,
+     "scale": 0.8
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "kubo",
+     "size": 0.5,
+     "height": "chest",
+     "az": -14,
+     "el": -4,
+     "move": "push",
+     "amount": 0.3,
+     "world_az": true,
+     "handheld": 1.6
+    },
+    {
+     "at": "w3",
+     "on": "o2",
+     "size": 0.6,
+     "height": "chest",
+     "az": -24,
+     "el": 2,
+     "move": "push",
+     "amount": 0.3,
+     "world_az": true,
+     "handheld": 1.4
+    }
+   ]
+  },
+  {
+   "text": "The screen turns red. LAUNCH.",
+   "set": "bunker",
+   "place": {
+    "o1": [
+     -7.2,
+     -4.6,
+     0
+    ],
+    "o2": [
+     7.2,
+     -4.6,
+     0
+    ],
+    "pet": [
+     0,
+     -1.7,
+     0
+    ],
+    "kubo": [
+     2.9,
+     -4.4,
+     150
+    ]
+   },
+   "do": [
+    {
+     "who": "pet",
+     "do": "sit",
+     "at": 0,
+     "on": "petrov",
+     "seated": true,
+     "face": "shock",
+     "table": true
+    },
+    {
+     "who": "o1",
+     "do": "sit",
+     "at": 0,
+     "on": "op1",
+     "seated": true
+    },
+    {
+     "who": "o2",
+     "do": "sit",
+     "at": 0,
+     "on": "op2",
+     "seated": true
+    },
+    {
+     "who": "pet",
+     "do": "look",
+     "at": "w3",
+     "turn": 60
+    },
+    {
+     "who": "kubo",
+     "do": "pose",
+     "pose": "hands_on_head",
+     "at": "w4",
+     "face": "shock"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": {
+    "base": "hall",
+    "alarm": true,
+    "exposure": 0.12,
+    "contrast": 0.08,
+    "ambient": {
+     "color": "#c9b2d6",
+     "strength": 0.62
+    }
+   },
+   "props": [
+    {
+     "prop": "scr_map",
+     "name": "scr_map",
+     "pos": [
+      0,
+      -13.1,
+      3.55
+     ],
+     "yaw": 0,
+     "hide": "w3"
+    },
+    {
+     "prop": "scr_launch",
+     "name": "scr_launch",
+     "pos": [
+      0,
+      -13.1,
+      3.55
+     ],
+     "yaw": 0,
+     "show": "w3"
+    },
+    {
+     "prop": "red_phone",
+     "name": "red_phone",
+     "pos": [
+      -2.3,
+      1.35,
+      3.11
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "handset_down",
+     "name": "handset_down",
+     "pos": [
+      -2.3,
+      1.25,
+      4.18
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "logbook",
+     "name": "logbook",
+     "pos": [
+      2.3,
+      1.45,
+      3.11
+     ],
+     "yaw": 6,
+     "scale": 0.8
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": {
+      "x": 0,
+      "y": -9
+     },
+     "size": 0.3,
+     "height": "chest",
+     "az": 0,
+     "el": 6,
+     "move": "push",
+     "amount": 0.3,
+     "world_az": true
+    },
+    {
+     "at": "w4",
+     "on": "prop:scr_launch",
+     "size": 0.27,
+     "height": "chest",
+     "az": 0,
+     "el": 2,
+     "move": "push",
+     "amount": 0.5,
+     "world_az": true,
+     "handheld": 1.6
+    }
+   ]
+  },
+  {
+   "text": "One missile.",
+   "set": "bunker",
+   "place": {
+    "o1": [
+     -7.2,
+     -4.6,
+     0
+    ],
+    "o2": [
+     7.2,
+     -4.6,
+     0
+    ],
+    "pet": [
+     0,
+     -1.7,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "pet",
+     "do": "sit",
+     "at": 0,
+     "on": "petrov",
+     "seated": true,
+     "face": "worried",
+     "table": true
+    },
+    {
+     "who": "o1",
+     "do": "sit",
+     "at": 0,
+     "on": "op1",
+     "seated": true
+    },
+    {
+     "who": "o2",
+     "do": "sit",
+     "at": 0,
+     "on": "op2",
+     "seated": true
+    },
+    {
+     "who": "o1",
+     "do": "face",
+     "face": "shock",
+     "at": 0
+    },
+    {
+     "who": "o2",
+     "do": "face",
+     "face": "worried",
+     "at": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": {
+    "base": "hall",
+    "alarm": true,
+    "exposure": 0.12,
+    "contrast": 0.08,
+    "ambient": {
+     "color": "#c9b2d6",
+     "strength": 0.62
+    }
+   },
+   "props": [
+    {
+     "prop": "scr_1",
+     "name": "scr_1",
+     "pos": [
+      0,
+      -13.1,
+      3.55
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "red_phone",
+     "name": "red_phone",
+     "pos": [
+      -2.3,
+      1.35,
+      3.11
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "handset_down",
+     "name": "handset_down",
+     "pos": [
+      -2.3,
+      1.25,
+      4.18
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "logbook",
+     "name": "logbook",
+     "pos": [
+      2.3,
+      1.45,
+      3.11
+     ],
+     "yaw": 6,
+     "scale": 0.8
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": {
+      "x": 0,
+      "y": -7
+     },
+     "size": 0.33,
+     "height": "chest",
+     "az": -8,
+     "el": 5,
+     "move": "push",
+     "amount": 0.25,
+     "world_az": true,
+     "handheld": 0.8
+    }
+   ]
+  },
+  {
+   "text": "Then two. Three. Four. FIVE.",
+   "set": "bunker",
+   "place": {
+    "o1": [
+     -7.2,
+     -4.6,
+     0
+    ],
+    "o2": [
+     7.2,
+     -4.6,
+     0
+    ],
+    "pet": [
+     0,
+     -1.7,
+     0
+    ],
+    "kubo": [
+     2.5,
+     -4.6,
+     10
+    ]
+   },
+   "do": [
+    {
+     "who": "pet",
+     "do": "sit",
+     "at": 0,
+     "on": "petrov",
+     "seated": true,
+     "face": "shock",
+     "table": true
+    },
+    {
+     "who": "o1",
+     "do": "sit",
+     "at": 0,
+     "on": "op1",
+     "seated": true
+    },
+    {
+     "who": "o2",
+     "do": "sit",
+     "at": 0,
+     "on": "op2",
+     "seated": true
+    },
+    {
+     "who": "o1",
+     "do": "face",
+     "face": "terror",
+     "at": 0
+    },
+    {
+     "who": "o2",
+     "do": "face",
+     "face": "sob",
+     "at": 0
+    },
+    {
+     "who": "kubo",
+     "do": "pose",
+     "pose": "hands_on_face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "scream",
+     "at": "w4"
+    },
+    {
+     "who": "pet",
+     "do": "face",
+     "face": "terror",
+     "at": "w3"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": {
+    "base": "hall",
+    "alarm": true,
+    "exposure": 0.12,
+    "contrast": 0.08,
+    "ambient": {
+     "color": "#c9b2d6",
+     "strength": 0.62
+    }
+   },
+   "props": [
+    {
+     "prop": "scr_1",
+     "name": "scr_1",
+     "pos": [
+      0,
+      -13.1,
+      3.55
+     ],
+     "yaw": 0,
+     "hide": "w1"
+    },
+    {
+     "prop": "scr_2",
+     "name": "scr_2",
+     "pos": [
+      0,
+      -13.1,
+      3.55
+     ],
+     "yaw": 0,
+     "show": "w1",
+     "hide": "w2"
+    },
+    {
+     "prop": "scr_3",
+     "name": "scr_3",
+     "pos": [
+      0,
+      -13.1,
+      3.55
+     ],
+     "yaw": 0,
+     "show": "w2",
+     "hide": "w3"
+    },
+    {
+     "prop": "scr_4",
+     "name": "scr_4",
+     "pos": [
+      0,
+      -13.1,
+      3.55
+     ],
+     "yaw": 0,
+     "show": "w3",
+     "hide": "w4"
+    },
+    {
+     "prop": "scr_5",
+     "name": "scr_5",
+     "pos": [
+      0,
+      -13.1,
+      3.55
+     ],
+     "yaw": 0,
+     "show": "w4"
+    },
+    {
+     "prop": "red_phone",
+     "name": "red_phone",
+     "pos": [
+      -2.3,
+      1.35,
+      3.11
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "handset_down",
+     "name": "handset_down",
+     "pos": [
+      -2.3,
+      1.25,
+      4.18
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "logbook",
+     "name": "logbook",
+     "pos": [
+      2.3,
+      1.45,
+      3.11
+     ],
+     "yaw": 6,
+     "scale": 0.8
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:scr_1",
+     "size": 0.27,
+     "height": "chest",
+     "az": -10,
+     "el": 0,
+     "move": "push",
+     "amount": 0.2,
+     "world_az": true,
+     "handheld": 1.0
+    },
+    {
+     "at": "w2",
+     "on": "kubo",
+     "size": 0.62,
+     "height": "chest",
+     "az": -10,
+     "el": 2,
+     "move": "push",
+     "amount": 0.4,
+     "world_az": true,
+     "handheld": 1.3
+    },
+    {
+     "at": "w3",
+     "on": "pet",
+     "size": 0.75,
+     "height": "chest",
+     "az": 10,
+     "el": 4,
+     "move": "push",
+     "amount": 0.4,
+     "world_az": true,
+     "handheld": 1.3
+    },
+    {
+     "at": "w4",
+     "on": {
+      "x": 0,
+      "y": -9
+     },
+     "size": 0.3,
+     "height": "chest",
+     "az": 6,
+     "el": 4,
+     "move": "push",
+     "amount": 0.5,
+     "world_az": true,
+     "handheld": 1.8
+    }
+   ]
+  },
+  {
+   "text": "The computer says: this is real.",
+   "set": "bunker",
+   "place": {
+    "o1": [
+     -7.2,
+     -4.6,
+     0
+    ],
+    "o2": [
+     7.2,
+     -4.6,
+     0
+    ],
+    "pet": [
+     0,
+     -1.7,
+     0
+    ],
+    "o3": [
+     -2.7,
+     -4.4,
+     -30
+    ]
+   },
+   "do": [
+    {
+     "who": "pet",
+     "do": "sit",
+     "at": 0,
+     "on": "petrov",
+     "seated": true,
+     "face": "worried",
+     "table": true
+    },
+    {
+     "who": "o1",
+     "do": "sit",
+     "at": 0,
+     "on": "op1",
+     "seated": true
+    },
+    {
+     "who": "o2",
+     "do": "sit",
+     "at": 0,
+     "on": "op2",
+     "seated": true
+    },
+    {
+     "who": "o3",
+     "do": "pose",
+     "pose": "point",
+     "at": "w3",
+     "face": "scream"
+    },
+    {
+     "who": "o3",
+     "do": "face",
+     "face": "terror",
+     "at": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": {
+    "base": "hall",
+    "alarm": true,
+    "exposure": 0.12,
+    "contrast": 0.08,
+    "ambient": {
+     "color": "#c9b2d6",
+     "strength": 0.62
+    }
+   },
+   "props": [
+    {
+     "prop": "scr_real",
+     "name": "scr_real",
+     "pos": [
+      0,
+      -13.1,
+      3.55
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "red_phone",
+     "name": "red_phone",
+     "pos": [
+      -2.3,
+      1.35,
+      3.11
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "handset_down",
+     "name": "handset_down",
+     "pos": [
+      -2.3,
+      1.25,
+      4.18
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "logbook",
+     "name": "logbook",
+     "pos": [
+      2.3,
+      1.45,
+      3.11
+     ],
+     "yaw": 6,
+     "scale": 0.8
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:scr_real",
+     "size": 0.29,
+     "height": "chest",
+     "az": 8,
+     "el": 2,
+     "move": "push",
+     "amount": 0.3,
+     "world_az": true,
+     "handheld": 0.8
+    },
+    {
+     "at": "w3",
+     "on": [
+      "pet",
+      "o3"
+     ],
+     "size": 0.42,
+     "height": "chest",
+     "az": 0,
+     "el": 4,
+     "move": "push",
+     "amount": 0.25,
+     "world_az": true,
+     "handheld": 1.0
+    }
+   ]
+  },
+  {
+   "text": "If he reports it,",
+   "set": "bunker",
+   "place": {
+    "o1": [
+     -7.2,
+     -4.6,
+     0
+    ],
+    "o2": [
+     7.2,
+     -4.6,
+     0
+    ],
+    "pet": [
+     0,
+     -1.7,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "pet",
+     "do": "sit",
+     "at": 0,
+     "on": "petrov",
+     "seated": true,
+     "face": "worried",
+     "table": true
+    },
+    {
+     "who": "pet",
+     "do": "look",
+     "at": 0.05,
+     "turn": -24,
+     "nod": 16
+    },
+    {
+     "who": "o1",
+     "do": "sit",
+     "at": 0,
+     "on": "op1",
+     "seated": true
+    },
+    {
+     "who": "o2",
+     "do": "sit",
+     "at": 0,
+     "on": "op2",
+     "seated": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": {
+    "base": "hall",
+    "alarm": true,
+    "exposure": 0.12,
+    "contrast": 0.08,
+    "ambient": {
+     "color": "#c9b2d6",
+     "strength": 0.62
+    }
+   },
+   "props": [
+    {
+     "prop": "scr_5",
+     "name": "scr_5",
+     "pos": [
+      0,
+      -13.1,
+      3.55
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "red_phone",
+     "name": "red_phone",
+     "pos": [
+      -2.3,
+      1.35,
+      3.11
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "handset_down",
+     "name": "handset_down",
+     "pos": [
+      -2.3,
+      1.25,
+      4.18
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "logbook",
+     "name": "logbook",
+     "pos": [
+      2.3,
+      1.45,
+      3.11
+     ],
+     "yaw": 6,
+     "scale": 0.8
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:red_phone",
+     "size": 0.2,
+     "height": "chest",
+     "az": -20,
+     "el": 10,
+     "move": "push",
+     "amount": 0.5,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "Moscow could fire back.",
+   "set": "bunker_gate",
+   "place": {
+    "o3": [
+     6.6,
+     -1.6,
+     0
+    ],
+    "kubo": [
+     1.6,
+     4.6,
+     190
+    ]
+   },
+   "do": [
+    {
+     "who": "kubo",
+     "do": "pose",
+     "pose": "cover",
+     "at": 0.1,
+     "face": "shock"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": {
+    "base": "night",
+    "night": true,
+    "exposure": 0.16,
+    "ambient": {
+     "color": "#d08a7c",
+     "strength": 0.9
+    },
+    "haze": {
+     "color": "#5a2a34",
+     "start": 60.0,
+     "scale": 220.0,
+     "max": 0.7
+    },
+    "sun": {
+     "energy": 2.6
+    },
+    "sky": [
+     [
+      0.0,
+      "#c2543a"
+     ],
+     [
+      0.15,
+      "#7a2f3a"
+     ],
+     [
+      0.5,
+      "#2c1a40"
+     ],
+     [
+      1.0,
+      "#120e2c"
+     ]
+    ]
+   },
+   "props": [
+    {
+     "prop": "rocket",
+     "name": "rk0",
+     "pos": [
+      -9.5,
+      -1.5,
+      -4.0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "path": [
+      [
+       0.0,
+       -9.5,
+       -1.5,
+       0,
+       -4.0
+      ],
+      [
+       0.2,
+       -9.5,
+       -1.5,
+       0,
+       -1.68
+      ],
+      [
+       0.4,
+       -9.5,
+       -1.5,
+       0,
+       1.68
+      ],
+      [
+       0.6,
+       -9.5,
+       -1.5,
+       0,
+       6.08
+      ],
+      [
+       0.8,
+       -9.5,
+       -1.5,
+       0,
+       11.52
+      ],
+      [
+       1.0,
+       -9.5,
+       -1.5,
+       0,
+       18.0
+      ],
+      [
+       1.2,
+       -9.5,
+       -1.5,
+       0,
+       25.52
+      ],
+      [
+       1.4,
+       -9.5,
+       -1.5,
+       0,
+       34.08
+      ],
+      [
+       1.6,
+       -9.5,
+       -1.5,
+       0,
+       43.68
+      ],
+      [
+       1.8,
+       -9.5,
+       -1.5,
+       0,
+       54.32
+      ],
+      [
+       2.0,
+       -9.5,
+       -1.5,
+       0,
+       66.0
+      ],
+      [
+       2.2,
+       -9.5,
+       -1.5,
+       0,
+       78.72
+      ],
+      [
+       2.4,
+       -9.5,
+       -1.5,
+       0,
+       92.48
+      ]
+     ]
+    },
+    {
+     "prop": "smoke_col",
+     "name": "sm0",
+     "pos": [
+      -9.5,
+      -1.5,
+      -10.0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "path": [
+      [
+       0.0,
+       -9.5,
+       -1.5,
+       0,
+       -10.0
+      ],
+      [
+       0.2,
+       -9.5,
+       -1.5,
+       0,
+       -7.68
+      ],
+      [
+       0.4,
+       -9.5,
+       -1.5,
+       0,
+       -4.32
+      ],
+      [
+       0.6,
+       -9.5,
+       -1.5,
+       0,
+       0.08
+      ],
+      [
+       0.8,
+       -9.5,
+       -1.5,
+       0,
+       5.52
+      ],
+      [
+       1.0,
+       -9.5,
+       -1.5,
+       0,
+       12.0
+      ],
+      [
+       1.2,
+       -9.5,
+       -1.5,
+       0,
+       19.52
+      ],
+      [
+       1.4,
+       -9.5,
+       -1.5,
+       0,
+       28.08
+      ],
+      [
+       1.6,
+       -9.5,
+       -1.5,
+       0,
+       37.68
+      ],
+      [
+       1.8,
+       -9.5,
+       -1.5,
+       0,
+       48.32
+      ],
+      [
+       2.0,
+       -9.5,
+       -1.5,
+       0,
+       60.0
+      ],
+      [
+       2.2,
+       -9.5,
+       -1.5,
+       0,
+       72.72
+      ],
+      [
+       2.4,
+       -9.5,
+       -1.5,
+       0,
+       86.48
+      ]
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": {
+      "x": -5,
+      "y": -2
+     },
+     "size": 0.13,
+     "height": "chest",
+     "az": -10,
+     "el": 3,
+     "move": "pull",
+     "amount": 0.34,
+     "world_az": true,
+     "handheld": 1.6
+    }
+   ]
+  },
+  {
+   "text": "With everything.",
+   "set": "bunker_gate",
+   "place": {
+    "kubo": [
+     0,
+     6,
+     180
+    ]
+   },
+   "do": [
+    {
+     "who": "kubo",
+     "do": "pose",
+     "pose": "hands_on_head",
+     "at": 0,
+     "face": "shock"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": {
+    "base": "night",
+    "night": true,
+    "exposure": 0.16,
+    "ambient": {
+     "color": "#d08a7c",
+     "strength": 0.9
+    },
+    "haze": {
+     "color": "#5a2a34",
+     "start": 60.0,
+     "scale": 220.0,
+     "max": 0.7
+    },
+    "sun": {
+     "energy": 2.6
+    },
+    "sky": [
+     [
+      0.0,
+      "#c2543a"
+     ],
+     [
+      0.15,
+      "#7a2f3a"
+     ],
+     [
+      0.5,
+      "#2c1a40"
+     ],
+     [
+      1.0,
+      "#120e2c"
+     ]
+    ]
+   },
+   "props": [
+    {
+     "prop": "rocket",
+     "name": "rk0",
+     "pos": [
+      -34,
+      -46,
+      9.0
+     ],
+     "yaw": 0,
+     "scale": 1.9,
+     "path": [
+      [
+       0.0,
+       -34,
+       -46,
+       0,
+       9.0
+      ],
+      [
+       0.2,
+       -34,
+       -46,
+       0,
+       11.32
+      ],
+      [
+       0.4,
+       -34,
+       -46,
+       0,
+       14.68
+      ],
+      [
+       0.6,
+       -34,
+       -46,
+       0,
+       19.08
+      ],
+      [
+       0.8,
+       -34,
+       -46,
+       0,
+       24.52
+      ],
+      [
+       1.0,
+       -34,
+       -46,
+       0,
+       31.0
+      ],
+      [
+       1.2,
+       -34,
+       -46,
+       0,
+       38.52
+      ],
+      [
+       1.4,
+       -34,
+       -46,
+       0,
+       47.08
+      ],
+      [
+       1.6,
+       -34,
+       -46,
+       0,
+       56.68
+      ],
+      [
+       1.8,
+       -34,
+       -46,
+       0,
+       67.32
+      ],
+      [
+       2.0,
+       -34,
+       -46,
+       0,
+       79.0
+      ],
+      [
+       2.2,
+       -34,
+       -46,
+       0,
+       91.72
+      ],
+      [
+       2.4,
+       -34,
+       -46,
+       0,
+       105.48
+      ]
+     ]
+    },
+    {
+     "prop": "smoke_col",
+     "name": "sm0",
+     "pos": [
+      -34,
+      -46,
+      3.0
+     ],
+     "yaw": 0,
+     "scale": 1.9,
+     "path": [
+      [
+       0.0,
+       -34,
+       -46,
+       0,
+       -2.4
+      ],
+      [
+       0.2,
+       -34,
+       -46,
+       0,
+       -0.08
+      ],
+      [
+       0.4,
+       -34,
+       -46,
+       0,
+       3.28
+      ],
+      [
+       0.6,
+       -34,
+       -46,
+       0,
+       7.68
+      ],
+      [
+       0.8,
+       -34,
+       -46,
+       0,
+       13.12
+      ],
+      [
+       1.0,
+       -34,
+       -46,
+       0,
+       19.6
+      ],
+      [
+       1.2,
+       -34,
+       -46,
+       0,
+       27.12
+      ],
+      [
+       1.4,
+       -34,
+       -46,
+       0,
+       35.68
+      ],
+      [
+       1.6,
+       -34,
+       -46,
+       0,
+       45.28
+      ],
+      [
+       1.8,
+       -34,
+       -46,
+       0,
+       55.92
+      ],
+      [
+       2.0,
+       -34,
+       -46,
+       0,
+       67.6
+      ],
+      [
+       2.2,
+       -34,
+       -46,
+       0,
+       80.32
+      ],
+      [
+       2.4,
+       -34,
+       -46,
+       0,
+       94.08
+      ]
+     ]
+    },
+    {
+     "prop": "rocket",
+     "name": "rk1",
+     "pos": [
+      -20,
+      -52,
+      9.0
+     ],
+     "yaw": 20,
+     "scale": 1.9,
+     "path": [
+      [
+       0.0,
+       -20,
+       -52,
+       0,
+       9.0
+      ],
+      [
+       0.2,
+       -20,
+       -52,
+       0,
+       9.48
+      ],
+      [
+       0.4,
+       -20,
+       -52,
+       0,
+       12.06
+      ],
+      [
+       0.6,
+       -20,
+       -52,
+       0,
+       15.68
+      ],
+      [
+       0.8,
+       -20,
+       -52,
+       0,
+       20.34
+      ],
+      [
+       1.0,
+       -20,
+       -52,
+       0,
+       26.04
+      ],
+      [
+       1.2,
+       -20,
+       -52,
+       0,
+       32.78
+      ],
+      [
+       1.4,
+       -20,
+       -52,
+       0,
+       40.56
+      ],
+      [
+       1.6,
+       -20,
+       -52,
+       0,
+       49.38
+      ],
+      [
+       1.8,
+       -20,
+       -52,
+       0,
+       59.24
+      ],
+      [
+       2.0,
+       -20,
+       -52,
+       0,
+       70.14
+      ],
+      [
+       2.2,
+       -20,
+       -52,
+       0,
+       82.08
+      ],
+      [
+       2.4,
+       -20,
+       -52,
+       0,
+       95.06
+      ]
+     ]
+    },
+    {
+     "prop": "smoke_col",
+     "name": "sm1",
+     "pos": [
+      -20,
+      -52,
+      3.0
+     ],
+     "yaw": 50,
+     "scale": 1.9,
+     "path": [
+      [
+       0.0,
+       -20,
+       -52,
+       0,
+       -2.4
+      ],
+      [
+       0.2,
+       -20,
+       -52,
+       0,
+       -1.92
+      ],
+      [
+       0.4,
+       -20,
+       -52,
+       0,
+       0.66
+      ],
+      [
+       0.6,
+       -20,
+       -52,
+       0,
+       4.28
+      ],
+      [
+       0.8,
+       -20,
+       -52,
+       0,
+       8.94
+      ],
+      [
+       1.0,
+       -20,
+       -52,
+       0,
+       14.64
+      ],
+      [
+       1.2,
+       -20,
+       -52,
+       0,
+       21.38
+      ],
+      [
+       1.4,
+       -20,
+       -52,
+       0,
+       29.16
+      ],
+      [
+       1.6,
+       -20,
+       -52,
+       0,
+       37.98
+      ],
+      [
+       1.8,
+       -20,
+       -52,
+       0,
+       47.84
+      ],
+      [
+       2.0,
+       -20,
+       -52,
+       0,
+       58.74
+      ],
+      [
+       2.2,
+       -20,
+       -52,
+       0,
+       70.68
+      ],
+      [
+       2.4,
+       -20,
+       -52,
+       0,
+       83.66
+      ]
+     ]
+    },
+    {
+     "prop": "rocket",
+     "name": "rk2",
+     "pos": [
+      -7,
+      -48,
+      9.0
+     ],
+     "yaw": 40,
+     "scale": 1.9,
+     "path": [
+      [
+       0.0,
+       -7,
+       -48,
+       0,
+       9.0
+      ],
+      [
+       0.2,
+       -7,
+       -48,
+       0,
+       10.64
+      ],
+      [
+       0.4,
+       -7,
+       -48,
+       0,
+       13.74
+      ],
+      [
+       0.6,
+       -7,
+       -48,
+       0,
+       17.88
+      ],
+      [
+       0.8,
+       -7,
+       -48,
+       0,
+       23.06
+      ],
+      [
+       1.0,
+       -7,
+       -48,
+       0,
+       29.28
+      ],
+      [
+       1.2,
+       -7,
+       -48,
+       0,
+       36.54
+      ],
+      [
+       1.4,
+       -7,
+       -48,
+       0,
+       44.84
+      ],
+      [
+       1.6,
+       -7,
+       -48,
+       0,
+       54.18
+      ],
+      [
+       1.8,
+       -7,
+       -48,
+       0,
+       64.56
+      ],
+      [
+       2.0,
+       -7,
+       -48,
+       0,
+       75.98
+      ],
+      [
+       2.2,
+       -7,
+       -48,
+       0,
+       88.44
+      ],
+      [
+       2.4,
+       -7,
+       -48,
+       0,
+       101.94
+      ]
+     ]
+    },
+    {
+     "prop": "smoke_col",
+     "name": "sm2",
+     "pos": [
+      -7,
+      -48,
+      3.0
+     ],
+     "yaw": 100,
+     "scale": 1.9,
+     "path": [
+      [
+       0.0,
+       -7,
+       -48,
+       0,
+       -2.4
+      ],
+      [
+       0.2,
+       -7,
+       -48,
+       0,
+       -0.76
+      ],
+      [
+       0.4,
+       -7,
+       -48,
+       0,
+       2.34
+      ],
+      [
+       0.6,
+       -7,
+       -48,
+       0,
+       6.48
+      ],
+      [
+       0.8,
+       -7,
+       -48,
+       0,
+       11.66
+      ],
+      [
+       1.0,
+       -7,
+       -48,
+       0,
+       17.88
+      ],
+      [
+       1.2,
+       -7,
+       -48,
+       0,
+       25.14
+      ],
+      [
+       1.4,
+       -7,
+       -48,
+       0,
+       33.44
+      ],
+      [
+       1.6,
+       -7,
+       -48,
+       0,
+       42.78
+      ],
+      [
+       1.8,
+       -7,
+       -48,
+       0,
+       53.16
+      ],
+      [
+       2.0,
+       -7,
+       -48,
+       0,
+       64.58
+      ],
+      [
+       2.2,
+       -7,
+       -48,
+       0,
+       77.04
+      ],
+      [
+       2.4,
+       -7,
+       -48,
+       0,
+       90.54
+      ]
+     ]
+    },
+    {
+     "prop": "rocket",
+     "name": "rk3",
+     "pos": [
+      8,
+      -54,
+      9.0
+     ],
+     "yaw": 60,
+     "scale": 1.9,
+     "path": [
+      [
+       0.0,
+       8,
+       -54,
+       0,
+       9.0
+      ],
+      [
+       0.2,
+       8,
+       -54,
+       0,
+       9.0
+      ],
+      [
+       0.4,
+       8,
+       -54,
+       0,
+       10.64
+      ],
+      [
+       0.6,
+       8,
+       -54,
+       0,
+       13.74
+      ],
+      [
+       0.8,
+       8,
+       -54,
+       0,
+       17.88
+      ],
+      [
+       1.0,
+       8,
+       -54,
+       0,
+       23.06
+      ],
+      [
+       1.2,
+       8,
+       -54,
+       0,
+       29.28
+      ],
+      [
+       1.4,
+       8,
+       -54,
+       0,
+       36.54
+      ],
+      [
+       1.6,
+       8,
+       -54,
+       0,
+       44.84
+      ],
+      [
+       1.8,
+       8,
+       -54,
+       0,
+       54.18
+      ],
+      [
+       2.0,
+       8,
+       -54,
+       0,
+       64.56
+      ],
+      [
+       2.2,
+       8,
+       -54,
+       0,
+       75.98
+      ],
+      [
+       2.4,
+       8,
+       -54,
+       0,
+       88.44
+      ]
+     ]
+    },
+    {
+     "prop": "smoke_col",
+     "name": "sm3",
+     "pos": [
+      8,
+      -54,
+      3.0
+     ],
+     "yaw": 150,
+     "scale": 1.9,
+     "path": [
+      [
+       0.0,
+       8,
+       -54,
+       0,
+       -2.4
+      ],
+      [
+       0.2,
+       8,
+       -54,
+       0,
+       -2.4
+      ],
+      [
+       0.4,
+       8,
+       -54,
+       0,
+       -0.76
+      ],
+      [
+       0.6,
+       8,
+       -54,
+       0,
+       2.34
+      ],
+      [
+       0.8,
+       8,
+       -54,
+       0,
+       6.48
+      ],
+      [
+       1.0,
+       8,
+       -54,
+       0,
+       11.66
+      ],
+      [
+       1.2,
+       8,
+       -54,
+       0,
+       17.88
+      ],
+      [
+       1.4,
+       8,
+       -54,
+       0,
+       25.14
+      ],
+      [
+       1.6,
+       8,
+       -54,
+       0,
+       33.44
+      ],
+      [
+       1.8,
+       8,
+       -54,
+       0,
+       42.78
+      ],
+      [
+       2.0,
+       8,
+       -54,
+       0,
+       53.16
+      ],
+      [
+       2.2,
+       8,
+       -54,
+       0,
+       64.58
+      ],
+      [
+       2.4,
+       8,
+       -54,
+       0,
+       77.04
+      ]
+     ]
+    },
+    {
+     "prop": "rocket",
+     "name": "rk4",
+     "pos": [
+      21,
+      -47,
+      9.0
+     ],
+     "yaw": 80,
+     "scale": 1.9,
+     "path": [
+      [
+       0.0,
+       21,
+       -47,
+       0,
+       9.0
+      ],
+      [
+       0.2,
+       21,
+       -47,
+       0,
+       10.03
+      ],
+      [
+       0.4,
+       21,
+       -47,
+       0,
+       12.87
+      ],
+      [
+       0.6,
+       21,
+       -47,
+       0,
+       16.75
+      ],
+      [
+       0.8,
+       21,
+       -47,
+       0,
+       21.67
+      ],
+      [
+       1.0,
+       21,
+       -47,
+       0,
+       27.63
+      ],
+      [
+       1.2,
+       21,
+       -47,
+       0,
+       34.63
+      ],
+      [
+       1.4,
+       21,
+       -47,
+       0,
+       42.67
+      ],
+      [
+       1.6,
+       21,
+       -47,
+       0,
+       51.75
+      ],
+      [
+       1.8,
+       21,
+       -47,
+       0,
+       61.87
+      ],
+      [
+       2.0,
+       21,
+       -47,
+       0,
+       73.03
+      ],
+      [
+       2.2,
+       21,
+       -47,
+       0,
+       85.23
+      ],
+      [
+       2.4,
+       21,
+       -47,
+       0,
+       98.47
+      ]
+     ]
+    },
+    {
+     "prop": "smoke_col",
+     "name": "sm4",
+     "pos": [
+      21,
+      -47,
+      3.0
+     ],
+     "yaw": 200,
+     "scale": 1.9,
+     "path": [
+      [
+       0.0,
+       21,
+       -47,
+       0,
+       -2.4
+      ],
+      [
+       0.2,
+       21,
+       -47,
+       0,
+       -1.37
+      ],
+      [
+       0.4,
+       21,
+       -47,
+       0,
+       1.47
+      ],
+      [
+       0.6,
+       21,
+       -47,
+       0,
+       5.35
+      ],
+      [
+       0.8,
+       21,
+       -47,
+       0,
+       10.27
+      ],
+      [
+       1.0,
+       21,
+       -47,
+       0,
+       16.23
+      ],
+      [
+       1.2,
+       21,
+       -47,
+       0,
+       23.23
+      ],
+      [
+       1.4,
+       21,
+       -47,
+       0,
+       31.27
+      ],
+      [
+       1.6,
+       21,
+       -47,
+       0,
+       40.35
+      ],
+      [
+       1.8,
+       21,
+       -47,
+       0,
+       50.47
+      ],
+      [
+       2.0,
+       21,
+       -47,
+       0,
+       61.63
+      ],
+      [
+       2.2,
+       21,
+       -47,
+       0,
+       73.83
+      ],
+      [
+       2.4,
+       21,
+       -47,
+       0,
+       87.07
+      ]
+     ]
+    },
+    {
+     "prop": "rocket",
+     "name": "rk5",
+     "pos": [
+      36,
+      -50,
+      9.0
+     ],
+     "yaw": 100,
+     "scale": 1.9,
+     "path": [
+      [
+       0.0,
+       36,
+       -50,
+       0,
+       9.0
+      ],
+      [
+       0.2,
+       36,
+       -50,
+       0,
+       9.0
+      ],
+      [
+       0.4,
+       36,
+       -50,
+       0,
+       11.32
+      ],
+      [
+       0.6,
+       36,
+       -50,
+       0,
+       14.68
+      ],
+      [
+       0.8,
+       36,
+       -50,
+       0,
+       19.08
+      ],
+      [
+       1.0,
+       36,
+       -50,
+       0,
+       24.52
+      ],
+      [
+       1.2,
+       36,
+       -50,
+       0,
+       31.0
+      ],
+      [
+       1.4,
+       36,
+       -50,
+       0,
+       38.52
+      ],
+      [
+       1.6,
+       36,
+       -50,
+       0,
+       47.08
+      ],
+      [
+       1.8,
+       36,
+       -50,
+       0,
+       56.68
+      ],
+      [
+       2.0,
+       36,
+       -50,
+       0,
+       67.32
+      ],
+      [
+       2.2,
+       36,
+       -50,
+       0,
+       79.0
+      ],
+      [
+       2.4,
+       36,
+       -50,
+       0,
+       91.72
+      ]
+     ]
+    },
+    {
+     "prop": "smoke_col",
+     "name": "sm5",
+     "pos": [
+      36,
+      -50,
+      3.0
+     ],
+     "yaw": 250,
+     "scale": 1.9,
+     "path": [
+      [
+       0.0,
+       36,
+       -50,
+       0,
+       -2.4
+      ],
+      [
+       0.2,
+       36,
+       -50,
+       0,
+       -2.4
+      ],
+      [
+       0.4,
+       36,
+       -50,
+       0,
+       -0.08
+      ],
+      [
+       0.6,
+       36,
+       -50,
+       0,
+       3.28
+      ],
+      [
+       0.8,
+       36,
+       -50,
+       0,
+       7.68
+      ],
+      [
+       1.0,
+       36,
+       -50,
+       0,
+       13.12
+      ],
+      [
+       1.2,
+       36,
+       -50,
+       0,
+       19.6
+      ],
+      [
+       1.4,
+       36,
+       -50,
+       0,
+       27.12
+      ],
+      [
+       1.6,
+       36,
+       -50,
+       0,
+       35.68
+      ],
+      [
+       1.8,
+       36,
+       -50,
+       0,
+       45.28
+      ],
+      [
+       2.0,
+       36,
+       -50,
+       0,
+       55.92
+      ],
+      [
+       2.2,
+       36,
+       -50,
+       0,
+       67.6
+      ],
+      [
+       2.4,
+       36,
+       -50,
+       0,
+       80.32
+      ]
+     ]
+    },
+    {
+     "prop": "rocket",
+     "name": "rk6",
+     "pos": [
+      -46,
+      -62,
+      9.0
+     ],
+     "yaw": 120,
+     "scale": 1.9,
+     "path": [
+      [
+       0.0,
+       -46,
+       -62,
+       0,
+       9.0
+      ],
+      [
+       0.2,
+       -46,
+       -62,
+       0,
+       9.0
+      ],
+      [
+       0.4,
+       -46,
+       -62,
+       0,
+       10.03
+      ],
+      [
+       0.6,
+       -46,
+       -62,
+       0,
+       12.87
+      ],
+      [
+       0.8,
+       -46,
+       -62,
+       0,
+       16.75
+      ],
+      [
+       1.0,
+       -46,
+       -62,
+       0,
+       21.67
+      ],
+      [
+       1.2,
+       -46,
+       -62,
+       0,
+       27.63
+      ],
+      [
+       1.4,
+       -46,
+       -62,
+       0,
+       34.63
+      ],
+      [
+       1.6,
+       -46,
+       -62,
+       0,
+       42.67
+      ],
+      [
+       1.8,
+       -46,
+       -62,
+       0,
+       51.75
+      ],
+      [
+       2.0,
+       -46,
+       -62,
+       0,
+       61.87
+      ],
+      [
+       2.2,
+       -46,
+       -62,
+       0,
+       73.03
+      ],
+      [
+       2.4,
+       -46,
+       -62,
+       0,
+       85.23
+      ]
+     ]
+    },
+    {
+     "prop": "smoke_col",
+     "name": "sm6",
+     "pos": [
+      -46,
+      -62,
+      3.0
+     ],
+     "yaw": 300,
+     "scale": 1.9,
+     "path": [
+      [
+       0.0,
+       -46,
+       -62,
+       0,
+       -2.4
+      ],
+      [
+       0.2,
+       -46,
+       -62,
+       0,
+       -2.4
+      ],
+      [
+       0.4,
+       -46,
+       -62,
+       0,
+       -1.37
+      ],
+      [
+       0.6,
+       -46,
+       -62,
+       0,
+       1.47
+      ],
+      [
+       0.8,
+       -46,
+       -62,
+       0,
+       5.35
+      ],
+      [
+       1.0,
+       -46,
+       -62,
+       0,
+       10.27
+      ],
+      [
+       1.2,
+       -46,
+       -62,
+       0,
+       16.23
+      ],
+      [
+       1.4,
+       -46,
+       -62,
+       0,
+       23.23
+      ],
+      [
+       1.6,
+       -46,
+       -62,
+       0,
+       31.27
+      ],
+      [
+       1.8,
+       -46,
+       -62,
+       0,
+       40.35
+      ],
+      [
+       2.0,
+       -46,
+       -62,
+       0,
+       50.47
+      ],
+      [
+       2.2,
+       -46,
+       -62,
+       0,
+       61.63
+      ],
+      [
+       2.4,
+       -46,
+       -62,
+       0,
+       73.83
+      ]
+     ]
+    },
+    {
+     "prop": "rocket",
+     "name": "rk7",
+     "pos": [
+      48,
+      -64,
+      9.0
+     ],
+     "yaw": 140,
+     "scale": 1.9,
+     "path": [
+      [
+       0.0,
+       48,
+       -64,
+       0,
+       9.0
+      ],
+      [
+       0.2,
+       48,
+       -64,
+       0,
+       9.0
+      ],
+      [
+       0.4,
+       48,
+       -64,
+       0,
+       10.03
+      ],
+      [
+       0.6,
+       48,
+       -64,
+       0,
+       12.87
+      ],
+      [
+       0.8,
+       48,
+       -64,
+       0,
+       16.75
+      ],
+      [
+       1.0,
+       48,
+       -64,
+       0,
+       21.67
+      ],
+      [
+       1.2,
+       48,
+       -64,
+       0,
+       27.63
+      ],
+      [
+       1.4,
+       48,
+       -64,
+       0,
+       34.63
+      ],
+      [
+       1.6,
+       48,
+       -64,
+       0,
+       42.67
+      ],
+      [
+       1.8,
+       48,
+       -64,
+       0,
+       51.75
+      ],
+      [
+       2.0,
+       48,
+       -64,
+       0,
+       61.87
+      ],
+      [
+       2.2,
+       48,
+       -64,
+       0,
+       73.03
+      ],
+      [
+       2.4,
+       48,
+       -64,
+       0,
+       85.23
+      ]
+     ]
+    },
+    {
+     "prop": "smoke_col",
+     "name": "sm7",
+     "pos": [
+      48,
+      -64,
+      3.0
+     ],
+     "yaw": 350,
+     "scale": 1.9,
+     "path": [
+      [
+       0.0,
+       48,
+       -64,
+       0,
+       -2.4
+      ],
+      [
+       0.2,
+       48,
+       -64,
+       0,
+       -2.4
+      ],
+      [
+       0.4,
+       48,
+       -64,
+       0,
+       -1.37
+      ],
+      [
+       0.6,
+       48,
+       -64,
+       0,
+       1.47
+      ],
+      [
+       0.8,
+       48,
+       -64,
+       0,
+       5.35
+      ],
+      [
+       1.0,
+       48,
+       -64,
+       0,
+       10.27
+      ],
+      [
+       1.2,
+       48,
+       -64,
+       0,
+       16.23
+      ],
+      [
+       1.4,
+       48,
+       -64,
+       0,
+       23.23
+      ],
+      [
+       1.6,
+       48,
+       -64,
+       0,
+       31.27
+      ],
+      [
+       1.8,
+       48,
+       -64,
+       0,
+       40.35
+      ],
+      [
+       2.0,
+       48,
+       -64,
+       0,
+       50.47
+      ],
+      [
+       2.2,
+       48,
+       -64,
+       0,
+       61.63
+      ],
+      [
+       2.4,
+       48,
+       -64,
+       0,
+       73.83
+      ]
+     ]
+    },
+    {
+     "prop": "rocket",
+     "name": "rk8",
+     "pos": [
+      0,
+      -70,
+      9.0
+     ],
+     "yaw": 160,
+     "scale": 1.9,
+     "path": [
+      [
+       0.0,
+       0,
+       -70,
+       0,
+       9.0
+      ],
+      [
+       0.2,
+       0,
+       -70,
+       0,
+       9.0
+      ],
+      [
+       0.4,
+       0,
+       -70,
+       0,
+       9.48
+      ],
+      [
+       0.6,
+       0,
+       -70,
+       0,
+       12.06
+      ],
+      [
+       0.8,
+       0,
+       -70,
+       0,
+       15.68
+      ],
+      [
+       1.0,
+       0,
+       -70,
+       0,
+       20.34
+      ],
+      [
+       1.2,
+       0,
+       -70,
+       0,
+       26.04
+      ],
+      [
+       1.4,
+       0,
+       -70,
+       0,
+       32.78
+      ],
+      [
+       1.6,
+       0,
+       -70,
+       0,
+       40.56
+      ],
+      [
+       1.8,
+       0,
+       -70,
+       0,
+       49.38
+      ],
+      [
+       2.0,
+       0,
+       -70,
+       0,
+       59.24
+      ],
+      [
+       2.2,
+       0,
+       -70,
+       0,
+       70.14
+      ],
+      [
+       2.4,
+       0,
+       -70,
+       0,
+       82.08
+      ]
+     ]
+    },
+    {
+     "prop": "smoke_col",
+     "name": "sm8",
+     "pos": [
+      0,
+      -70,
+      3.0
+     ],
+     "yaw": 400,
+     "scale": 1.9,
+     "path": [
+      [
+       0.0,
+       0,
+       -70,
+       0,
+       -2.4
+      ],
+      [
+       0.2,
+       0,
+       -70,
+       0,
+       -2.4
+      ],
+      [
+       0.4,
+       0,
+       -70,
+       0,
+       -1.92
+      ],
+      [
+       0.6,
+       0,
+       -70,
+       0,
+       0.66
+      ],
+      [
+       0.8,
+       0,
+       -70,
+       0,
+       4.28
+      ],
+      [
+       1.0,
+       0,
+       -70,
+       0,
+       8.94
+      ],
+      [
+       1.2,
+       0,
+       -70,
+       0,
+       14.64
+      ],
+      [
+       1.4,
+       0,
+       -70,
+       0,
+       21.38
+      ],
+      [
+       1.6,
+       0,
+       -70,
+       0,
+       29.16
+      ],
+      [
+       1.8,
+       0,
+       -70,
+       0,
+       37.98
+      ],
+      [
+       2.0,
+       0,
+       -70,
+       0,
+       47.84
+      ],
+      [
+       2.2,
+       0,
+       -70,
+       0,
+       58.74
+      ],
+      [
+       2.4,
+       0,
+       -70,
+       0,
+       70.68
+      ]
+     ]
+    }
+   ],
+   "frames": [
+    {
+     "name": "sky",
+     "pos": [
+      0,
+      -12,
+      10.0
+     ],
+     "size": [
+      10,
+      2,
+      10
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:sky",
+     "size": 0.19,
+     "height": "chest",
+     "az": 0,
+     "el": -3,
+     "move": "pull",
+     "amount": 0.3,
+     "world_az": true,
+     "handheld": 1.8
+    }
+   ]
+  },
+  {
+   "text": "Everybody stares at him.",
+   "set": "bunker",
+   "place": {
+    "o1": [
+     -7.2,
+     -4.6,
+     0
+    ],
+    "o2": [
+     7.2,
+     -4.6,
+     0
+    ],
+    "pet": [
+     0,
+     -1.7,
+     0
+    ],
+    "kubo": [
+     2.7,
+     -4.6,
+     0
+    ],
+    "o3": [
+     -2.7,
+     -4.8,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "pet",
+     "do": "sit",
+     "at": 0,
+     "on": "petrov",
+     "seated": true,
+     "face": "worried",
+     "table": true
+    },
+    {
+     "who": "o1",
+     "do": "sit",
+     "at": 0,
+     "on": "op1",
+     "seated": true
+    },
+    {
+     "who": "o2",
+     "do": "sit",
+     "at": 0,
+     "on": "op2",
+     "seated": true
+    },
+    {
+     "who": "o1",
+     "do": "look",
+     "at": 0.1,
+     "turn": -50
+    },
+    {
+     "who": "o2",
+     "do": "look",
+     "at": 0.16,
+     "turn": 50
+    },
+    {
+     "who": "kubo",
+     "do": "look",
+     "at": 0.05,
+     "turn": 30
+    },
+    {
+     "who": "o3",
+     "do": "look",
+     "at": 0.05,
+     "turn": -30
+    },
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "blank",
+     "at": 0
+    },
+    {
+     "who": "o3",
+     "do": "face",
+     "face": "blank",
+     "at": 0
+    },
+    {
+     "who": "o1",
+     "do": "face",
+     "face": "blank",
+     "at": 0
+    },
+    {
+     "who": "o2",
+     "do": "face",
+     "face": "blank",
+     "at": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": {
+    "base": "hall",
+    "alarm": true,
+    "exposure": 0.12,
+    "contrast": 0.08,
+    "ambient": {
+     "color": "#c9b2d6",
+     "strength": 0.62
+    }
+   },
+   "props": [
+    {
+     "prop": "scr_5",
+     "name": "scr_5",
+     "pos": [
+      0,
+      -13.1,
+      3.55
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "red_phone",
+     "name": "red_phone",
+     "pos": [
+      -2.3,
+      1.35,
+      3.11
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "handset_down",
+     "name": "handset_down",
+     "pos": [
+      -2.3,
+      1.25,
+      4.18
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "logbook",
+     "name": "logbook",
+     "pos": [
+      2.3,
+      1.45,
+      3.11
+     ],
+     "yaw": 6,
+     "scale": 0.8
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "pet",
+      "kubo",
+      "o3"
+     ],
+     "size": 0.36,
+     "height": "chest",
+     "az": 0,
+     "el": 8,
+     "move": "push",
+     "amount": 0.4,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "He said his chair felt like a hot frying pan.",
+   "set": "bunker",
+   "place": {
+    "o1": [
+     -7.2,
+     -4.6,
+     0
+    ],
+    "o2": [
+     7.2,
+     -4.6,
+     0
+    ],
+    "pet": [
+     0,
+     7.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "pet",
+     "do": "sit",
+     "at": 0,
+     "on": "pan",
+     "seated": true,
+     "face": "worried"
+    },
+    {
+     "who": "pet",
+     "do": "face",
+     "face": "pain",
+     "at": "w7"
+    },
+    {
+     "who": "pet",
+     "do": "pose",
+     "pose": {
+      "arms.swing": [
+       168,
+       168
+      ],
+      "arms.raise": [
+       -35,
+       -35
+      ]
+     },
+     "at": "w8",
+     "face": "scream"
+    },
+    {
+     "who": "o1",
+     "do": "sit",
+     "at": 0,
+     "on": "op1",
+     "seated": true
+    },
+    {
+     "who": "o2",
+     "do": "sit",
+     "at": 0,
+     "on": "op2",
+     "seated": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": {
+    "base": "hall",
+    "alarm": true,
+    "exposure": 0.12,
+    "contrast": 0.08,
+    "ambient": {
+     "color": "#c9b2d6",
+     "strength": 0.62
+    }
+   },
+   "props": [
+    {
+     "prop": "scr_5",
+     "name": "scr_5",
+     "pos": [
+      0,
+      -13.1,
+      3.55
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "red_phone",
+     "name": "red_phone",
+     "pos": [
+      -2.3,
+      1.35,
+      3.11
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "handset_down",
+     "name": "handset_down",
+     "pos": [
+      -2.3,
+      1.25,
+      4.18
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "logbook",
+     "name": "logbook",
+     "pos": [
+      2.3,
+      1.45,
+      3.11
+     ],
+     "yaw": 6,
+     "scale": 0.8
+    },
+    {
+     "prop": "fry_pan",
+     "name": "pan",
+     "pos": [
+      0,
+      7.2,
+      0.02
+     ],
+     "yaw": 0
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "pet",
+     "size": 0.6,
+     "height": "chest",
+     "az": -10,
+     "el": 3,
+     "move": "push",
+     "amount": 0.2,
+     "world_az": true
+    },
+    {
+     "at": "w7",
+     "on": "pet",
+     "size": 0.34,
+     "height": "chest",
+     "az": 16,
+     "el": 15,
+     "move": "orbit",
+     "amount": 0.34,
+     "world_az": true,
+     "handheld": 0.8
+    }
+   ]
+  },
+  {
+   "text": "But something is wrong.",
+   "set": "bunker",
+   "place": {
+    "o1": [
+     -7.2,
+     -4.6,
+     0
+    ],
+    "o2": [
+     7.2,
+     -4.6,
+     0
+    ],
+    "pet": [
+     0,
+     -1.7,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "pet",
+     "do": "sit",
+     "at": 0,
+     "on": "petrov",
+     "seated": true,
+     "face": "sus",
+     "table": true
+    },
+    {
+     "who": "pet",
+     "do": "pose",
+     "pose": {
+      "rarm.swing": 104,
+      "rarm.twist": 34
+     },
+     "at": "w1",
+     "face": "sus"
+    },
+    {
+     "who": "o1",
+     "do": "sit",
+     "at": 0,
+     "on": "op1",
+     "seated": true
+    },
+    {
+     "who": "o2",
+     "do": "sit",
+     "at": 0,
+     "on": "op2",
+     "seated": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": {
+    "base": "hall",
+    "alarm": true,
+    "exposure": 0.12,
+    "contrast": 0.08,
+    "ambient": {
+     "color": "#c9b2d6",
+     "strength": 0.62
+    }
+   },
+   "props": [
+    {
+     "prop": "scr_5",
+     "name": "scr_5",
+     "pos": [
+      0,
+      -13.1,
+      3.55
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "red_phone",
+     "name": "red_phone",
+     "pos": [
+      -2.3,
+      1.35,
+      3.11
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "handset_down",
+     "name": "handset_down",
+     "pos": [
+      -2.3,
+      1.25,
+      4.18
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "logbook",
+     "name": "logbook",
+     "pos": [
+      2.3,
+      1.45,
+      3.11
+     ],
+     "yaw": 6,
+     "scale": 0.8
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "pet",
+     "size": 0.7,
+     "height": "chest",
+     "az": 8,
+     "el": 2,
+     "move": "push",
+     "amount": 0.5,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "If you start a nuclear war...",
+   "set": "orbit",
+   "place": {
+    "kubo": [
+     0,
+     90,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "kubo",
+     "do": "hide",
+     "at": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": {
+    "base": "night",
+    "night": true,
+    "bloom": 0.35,
+    "sat": 1.05,
+    "dof": [
+     [
+      18.0,
+      0.0
+     ],
+     [
+      10.0,
+      0.0
+     ],
+     [
+      5.5,
+      0.0
+     ]
+    ],
+    "exposure": 0.05,
+    "haze": null,
+    "ambient": {
+     "color": "#5a78c8",
+     "strength": 0.5
+    },
+    "sun": {
+     "energy": 4.6,
+     "elev": 34.0,
+     "az": -48.0,
+     "color": "#fff2d8"
+    },
+    "sky": [
+     [
+      0.0,
+      "#03050f"
+     ],
+     [
+      0.5,
+      "#02040c"
+     ],
+     [
+      1.0,
+      "#01020a"
+     ]
+    ]
+   },
+   "props": [
+    {
+     "prop": "rocket",
+     "name": "sw0",
+     "pos": [
+      -31.572212237448653,
+      -25.73462464822429,
+      -19.040358667615365
+     ],
+     "yaw": 0,
+     "scale": 0.7,
+     "path": [
+      [
+       0,
+       -31.572212237448653,
+       -25.73462464822429,
+       0,
+       -19.040358667615365
+      ],
+      [
+       1.7,
+       -33.15082284932109,
+       -25.73462464822429,
+       0,
+       10.959641332384635
+      ]
+     ]
+    },
+    {
+     "prop": "rocket",
+     "name": "sw1",
+     "pos": [
+      -19.376479768422833,
+      -25.245678175351678,
+      -21.475769126081495
+     ],
+     "yaw": 0,
+     "scale": 0.7,
+     "path": [
+      [
+       0,
+       -19.376479768422833,
+       -25.245678175351678,
+       0,
+       -21.475769126081495
+      ],
+      [
+       1.7,
+       -20.345303756843975,
+       -25.245678175351678,
+       0,
+       8.524230873918505
+      ]
+     ]
+    },
+    {
+     "prop": "rocket",
+     "name": "sw2",
+     "pos": [
+      -12.920992050670755,
+      -23.97518550742124,
+      -19.925167885375938
+     ],
+     "yaw": 0,
+     "scale": 0.7,
+     "path": [
+      [
+       0,
+       -12.920992050670755,
+       -23.97518550742124,
+       0,
+       -19.925167885375938
+      ],
+      [
+       1.7,
+       -13.567041653204294,
+       -23.97518550742124,
+       0,
+       10.074832114624062
+      ]
+     ]
+    },
+    {
+     "prop": "rocket",
+     "name": "sw3",
+     "pos": [
+      -1.5940142337198218,
+      -23.026130986937225,
+      -18.237891939820415
+     ],
+     "yaw": 0,
+     "scale": 0.7,
+     "path": [
+      [
+       0,
+       -1.5940142337198218,
+       -23.026130986937225,
+       0,
+       -18.237891939820415
+      ],
+      [
+       1.7,
+       -1.673714945405813,
+       -23.026130986937225,
+       0,
+       11.762108060179585
+      ]
+     ]
+    },
+    {
+     "prop": "rocket",
+     "name": "sw4",
+     "pos": [
+      12.018768707646332,
+      -26.14188074780399,
+      -16.887454875646704
+     ],
+     "yaw": 0,
+     "scale": 0.7,
+     "path": [
+      [
+       0,
+       12.018768707646332,
+       -26.14188074780399,
+       0,
+       -16.887454875646704
+      ],
+      [
+       1.7,
+       12.61970714302865,
+       -26.14188074780399,
+       0,
+       13.112545124353296
+      ]
+     ]
+    },
+    {
+     "prop": "rocket",
+     "name": "sw5",
+     "pos": [
+      17.903698544141143,
+      -25.19083605028887,
+      -15.055637542853626
+     ],
+     "yaw": 0,
+     "scale": 0.7,
+     "path": [
+      [
+       0,
+       17.903698544141143,
+       -25.19083605028887,
+       0,
+       -15.055637542853626
+      ],
+      [
+       1.7,
+       18.7988834713482,
+       -25.19083605028887,
+       0,
+       14.944362457146374
+      ]
+     ]
+    },
+    {
+     "prop": "rocket",
+     "name": "sw6",
+     "pos": [
+      30.139087262299807,
+      -24.55248886279106,
+      -16.62870819704326
+     ],
+     "yaw": 0,
+     "scale": 0.7,
+     "path": [
+      [
+       0,
+       30.139087262299807,
+       -24.55248886279106,
+       0,
+       -16.62870819704326
+      ],
+      [
+       1.7,
+       31.6460416254148,
+       -24.55248886279106,
+       0,
+       13.37129180295674
+      ]
+     ]
+    },
+    {
+     "prop": "rocket",
+     "name": "sw7",
+     "pos": [
+      -32.61581137063801,
+      -9.450618522279097,
+      -17.27120333654946
+     ],
+     "yaw": 0,
+     "scale": 0.7,
+     "path": [
+      [
+       0,
+       -32.61581137063801,
+       -9.450618522279097,
+       0,
+       -17.27120333654946
+      ],
+      [
+       1.7,
+       -34.24660193916991,
+       -9.450618522279097,
+       0,
+       12.728796663450542
+      ]
+     ]
+    },
+    {
+     "prop": "rocket",
+     "name": "sw8",
+     "pos": [
+      -21.192394042905725,
+      -13.8139294911815,
+      -15.075782104168436
+     ],
+     "yaw": 0,
+     "scale": 0.7,
+     "path": [
+      [
+       0,
+       -21.192394042905725,
+       -13.8139294911815,
+       0,
+       -15.075782104168436
+      ],
+      [
+       1.7,
+       -22.252013745051013,
+       -13.8139294911815,
+       0,
+       14.924217895831564
+      ]
+     ]
+    },
+    {
+     "prop": "rocket",
+     "name": "sw9",
+     "pos": [
+      -10.163505468007198,
+      -9.68705645560518,
+      -14.969497597956146
+     ],
+     "yaw": 0,
+     "scale": 0.7,
+     "path": [
+      [
+       0,
+       -10.163505468007198,
+       -9.68705645560518,
+       0,
+       -14.969497597956146
+      ],
+      [
+       1.7,
+       -10.671680741407558,
+       -9.68705645560518,
+       0,
+       15.030502402043854
+      ]
+     ]
+    },
+    {
+     "prop": "rocket",
+     "name": "sw10",
+     "pos": [
+      1.2847769016672155,
+      -8.473407994496753,
+      -18.84029276799405
+     ],
+     "yaw": 0,
+     "scale": 0.7,
+     "path": [
+      [
+       0,
+       1.2847769016672155,
+       -8.473407994496753,
+       0,
+       -18.84029276799405
+      ],
+      [
+       1.7,
+       1.3490157467505763,
+       -8.473407994496753,
+       0,
+       11.15970723200595
+      ]
+     ]
+    },
+    {
+     "prop": "rocket",
+     "name": "sw11",
+     "pos": [
+      11.80545262591137,
+      -11.332273663695435,
+      -14.515306226363831
+     ],
+     "yaw": 0,
+     "scale": 0.7,
+     "path": [
+      [
+       0,
+       11.80545262591137,
+       -11.332273663695435,
+       0,
+       -14.515306226363831
+      ],
+      [
+       1.7,
+       12.395725257206939,
+       -11.332273663695435,
+       0,
+       15.484693773636169
+      ]
+     ]
+    },
+    {
+     "prop": "rocket",
+     "name": "sw12",
+     "pos": [
+      22.27319996202825,
+      -13.415274141614738,
+      -20.912249118394648
+     ],
+     "yaw": 0,
+     "scale": 0.7,
+     "path": [
+      [
+       0,
+       22.27319996202825,
+       -13.415274141614738,
+       0,
+       -20.912249118394648
+      ],
+      [
+       1.7,
+       23.386859960129666,
+       -13.415274141614738,
+       0,
+       9.087750881605352
+      ]
+     ]
+    },
+    {
+     "prop": "rocket",
+     "name": "sw13",
+     "pos": [
+      28.301921647398824,
+      -8.207119166610783,
+      -18.510705066980567
+     ],
+     "yaw": 0,
+     "scale": 0.7,
+     "path": [
+      [
+       0,
+       28.301921647398824,
+       -8.207119166610783,
+       0,
+       -18.510705066980567
+      ],
+      [
+       1.7,
+       29.717017729768767,
+       -8.207119166610783,
+       0,
+       11.489294933019433
+      ]
+     ]
+    },
+    {
+     "prop": "rocket",
+     "name": "sw14",
+     "pos": [
+      -29.240110254799177,
+      2.8061571905530323,
+      -17.942056129367522
+     ],
+     "yaw": 0,
+     "scale": 0.7,
+     "path": [
+      [
+       0,
+       -29.240110254799177,
+       2.8061571905530323,
+       0,
+       -17.942056129367522
+      ],
+      [
+       1.7,
+       -30.702115767539137,
+       2.8061571905530323,
+       0,
+       12.057943870632478
+      ]
+     ]
+    },
+    {
+     "prop": "rocket",
+     "name": "sw15",
+     "pos": [
+      -20.684802446930583,
+      3.10546293262108,
+      -17.319407140757093
+     ],
+     "yaw": 0,
+     "scale": 0.7,
+     "path": [
+      [
+       0,
+       -20.684802446930583,
+       3.10546293262108,
+       0,
+       -17.319407140757093
+      ],
+      [
+       1.7,
+       -21.719042569277114,
+       3.10546293262108,
+       0,
+       12.680592859242907
+      ]
+     ]
+    },
+    {
+     "prop": "rocket",
+     "name": "sw16",
+     "pos": [
+      -9.494489242178807,
+      6.425210625086651,
+      -16.544142906920268
+     ],
+     "yaw": 0,
+     "scale": 0.7,
+     "path": [
+      [
+       0,
+       -9.494489242178807,
+       6.425210625086651,
+       0,
+       -16.544142906920268
+      ],
+      [
+       1.7,
+       -9.969213704287748,
+       6.425210625086651,
+       0,
+       13.455857093079732
+      ]
+     ]
+    },
+    {
+     "prop": "rocket",
+     "name": "sw17",
+     "pos": [
+      2.573673607200102,
+      6.138403398380534,
+      -14.072082841049479
+     ],
+     "yaw": 0,
+     "scale": 0.7,
+     "path": [
+      [
+       0,
+       2.573673607200102,
+       6.138403398380534,
+       0,
+       -14.072082841049479
+      ],
+      [
+       1.7,
+       2.7023572875601074,
+       6.138403398380534,
+       0,
+       15.927917158950521
+      ]
+     ]
+    },
+    {
+     "prop": "rocket",
+     "name": "sw18",
+     "pos": [
+      11.027641252975108,
+      1.9785977318264187,
+      -15.114899735069855
+     ],
+     "yaw": 0,
+     "scale": 0.7,
+     "path": [
+      [
+       0,
+       11.027641252975108,
+       1.9785977318264187,
+       0,
+       -15.114899735069855
+      ],
+      [
+       1.7,
+       11.579023315623864,
+       1.9785977318264187,
+       0,
+       14.885100264930145
+      ]
+     ]
+    },
+    {
+     "prop": "rocket",
+     "name": "sw19",
+     "pos": [
+      22.787797683854368,
+      6.42817590707342,
+      -17.447139972205413
+     ],
+     "yaw": 0,
+     "scale": 0.7,
+     "path": [
+      [
+       0,
+       22.787797683854368,
+       6.42817590707342,
+       0,
+       -17.447139972205413
+      ],
+      [
+       1.7,
+       23.92718756804709,
+       6.42817590707342,
+       0,
+       12.552860027794587
+      ]
+     ]
+    },
+    {
+     "prop": "rocket",
+     "name": "sw20",
+     "pos": [
+      31.282902121045197,
+      2.26674990205359,
+      -15.347136557813165
+     ],
+     "yaw": 0,
+     "scale": 0.7,
+     "path": [
+      [
+       0,
+       31.282902121045197,
+       2.26674990205359,
+       0,
+       -15.347136557813165
+      ],
+      [
+       1.7,
+       32.847047227097455,
+       2.26674990205359,
+       0,
+       14.652863442186835
+      ]
+     ]
+    },
+    {
+     "prop": "rocket",
+     "name": "sw21",
+     "pos": [
+      -29.55880588589229,
+      17.70974477191723,
+      -21.492315382838164
+     ],
+     "yaw": 0,
+     "scale": 0.7,
+     "path": [
+      [
+       0,
+       -29.55880588589229,
+       17.70974477191723,
+       0,
+       -21.492315382838164
+      ],
+      [
+       1.7,
+       -31.036746180186906,
+       17.70974477191723,
+       0,
+       8.507684617161836
+      ]
+     ]
+    },
+    {
+     "prop": "rocket",
+     "name": "sw22",
+     "pos": [
+      -17.87634506946392,
+      21.938836089529488,
+      -21.291855255122172
+     ],
+     "yaw": 0,
+     "scale": 0.7,
+     "path": [
+      [
+       0,
+       -17.87634506946392,
+       21.938836089529488,
+       0,
+       -21.291855255122172
+      ],
+      [
+       1.7,
+       -18.770162322937118,
+       21.938836089529488,
+       0,
+       8.708144744877828
+      ]
+     ]
+    },
+    {
+     "prop": "rocket",
+     "name": "sw23",
+     "pos": [
+      -8.196428072454989,
+      18.462770964075453,
+      -20.793877004377524
+     ],
+     "yaw": 0,
+     "scale": 0.7,
+     "path": [
+      [
+       0,
+       -8.196428072454989,
+       18.462770964075453,
+       0,
+       -20.793877004377524
+      ],
+      [
+       1.7,
+       -8.606249476077739,
+       18.462770964075453,
+       0,
+       9.206122995622476
+      ]
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": {
+      "x": 0,
+      "y": 0
+     },
+     "size": 0.075,
+     "height": "chest",
+     "az": -14,
+     "el": 16,
+     "move": "orbit",
+     "amount": 0.3,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "why send only FIVE?",
+   "set": "bunker",
+   "place": {
+    "o1": [
+     -7.2,
+     -4.6,
+     0
+    ],
+    "o2": [
+     7.2,
+     -4.6,
+     0
+    ],
+    "pet": [
+     0,
+     5.0,
+     180
+    ]
+   },
+   "do": [
+    {
+     "who": "pet",
+     "do": "turn",
+     "at": "w2",
+     "yaw": 350
+    },
+    {
+     "who": "pet",
+     "do": "face",
+     "face": "sus",
+     "at": 0
+    },
+    {
+     "who": "pet",
+     "do": "pose",
+     "pose": "shrug",
+     "at": "w3",
+     "face": "sus"
+    },
+    {
+     "who": "o1",
+     "do": "sit",
+     "at": 0,
+     "on": "op1",
+     "seated": true
+    },
+    {
+     "who": "o2",
+     "do": "sit",
+     "at": 0,
+     "on": "op2",
+     "seated": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": {
+    "base": "hall",
+    "alarm": true,
+    "exposure": 0.12,
+    "contrast": 0.08,
+    "ambient": {
+     "color": "#c9b2d6",
+     "strength": 0.62
+    }
+   },
+   "props": [
+    {
+     "prop": "scr_5",
+     "name": "scr_5",
+     "pos": [
+      0,
+      -13.1,
+      3.55
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "red_phone",
+     "name": "red_phone",
+     "pos": [
+      -2.3,
+      1.35,
+      3.11
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "handset_down",
+     "name": "handset_down",
+     "pos": [
+      -2.3,
+      1.25,
+      4.18
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "logbook",
+     "name": "logbook",
+     "pos": [
+      2.3,
+      1.45,
+      3.11
+     ],
+     "yaw": 6,
+     "scale": 0.8
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "pet",
+     "size": 0.4,
+     "height": "chest",
+     "az": 0,
+     "el": 2,
+     "move": "push",
+     "amount": 0.2,
+     "world_az": true
+    },
+    {
+     "at": "w3",
+     "on": "pet",
+     "size": 0.66,
+     "height": "chest",
+     "az": -8,
+     "el": 0,
+     "move": "push",
+     "amount": 0.3,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "So he grabs the phone, and says: false alarm.",
+   "set": "bunker",
+   "place": {
+    "o1": [
+     -7.2,
+     -4.6,
+     0
+    ],
+    "o2": [
+     7.2,
+     -4.6,
+     0
+    ],
+    "pet": [
+     0,
+     -1.7,
+     0
+    ],
+    "kubo": [
+     2.8,
+     -4.4,
+     20
+    ]
+   },
+   "do": [
+    {
+     "who": "pet",
+     "do": "sit",
+     "at": 0,
+     "on": "petrov",
+     "seated": true,
+     "face": "angry"
+    },
+    {
+     "who": "pet",
+     "do": "hold",
+     "at": "w2",
+     "item": "handset",
+     "face": "angry"
+    },
+    {
+     "who": "pet",
+     "do": "pose",
+     "pose": {
+      "rarm.swing": 122,
+      "rarm.twist": 30,
+      "head.tilt": 8
+     },
+     "at": "w4"
+    },
+    {
+     "who": "pet",
+     "do": "face",
+     "face": "talk",
+     "at": "w6"
+    },
+    {
+     "who": "pet",
+     "do": "face",
+     "face": "neutral",
+     "at": "w7"
+    },
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "sus",
+     "at": 0
+    },
+    {
+     "who": "kubo",
+     "do": "shock",
+     "at": "w7"
+    },
+    {
+     "who": "o1",
+     "do": "sit",
+     "at": 0,
+     "on": "op1",
+     "seated": true
+    },
+    {
+     "who": "o2",
+     "do": "sit",
+     "at": 0,
+     "on": "op2",
+     "seated": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": {
+    "base": "hall",
+    "alarm": true,
+    "exposure": 0.12,
+    "contrast": 0.08,
+    "ambient": {
+     "color": "#c9b2d6",
+     "strength": 0.62
+    }
+   },
+   "props": [
+    {
+     "prop": "scr_5",
+     "name": "scr_5",
+     "pos": [
+      0,
+      -13.1,
+      3.55
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "red_phone",
+     "name": "red_phone",
+     "pos": [
+      -2.3,
+      1.35,
+      3.11
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "logbook",
+     "name": "logbook",
+     "pos": [
+      2.3,
+      1.45,
+      3.11
+     ],
+     "yaw": 6,
+     "scale": 0.8
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "pet",
+     "size": 0.55,
+     "height": "chest",
+     "az": -26,
+     "el": 4,
+     "move": "push",
+     "amount": 0.3,
+     "world_az": true,
+     "handheld": 0.8
+    },
+    {
+     "at": "w7",
+     "on": "pet",
+     "size": "close",
+     "height": "chest",
+     "az": 14,
+     "amount": 0.25
+    },
+    {
+     "at": "w8",
+     "on": "kubo",
+     "size": 0.6,
+     "height": "chest",
+     "az": -10,
+     "el": 2,
+     "move": "push",
+     "amount": 0.35,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "But he doesn't know that.",
+   "set": "bunker",
+   "place": {
+    "o1": [
+     -7.2,
+     -4.6,
+     0
+    ],
+    "o2": [
+     7.2,
+     -4.6,
+     0
+    ],
+    "pet": [
+     0,
+     -1.7,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "pet",
+     "do": "sit",
+     "at": 0,
+     "on": "petrov",
+     "seated": true,
+     "face": "neutral",
+     "table": true
+    },
+    {
+     "who": "pet",
+     "do": "face",
+     "face": "worried",
+     "at": "w3"
+    },
+    {
+     "who": "o1",
+     "do": "sit",
+     "at": 0,
+     "on": "op1",
+     "seated": true
+    },
+    {
+     "who": "o2",
+     "do": "sit",
+     "at": 0,
+     "on": "op2",
+     "seated": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": {
+    "base": "hall",
+    "alarm": true,
+    "exposure": 0.12,
+    "contrast": 0.08,
+    "ambient": {
+     "color": "#c9b2d6",
+     "strength": 0.62
+    }
+   },
+   "props": [
+    {
+     "prop": "scr_5",
+     "name": "scr_5",
+     "pos": [
+      0,
+      -13.1,
+      3.55
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "red_phone",
+     "name": "red_phone",
+     "pos": [
+      -2.3,
+      1.35,
+      3.11
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "handset_down",
+     "name": "handset_down",
+     "pos": [
+      -2.3,
+      1.25,
+      4.18
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "logbook",
+     "name": "logbook",
+     "pos": [
+      2.3,
+      1.45,
+      3.11
+     ],
+     "yaw": 6,
+     "scale": 0.8
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "pet",
+     "size": "close",
+     "height": "chest",
+     "az": 0,
+     "amount": 0.5
+    }
+   ]
+  },
+  {
+   "text": "He's guessing. Fifty-fifty.",
+   "set": "bunker",
+   "place": {
+    "o1": [
+     -7.2,
+     -4.6,
+     0
+    ],
+    "o2": [
+     7.2,
+     -4.6,
+     0
+    ],
+    "pet": [
+     0,
+     -1.7,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "pet",
+     "do": "sit",
+     "at": 0,
+     "on": "petrov",
+     "seated": true,
+     "face": "worried",
+     "table": true
+    },
+    {
+     "who": "pet",
+     "do": "look",
+     "at": 0.1,
+     "turn": 0,
+     "nod": -26
+    },
+    {
+     "who": "o1",
+     "do": "sit",
+     "at": 0,
+     "on": "op1",
+     "seated": true
+    },
+    {
+     "who": "o2",
+     "do": "sit",
+     "at": 0,
+     "on": "op2",
+     "seated": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": {
+    "base": "hall",
+    "alarm": true,
+    "exposure": 0.12,
+    "contrast": 0.08,
+    "ambient": {
+     "color": "#c9b2d6",
+     "strength": 0.62
+    }
+   },
+   "props": [
+    {
+     "prop": "scr_5",
+     "name": "scr_5",
+     "pos": [
+      0,
+      -13.1,
+      3.55
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "red_phone",
+     "name": "red_phone",
+     "pos": [
+      -2.3,
+      1.35,
+      3.11
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "handset_down",
+     "name": "handset_down",
+     "pos": [
+      -2.3,
+      1.25,
+      4.18
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "logbook",
+     "name": "logbook",
+     "pos": [
+      2.3,
+      1.45,
+      3.11
+     ],
+     "yaw": 6,
+     "scale": 0.8
+    },
+    {
+     "prop": "coin",
+     "name": "coin",
+     "pos": [
+      0,
+      3.2,
+      3.4
+     ],
+     "yaw": 0,
+     "path": [
+      [
+       0.0,
+       0,
+       3.2,
+       0,
+       4.0
+      ],
+      [
+       0.07,
+       0,
+       3.2,
+       170,
+       4.6
+      ],
+      [
+       0.14,
+       0,
+       3.2,
+       340,
+       5.15
+      ],
+      [
+       0.21,
+       0,
+       3.2,
+       510,
+       5.64
+      ],
+      [
+       0.28,
+       0,
+       3.2,
+       680,
+       6.08
+      ],
+      [
+       0.35,
+       0,
+       3.2,
+       850,
+       6.46
+      ],
+      [
+       0.42,
+       0,
+       3.2,
+       1020,
+       6.79
+      ],
+      [
+       0.49,
+       0,
+       3.2,
+       1190,
+       7.07
+      ],
+      [
+       0.56,
+       0,
+       3.2,
+       1360,
+       7.28
+      ],
+      [
+       0.63,
+       0,
+       3.2,
+       1530,
+       7.45
+      ],
+      [
+       0.7,
+       0,
+       3.2,
+       1700,
+       7.56
+      ],
+      [
+       0.77,
+       0,
+       3.2,
+       1870,
+       7.61
+      ],
+      [
+       0.84,
+       0,
+       3.2,
+       2040,
+       7.61
+      ],
+      [
+       0.91,
+       0,
+       3.2,
+       2210,
+       7.55
+      ],
+      [
+       0.98,
+       0,
+       3.2,
+       2380,
+       7.44
+      ],
+      [
+       1.05,
+       0,
+       3.2,
+       2550,
+       7.28
+      ],
+      [
+       1.12,
+       0,
+       3.2,
+       2720,
+       7.06
+      ],
+      [
+       1.19,
+       0,
+       3.2,
+       2890,
+       6.78
+      ],
+      [
+       1.26,
+       0,
+       3.2,
+       3060,
+       6.45
+      ],
+      [
+       1.33,
+       0,
+       3.2,
+       3230,
+       6.06
+      ],
+      [
+       1.4,
+       0,
+       3.2,
+       3400,
+       5.62
+      ],
+      [
+       1.47,
+       0,
+       3.2,
+       3570,
+       5.13
+      ],
+      [
+       1.54,
+       0,
+       3.2,
+       3740,
+       4.58
+      ],
+      [
+       1.61,
+       0,
+       3.2,
+       3910,
+       3.97
+      ],
+      [
+       1.68,
+       0,
+       3.2,
+       4080,
+       3.31
+      ]
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "pet",
+     "size": 0.28,
+     "height": "chest",
+     "az": 0,
+     "el": 3,
+     "move": "push",
+     "amount": 0.2,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "So we wait.",
+   "set": "bunker",
+   "place": {
+    "o1": [
+     -7.2,
+     -4.6,
+     0
+    ],
+    "o2": [
+     7.2,
+     -4.6,
+     0
+    ],
+    "pet": [
+     0,
+     -1.7,
+     0
+    ],
+    "kubo": [
+     2.8,
+     -4.4,
+     8
+    ],
+    "o3": [
+     -2.8,
+     -4.4,
+     -8
+    ]
+   },
+   "do": [
+    {
+     "who": "pet",
+     "do": "sit",
+     "at": 0,
+     "on": "petrov",
+     "seated": true,
+     "face": "worried",
+     "table": true
+    },
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "worried",
+     "at": 0
+    },
+    {
+     "who": "o3",
+     "do": "face",
+     "face": "worried",
+     "at": 0
+    },
+    {
+     "who": "o1",
+     "do": "face",
+     "face": "worried",
+     "at": 0
+    },
+    {
+     "who": "o2",
+     "do": "face",
+     "face": "worried",
+     "at": 0
+    },
+    {
+     "who": "o1",
+     "do": "sit",
+     "at": 0,
+     "on": "op1",
+     "seated": true
+    },
+    {
+     "who": "o2",
+     "do": "sit",
+     "at": 0,
+     "on": "op2",
+     "seated": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": {
+    "base": "hall",
+    "alarm": true,
+    "exposure": 0.12,
+    "contrast": 0.08,
+    "ambient": {
+     "color": "#c9b2d6",
+     "strength": 0.62
+    }
+   },
+   "props": [
+    {
+     "prop": "scr_5",
+     "name": "scr_5",
+     "pos": [
+      0,
+      -13.1,
+      3.55
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "red_phone",
+     "name": "red_phone",
+     "pos": [
+      -2.3,
+      1.35,
+      3.11
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "handset_down",
+     "name": "handset_down",
+     "pos": [
+      -2.3,
+      1.25,
+      4.18
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "logbook",
+     "name": "logbook",
+     "pos": [
+      2.3,
+      1.45,
+      3.11
+     ],
+     "yaw": 6,
+     "scale": 0.8
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "pet",
+      "kubo",
+      "o3"
+     ],
+     "size": 0.3,
+     "height": "chest",
+     "az": -6,
+     "el": 9,
+     "move": "push",
+     "amount": 0.35,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "Twenty-three minutes.",
+   "set": "bunker",
+   "place": {
+    "o1": [
+     -7.2,
+     -4.6,
+     0
+    ],
+    "o2": [
+     7.2,
+     -4.6,
+     0
+    ],
+    "pet": [
+     0,
+     -1.7,
+     0
+    ],
+    "kubo": [
+     2.8,
+     -4.4,
+     10
+    ]
+   },
+   "do": [
+    {
+     "who": "pet",
+     "do": "sit",
+     "at": 0,
+     "on": "petrov",
+     "seated": true,
+     "face": "terror",
+     "table": true
+    },
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "shock",
+     "at": 0
+    },
+    {
+     "who": "kubo",
+     "do": "pose",
+     "pose": "cover",
+     "at": 0.2
+    },
+    {
+     "who": "o1",
+     "do": "sit",
+     "at": 0,
+     "on": "op1",
+     "seated": true
+    },
+    {
+     "who": "o2",
+     "do": "sit",
+     "at": 0,
+     "on": "op2",
+     "seated": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": {
+    "base": "hall",
+    "alarm": true,
+    "exposure": 0.12,
+    "contrast": 0.08,
+    "ambient": {
+     "color": "#c9b2d6",
+     "strength": 0.62
+    }
+   },
+   "props": [
+    {
+     "prop": "scr_5",
+     "name": "scr_5",
+     "pos": [
+      0,
+      -13.1,
+      3.55
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "red_phone",
+     "name": "red_phone",
+     "pos": [
+      -2.3,
+      1.35,
+      3.11
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "handset_down",
+     "name": "handset_down",
+     "pos": [
+      -2.3,
+      1.25,
+      4.18
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "logbook",
+     "name": "logbook",
+     "pos": [
+      2.3,
+      1.45,
+      3.11
+     ],
+     "yaw": 6,
+     "scale": 0.8
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "pet",
+     "size": "close",
+     "height": "chest",
+     "az": -10,
+     "amount": 0.4
+    },
+    {
+     "at": "w1+0.45",
+     "on": "kubo",
+     "size": 0.75,
+     "height": "chest",
+     "az": 8,
+     "el": 2,
+     "move": "push",
+     "amount": 0.4,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "And... nothing.",
+   "set": "bunker",
+   "place": {
+    "o1": [
+     -7.2,
+     -4.6,
+     0
+    ],
+    "o2": [
+     7.2,
+     -4.6,
+     0
+    ],
+    "pet": [
+     0,
+     -1.7,
+     0
+    ],
+    "kubo": [
+     3.8,
+     5.4,
+     10
+    ],
+    "o3": [
+     -3.8,
+     5.2,
+     -10
+    ]
+   },
+   "do": [
+    {
+     "who": "pet",
+     "do": "sit",
+     "at": 0,
+     "on": "petrov",
+     "seated": true,
+     "face": "sleep",
+     "table": true
+    },
+    {
+     "who": "kubo",
+     "do": "pose",
+     "pose": "duck",
+     "at": 0,
+     "face": "sleep"
+    },
+    {
+     "who": "o3",
+     "do": "pose",
+     "pose": "duck",
+     "at": 0,
+     "face": "sleep"
+    },
+    {
+     "who": "kubo",
+     "do": "pose",
+     "pose": "neutral",
+     "at": "w1+0.15",
+     "face": "sus"
+    },
+    {
+     "who": "pet",
+     "do": "face",
+     "face": "blank",
+     "at": "w1"
+    },
+    {
+     "who": "o3",
+     "do": "pose",
+     "pose": "neutral",
+     "at": "w1+0.3",
+     "face": "shock"
+    },
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "joy",
+     "at": "w1+0.65"
+    },
+    {
+     "who": "pet",
+     "do": "face",
+     "face": "teary",
+     "at": "w1+0.6"
+    },
+    {
+     "who": "o1",
+     "do": "sit",
+     "at": 0,
+     "on": "op1",
+     "seated": true
+    },
+    {
+     "who": "o2",
+     "do": "sit",
+     "at": 0,
+     "on": "op2",
+     "seated": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": {
+    "base": "hall",
+    "exposure": 0.1,
+    "ambient": {
+     "color": "#dbe8f4",
+     "strength": 0.6
+    }
+   },
+   "props": [
+    {
+     "prop": "scr_5",
+     "name": "scr_5",
+     "pos": [
+      0,
+      -13.1,
+      3.55
+     ],
+     "yaw": 0,
+     "hide": "w1"
+    },
+    {
+     "prop": "scr_clear",
+     "name": "scr_clear",
+     "pos": [
+      0,
+      -13.1,
+      3.55
+     ],
+     "yaw": 0,
+     "show": "w1"
+    },
+    {
+     "prop": "red_phone",
+     "name": "red_phone",
+     "pos": [
+      -2.3,
+      1.35,
+      3.11
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "handset_down",
+     "name": "handset_down",
+     "pos": [
+      -2.3,
+      1.25,
+      4.18
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "logbook",
+     "name": "logbook",
+     "pos": [
+      2.3,
+      1.45,
+      3.11
+     ],
+     "yaw": 6,
+     "scale": 0.8
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "kubo",
+      "o3",
+      "pet"
+     ],
+     "size": 0.33,
+     "height": "chest",
+     "az": 0,
+     "el": 5,
+     "move": "push",
+     "amount": 0.25,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "The missiles?",
+   "set": "bunker",
+   "place": {
+    "o1": [
+     -7.2,
+     -4.6,
+     0
+    ],
+    "o2": [
+     7.2,
+     -4.6,
+     0
+    ],
+    "kubo": [
+     0,
+     6.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "o1",
+     "do": "sit",
+     "at": 0,
+     "on": "op1",
+     "seated": true
+    },
+    {
+     "who": "o2",
+     "do": "sit",
+     "at": 0,
+     "on": "op2",
+     "seated": true
+    },
+    {
+     "who": "kubo",
+     "do": "pose",
+     "pose": "shrug",
+     "at": 0.05,
+     "face": "sus"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": {
+    "base": "hall",
+    "exposure": 0.1,
+    "ambient": {
+     "color": "#dbe8f4",
+     "strength": 0.6
+    }
+   },
+   "props": [
+    {
+     "prop": "scr_clear",
+     "name": "scr_clear",
+     "pos": [
+      0,
+      -13.1,
+      3.55
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "red_phone",
+     "name": "red_phone",
+     "pos": [
+      -2.3,
+      1.35,
+      3.11
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "handset_down",
+     "name": "handset_down",
+     "pos": [
+      -2.3,
+      1.25,
+      4.18
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "logbook",
+     "name": "logbook",
+     "pos": [
+      2.3,
+      1.45,
+      3.11
+     ],
+     "yaw": 6,
+     "scale": 0.8
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "kubo",
+     "size": 0.6,
+     "height": "chest",
+     "az": -8,
+     "el": 2,
+     "move": "push",
+     "amount": 0.25,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "Just sunlight, bouncing off clouds.",
+   "set": "orbit",
+   "place": {
+    "kubo": [
+     0,
+     90,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "kubo",
+     "do": "hide",
+     "at": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": {
+    "base": "night",
+    "night": true,
+    "bloom": 0.35,
+    "sat": 1.05,
+    "dof": [
+     [
+      18.0,
+      0.0
+     ],
+     [
+      10.0,
+      0.0
+     ],
+     [
+      5.5,
+      0.0
+     ]
+    ],
+    "exposure": 0.05,
+    "haze": null,
+    "ambient": {
+     "color": "#5a78c8",
+     "strength": 0.5
+    },
+    "sun": {
+     "energy": 4.6,
+     "elev": 34.0,
+     "az": -48.0,
+     "color": "#fff2d8"
+    },
+    "sky": [
+     [
+      0.0,
+      "#03050f"
+     ],
+     [
+      0.5,
+      "#02040c"
+     ],
+     [
+      1.0,
+      "#01020a"
+     ]
+    ]
+   },
+   "props": [
+    {
+     "prop": "satellite",
+     "name": "satellite",
+     "pos": [
+      0,
+      0,
+      8
+     ],
+     "yaw": -16
+    },
+    {
+     "prop": "sun_glint",
+     "name": "gl0",
+     "pos": [
+      6,
+      16,
+      -9.5
+     ],
+     "yaw": 0,
+     "path": [
+      [
+       0,
+       6,
+       16,
+       0,
+       -9.5,
+       0,
+       0.05
+      ],
+      [
+       0.25,
+       6,
+       16,
+       0,
+       -9.5,
+       0,
+       0.05
+      ],
+      [
+       0.41000000000000003,
+       6,
+       16,
+       20,
+       -9.5,
+       0,
+       1.5
+      ],
+      [
+       0.85,
+       6,
+       16,
+       60,
+       -9.5,
+       0,
+       0.9
+      ],
+      [
+       3.0,
+       6,
+       16,
+       90,
+       -9.5,
+       0,
+       1.2
+      ]
+     ]
+    },
+    {
+     "prop": "sun_glint",
+     "name": "gl1",
+     "pos": [
+      -7,
+      12,
+      -9.2
+     ],
+     "yaw": 0,
+     "path": [
+      [
+       0,
+       -7,
+       12,
+       0,
+       -9.2,
+       0,
+       0.05
+      ],
+      [
+       0.55,
+       -7,
+       12,
+       0,
+       -9.2,
+       0,
+       0.05
+      ],
+      [
+       0.7100000000000001,
+       -7,
+       12,
+       20,
+       -9.2,
+       0,
+       1.5
+      ],
+      [
+       1.15,
+       -7,
+       12,
+       60,
+       -9.2,
+       0,
+       0.9
+      ],
+      [
+       3.0,
+       -7,
+       12,
+       90,
+       -9.2,
+       0,
+       1.2
+      ]
+     ]
+    },
+    {
+     "prop": "sun_glint",
+     "name": "gl2",
+     "pos": [
+      13,
+      6,
+      -9.8
+     ],
+     "yaw": 0,
+     "path": [
+      [
+       0,
+       13,
+       6,
+       0,
+       -9.8,
+       0,
+       0.05
+      ],
+      [
+       0.8,
+       13,
+       6,
+       0,
+       -9.8,
+       0,
+       0.05
+      ],
+      [
+       0.9600000000000001,
+       13,
+       6,
+       20,
+       -9.8,
+       0,
+       1.5
+      ],
+      [
+       1.4,
+       13,
+       6,
+       60,
+       -9.8,
+       0,
+       0.9
+      ],
+      [
+       3.0,
+       13,
+       6,
+       90,
+       -9.8,
+       0,
+       1.2
+      ]
+     ]
+    },
+    {
+     "prop": "sun_glint",
+     "name": "gl3",
+     "pos": [
+      -1,
+      22,
+      -11.5
+     ],
+     "yaw": 0,
+     "path": [
+      [
+       0,
+       -1,
+       22,
+       0,
+       -11.5,
+       0,
+       0.05
+      ],
+      [
+       1.0,
+       -1,
+       22,
+       0,
+       -11.5,
+       0,
+       0.05
+      ],
+      [
+       1.16,
+       -1,
+       22,
+       20,
+       -11.5,
+       0,
+       1.5
+      ],
+      [
+       1.6,
+       -1,
+       22,
+       60,
+       -11.5,
+       0,
+       0.9
+      ],
+      [
+       3.0,
+       -1,
+       22,
+       90,
+       -11.5,
+       0,
+       1.2
+      ]
+     ]
+    },
+    {
+     "prop": "sun_glint",
+     "name": "gl4",
+     "pos": [
+      -14,
+      20,
+      -13.0
+     ],
+     "yaw": 0,
+     "path": [
+      [
+       0,
+       -14,
+       20,
+       0,
+       -13.0,
+       0,
+       0.05
+      ],
+      [
+       1.2,
+       -14,
+       20,
+       0,
+       -13.0,
+       0,
+       0.05
+      ],
+      [
+       1.3599999999999999,
+       -14,
+       20,
+       20,
+       -13.0,
+       0,
+       1.5
+      ],
+      [
+       1.7999999999999998,
+       -14,
+       20,
+       60,
+       -13.0,
+       0,
+       0.9
+      ],
+      [
+       3.0,
+       -14,
+       20,
+       90,
+       -13.0,
+       0,
+       1.2
+      ]
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": {
+      "x": 0,
+      "y": 6
+     },
+     "size": 0.13,
+     "height": "chest",
+     "az": 10,
+     "el": 20,
+     "move": "orbit",
+     "amount": 0.25,
+     "world_az": true
+    },
+    {
+     "at": "w2",
+     "on": "prop:satellite",
+     "size": 0.2,
+     "height": "chest",
+     "az": -24,
+     "el": 27,
+     "move": "orbit",
+     "amount": 0.3,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "So he got a medal, right?",
+   "set": "bunker",
+   "place": {
+    "o1": [
+     -7.2,
+     -4.6,
+     0
+    ],
+    "o2": [
+     7.2,
+     -4.6,
+     0
+    ],
+    "pet": [
+     0,
+     5.0,
+     0
+    ],
+    "kubo": [
+     4.5,
+     3.6,
+     15
+    ],
+    "o3": [
+     -4.5,
+     3.6,
+     -15
+    ]
+   },
+   "do": [
+    {
+     "who": "o1",
+     "do": "sit",
+     "at": 0,
+     "on": "op1",
+     "seated": true
+    },
+    {
+     "who": "o2",
+     "do": "sit",
+     "at": 0,
+     "on": "op2",
+     "seated": true
+    },
+    {
+     "who": "pet",
+     "do": "pose",
+     "pose": "hips",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "kubo",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "at": 0.1,
+     "face": "joy"
+    },
+    {
+     "who": "o3",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "at": 0.2,
+     "face": "happy"
+    },
+    {
+     "who": "o1",
+     "do": "face",
+     "face": "happy",
+     "at": 0
+    },
+    {
+     "who": "o2",
+     "do": "face",
+     "face": "happy",
+     "at": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": {
+    "base": "hall",
+    "exposure": 0.1,
+    "ambient": {
+     "color": "#dbe8f4",
+     "strength": 0.6
+    }
+   },
+   "props": [
+    {
+     "prop": "scr_clear",
+     "name": "scr_clear",
+     "pos": [
+      0,
+      -13.1,
+      3.55
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "medal",
+     "name": "medal",
+     "pos": [
+      0,
+      7.4,
+      10.5
+     ],
+     "yaw": 0,
+     "path": [
+      [
+       0,
+       0,
+       7.4,
+       0,
+       10.5
+      ],
+      [
+       0.05,
+       0,
+       7.4,
+       0,
+       10.5
+      ],
+      [
+       0.9,
+       0,
+       7.4,
+       0,
+       6.2
+      ]
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "pet",
+     "size": 0.34,
+     "height": "chest",
+     "az": 0,
+     "el": 2,
+     "move": "push",
+     "amount": 0.2,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "Nope.",
+   "set": "bunker",
+   "place": {
+    "o1": [
+     -7.2,
+     -4.6,
+     0
+    ],
+    "o2": [
+     7.2,
+     -4.6,
+     0
+    ],
+    "pet": [
+     0,
+     5.0,
+     0
+    ],
+    "kubo": [
+     4.5,
+     3.6,
+     15
+    ],
+    "o3": [
+     -4.5,
+     3.6,
+     -15
+    ]
+   },
+   "do": [
+    {
+     "who": "o1",
+     "do": "sit",
+     "at": 0,
+     "on": "op1",
+     "seated": true
+    },
+    {
+     "who": "o2",
+     "do": "sit",
+     "at": 0,
+     "on": "op2",
+     "seated": true
+    },
+    {
+     "who": "pet",
+     "do": "pose",
+     "pose": "hips",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "pet",
+     "do": "face",
+     "face": "shock",
+     "at": 0.15
+    },
+    {
+     "who": "kubo",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "kubo",
+     "do": "face",
+     "face": "shock",
+     "at": 0.2
+    },
+    {
+     "who": "o3",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "at": 0,
+     "face": "happy"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": {
+    "base": "hall",
+    "exposure": 0.1,
+    "ambient": {
+     "color": "#dbe8f4",
+     "strength": 0.6
+    }
+   },
+   "props": [
+    {
+     "prop": "scr_clear",
+     "name": "scr_clear",
+     "pos": [
+      0,
+      -13.1,
+      3.55
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "medal",
+     "name": "medal",
+     "pos": [
+      0,
+      7.4,
+      6.2
+     ],
+     "yaw": 0,
+     "path": [
+      [
+       0,
+       0,
+       7.4,
+       0,
+       6.2
+      ],
+      [
+       0.06,
+       0,
+       7.4,
+       0,
+       6.2
+      ],
+      [
+       0.26,
+       0,
+       7.4,
+       0,
+       20.0
+      ]
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "pet",
+     "size": 0.5,
+     "height": "chest",
+     "az": 0,
+     "el": 2,
+     "move": "push",
+     "amount": 0.2,
+     "world_az": true,
+     "handheld": 1.4
+    }
+   ]
+  },
+  {
+   "text": "He got yelled at.",
+   "set": "bunker",
+   "place": {
+    "o1": [
+     -7.2,
+     -4.6,
+     0
+    ],
+    "o2": [
+     7.2,
+     -4.6,
+     0
+    ],
+    "pet": [
+     -2.0,
+     5.0,
+     32
+    ],
+    "gen": [
+     2.2,
+     5.0,
+     -32
+    ]
+   },
+   "do": [
+    {
+     "who": "o1",
+     "do": "sit",
+     "at": 0,
+     "on": "op1",
+     "seated": true
+    },
+    {
+     "who": "o2",
+     "do": "sit",
+     "at": 0,
+     "on": "op2",
+     "seated": true
+    },
+    {
+     "who": "gen",
+     "do": "face",
+     "face": "furious",
+     "at": 0
+    },
+    {
+     "who": "gen",
+     "do": "face",
+     "face": "scream",
+     "at": "w2"
+    },
+    {
+     "who": "gen",
+     "do": "pose",
+     "pose": "point",
+     "at": "w2"
+    },
+    {
+     "who": "pet",
+     "do": "face",
+     "face": "worried",
+     "at": 0
+    },
+    {
+     "who": "pet",
+     "do": "backwards",
+     "at": "w2",
+     "dist": 1.0,
+     "dur": 0.35
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": {
+    "base": "hall",
+    "exposure": 0.1,
+    "ambient": {
+     "color": "#dbe8f4",
+     "strength": 0.6
+    }
+   },
+   "props": [
+    {
+     "prop": "scr_map",
+     "name": "scr_map",
+     "pos": [
+      0,
+      -13.1,
+      3.55
+     ],
+     "yaw": 0
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "pet",
+      "gen"
+     ],
+     "size": 0.45,
+     "height": "chest",
+     "az": 0,
+     "el": 2,
+     "move": "push",
+     "amount": 0.25,
+     "world_az": true,
+     "handheld": 1.4
+    }
+   ]
+  },
+  {
+   "text": "For not filling in the logbook.",
+   "set": "bunker",
+   "place": {
+    "o1": [
+     -7.2,
+     -4.6,
+     0
+    ],
+    "o2": [
+     7.2,
+     -4.6,
+     0
+    ],
+    "pet": [
+     -2.6,
+     4.6,
+     14
+    ],
+    "gen": [
+     1.8,
+     5.0,
+     -8
+    ]
+   },
+   "do": [
+    {
+     "who": "o1",
+     "do": "sit",
+     "at": 0,
+     "on": "op1",
+     "seated": true
+    },
+    {
+     "who": "o2",
+     "do": "sit",
+     "at": 0,
+     "on": "op2",
+     "seated": true
+    },
+    {
+     "who": "gen",
+     "do": "hold",
+     "at": 0,
+     "item": "logbook_up",
+     "pre": true,
+     "face": "furious"
+    },
+    {
+     "who": "pet",
+     "do": "face",
+     "face": "blank",
+     "at": 0
+    },
+    {
+     "who": "pet",
+     "do": "pose",
+     "pose": "facepalm",
+     "at": "w5"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": {
+    "base": "hall",
+    "exposure": 0.1,
+    "ambient": {
+     "color": "#dbe8f4",
+     "strength": 0.6
+    }
+   },
+   "props": [
+    {
+     "prop": "scr_map",
+     "name": "scr_map",
+     "pos": [
+      0,
+      -13.1,
+      3.55
+     ],
+     "yaw": 0
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "gen",
+     "size": 0.48,
+     "height": "chest",
+     "az": -6,
+     "el": 2,
+     "move": "push",
+     "amount": 0.3,
+     "world_az": true,
+     "handheld": 0.8
+    },
+    {
+     "at": "w5",
+     "on": "pet",
+     "size": 0.62,
+     "height": "chest",
+     "az": 10,
+     "el": 2,
+     "move": "push",
+     "amount": 0.2,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "And for years, nobody knew his name.",
+   "set": "park",
+   "place": {
+    "civ": [
+     0,
+     1.6,
+     0
+    ],
+    "zoe": [
+     -9,
+     0.0,
+     90
+    ],
+    "ben": [
+     10.5,
+     4.0,
+     -90
+    ],
+    "nora": [
+     12,
+     -9.0,
+     -90
+    ],
+    "gary": [
+     -12,
+     -6.0,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "civ",
+     "do": "face",
+     "face": "teary",
+     "at": 0
+    },
+    {
+     "who": "civ",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      0,
+      7.4
+     ],
+     "stop": false
+    },
+    {
+     "who": "zoe",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      2,
+      0.0
+     ],
+     "stop": false
+    },
+    {
+     "who": "ben",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      -3,
+      4.0
+     ],
+     "stop": false
+    },
+    {
+     "who": "nora",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      -1,
+      -9.0
+     ],
+     "stop": false
+    },
+    {
+     "who": "gary",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      4,
+      -6.0
+     ],
+     "stop": false
+    },
+    {
+     "who": "zoe",
+     "do": "face",
+     "face": "happy",
+     "at": 0
+    },
+    {
+     "who": "ben",
+     "do": "face",
+     "face": "happy",
+     "at": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": {
+    "base": "dusk",
+    "exposure": 0.2,
+    "ambient": {
+     "color": "#f0c4cc",
+     "strength": 0.95
+    },
+    "sun": {
+     "elev": 30.0,
+     "energy": 3.8,
+     "az": -25.0
+    }
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "civ",
+     "size": 0.34,
+     "height": "chest",
+     "az": -14,
+     "el": 4,
+     "move": "pull",
+     "amount": 0.25,
+     "world_az": true,
+     "follow": 0.3
+    }
+   ]
+  },
+  {
+   "text": "One man didn't trust the computer.",
+   "set": "bunker",
+   "place": {
+    "o1": [
+     -7.2,
+     -4.6,
+     0
+    ],
+    "o2": [
+     7.2,
+     -4.6,
+     0
+    ],
+    "pet": [
+     0,
+     5.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "o1",
+     "do": "sit",
+     "at": 0,
+     "on": "op1",
+     "seated": true
+    },
+    {
+     "who": "o2",
+     "do": "sit",
+     "at": 0,
+     "on": "op2",
+     "seated": true
+    },
+    {
+     "who": "pet",
+     "do": "pose",
+     "pose": "hips",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "pet",
+     "do": "face",
+     "face": "smug",
+     "at": "w5"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": {
+    "base": "hall",
+    "alarm": true,
+    "exposure": 0.12,
+    "contrast": 0.08,
+    "ambient": {
+     "color": "#c9b2d6",
+     "strength": 0.62
+    }
+   },
+   "props": [
+    {
+     "prop": "scr_launch",
+     "name": "scr_launch",
+     "pos": [
+      0,
+      -13.1,
+      3.55
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "red_phone",
+     "name": "red_phone",
+     "pos": [
+      -2.3,
+      1.35,
+      3.11
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "handset_down",
+     "name": "handset_down",
+     "pos": [
+      -2.3,
+      1.25,
+      4.18
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "logbook",
+     "name": "logbook",
+     "pos": [
+      2.3,
+      1.45,
+      3.11
+     ],
+     "yaw": 6,
+     "scale": 0.8
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "pet",
+     "size": 0.42,
+     "height": "chest",
+     "az": -10,
+     "el": -3,
+     "move": "push",
+     "amount": 0.5,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "That's why you're here to watch this.",
+   "set": "park",
+   "place": {
+    "kub": [
+     0,
+     1.0,
+     0
+    ],
+    "zoe": [
+     -5,
+     -3.4,
+     -20
+    ],
+    "lily": [
+     5,
+     -3.0,
+     20
+    ],
+    "theo": [
+     8.4,
+     -5.0,
+     30
+    ],
+    "nora": [
+     -10.4,
+     -6.4,
+     -30
+    ]
+   },
+   "do": [
+    {
+     "who": "kub",
+     "do": "face",
+     "face": "happy",
+     "at": 0
+    },
+    {
+     "who": "kub",
+     "do": "pose",
+     "pose": "point",
+     "at": "w2",
+     "face": "grin"
+    },
+    {
+     "who": "zoe",
+     "do": "wave",
+     "at": 0.2
+    },
+    {
+     "who": "lily",
+     "do": "hop",
+     "at": 0.3
+    },
+    {
+     "who": "theo",
+     "do": "wave",
+     "at": 0.4
+    },
+    {
+     "who": "nora",
+     "do": "hop",
+     "at": 0.6
+    },
+    {
+     "who": "zoe",
+     "do": "face",
+     "face": "joy",
+     "at": 0
+    },
+    {
+     "who": "lily",
+     "do": "face",
+     "face": "joy",
+     "at": 0
+    },
+    {
+     "who": "theo",
+     "do": "face",
+     "face": "happy",
+     "at": 0
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "face": "happy",
+     "at": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": {
+    "base": "day"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "kub",
+     "size": 0.36,
+     "height": "chest",
+     "az": -10,
+     "el": 4,
+     "move": "push",
+     "amount": 0.5,
+     "world_az": true
+    },
+    {
+     "at": "w5",
+     "on": "kub",
+     "size": "close",
+     "height": "chest",
+     "az": 0,
+     "amount": 0.25
+    }
+   ]
+  }
+ ]
+}

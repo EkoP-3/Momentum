@@ -117,13 +117,36 @@ index c747333..cac1cbb 100644
                      actors={a.name: a.avatar for a in self.actors},
                      captions=self.captions, effects=self.effects, props=self.props, events=self.events(),
 diff --git a/bounce/core/propinfo.py b/bounce/core/propinfo.py
-index 505fd48..92b0014 100644
+index 505fd48..a21d56b 100644
 --- a/bounce/core/propinfo.py
 +++ b/bounce/core/propinfo.py
-@@ -11,11 +11,54 @@ Use in plan.json:
+@@ -11,11 +11,77 @@ Use in plan.json:
  # hold: the right arm points forward and the item sits upright in the fist, its front (+y) pointing away from the
  # body (grip computed by grip()). Optional per-item "grip" (x, y, z in arm space) / "hold_rot" overrides.
  PROPS = {
++    # Petrov episode (render/petrov_props.py)
++    "scr_map": dict(size=(17.0, 0.9, 8.0)),
++    "scr_launch": dict(size=(17.0, 0.9, 8.0)),
++    "scr_1": dict(size=(17.0, 0.9, 8.0)),
++    "scr_2": dict(size=(17.0, 0.9, 8.0)),
++    "scr_3": dict(size=(17.0, 0.9, 8.0)),
++    "scr_4": dict(size=(17.0, 0.9, 8.0)),
++    "scr_5": dict(size=(17.0, 0.9, 8.0)),
++    "scr_real": dict(size=(17.0, 0.9, 8.0)),
++    "scr_clear": dict(size=(17.0, 0.9, 8.0)),
++    "red_phone":    dict(size=(1.7, 1.4, 1.05)),
++    "handset":      dict(size=(0.7, 0.8, 1.9), hand=True),
++    "handset_down": dict(size=(2.6, 0.7, 0.4)),
++    "fry_pan":      dict(size=(7.2, 7.2, 1.0), seat_h=0.7),
++    "rocket":       dict(size=(3.6, 3.6, 13.2)),
++    "smoke_col":    dict(size=(6.0, 6.0, 24.0)),
++    "satellite":    dict(size=(18.4, 3.2, 9.0)),
++    "sun_glint":    dict(size=(3.0, 3.0, 3.0)),
++    "logbook":      dict(size=(3.4, 2.4, 0.5)),
++    "logbook_up":   dict(size=(3.3, 0.4, 2.6), hand=True),
++    "medal":        dict(size=(2.8, 0.6, 4.8)),
++    "big_q":        dict(size=(2.0, 0.4, 3.4)),
++    "coin":         dict(size=(3.0, 0.5, 3.0)),
 +    # Dance Plague episode (render/strasbourg_props.py)
 +    "drum":         dict(size=(2.5, 2.5, 1.8), hand=True, grip=(-1.0, -0.9, -2.2)),
 +    "drum_stand":   dict(size=(2.0, 2.0, 1.9)),
@@ -175,7 +198,7 @@ index 505fd48..92b0014 100644
      "toothbrush":   dict(size=(0.18, 1.5, 0.2), hand=True),
      "ticket":       dict(size=(1.0, 0.04, 0.55), hand=True),
      "remote":       dict(size=(0.4, 1.3, 0.18), hand=True),
-@@ -29,6 +72,14 @@ PROPS = {
+@@ -29,6 +95,14 @@ PROPS = {
      "lamp_broken":  dict(size=(3.0, 2.4, 0.6)),
      "mud":          dict(size=(4.5, 3.5, 0.06)),
      "cookie_jar":   dict(size=(1.3, 1.3, 1.7)),
@@ -190,7 +213,7 @@ index 505fd48..92b0014 100644
      "plates_broken": dict(size=(3.2, 2.6, 0.2)),
      "plate_stack":  dict(size=(1.6, 1.6, 0.7)),
      "pizza_box":    dict(size=(2.4, 2.4, 0.5), hand=True),          # held flat, like a tray
-@@ -58,6 +109,7 @@ PROPS = {
+@@ -58,6 +132,7 @@ PROPS = {
      "slide":        dict(size=(3.0, 11.0, 6.4)),
      "jungle_gym":   dict(size=(6.4, 3.4, 5.0)),
      "exam_bed":     dict(size=(2.7, 6.1, 3.2)),
@@ -198,7 +221,7 @@ index 505fd48..92b0014 100644
      "medical_cabinet": dict(size=(4.1, 1.7, 5.2)),
      # the maze (2026-11-20)
      "maze_door":    dict(size=(7.4, 2.0, 36.0)),
-@@ -71,6 +123,20 @@ PROPS = {
+@@ -71,25 +146,53 @@ PROPS = {
      "map_pile":     dict(size=(3.0, 2.0, 0.4)),
      "pizza_box_open": dict(size=(2.4, 2.4, 2.6), hand=True),
      "finish_ribbon": dict(size=(8.4, 0.6, 4.8)),
@@ -219,7 +242,10 @@ index 505fd48..92b0014 100644
  }
  HAND = {k for k, v in PROPS.items() if v.get("hand")}
  
-@@ -80,6 +146,8 @@ SURFACES = {
+ # Furniture tops per set: name -> (x0, y0, x1, y1, z). A prop "on" one gets z = top and x/y clamped inside.
+ SURFACES = {
++    "bunker": {"desk": (-3.4, 0.3, 3.4, 2.5, 3.1)},
+     "dining_room": {"dining_table": (-10.0, -8.4, 10.0, -3.6, 3.05)},
      "bedroom": {"desk": (8.7, -0.5, 11.6, 5.3, 3.15), "bed": (-11.4, -8.0, -5.4, 2.0, 2.5)},
      "cafeteria": {"caf_table_l": (-26.0, 3.8, -17.0, 6.2, 3.1), "caf_table_r": (17.0, 3.8, 26.0, 6.2, 3.1)},
      "map_room": {"desk": (-4.0, -4.4, 4.0, -1.6, 3.1)},
@@ -228,7 +254,10 @@ index 505fd48..92b0014 100644
  }
  
  
-@@ -89,7 +157,17 @@ SEATS = {
+ # Seats per set: name -> (x, y, yaw, h). yaw = the way the sitter faces (0 = toward the camera side +y).
+ SEATS = {
++    "bunker": {"petrov": (0.0, -1.7, 0.0, 1.6), "op1": (-7.2, -4.6, 0.0, 1.6), "op2": (7.2, -4.6, 0.0, 1.6)},
+     "dining_room": {"chair%d" % (i + 1): (x, -10.0, 0.0, 1.55) for i, x in enumerate((-8, -4, 0, 4, 8))},
      "park": {"bench%d" % (i + 1): (x, -4.6, 0.0, 1.45) for i, x in enumerate((-22.0, -6.0, 10.0, 34.0))},
      "school_front": {"bench": (30.0, 3.9, 0.0, 1.6)},
      "bedroom": {"bed": (-5.9, -3.0, -90.0, 2.5)},
@@ -246,7 +275,7 @@ index 505fd48..92b0014 100644
  }
  SWING_SEATS = ((-2.2, 0.0), (2.2, 0.0))       # seat offsets inside a swing_set prop; seat top 1.66
  
-@@ -106,6 +184,9 @@ def seat(set_name, name, props=()):
+@@ -106,6 +209,9 @@ def seat(set_name, name, props=()):
                  x, y = p["pos"][0] + ox * c - oy * s, p["pos"][1] + ox * s + oy * c
                  return dict(x=x, y=y, yaw=p.get("yaw", 0), h=1.66)
          raise ValueError("sit on %r: the beat has no swing_set prop" % name)
@@ -2112,8 +2141,206 @@ index 0000000..b927c60
 +
 +
 +BUILDERS = {n: f for n, f in globals().items() if callable(f) and not n.startswith("_") and n not in ("S", "Q")}
+diff --git a/bounce/render/petrov_props.py b/bounce/render/petrov_props.py
+new file mode 100644
+index 0000000..695ae21
+--- /dev/null
++++ b/bounce/render/petrov_props.py
+@@ -0,0 +1,192 @@
++"""Props of the Petrov episode, 1983 (sizes in core/propinfo.py). Base at z 0, front = +y."""
++import math
++
++from proplib import _ftext
++
++STEEL, DARK, OLIVE, RED, GOLD, CREAM = "#8d99a6", "#20262e", "#55633f", "#d92b2b", "#f0b429", "#f3ead2"
++W_, H_ = 17.0, 8.0
++
++# Blocky world map, 34 x 14 cells
++MAP = ["..####......##....................",
++       ".########..###....##..############",
++       ".#########.##...####.#############",
++       "..#######......##################.",
++       "...######......################.#.",
++       "....####.......###.###########..#.",
++       "....##.........######.########....",
++       ".....##.......#######..##.###.....",
++       "......####....########..#..##.....",
++       ".......####....######......#.#....",
++       ".......####.....####........#.##..",
++       "........##......####.........####.",
++       "........##.......##..........####.",
++       "........#........................."]
++
++
++def _frame(k, bg, glow, edge):
++    k.box((W_, 0.4, H_), (0, 0, H_ / 2), "#11161c", bevel=0.05)
++    k.box((W_ - 0.6, 0.1, H_ - 0.6), (0, 0.26, H_ / 2), bg, emit=glow, bevel=0)
++    for z in (0.5, H_ - 0.5):
++        k.box((W_ - 1.0, 0.08, 0.16), (0, 0.36, z), edge, emit=2.4, bevel=0)
++
++
++def scr_map(k):
++    """Calm radar map: green world on navy."""
++    _frame(k, "#06202a", 0.7, "#2fd18a")
++    for i in range(1, 8):
++        k.box((0.05, 0.05, H_ - 1.4), (-W_ / 2 + i * W_ / 8, 0.33, H_ / 2), "#17606a", emit=0.8, bevel=0)
++    for i in range(1, 4):
++        k.box((W_ - 1.2, 0.05, 0.05), (0, 0.33, i * H_ / 4), "#17606a", emit=0.8, bevel=0)
++    for r, row in enumerate(MAP):                                      # x runs right to left: the screen faces +y
++        for c, q in enumerate(row):
++            if q == "#":
++                k.box((0.4, 0.08, 0.4), (7.6 - c * 0.46, 0.4, 7.05 - r * 0.46), "#38e08f", emit=1.3, bevel=0)
++
++
++def _missile_icon(k, x, z, s, c):
++    k.box((0.55 * s, 0.1, 1.5 * s), (x, 0.42, z), c, emit=2.2, bevel=0)
++    for i in range(3):
++        k.box(((0.42 - 0.14 * i) * s, 0.1, 0.2 * s), (x, 0.42, z + (0.85 + 0.2 * i) * s), c, emit=2.2, bevel=0)
++    for q in (-1, 1):
++        k.box((0.26 * s, 0.1, 0.5 * s), (x + q * 0.4 * s, 0.42, z - 0.55 * s), c, emit=2.2, bevel=0)
++
++
++def scr_launch(k):
++    _frame(k, "#7a0712", 1.3, "#ff5a4d"); _ftext(k, "LAUNCH", 4.1, (0, 0.44, H_ / 2), "#ffffff", 3.4)
++
++
++def _count(k, n):
++    _frame(k, "#5a0610", 1.0, "#ff5a4d")
++    _ftext(k, str(n), 5.6, (4.9, 0.44, 4.35), "#ffffff", 3.4)
++    for i in range(n):
++        _missile_icon(k, 1.4 - i * 1.75, 4.2, 1.45, "#ffd23f")
++
++
++def scr_1(k): _count(k, 1)
++def scr_2(k): _count(k, 2)
++def scr_3(k): _count(k, 3)
++def scr_4(k): _count(k, 4)
++def scr_5(k): _count(k, 5)
++
++
++def scr_real(k):
++    _frame(k, "#7a0712", 1.2, "#ff5a4d"); _ftext(k, "ATTACK", 3.0, (0, 0.44, 5.35), "#ffffff", 3.2); _ftext(k, "CONFIRMED", 2.35, (0, 0.44, 2.45), "#ffd23f", 3.0)
++
++
++def scr_clear(k):
++    _frame(k, "#063a2a", 1.0, "#2fd18a"); _ftext(k, "NO MISSILES", 2.3, (0, 0.44, H_ / 2), "#ffffff", 3.0)
++
++
++def red_phone(k):
++    """Desk phone body with the dial."""
++    k.box((1.7, 1.4, 0.45), (0, 0, 0.23), RED, rough=0.3, bevel=0.08); k.box((1.3, 1.0, 0.4), (0, -0.1, 0.6), RED, rough=0.3, bevel=0.08)
++    k.cyl(0.42, 0.1, (0, 0.62, 0.5), CREAM, rot=(-50, 0, 0), sides=18); k.cyl(0.16, 0.14, (0, 0.65, 0.53), RED, rot=(-50, 0, 0), sides=12)
++    for s in (-1, 1):
++        k.box((0.16, 0.5, 0.3), (s * 0.55, -0.1, 0.9), DARK, bevel=0.02)
++
++
++def handset(k):
++    """Held receiver: upright in the fist."""
++    k.box((0.3, 0.34, 1.7), (0, 0, 0.95), RED, rough=0.3, bevel=0.08)
++    for z in (0.22, 1.68):
++        k.cyl(0.36, 0.4, (0, 0.26, z), RED, rot=(90, 0, 0), sides=16, rough=0.3); k.cyl(0.28, 0.08, (0, 0.47, z), DARK, rot=(90, 0, 0), sides=16)
++
++
++def handset_down(k):
++    k.box((2.2, 0.36, 0.3), (0, 0, 0.15), RED, rough=0.3, bevel=0.08)
++    for s in (-1, 1):
++        k.cyl(0.34, 0.34, (s * 0.95, 0, -0.02), RED, sides=16, rough=0.3)
++
++
++def fry_pan(k):
++    """Giant frying pan (seat height 0.75) on a glowing burner."""
++    k.cyl(3.0, 0.2, (0, 0, 0.1), "#ff5a1f", sides=28, emit=4.0); k.cyl(3.5, 0.34, (0, 0, 0.5), "#1c1f24", sides=32, rough=0.35, bevel=0.06)
++    k.torus(3.45, 0.24, (0, 0, 0.86), "#2b3038", seg=36, ring=8, rough=0.35)
++    k.box((4.4, 0.7, 0.34), (5.3, 0, 0.95), "#7a3d22", rot=(0, -7, 0), bevel=0.1); k.box((1.0, 0.8, 0.4), (3.6, 0, 0.78), STEEL, bevel=0.05)
++    for i in range(16):
++        a = 2 * math.pi * i / 16
++        h = 1.0 + 0.55 * ((i * 7) % 5) / 4
++        x, y = 3.55 * math.cos(a), 3.55 * math.sin(a)
++        k.cyl(0.42, h, (x, y, h / 2 - 0.05), "#ff7a1f", r2=0.02, sides=6, emit=3.2, bevel=0); k.cyl(0.24, h * 0.62, (x * 1.07, y * 1.07, h * 0.31), "#ffe066", r2=0.02, sides=6, emit=4.0, bevel=0)
++
++
++def rocket(k):
++    """Missile 15 studs tall with its flame below z 0."""
++    k.cyl(1.0, 10.0, (0, 0, 5.0), "#e9edf0", sides=18, rough=0.35); k.cyl(1.0, 3.2, (0, 0, 11.6), RED, r2=0.05, sides=18, rough=0.35)
++    for z in (2.6, 8.6):
++        k.cyl(1.04, 0.5, (0, 0, z), DARK, sides=18)
++    for i in range(4):
++        a = math.radians(45 + 90 * i)
++        k.box((1.7, 0.2, 2.4), (1.3 * math.cos(a), 1.3 * math.sin(a), 1.0), RED, rot=(0, 0, math.degrees(a)), bevel=0.03)
++    k.cyl(0.85, 5.0, (0, 0, -2.5), "#ff8a1f", r2=0.85, sides=14, emit=5.0, bevel=0); k.cyl(0.05, 5.4, (0, 0, -5.4), "#ffb347", r2=1.05, sides=14, emit=4.0, bevel=0)
++    k.cyl(0.03, 4.2, (0, 0, -2.2), "#fff3c4", r2=0.6, sides=12, emit=9.0, bevel=0)
++
++
++def smoke_col(k):
++    """Smoke trail, 24 studs tall, top at z 0."""
++    for i in range(10):
++        r = 1.0 + 0.24 * i
++        for q in range(2):
++            a = i * 2.4 + q * 3.1
++            k.sphere(r, (0.5 * r * math.cos(a), 0.5 * r * math.sin(a), -1.2 - 2.4 * i), ("#f2ede6", "#d9d2cb")[(i + q) % 2], rough=1.0)
++
++
++def satellite(k):
++    """Early-warning satellite, about 16 wide, camera pointing down."""
++    k.box((3.0, 3.0, 4.2), (0, 0, 0), GOLD, rough=0.3, bevel=0.08); k.box((3.2, 3.2, 0.4), (0, 0, 1.2), DARK, bevel=0.04)
++    for s in (-1, 1):
++        k.box((1.4, 0.3, 0.3), (s * 2.1, 0, 0.3), STEEL, bevel=0.02)
++        k.box((6.4, 0.16, 3.2), (s * 5.9, 0, 0.3), "#1f3f94", rough=0.2, bevel=0.03)
++        for i in range(1, 5):
++            k.box((0.08, 0.26, 3.2), (s * 5.9 - 3.2 + i * 1.28, 0, 0.3), "#b9c8e8", bevel=0)
++        k.box((6.4, 0.26, 0.08), (s * 5.9, 0, 0.3), "#b9c8e8", bevel=0)
++    k.cyl(1.0, 2.2, (0, 0, -3.0), DARK, r2=1.0, sides=20); k.cyl(1.1, 0.4, (0, 0, -4.1), STEEL, sides=20); k.cyl(0.8, 0.1, (0, 0, -4.34), "#7fd6ff", sides=20, emit=1.5)
++    k.box((1.3, 0.12, 0.8), (0, 1.56, 0.0), RED, bevel=0.02); k.cyl(0.08, 2.6, (0.8, 0, 3.3), STEEL, sides=8); k.sphere(0.26, (0.8, 0, 4.7), RED, emit=4.0)
++
++
++def sun_glint(k):
++    """Sun flash on a cloud."""
++    k.sphere(1.5, (0, 0, 0), "#fff6cf", emit=14.0)
++    for i in range(8):
++        a = i * 45
++        k.box((9.0 if i % 2 == 0 else 5.0, 0.1, 0.36), (0, 0.01 * i, 0), "#ffe27a", rot=(0, a, 0), emit=8.0, bevel=0)
++
++
++def logbook(k):
++    """Open logbook lying on the desk, the pages blank."""
++    k.box((3.4, 2.4, 0.16), (0, 0, 0.08), "#6b2a22", bevel=0.03)
++    for s in (-1, 1):
++        k.box((1.55, 2.15, 0.16), (s * 0.8, 0, 0.24), "#fbf5e2", rot=(0, s * -3, 0), bevel=0.02)
++        for i in range(6):
++            k.box((1.25, 0.04, 0.02), (s * 0.8, 0.8 - i * 0.32, 0.35), "#9db4c8", rot=(0, s * -3, 0), bevel=0)
++    k.cyl(0.07, 1.5, (0.9, -0.1, 0.46), GOLD, rot=(90, 0, 35), sides=8)
++
++
++def logbook_up(k):
++    """The same logbook held up: EMPTY."""
++    k.box((3.3, 0.22, 2.5), (0, -0.05, 1.3), "#6b2a22", bevel=0.04); k.box((3.0, 0.12, 2.2), (0, 0.1, 1.3), "#fbf5e2", bevel=0.02); k.box((0.08, 0.06, 2.2), (0, 0.18, 1.3), "#c9bfa4", bevel=0)
++    for s in (-1, 1):
++        for i in range(6):
++            k.box((1.2, 0.03, 0.05), (s * 0.76, 0.18, 0.5 + i * 0.32), "#9db4c8", bevel=0)
++    _ftext(k, "EMPTY", 0.78, (0, 0.24, 1.35), "#d92b2b", 0.4)
++
++
++def medal(k):
++    """Big medal (4 studs), ribbon on top."""
++    for s in (-1, 1):
++        k.box((0.8, 0.14, 2.4), (s * 0.5, 0, 3.6), ("#d92b2b", "#f3ead2")[s > 0], rot=(0, s * 16, 0), bevel=0.03)
++    k.cyl(1.4, 0.3, (0, 0, 1.45), GOLD, rot=(90, 0, 0), sides=28, rough=0.25); k.cyl(1.1, 0.12, (0, 0.2, 1.45), "#ffd86b", rot=(90, 0, 0), sides=28, rough=0.25)
++    for i in range(5):
++        k.box((0.36, 0.12, 1.7), (0, 0.3, 1.45), "#d92b2b", rot=(0, i * 72, 0), bevel=0.02)
++
++
++def big_q(k):
++    k.box((0.1, 0.1, 0.1), (0, 0, 0), RED, bevel=0); _ftext(k, "?", 3.4, (0, 0.2, 1.7), "#ffd23f", 2.2)
++
++
++def coin(k):
++    k.cyl(1.5, 0.3, (0, 0, 1.5), GOLD, rot=(90, 0, 0), sides=30, rough=0.25); k.cyl(1.2, 0.1, (0, 0.18, 1.5), "#ffd86b", rot=(90, 0, 0), sides=30, rough=0.25)
++    _ftext(k, "50/50", 0.72, (0, 0.27, 1.5), "#7a1a14", 0.3)
++
++
++BUILDERS = {n: f for n, f in globals().items() if callable(f) and not n.startswith("_") and n != "math"}
 diff --git a/bounce/render/proplib.py b/bounce/render/proplib.py
-index 87e808e..aba7bf3 100644
+index 87e808e..17719b9 100644
 --- a/bounce/render/proplib.py
 +++ b/bounce/render/proplib.py
 @@ -165,10 +165,18 @@ def pizza_slice(k):
@@ -2208,7 +2435,7 @@ index 87e808e..aba7bf3 100644
  
  
  def soccer_ball(k):
-@@ -606,15 +645,345 @@ def finish_ribbon(k):
+@@ -606,15 +645,347 @@ def finish_ribbon(k):
          k.box((0.45, 0.22, 0.45), (x * 1.1, 0.02, 4.3), "#111827" if x % 2 else "#ffffff", rough=0.6, bevel=0.0)
  
  
@@ -2553,6 +2780,8 @@ index 87e808e..aba7bf3 100644
 +        BUILDERS.update(paris_props.BUILDERS)
 +        import strasbourg_props
 +        BUILDERS.update(strasbourg_props.BUILDERS)
++        import petrov_props
++        BUILDERS.update(petrov_props.BUILDERS)
      k = Kit("prop_" + name)
      BUILDERS[name](k)
      if parent is not None:
@@ -2944,6 +3173,170 @@ index 0000000..2caa32e
 +            B.box((0, s * 3.0, 1.65), (14, 0.2, 0.2), hull)
 +    B.build()
 +    S.point((-3.5, 3.0, 7.0), "#ffd9a0", 420.0, 0.8); S.point((0, -4.5, 6.0), "#bcd0ff", 420.0, 0.8); S.point((0, -88, 16), "#ffcf80", 5000.0, 3.0)
+diff --git a/bounce/render/setlib/bunker.json b/bounce/render/setlib/bunker.json
+new file mode 100644
+index 0000000..e731ee8
+--- /dev/null
++++ b/bounce/render/setlib/bunker.json
+@@ -0,0 +1 @@
++{"use": "1983 Soviet early-warning bunker, control room, wall screen, consoles", "look": "hall", "surface": "tile", "stage": [-9, 3, 9, 10], "spots": [[-8, 4, 30]], "ambience": null, "lanes": []}
+diff --git a/bounce/render/setlib/bunker.py b/bounce/render/setlib/bunker.py
+new file mode 100644
+index 0000000..f765ba7
+--- /dev/null
++++ b/bounce/render/setlib/bunker.py
+@@ -0,0 +1,87 @@
++"""bunker: Serpukhov-15 control room, 1983. Petrov's desk faces the camera, operators' consoles behind, a frame for a
++17 x 8 wall screen (put a scr_* prop at [0, -13.1, 3.6]). look "alarm": true = rotating red lamps (metadata in bunker.json)."""
++import math
++
++import sets as S
++import sets_school as SK
++import paris_kit as Q
++from sets import Batch, mat, emit_mat, _noise_mat
++
++
++def console(B, x, y, M, rng, w=6.0):
++    """Operator console, the operator sits on the -y side and faces the camera."""
++    B.box((x, y, 1.35), (w, 2.2, 2.7), M["steel"]); B.box((x, y, 2.86), (w + 0.4, 2.5, 0.3), M["dark"])
++    B.box((x, y + 1.16, 1.5), (w - 0.6, 0.12, 1.7), M["olive"])
++    for k in range(7):
++        B.box((x - w / 2 + 0.8 + k * (w - 1.6) / 6, y + 1.27, 1.95), (0.34, 0.1, 0.3), rng.choice(M["led"]))
++        B.cone((x - w / 2 + 0.8 + k * (w - 1.6) / 6, y + 1.27, 1.1), 0.16, 0.16, 0.2, M["dark"], sides=8)
++
++
++def chair(B, x, y, M):
++    B.box((x, y, 1.42), (2.2, 2.0, 0.34), M["seat"]); B.box((x, y - 1.05, 2.75), (2.2, 0.32, 2.4), M["seat"]); B.box((x, y, 0.75), (0.4, 0.4, 1.1), M["dark"])
++    for a in (0, 90):
++        B.box((x, y, 0.2), (2.1, 0.34, 0.24), M["dark"], yaw=a)
++
++
++def crt(B, x, y, z, M, yaw=0):
++    B.box((x, y, z + 0.75), (1.7, 1.3, 1.5), M["cream"], yaw=yaw); B.box((x, y, z + 0.1), (1.9, 1.5, 0.16), M["dark"], yaw=yaw)
++
++
++def build(rng, lk):
++    al = bool(lk.get("alarm"))
++    M = dict(steel=mat("bk_steel", "#6d7a84", 0.5), dark=mat("bk_dark", "#242b33", 0.5), olive=mat("bk_ol", "#4d5b3c", 0.6), seat=mat("bk_seat", "#3a2a24", 0.7), cream=mat("bk_cream", "#d8cfb4", 0.6),
++             led=[emit_mat("bk_l%d" % i, c, 3.0) for i, c in enumerate(("#ff4d3d", "#ff4d3d", "#ffb02e") if al else ("#3ce08a", "#ffcf4a", "#4fb7ff"))])
++    conc, conc2 = _noise_mat("bk_conc", "#8b9490", "#7a837f", scale=4.0, rough=0.95), mat("bk_conc2", "#5f6965", 0.9)
++    stripe = mat("bk_stripe", "#3f7a62", 0.8)
++    lamp = emit_mat("bk_lamp", "#ff2a1f" if al else "#dff3ff", 7.0 if al else 5.0)
++
++    def back(B):
++        for s in (-1, 1):
++            B.box((s * 9.3, -13.4, 7.6), (0.9, 0.9, 9.4), M["dark"])
++            B.box((s * 13.0, -13.3, 6.0), (4.6, 1.1, 11.4), M["steel"])                     # computer cabinets
++            for r in range(5):
++                B.box((s * 13.0, -12.7, 2.0 + r * 2.1), (3.9, 0.16, 1.7), M["dark"])
++                if r in (3, 4):
++                    for q in (-1, 1):
++                        B.cone((s * 13.0 + q * 0.95, -12.52, 2.0 + r * 2.1), 0.68, 0.68, 0.14, M["cream"], sides=20, rot=0)
++                for c in range(6):
++                    B.box((s * 13.0 - 1.5 + c * 0.6, -12.56, 1.6 + r * 2.1), (0.3, 0.1, 0.22), rng.choice(M["led"]))
++        B.box((0, -13.4, 12.0), (19.4, 0.9, 0.7), M["dark"]); B.box((0, -13.4, 3.1), (19.4, 0.9, 0.7), M["dark"])
++        B.box((0, -13.6, 1.4), (19.0, 0.6, 2.7), stripe)
++
++    def side(B, s, X):
++        B.box((X - s * 0.08, 0, 1.6), (0.2, 27.6, 3.2), stripe); B.box((X - s * 0.14, 0, 3.3), (0.3, 27.6, 0.24), M["dark"])
++        for y in (-9.5, -3.0, 3.5, 10.0):
++            B.box((X - s * 0.45, y, 6.8), (0.9, 1.3, 13.4), conc2)
++        for z in (9.4, 10.5):
++            for k in range(1):
++                Q.beam(B, (X - s * 1.15, -13, z), (X - s * 1.15, 13, z), 0.5, M["steel"])
++        B.box((X - s * 0.3, -6.2, 6.0), (0.4, 4.0, 3.4), M["dark"]); B.box((X - s * 0.52, -6.2, 6.0), (0.12, 3.5, 2.9), M["olive"])
++        for k in range(9):
++            B.box((X - s * 0.64, -7.4 + (k % 3) * 1.2, 5.2 + (k // 3) * 0.8), (0.14, 0.5, 0.36), rng.choice(M["led"]))
++    Q.room("bk", -16, 16, -14.0, 14.0, 14.0, conc, _noise_mat("bk_floor", "#59636b", "#4c555c", scale=8.0, rough=0.45), conc2, back, side)
++    B = Batch("bk_mid")
++    for i in range(-3, 4):
++        B.box((i * 4.4, 0, 0.012), (0.1, 27.0, 0.024), M["dark"])
++    for s in (-1, 1):
++        console(B, s * 7.2, -2.4, M, rng); chair(B, s * 7.2, -4.6, M); console(B, s * 7.2, -9.0, M, rng); console(B, 0, -9.0, M, rng)
++        crt(B, s * 7.2 - 1.6, -2.4, 3.01, M); crt(B, s * 7.2 + 1.7, -9.0, 3.01, M)
++    # Petrov's desk: low front so the face stays clear
++    B.box((0, 1.4, 2.95), (7.4, 2.5, 0.3), M["dark"]); B.box((0, 2.5, 1.5), (7.0, 0.2, 2.6), M["olive"]); B.box((0, 2.64, 2.3), (6.6, 0.1, 0.16), mat("bk_brass", "#d9a53c", 0.35))
++    for s in (-1, 1):
++        B.box((s * 3.2, 1.4, 1.4), (0.6, 2.2, 2.8), M["steel"])
++    for k in range(8):
++        B.box((-2.6 + k * 0.74, 2.66, 1.2), (0.4, 0.12, 0.4), rng.choice(M["led"]))
++    chair(B, 0, -1.7, M)
++    B.build()
++    L = Batch("bk_lights")
++    for x in (-9.0, 0.0, 9.0):
++        for y in (-6.0, 4.0):
++            L.box((x, y, 13.3), (5.0, 0.9, 0.24), lamp); L.box((x, y, 13.55), (5.4, 1.3, 0.3), M["dark"])
++    S.cutaway(L.build(shadows=False), (0, 0, 13.0), (0, 0, -1))
++    if al:
++        S.point((-9, 2, 10.5), "#ff2618", 1000.0, 1.2); S.point((9, -4, 10.5), "#ff2618", 1000.0, 1.2); S.point((0, 7, 9.0), "#ffb9a0", 420.0, 2.0); S.point((0, -10.5, 7.5), "#ff3a2a", 700.0, 2.0)
++        SK.area_light((0, 5.0, 12.6), (12.0, 9.0), 640.0, "#fff1ea", shadow=True, square=True)
++    else:
++        SK.area_light((0, 3.0, 12.8), (14.0, 11.0), 820.0, "#e6f1ff", shadow=True, square=True)
++        S.point((0, -10.5, 7.5), "#6ff0c0", 420.0, 2.0); S.point((0, 6, 7.0), "#ffe2b8", 260.0, 2.0)
+diff --git a/bounce/render/setlib/bunker_gate.json b/bounce/render/setlib/bunker_gate.json
+new file mode 100644
+index 0000000..3c24b7d
+--- /dev/null
++++ b/bounce/render/setlib/bunker_gate.json
+@@ -0,0 +1 @@
++{"use": "secret bunker entrance, pine forest, radar dishes", "look": "night", "surface": "grass", "stage": [-8, -3, 8, 10], "spots": [[-7, 3, 30]], "ambience": null, "lanes": []}
+diff --git a/bounce/render/setlib/bunker_gate.py b/bounce/render/setlib/bunker_gate.py
+new file mode 100644
+index 0000000..7afeb00
+--- /dev/null
++++ b/bounce/render/setlib/bunker_gate.py
+@@ -0,0 +1,51 @@
++"""bunker_gate: snowless pine forest at night, concrete blast door in a grass mound, radar dishes (metadata in bunker_gate.json)."""
++import math
++
++import sets as S
++import sets_school as K
++from sets import Batch, mat, emit_mat, plane, _noise_mat
++
++
++def build(rng, lk):
++    plane("bg_ground", -500, -500, 500, 500, 0.0, _noise_mat("bg_grass", "#4d7a45", "#3f6a3b", scale=9.0, rough=0.95))
++    conc, conc2, steel, dark = mat("bg_conc", "#9aa39e", 0.9), mat("bg_conc2", "#76807b", 0.9), mat("bg_steel", "#5d6a72", 0.45), mat("bg_dark", "#242b33", 0.6)
++    grass, yel, red = mat("bg_mound", "#4a7342", 0.95), mat("bg_yel", "#f0b429", 0.6), emit_mat("bg_red", "#ff3a2a", 7.0)
++    B = Batch("bg_main")
++    for i in range(7):                                                  # stepped mound
++        B.box((0, -19 - i * 0.6, 1.5 + i * 2.0), (52 - i * 6.4, 24 - i * 2.0, 2.06), grass)
++    B.box((0, -7.4, 5.4), (19.0, 3.2, 10.8), conc); B.box((0, -7.2, 11.2), (21.0, 4.4, 1.2), conc2)
++    for s in (-1, 1):
++        B.box((s * 10.6, -5.2, 3.6), (1.4, 7.6, 7.2), conc2); B.box((s * 8.4, -5.7, 9.0), (0.9, 0.4, 0.9), red)
++    B.box((0, -5.7, 4.2), (10.6, 0.3, 8.4), dark)
++    for s in (-1, 1):
++        B.box((s * 2.55, -5.4, 4.1), (4.9, 0.4, 7.8), steel)
++        for z in (1.6, 6.6):
++            B.box((s * 2.55, -5.14, z), (4.5, 0.2, 0.5), dark)
++        B.cone((s * 0.8, -5.1, 3.7), 0.4, 0.4, 0.9, yel, sides=10)
++    for k in range(10):
++        B.box((-4.75 + k * 1.055, -5.5, 8.7), (0.53, 0.3, 0.6), yel); B.box((-4.22 + k * 1.055, -5.5, 8.7), (0.53, 0.32, 0.6), dark)
++    B.box((0, 9, 0.05), (9.0, 28.0, 0.1), mat("bg_road", "#6b6f70", 0.95))
++    for s in (-1, 1):                                                   # fence and guard hut
++        for k in range(12):
++            B.box((s * (9 + k * 3.2), 3.5, 1.7), (0.24, 0.24, 3.4), steel)
++        for z in (1.0, 2.1, 3.2):
++            B.box((s * 27, 3.5, z), (36, 0.08, 0.08), dark)
++    B.build()
++    D = Batch("bg_dish")
++    white = mat("bg_white", "#dfe5e6", 0.5)
++    for (x, y, r) in ((-25, -24, 6.5), (26, -30, 8.0)):
++        D.box((x, y, 6.5), (2.2, 2.2, 13), steel)
++        for q in range(5):                                              # stepped bowl facing up and forward
++            D.cone((x, y, 13.4 + q * 0.62), r * (0.36 + 0.14 * q), r * (0.5 + 0.14 * q), 0.64, white, sides=22)
++        D.cone((x, y, 14.0), 0.24, 0.16, 6.4, dark, sides=8); D.box((x, y, 20.7), (0.8, 0.8, 0.8), red)
++    D.build()
++    P = Batch("bg_pines")
++    leaf, leaf2, tr = mat("bg_pine", "#2f6145", 0.9), mat("bg_pine2", "#28533d", 0.9), mat("bg_trunk", "#4b3424", 0.9)
++    pts = [(-17, 1, 1.4), (17, 0, 1.5), (-22, -8, 1.9), (22, -9, 1.8)] + [(rng.uniform(-95, 95), rng.uniform(-90, -38), rng.uniform(1.8, 3.0)) for _ in range(46)] + [(s * rng.uniform(32, 80), rng.uniform(-34, 8), rng.uniform(1.5, 2.6)) for s in (-1, 1) for _ in range(12)]
++    for i, (x, y, s) in enumerate(pts):
++        P.box((x, y, 1.3 * s), (0.9 * s, 0.9 * s, 2.6 * s), tr)
++        for k in range(4):
++            w = (5.4 - k * 1.25) * s
++            P.box((x, y, (3.0 + k * 1.75) * s), (w, w, 1.72 * s), leaf if (i + k) % 2 else leaf2)
++    P.build()
++    S.point((0, 1.5, 9.0), "#ffd9a0", 1500.0, 1.0); S.point((-8.4, -3.8, 9.0), "#ff4a30", 260.0, 0.6); S.point((8.4, -3.8, 9.0), "#ff4a30", 260.0, 0.6)
 diff --git a/bounce/render/setlib/eiffel_top.json b/bounce/render/setlib/eiffel_top.json
 new file mode 100644
 index 0000000..d93dcb3
@@ -3343,6 +3736,63 @@ index 0000000..a012703
 +    S.point((2.4, -3.4, 7.3), "#7fa0ff", 380.0, 0.8)
 +    S.point((0, 7.5, 8.5), "#ffd9a0", 520.0, 1.0)
 +    K.area_light((0, 0, 10.6), (6.0, 6.0), 170.0, "#cfdcff", shadow=True, square=True)
+diff --git a/bounce/render/setlib/orbit.json b/bounce/render/setlib/orbit.json
+new file mode 100644
+index 0000000..d8cdfb8
+--- /dev/null
++++ b/bounce/render/setlib/orbit.json
+@@ -0,0 +1 @@
++{"use": "space, earth from orbit, stars, satellite", "look": "night", "surface": "concrete", "stage": [-8, -6, 8, 8], "spots": [[-7, 3, 30]], "ambience": null, "lanes": []}
+diff --git a/bounce/render/setlib/orbit.py b/bounce/render/setlib/orbit.py
+new file mode 100644
+index 0000000..e240400
+--- /dev/null
++++ b/bounce/render/setlib/orbit.py
+@@ -0,0 +1,44 @@
++"""orbit: space above the Earth: stars, the blocky globe below with clouds, the sun (metadata in orbit.json).
++Earth's top is at z -14; put satellites around z 6 to 14."""
++import math
++
++import sets as S
++from sets import Batch, mat, emit_mat
++
++
++def build(rng, lk):
++    R, cz = 90.0, -104.0
++    sea, land, land2, ice = mat("or_sea", "#1f6fc4", 0.35), mat("or_land", "#4fa657", 0.9), mat("or_land2", "#c9b06a", 0.9), mat("or_ice", "#eef6ff", 0.7)
++    cl = mat("or_cloud", "#ffffff", 0.9)
++    B = Batch("or_earth")
++    n = 64
++    for i in range(n):                                                  # stacked discs = a stepped, blocky sphere
++        a0, a1 = math.pi / 2 * i / n, math.pi / 2 * (i + 1) / n
++        B.cone((0, 0, cz + R * math.sin(a0)), R * math.cos(a0), R * math.cos(a1) + 0.02, R * (math.sin(a1) - math.sin(a0)), sea, sides=96)
++    f = lambda u, v: math.sin(u * 3.1 + 1.3) * math.cos(v * 2.7 - 0.6) + 0.6 * math.sin(u * 6.3 - v * 4.4) + 0.35 * math.cos(v * 9 + u * 3)  # noqa: E731
++    st = 2.6
++    for i in range(-26, 27):
++        for j in range(-26, 27):
++            x, y = i * st, j * st
++            r2 = x * x + y * y
++            if r2 > (R * 0.8) ** 2:
++                continue
++            q = f(x / 26.0, y / 26.0)
++            z = cz + math.sqrt(R * R - r2)
++            if q > 0.35:
++                B.box((x, y, z - 0.9), (st + 0.02, st + 0.02, 2.6 + (0.5 if q > 0.9 else 0)), land2 if q > 1.05 else land)
++    B.build()
++    C = Batch("or_clouds")
++    for k in range(34):
++        x, y = rng.uniform(-52, 52), rng.uniform(-52, 40)
++        z = cz + math.sqrt(R * R - x * x - y * y) + 3.4
++        for q in range(4):
++            C.box((x + rng.uniform(-3, 3), y + rng.uniform(-2, 2), z + 0.13 * q), (rng.uniform(3, 6.5), rng.uniform(2, 4), rng.uniform(0.9, 1.7)), cl)
++    C.build()
++    T = Batch("or_stars")
++    st_ = [emit_mat("or_s%d" % i, c, 5.0) for i, c in enumerate(("#ffffff", "#cfe2ff", "#ffe9c4"))]
++    for _ in range(420):
++        a, e = rng.uniform(0, 2 * math.pi), rng.uniform(-0.5, 1.2)
++        d, s = 330.0, rng.uniform(0.35, 1.2)
++        T.box((d * math.cos(a) * math.cos(e), d * math.sin(a) * math.cos(e), d * math.sin(e)), (s, s, s), st_[rng.randrange(3)])
++    T.build(shadows=False)
 diff --git a/bounce/render/setlib/paris_plaza.json b/bounce/render/setlib/paris_plaza.json
 new file mode 100644
 index 0000000..acdca0e
