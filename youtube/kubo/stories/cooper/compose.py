@@ -8,7 +8,7 @@ import os
 import subprocess
 import sys
 
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", ".."))
@@ -45,41 +45,71 @@ def _text(d, xy, s, size, fill, anchor="mm", stroke=0, sf=(0, 0, 0)):
     d.text(xy, s, font=E._font(size), fill=fill, anchor=anchor, stroke_width=stroke, stroke_fill=sf)
 
 AU = lambda n: os.path.join(HERE, "audio", n + ".wav")  # noqa: E731
-GREEN = (70, 255, 170)
 
 
-def _panel(w, h, col, a=225):
-    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    ImageDraw.Draw(im).rounded_rectangle((5, 5, w - 6, h - 6), 20, fill=(14, 20, 22, a), outline=col + (255,), width=7)
-    return im
+TYPE = os.path.join(HERE, "fonts", "SpecialElite-Regular.ttf")
+PAPER, INK = (252, 244, 224), (206, 34, 30)
+CPS = 17                                                                    # daktilo hızı (harf/sn)
 
 
-def _glow(im, r=9):
-    """LED ekran parlaması: yazılar videodaki tabelalarla aynı dilden konuşsun."""
-    g = im.filter(ImageFilter.GaussianBlur(r))
-    return Image.alpha_composite(g, im)
+def _tf(size):
+    return ImageFont.truetype(TYPE, size)
 
 
-def place_card(t_date, t_loc):
-    a, b = _panel(560, 132, RED), _panel(560, 96, (200, 200, 190))
-    _text(ImageDraw.Draw(a), (280, 66), "NOV 24, 1971", 66, (255, 255, 255))
-    _text(ImageDraw.Draw(b), (280, 48), "TRUE STORY", 52, (255, 214, 90))
-    a, b = _glow(a), _glow(b)
+def typed(lines, x=56, y=1010, size=54, col=PAPER, cps=CPS):
+    """Kutusuz daktilo notu: soldan harf harf yazılır, yumuşak gölgeyle sahnenin içinde durur. lines: [(yazı, boy çarpanı)]"""
+    fonts = [_tf(int(size * k)) for _, k in lines]
+    total = sum(len(l) for l, _ in lines)
 
     def draw(ov, lt, t):
-        for im, tt, y in ((a, t_date, 950), (b, t_loc, 1072)):
-            if t >= tt:
-                E.paste_center(ov, im, 360 - 620 * (1 - _ease((t - tt) / 0.2)), y, 1.0, 0)
+        n = int(lt * cps) + 1
+        lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        d = ImageDraw.Draw(lay)
+        yy, k = y, n
+        for (l, m), f in zip(lines, fonts):
+            part = l[:max(0, k)]
+            if part or k == 0:
+                d.text((x, yy), part, font=f, fill=col + (255,), anchor="ls", stroke_width=1, stroke_fill=col + (255,))
+            if 0 <= k <= len(l) and (n <= total or int(t * 3) % 2 == 0):    # imleç
+                cx = x + d.textlength(part, font=f) + 5
+                d.rectangle((cx, yy + 3, cx + size * 0.42, yy + 7), fill=col + (230,))
+            k -= len(l)
+            yy += int(size * m * 0.35 + size * 1.0)
+        a = lay.getchannel("A")
+        sh = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        for r, g in ((9, 1.5), (2, 0.9)):
+            m2 = a.filter(ImageFilter.GaussianBlur(r)).point(lambda v, g=g: min(215, int(v * g)))
+            sh.alpha_composite(Image.merge("RGBA", (*[Image.new("L", (W, H), c) for c in (12, 10, 14)], m2)))
+        sh.alpha_composite(lay, (0, 0))
+        ov.alpha_composite(sh)
     return draw
 
 
-def label(txt, y, size, col, w, tilt=0, x=360, h=None):
-    im = _panel(w, h or int(size * 1.75), col)
-    _text(ImageDraw.Draw(im), (w // 2, (h or int(size * 1.75)) // 2), txt, size, (255, 255, 255))
-    im = _glow(im)
+def stamp(txt, x, y, size, tilt):
+    """Kanıt kâğıdına basılan kırmızı mürekkepli mühür; kenarları hafif aşınmış."""
+    import random
+    f = _tf(size)
+    w = int(f.getlength(txt)) + 44
+    h = int(size * 1.62)
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle((7, 7, w - 8, h - 8), 5, outline=INK + (255,), width=4)
+    d.text((w // 2, h // 2 + 3), txt, font=f, fill=INK + (255,), anchor="mm", stroke_width=1, stroke_fill=INK + (255,))
+    rnd, m = random.Random(7), Image.new("L", (w, h), 255)
+    md = ImageDraw.Draw(m)
+    for _ in range(w * h // 170):
+        q, r = (rnd.randrange(w), rnd.randrange(h)), rnd.choice((1, 1, 2))
+        md.ellipse((q[0] - r, q[1] - r, q[0] + r, q[1] + r), fill=60)
+    im.putalpha(ImageChops.multiply(im.getchannel("A"), m.filter(ImageFilter.GaussianBlur(0.6))))
+    slip = Image.new("RGBA", (w + 24, h + 24), (0, 0, 0, 0))                # küçük kâğıt fiş + gölgesi
+    ImageDraw.Draw(slip).rectangle((14, 17, w + 13, h + 16), fill=(40, 20, 8, 120))
+    slip = slip.filter(ImageFilter.GaussianBlur(5))
+    ImageDraw.Draw(slip).rectangle((12, 12, w + 11, h + 11), fill=PAPER + (255,))
+    slip.alpha_composite(im, (12, 12))
+    im = slip
 
     def draw(ov, lt, t):
-        E.paste_center(ov, im, x, y, 0.55 + 0.45 * _back(lt / 0.18), tilt)
+        E.paste_center(ov, im, x, y, 1.0 + 0.7 * (1 - _ease(lt / 0.12)), tilt)
     return draw
 
 
@@ -114,18 +144,6 @@ def calendar(parts):
         if i > 0 and fr < 0.75 and t < b:                                   # uçan eski yaprak
             v = fr / 0.75
             E.paste_center(ov, page(top, vals[i - 1]), 360 + (260 + 240 * v) * v * (1 if i % 2 else -1), 432 - 200 * v + 420 * v * v, 1.0 - 0.25 * v, (-38 if i % 2 else 38) * v)
-    return draw
-
-
-def endings(t_out):
-    a, b = _panel(470, 124, GOLD), _panel(470, 124, (120, 150, 255))
-    _text(ImageDraw.Draw(a), (235, 62), "GOT AWAY?", 72, (255, 226, 120))
-    _text(ImageDraw.Draw(b), (235, 62), "DIED?", 78, (190, 208, 255))
-    a, b = _glow(a), _glow(b)
-
-    def draw(ov, lt, t):
-        E.paste_center(ov, a, 360, 705, 0.5 + 0.5 * _back(lt / 0.18), -3)
-        E.paste_center(ov, b, 360, 1130, 0.5 + 0.5 * _back((lt - 0.12) / 0.18) if lt > 0.12 else 0.01, 3)
     return draw
 
 
@@ -166,8 +184,15 @@ def music_env(work, points):
     return out
 
 
+def _cuts():
+    """Sahnelerin gerçek kesme anları (kare sayısından); yazılar bir sonraki sahneye taşmasın."""
+    n = [144, 32, 49, 40, 14, 36, 32, 25, 27, 27, 24, 38, 43, 48, 37, 56, 26, 47, 21, 24, 35, 39, 63, 22, 36, 32, 35, 73, 92, 83]
+    return [sum(n[:i]) / 24 - 0.01 for i in range(len(n))]
+
+
 def config(clip, work):
     st = _beat_starts()
+    cut = _cuts()
     s = lambda i: st[i]  # noqa: E731
     END = 54.10
     BUB = [
@@ -199,13 +224,14 @@ def config(clip, work):
         "caption_y": 205, "caption_size": 62, "caption_mode": "word", "caption_case": "lower",
         "titles": [], "cutaways": [],
         "overlays": [
-            {"start": at("two"), "end": at("and"), "draw": label("$200,000", 1120, 100, GREEN, 560, -3)},
-            {"start": s(1), "end": s(2), "draw": place_card(s(1) + 0.05, s(1) + 0.3)},
+            {"start": at("two"), "end": at("and"), "draw": typed([("$200,000", 1.25)], y=1040)},
+            {"start": s(1), "end": cut[2], "draw": typed([("Nov. 24, 1971", 1), ("a true story", 0.72)], y=1010, cps=32)},
             {"start": s(18), "end": s(21), "draw": calendar(cal)},
-            {"start": at("five"), "end": s(23), "draw": label("$5,800", 1120, 104, GREEN, 480, 3)},
-            {"start": at("his") + 0.3, "end": s(24), "draw": label("SERIALS MATCH", 1120, 62, RED, 600, -3)},
-            {"start": at("fortyfive"), "end": at("fbi") + 0.1, "draw": label("1971 - 2016", 345, 84, RED, 580, -2)},
-            {"start": t_wide, "end": s(29), "draw": endings(s(29))},
+            {"start": at("five"), "end": cut[23], "draw": typed([("$5,800", 1.25)], y=1040)},
+            {"start": at("his") + 0.3, "end": cut[24], "draw": stamp("SERIALS MATCH", 520, 800, 38, -4)},
+            {"start": at("fortyfive"), "end": at("fbi") + 0.1, "draw": typed([("1971 - 2016", 1)], y=1120)},
+            {"start": t_wide, "end": cut[29], "draw": typed([("got away?", 1)], x=226, y=318, cps=45)},
+            {"start": t_wide + 0.12, "end": cut[29], "draw": typed([("died?", 1)], x=56, y=1190, cps=45)},
             {"start": t_off, "end": END + 1, "draw": tv_off(t_off)},
         ],
         "bubbles": [{"text": x, "start": a, "end": min([a + 1.1] + [c for c in cuts if c - a > 0.3]), "x": 360, "y": y, "tilt": tl} for a, x, tl, y in BUB],
@@ -214,10 +240,12 @@ def config(clip, work):
         "flash": [(t, 0.05) for t in bolts] + [(at("bomb"), 0.05)],
         "shake": [(0.25, 0.5, 6), (at("bomb"), 0.4, 7), (s(9) + 0.42, 0.45, 8), (at("raging"), 0.6, 6), (s(15) + 0.7, 1.3, 5), (at("nine"), 0.4, 6)],
         "sfx": [(POP, a, 0.42) for a, _, _, _ in BUB]
+        + [(AU("key"), t0 + k / v, 0.3 if k % 3 else 0.38) for t0, m, v in ((at("two"), 8, CPS), (s(1), 25, 32), (at("five"), 6, CPS), (at("fortyfive"), 11, CPS), (t_wide, 9, 22)) for k in range(m)]
+        + [(snd("wood_knock_2"), at("his") + 0.3, 0.6)]
         + [(WH[i % 3], t - 0.12, 0.24) for i, t in enumerate(cuts) if t not in quiet]
         + [(AU("wind"), 0.0, 0.34), (AU("jet"), 0.0, 0.4), (WH[2], 0.28, 0.6), (BOOM, 0.3, 0.4), (AU("glint"), at("two"), 0.3), (AU("fall"), 3.9, 0.4)]
         + [(AU("thunder"), t + 0.03, 0.42) for t in bolts]
-        + [(snd("ui_drop_0"), s(1) + 0.05, 0.4), (snd("ui_drop_1"), s(1) + 0.3, 0.4), (AU("jet"), s(1) - 0.3, 0.16), (snd("ui_confirm_1"), at("ticket"), 0.35), (snd("ui_question_1"), at("name"), 0.3)]
+        + [(AU("jet"), s(1) - 0.3, 0.16), (snd("ui_confirm_1"), at("ticket"), 0.35), (snd("ui_question_1"), at("name"), 0.3)]
         + [(AU("jet"), s(4) - 0.5, 0.34), (snd("cloth_1"), at("hands"), 0.5), (AU("bomb"), at("has"), 0.12), (BOOM, at("bomb"), 0.6)]
         + [(snd("bodyfall_%d" % k), s(7) + a, 0.55) for k, a in enumerate((0.32, 0.5, 0.62))] + [(snd("bodyfall_%d" % (k + 1)), s(8) + a, 0.5) for k, a in enumerate((0.3, 0.42, 0.6, 0.75))]
         + [(AU("jet"), s(9) - 0.5, 0.4), (snd("ui_scratch_2"), s(9) + 0.45, 0.35), (BOOM, s(9) + 0.45, 0.4), (AU("rain"), s(11), 0.05), (AU("jet"), s(12) - 0.1, 0.55)]

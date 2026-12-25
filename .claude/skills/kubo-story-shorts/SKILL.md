@@ -200,3 +200,4 @@ Hız ve kontrol:
 - Oturan karaktere adlı poz (`think`, `whisper`...) verme, ayağa kalkar. Yalnız kol/kafa kanallı sözlük poz kullan: `{"rarm.swing": 118, "rarm.twist": 30}`.
 - Sahnede değişen eşya/ekran için `path` ile zıplatma, `show` / `hide` kullan; yoksa bulanıklıkta ara kareler görünür.
 - Ekranda yazı olan setlerde altyazı ekranın üstüne binmesin (`caption_y` 205).
+- **Bilgi yazıları (tarih, para, yer):** parlak çerçeveli kart KULLANMA (kullanıcı "alakasız ve düzensiz" buldu). Kutusuz, küçük (≈54 px), hep aynı yerde (sol alt, y≈1010–1040), dönemin yazı stiliyle ve harf harf yaz; mümkünse sahnedeki bir nesnenin üstüne koy (mühür, fiş). Örnek: `stories/cooper/compose.py` içindeki `typed()` ve `stamp()`. Yazı, sahnenin gerçek kesme anında bitsin.
