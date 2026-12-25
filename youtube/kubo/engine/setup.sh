@@ -37,6 +37,8 @@ fi
 "$VENV/bin/python" "$HERE/make_costumes.py"      # 1920ler kostümleri (Eiffel Sale)
 "$VENV/bin/python" "$HERE/make_costumes_1518.py"  # 1518 Strazburg kostümleri (Dance Plague)
 "$VENV/bin/python" "$HERE/make_costumes_1983.py"  # 1983 Sovyet üniformaları (Petrov)
+"$VENV/bin/python" "$HERE/make_costumes_1971.py"  # 1971 kostümleri (D.B. Cooper)
+mkdir -p assets/generated && cp "$HERE/avatar/cooper_tv.png" assets/generated/   # son sahnedeki TV görüntüsü
 mkdir -p "$HOME/blender_shim"
 sed "s#^PY = .*#PY = \"$VENV/bin/python\"#; 1s#.*#\#!$VENV/bin/python#" "$HERE/blender_shim.py" > "$HOME/blender_shim/blender"
 chmod +x "$HOME/blender_shim/blender"
