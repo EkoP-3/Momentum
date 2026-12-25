@@ -2960,7 +2960,7 @@
     {
      "who": "stew",
      "do": "pose",
-     "pose": "hands_on_head",
+     "pose": "both_arms_up",
      "at": "w5+0.05",
      "face": "scream"
     },
@@ -3041,7 +3041,7 @@
      0
     ],
     "stew": [
-     -3.3,
+     -4.5,
      0.9,
      20
     ]
@@ -3050,9 +3050,21 @@
     {
      "who": "coop",
      "do": "pose",
-     "pose": "arms_crossed",
+     "pose": {
+      "larm.raise": 24,
+      "rarm.raise": 24
+     },
      "at": 0,
      "face": "smug"
+    },
+    {
+     "who": "coop",
+     "do": "pose",
+     "pose": {
+      "rarm.swing": 82,
+      "rarm.raise": 8
+     },
+     "at": "w2"
     },
     {
      "who": "coop",
@@ -3248,7 +3260,7 @@
      0
     ],
     "stew": [
-     3.4,
+     4.7,
      0.4,
      -20
     ]
@@ -3257,7 +3269,10 @@
     {
      "who": "coop",
      "do": "pose",
-     "pose": "arms_crossed",
+     "pose": {
+      "larm.raise": 24,
+      "rarm.raise": 24
+     },
      "at": 0,
      "face": "smug"
     },
@@ -3835,13 +3850,13 @@
      0
     ],
     "stew": [
-     4.3,
-     1.2,
+     5.1,
+     0.8,
      14
     ],
     "cap": [
-     -4.3,
-     1.2,
+     -5.1,
+     0.8,
      -14
     ]
    },
@@ -8828,7 +8843,7 @@
      "do": "pose",
      "pose": {
       "rarm.swing": 150,
-      "rarm.raise": 14,
+      "rarm.raise": -16,
       "larm.swing": 20,
       "larm.raise": 38
      },
@@ -8839,8 +8854,8 @@
      "who": "beach",
      "do": "pose",
      "pose": {
-      "rarm.swing": 175,
-      "rarm.raise": 14,
+      "rarm.swing": 172,
+      "rarm.raise": -16,
       "torso.pitch": -5
      },
      "at": "w9",
@@ -8851,7 +8866,7 @@
      "do": "pose",
      "pose": {
       "rarm.swing": 150,
-      "rarm.raise": 14,
+      "rarm.raise": -16,
       "torso.pitch": 0
      },
      "at": "w10",
