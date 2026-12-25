@@ -158,13 +158,38 @@ index c747333..9d29bee 100644
                      actors={a.name: a.avatar for a in self.actors},
                      captions=self.captions, effects=self.effects, props=self.props, events=self.events(),
 diff --git a/bounce/core/propinfo.py b/bounce/core/propinfo.py
-index 505fd48..b632756 100644
+index 505fd48..d6149eb 100644
 --- a/bounce/core/propinfo.py
 +++ b/bounce/core/propinfo.py
-@@ -11,11 +11,112 @@ Use in plan.json:
+@@ -11,11 +11,137 @@ Use in plan.json:
  # hold: the right arm points forward and the item sits upright in the fist, its front (+y) pointing away from the
  # body (grip computed by grip()). Optional per-item "grip" (x, y, z in arm space) / "hold_rot" overrides.
  PROPS = {
++    # Garbo episode (render/garbo_props.py)
++    "lib_book":     dict(size=(2.1, 0.7, 2.7), hand=True),
++    "guide":        dict(size=(2.1, 0.7, 2.7), hand=True),
++    "umbrella":     dict(size=(5.0, 5.0, 5.9), hand=True),
++    "popup_book":   dict(size=(6.0, 3.6, 1.8)),
++    "book_back":    dict(size=(6.0, 0.4, 3.6)),
++    "book_shut":    dict(size=(6.0, 3.6, 0.5)),
++    "pencil":       dict(size=(0.3, 0.3, 2.7), hand=True),
++    "london_flat":  dict(size=(17.0, 0.9, 17.0)),
++    "spy_a":        dict(size=(2.8, 0.9, 5.9)),
++    "spy_b":        dict(size=(2.8, 0.9, 5.9)),
++    "spy_c":        dict(size=(2.8, 0.9, 5.9)),
++    "widow":        dict(size=(3.8, 1.0, 5.9)),
++    "warship":      dict(size=(15.2, 0.8, 8.4)),
++    "paper_plane":  dict(size=(9.0, 8.6, 2.8)),
++    "binocs":       dict(size=(1.4, 1.3, 0.8), hand=True),
++    "stamp_big":    dict(size=(8.8, 6.8, 7.9)),
++    "dead_mark":    dict(size=(7.8, 7.0, 0.4)),
++    "obit_paper":   dict(size=(6.0, 0.2, 7.6)),
++    "radio_set":    dict(size=(3.4, 2.8, 2.0)),
++    "tank_toy":     dict(size=(1.6, 1.2, 0.8)),
++    "arrow_red":    dict(size=(1.6, 3.0, 0.1)),
++    "x_mark":       dict(size=(2.0, 2.0, 0.1)),
++    "medal_ger":    dict(size=(2.7, 0.4, 4.6), hand=True),
++    "medal_uk":     dict(size=(2.7, 0.4, 4.6), hand=True),
 +    # D.B. Cooper episode (render/cooper_props.py)
 +    "jet727":       dict(size=(46.0, 36.0, 13.0)),
 +    "jet727_gear":  dict(size=(46.0, 36.0, 13.0)),
@@ -274,7 +299,7 @@ index 505fd48..b632756 100644
      "toothbrush":   dict(size=(0.18, 1.5, 0.2), hand=True),
      "ticket":       dict(size=(1.0, 0.04, 0.55), hand=True),
      "remote":       dict(size=(0.4, 1.3, 0.18), hand=True),
-@@ -29,6 +130,14 @@ PROPS = {
+@@ -29,6 +155,14 @@ PROPS = {
      "lamp_broken":  dict(size=(3.0, 2.4, 0.6)),
      "mud":          dict(size=(4.5, 3.5, 0.06)),
      "cookie_jar":   dict(size=(1.3, 1.3, 1.7)),
@@ -289,7 +314,7 @@ index 505fd48..b632756 100644
      "plates_broken": dict(size=(3.2, 2.6, 0.2)),
      "plate_stack":  dict(size=(1.6, 1.6, 0.7)),
      "pizza_box":    dict(size=(2.4, 2.4, 0.5), hand=True),          # held flat, like a tray
-@@ -58,6 +167,7 @@ PROPS = {
+@@ -58,6 +192,7 @@ PROPS = {
      "slide":        dict(size=(3.0, 11.0, 6.4)),
      "jungle_gym":   dict(size=(6.4, 3.4, 5.0)),
      "exam_bed":     dict(size=(2.7, 6.1, 3.2)),
@@ -297,7 +322,7 @@ index 505fd48..b632756 100644
      "medical_cabinet": dict(size=(4.1, 1.7, 5.2)),
      # the maze (2026-11-20)
      "maze_door":    dict(size=(7.4, 2.0, 36.0)),
-@@ -71,25 +181,60 @@ PROPS = {
+@@ -71,25 +206,66 @@ PROPS = {
      "map_pile":     dict(size=(3.0, 2.0, 0.4)),
      "pizza_box_open": dict(size=(2.4, 2.4, 2.6), hand=True),
      "finish_ribbon": dict(size=(8.4, 0.6, 4.8)),
@@ -321,6 +346,9 @@ index 505fd48..b632756 100644
  # Furniture tops per set: name -> (x0, y0, x1, y1, z). A prop "on" one gets z = top and x/y clamped inside.
  SURFACES = {
 +    "ticket71": {"counter": (-6.6, -3.0, 6.6, -1.0, 3.55)},
++    "lisbon_room": {"desk": (-3.8, 0.2, 3.8, 2.8, 3.1)},
++    "ger_office": {"desk": (-3.8, 0.2, 3.8, 2.8, 3.1)},
++    "brit_office": {"desk": (-3.8, 0.2, 3.8, 2.8, 3.1)},
 +    "fbi71": {"desk": (-3.8, 0.2, 3.8, 2.8, 3.1)},
 +    "bunker": {"desk": (-3.4, 0.3, 3.4, 2.5, 3.1)},
      "dining_room": {"dining_table": (-10.0, -8.4, 10.0, -3.6, 3.05)},
@@ -336,6 +364,9 @@ index 505fd48..b632756 100644
  SEATS = {
 +    "cabin71": {"r%d%s%s" % (i, sd, k): ((1 if sd == "l" else -1) * x, -1.5 - 5.6 * i, 0.0, 1.6)
 +                for i in range(4) for sd in "lr" for k, x in (("a", 3.5), ("b", 6.3))},
++    "lisbon_room": {"chair": (0.0, -1.5, 0.0, 1.6)},
++    "ger_office": {"chair": (0.0, -1.5, 0.0, 1.6)},
++    "brit_office": {"chair": (0.0, -1.5, 0.0, 1.6)},
 +    "fbi71": {"chair": (0.0, -1.5, 0.0, 1.6)},
 +    "endings71": {"deck": (0.0, 0.0, 0.0, 16.0)},
 +    "tv71": {"arm": (0.0, -1.0, 0.0, 1.7)},
@@ -358,7 +389,7 @@ index 505fd48..b632756 100644
  }
  SWING_SEATS = ((-2.2, 0.0), (2.2, 0.0))       # seat offsets inside a swing_set prop; seat top 1.66
  
-@@ -106,6 +251,9 @@ def seat(set_name, name, props=()):
+@@ -106,6 +282,9 @@ def seat(set_name, name, props=()):
                  x, y = p["pos"][0] + ox * c - oy * s, p["pos"][1] + ox * s + oy * c
                  return dict(x=x, y=y, yaw=p.get("yaw", 0), h=1.66)
          raise ValueError("sit on %r: the beat has no swing_set prop" % name)
@@ -2045,6 +2076,701 @@ index 58ae6df..083b205 100644
      elif style == "gatekeeper":                      # "gatekeeper", "gatekeeper:reach", "gatekeeper:wide:red"
          opts = arg.split(":") if arg else []
          gatekeeper(k, pose=next((o for o in opts if o in ("down", "reach", "wide")), "down"), red="red" in opts)
+diff --git a/bounce/render/garbo_kit.py b/bounce/render/garbo_kit.py
+new file mode 100644
+index 0000000..2d2b926
+--- /dev/null
++++ b/bounce/render/garbo_kit.py
+@@ -0,0 +1,223 @@
++"""Garbo episode kit: everything the spy made up is a pop-up paper world (flat cut-outs with ink edges); the real world is normal 3D.
++poly(): cut-out from a polygon in the xz plane (front = +y). Used by garbo_props.py and setlib/paper_*.py."""
++import math
++
++import bmesh
++import bpy
++
++import sets as S
++import sets_school as K
++from proplib import _m
++
++PAPER, PAPER2, INK, LINE = "#f6efdc", "#e6dbc0", "#2a2f3d", "#9db4d6"
++
++
++def _obj(name, vs, fs, m, parent=None, loc=(0, 0, 0), rz=0.0):
++    me = bpy.data.meshes.new(name)
++    me.from_pydata(vs, [], fs)
++    me.materials.append(m)
++    me.update()
++    ob = bpy.data.objects.new(name, me)
++    bpy.context.scene.collection.objects.link(ob)
++    ob.location = loc
++    ob.rotation_euler = (0, 0, math.radians(rz))
++    if parent is not None:
++        ob.parent = parent
++    return ob
++
++
++def area(p):
++    return sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(p, p[1:] + p[:1])) / 2
++
++
++def poly(pts, color, x=0.0, y=0.0, z=0.0, th=0.16, ink=0.12, parent=None, yaw=0.0, s=1.0, emit=0.0, ink_col=INK):
++    """Cut-out: card of thickness th plus an ink border standing 0.03 proud of the front and back."""
++    p = [(a * s, b * s) for a, b in pts]
++    if area(p) < 0:
++        p = p[::-1]
++    n = len(p)
++    vs = [(a, th / 2, b) for a, b in p] + [(a, -th / 2, b) for a, b in p]
++    fs = [tuple(range(n))[::-1], tuple(range(n, 2 * n))] + [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)]
++    out = [_obj("card", vs, fs, _m(color, 0.85, emit), parent, (x, y, z), yaw)]
++    if ink:
++        V, F = [], []
++        h = th / 2 + 0.03
++        for (a, b), (c, d) in zip(p, p[1:] + p[:1]):
++            L = math.hypot(c - a, d - b) or 1
++            ux, uz = (c - a) / L, (d - b) / L
++            nx, nz = -uz * ink, ux * ink                                       # inward
++            q = [(a - ux * 0.0, b - uz * 0.0), (c, d), (c + nx, d + nz), (a + nx, b + nz)]
++            o = len(V)
++            V += [(e, h, f) for e, f in q] + [(e, -h, f) for e, f in q]
++            F += [(o + 3, o + 2, o + 1, o), (o + 4, o + 5, o + 6, o + 7)] + [(o + i, o + (i + 1) % 4, o + 4 + (i + 1) % 4, o + 4 + i) for i in range(4)]
++        out.append(_obj("ink", V, F, _m(ink_col, 0.8), parent, (x, y, z), yaw))
++    return out
++
++
++def rect(cx, z0, w, h):
++    return [(cx - w / 2, z0), (cx + w / 2, z0), (cx + w / 2, z0 + h), (cx - w / 2, z0 + h)]
++
++
++def disc(cx, cz, r, n=24, a0=0.0, a1=360.0):
++    k = n if a1 - a0 >= 360 else n + 1
++    return [(cx + r * math.cos(math.radians(a0 + (a1 - a0) * i / n)), cz + r * math.sin(math.radians(a0 + (a1 - a0) * i / n))) for i in range(k)]
++
++
++def floor(color=PAPER, line=LINE, R=170.0, step=2.6, ruled=True):
++    S.plane("pg_floor", -R, -R, R, R, 0.0, S._noise_mat("pg_paper", color, PAPER2 if color == PAPER else color, scale=9.0, rough=0.95))
++    if ruled:
++        B = S.Batch("pg_lines")
++        m, r = S.mat("pg_line", line, 0.9), S.mat("pg_margin", "#d9695f", 0.9)
++        for i in range(-18, 19):
++            B.box((0, i * step + 0.7, 0.012), (150, 0.09, 0.012), m)
++        B.box((11.5, 0, 0.022), (0.12, 100, 0.012), r)
++        B.build(shadows=False)
++
++
++def house(x, y, w, h, color, roof, win, seed=0, emit=0.0, yaw=0.0):
++    rh = 2.4 + (seed % 3)
++    poly([(-w / 2, 0), (w / 2, 0), (w / 2, h), (0, h + rh) if seed % 2 else (w / 2 - 0.8, h + 1.2), (-w / 2, h) if seed % 2 else (-w / 2, h + 1.2)], color, x, y, 0, yaw=yaw)
++    n = max(2, int(w / 2.4))
++    for r in range(int((h - 3.4) / 3.2)):
++        for c in range(n):
++            lit = emit if (r * 3 + c + seed) % 3 else 0.0
++            poly(rect(-w / 2 + w * (c + 0.5) / n, 3.6 + r * 3.2, 1.0, 1.7), win if lit or not emit else "#31406e", x, y + 0.16, 0, th=0.10, ink=0.07, emit=lit)
++    poly(rect(0, 0, 1.3, 2.7), roof, x, y + 0.16, 0, th=0.10, ink=0.08)
++    poly(rect(w * 0.28, h + 0.4, 0.9, 2.2), roof, x, y - 0.24, 0, th=0.12, ink=0.08)
++
++
++def big_ben(x, y, H, color, face, dark, emit=0.0, parent=None):
++    w = H * 0.115
++    k1 = min(0.16, H * 0.012)
++    t1 = min(1.0, H / 12)
++    poly([(-w, 0), (w, 0), (w, H * .62), (w * 1.18, H * .64), (w * 1.18, H * .82), (w * .9, H * .84), (0, H), (-w * .9, H * .84), (-w * 1.18, H * .82), (-w * 1.18, H * .64), (-w, H * .62)], color, x, y, 0, parent=parent, ink=k1, th=0.16 * t1)
++    poly(disc(0, H * .73, w * .86), face, x, y + 0.18 * t1, 0, th=0.12 * t1, ink=k1 * .75, emit=emit, parent=parent)
++    poly(rect(0, H * .73, w * .16, w * .66), INK, x, y + 0.27 * t1, 0, th=0.06 * t1, ink=0, parent=parent)
++    poly([(0, H * .725), (w * .5, H * .725), (w * .5, H * .745), (0, H * .745)], INK, x, y + 0.27 * t1, 0, th=0.06 * t1, ink=0, parent=parent)
++    for k in (-0.5, 0, 0.5):
++        poly(rect(k * w, H * .06, w * 0.16, H * .52), dark, x, y + 0.14 * t1, 0, th=0.08 * t1, ink=0, parent=parent)
++    poly([(-w * .9, H * .84), (w * .9, H * .84), (0, H)], dark, x, y + 0.14 * t1, 0, th=0.08 * t1, ink=k1 * .6, parent=parent)
++
++
++def hills(y, h, color, seed=0, R=70.0, x0=0.0):
++    pts = [(-R, 0)]
++    for i in range(41):
++        u = -R + 2 * R * i / 40
++        pts.append((u, h * (0.62 + 0.28 * math.sin(u * 0.13 + seed) + 0.12 * math.sin(u * 0.31 + seed * 2))))
++    poly(pts + [(R, 0)], color, x0, y, 0, ink=0.14)
++
++
++def wave(y, h, color, phase=0.0, R=60.0, step=4.0):
++    pts, x = [(-R, 0)], -R
++    while x < R:
++        for k in range(8):
++            t = k / 8
++            pts.append((x + step * t, h * (0.62 + 0.38 * abs(math.sin(math.pi * (t + phase))))))
++        x += step
++    poly(pts + [(R, h * 0.62), (R, 0)], color, 0, y, 0, ink=0.10)
++
++
++def star(cx, cz, r):
++    return [(cx + (r if i % 2 == 0 else r * .45) * math.sin(math.pi * i / 5), cz + (r if i % 2 == 0 else r * .45) * math.cos(math.pi * i / 5)) for i in range(10)]
++
++
++def flat_text(body, x, y, z, size, color=INK, extrude=0.02):
++    """Text standing on a cut-out, readable from +y."""
++    return K.text(body, (x, y, z), size, color, extrude=extrude)
++
++
++def lights(night):
++    S.point((0, 8, 14), "#a9b8ff" if night else "#fff4dc", 500.0 if night else 260.0, 2.0)
++
++
++def london(lk):
++    night = bool(lk.get("night"))
++    floor("#2f3f78" if night else PAPER, "#4d62a8" if night else LINE)
++    c1, c2, c3, c4 = ("#4a5ea6", "#5b4f93", "#3d6d94", "#6a78b8") if night else ("#f2c9a0", "#e79a86", "#a9cfd8", "#f1dfae")
++    win = "#ffd977" if night else "#fbfbf4"
++    e = 2.6 if night else 0.0
++    roof = "#2b3568" if night else "#8a5a4a"
++    for i, (x, w, h) in enumerate(((-27, 8, 14), (-18.6, 7.4, 11), (15.5, 7, 12), (23.5, 8, 15), (31.5, 7.5, 11), (-35.5, 8, 11))):
++        house(x, -17 - (i % 2) * 1.6, w, h, (c1, c2, c3, c4)[i % 4], roof, win, i, e)
++    for i, x in enumerate(range(-44, 46, 8)):
++        house(x, -30 - (i % 2) * 1.4, 7.4, 15 + (i * 5) % 7, (c4, c3, c1, c2)[i % 4], roof, win, i + 1, e * 0.7)
++    for s in (-1, 1):                                                          # near street sides
++        for i, (y, w, h) in enumerate(((-5.5, 7, 12), (-11, 6.6, 15))):
++            house(s * (10.6 + i * 1.8), y, w, h, (c2, c4, c1, c3)[i + (s > 0)], roof, win, i + 2 + s, e)
++    big_ben(4.6, -23.5, 36, "#7d7fc4" if night else "#e9c77f", "#fff3c0" if night else "#fffdf2", "#454a8c" if night else "#a9803c", 3.0 if night else 0)
++    x, y = -6.0, -7.6                                                          # phone box and post box
++    poly(rect(0, 0, 2.6, 6.2) , "#d8342f", x, y); poly(rect(0, 1.0, 1.9, 4.0), win, x, y + 0.16, 0, th=0.1, ink=0.09, emit=e)
++    poly(rect(0, 5.25, 2.1, 0.6), "#fbfbf4", x, y + 0.16, 0, th=0.1, ink=0.06)
++    poly(rect(0, 1.0, 0.12, 4.0), "#d8342f", x, y + 0.26, 0, th=0.06, ink=0)
++    for k in (2.3, 3.6):
++        poly(rect(0, k, 1.9, 0.12), "#d8342f", x, y + 0.26, 0, th=0.06, ink=0)
++    for x in (-3.9, 6.6):                                                      # lamps
++        poly(rect(0, 0, 0.3, 7.0), "#1d2340", x, -10.2, 0, ink=0); poly([(-0.6, 7.0), (0.6, 7.0), (0.85, 8.6), (-0.85, 8.6)], "#ffe08a", x, -10.2, 0, emit=5.0 if night else 0.3, ink=0.08)
++        if night:
++            S.point((x, -9.2, 7.6), "#ffd58a", 130.0, 0.5)
++    if night:
++        poly(disc(0, 0, 4.4), "#fff0b5", -11, -44, 32, emit=2.2, ink=0)
++        for i in range(16):
++            poly(star(0, 0, 0.7 + (i % 3) * .3), "#fff6cf", -38 + i * 5.1, -46, 25 + (i * 7) % 17, emit=2.5, ink=0)
++    else:
++        clouds(-46)
++    lights(night)
++
++
++def clouds(y, col="#ffffff"):
++    for i, (x, z, s) in enumerate(((-20, 27, 1.0), (3, 33, 1.3), (24, 25, 0.9), (-36, 35, 1.1), (40, 34, 1.2))):
++        for dx, r in ((-2.4, 1.7), (0, 2.5), (2.6, 1.9)):
++            poly(disc(dx * s, 0, r * s, 18), col, x, y + 0.2 * (dx > 0) - 0.2 * (dx < 0), z, ink=0.12, th=0.1)
++
++
++def port(lk):
++    storm = bool(lk.get("night"))
++    floor("#39508e" if storm else "#7fb7d9", ruled=False)
++    q = "#8a8fc0" if storm else PAPER
++    B = S.Batch("pp_quay"); B.box((0, 6.0, 0.55), (120, 14.4, 1.1), S.mat("pp_q", q, 0.95)); B.box((0, -1.22, 0.98), (120, 0.1, 0.24), S.mat("pp_q2", INK, 0.9))
++    for i in range(-9, 10):
++        B.box((i * 4.1, 6.0, 1.108), (0.09, 14.2, 0.014), S.mat("pp_ql", "#6d74ab" if storm else LINE, 0.9))
++    B.build()
++    cs = ("#4d6bb4", "#4461a8", "#3b569b", "#334c8c", "#2c427c") if storm else ("#8cc9ea", "#78bbe2", "#65add9", "#549fce", "#4691c2")
++    for i, y in enumerate((-3.0, -9.0, -15.0, -22.0, -30.0)):
++        wave(y, 1.5 + i * 0.35, cs[i], 0.2 * i, step=4.0 + i * 0.6)
++    ink = "#26305e" if storm else "#a5563f"
++    for s, x in ((-1, -13.5), (1, 14.5)):                                      # cranes
++        poly(rect(0, 1.1, 1.3, 15), "#e0a23a", x, -1.9 - 0.4 * (s > 0)); poly([(-s * -3, 16), (s * -11, 19.6), (s * -11, 20.6), (s * 3, 17.6)], "#e0a23a", x, -2.3, 0)
++        poly(rect(-s * 9.6, 13.2, 0.12, 6.4), INK, x, -2.3, 0, ink=0); poly(rect(-s * 9.6, 11.4, 2.0, 1.8), "#c8432f", x, -2.3, 0)
++    hills(-44, 9, "#2a3768" if storm else "#a9cf9d", 1.0)
++    poly([(-1.7, 0), (1.7, 0), (1.1, 15), (-1.1, 15)], "#fbf6e6", 21, -42, 0); poly(rect(0, 15, 2.8, 2.6), "#ffe08a", 21, -42, 0, emit=6.0 if storm else 0.4); poly([(-1.9, 17.6), (1.9, 17.6), (0, 19.8)], "#c8432f", 21, -42, 0)
++    for z in (4, 9):
++        poly([(-1.45, z), (1.45, z), (1.3, z + 2.4), (-1.3, z + 2.4)], "#c8432f", 21, -41.8, 0, th=0.1, ink=0.06)
++    if storm:
++        poly(disc(0, 0, 4.0), "#fff0b5", -13, -58, 31, emit=2.0, ink=0)
++    else:
++        poly(disc(0, 0, 4.2), "#ffd35a", -13, -58, 31, emit=0.6); clouds(-54)
++    lights(storm)
++
++
++def grave(lk):
++    floor("#cfd8c4", "#a9b9a2")
++    hills(-34, 13, "#9fb3a5", 0.4); hills(-24, 8, "#b4c5b0", 2.0)
++    poly([(-5, 0), (5, 0), (5, 9), (2.2, 9), (2.2, 15), (0, 23), (-2.2, 15), (-2.2, 9), (-5, 9)], "#d8cdb4", -9, -21, 0, ink=0.16)
++    poly(disc(0, 12, 1.1), "#7f93c9", -9, -20.8, 0, th=0.1); poly(rect(0, 0, 2.2, 4.4), "#6b4a3a", -9, -20.8, 0, th=0.1); poly(rect(0, 23, 0.26, 2.6), INK, -9, -21, 0, ink=0); poly(rect(0, 24.2, 1.5, 0.26), INK, -9, -21, 0, ink=0)
++    for x, y, k in ((8.6, -9, 1), (12, -15, 1.3)):                            # bare trees
++        poly([(-.5, 0), (.5, 0), (.35, 5), (2.4, 8.4), (2.0, 8.7), (.3, 6.4), (.2, 10), (-.2, 10), (-.3, 7), (-2.2, 9.4), (-2.6, 9.0), (-.4, 5)], "#5a463c", x, y, 0, s=k)
++    for i, (x, y) in enumerate(((-5.6, -6), (6.2, -5), (-8.4, -10), (3.4, -11), (-2.6, -12), (10.5, -4))):
++        poly([(-1.1, 0), (1.1, 0), (1.1, 2.2), (.8, 2.9), (0, 3.2), (-.8, 2.9), (-1.1, 2.2)], ("#c3c6cf", "#b3b7c4")[i % 2], x, y, 0)
++    poly([(-2.3, 0), (2.3, 0), (2.3, 4.2), (1.7, 5.4), (0, 6.0), (-1.7, 5.4), (-2.3, 4.2)], "#e2e3ea", 0, -1.4, 0, th=0.6, ink=0.14)
++    flat_text("R.I.P.", 0, -1.05, 4.55, 1.15); flat_text("NOBODY", 0, -1.05, 3.2, 0.82, "#c8232c"); flat_text("1941 - 1942", 0, -1.05, 2.15, 0.5)
++    B = S.Batch("pv_mound"); B.box((0, 0.9, 0.2), (4.0, 3.2, 0.4), S.mat("pv_m", "#8a6a50", 0.95)); B.build()
++    for i, (x, c) in enumerate(((-2.6, "#d9486b"), (-3.3, "#ffd23f"), (2.7, "#ffffff"), (3.4, "#d9486b"))):
++        poly(rect(0, 0, 0.12, 1.2), "#4d8a5a", x, 1.6, 0, ink=0, th=0.08); poly(star(0, 1.5, 0.5), c, x, 1.7, 0, th=0.08, ink=0.05)
++    clouds(-46, "#eef1f5"); lights(False)
++
++
++def page(lk):
++    floor()
++    for i, (x, z, s, t) in enumerate(((-13, 13, 5, "?"), (12, 17, 6, "?"), (-7, 23, 4, "!"), (6, 25, 4, "?"), (-20, 22, 6, "!"), (20, 26, 6, "?"))):
++        flat_text(t, x, -25.4, z, s, ("#d9695f", "#7f93c9")[i % 2])
++    poly([(-60, 0), (60, 0), (60, 44), (-60, 44)], "#fbf5e4", 0, -26, 0, ink=0.2)
++    for i in range(14):
++        poly(rect(0, 3 + i * 2.8, 118, 0.09), LINE, 0, -25.86, 0, ink=0, th=0.05)
++    lights(False)
+diff --git a/bounce/render/garbo_props.py b/bounce/render/garbo_props.py
+new file mode 100644
+index 0000000..1f812e3
+--- /dev/null
++++ b/bounce/render/garbo_props.py
+@@ -0,0 +1,236 @@
++"""Props of the Garbo episode (sizes in core/propinfo.py). Base at z 0, front = +y."""
++import math
++
++import garbo_kit as G
++from proplib import _ftext
++
++PAPER, INK, RED, GOLD, WOOD, WOOD2, GREEN = "#f6efdc", "#2a2f3d", "#c8232c", "#f0b429", "#8a5530", "#5b3822", "#3aa655"
++
++
++def _c(k, pts, col, x=0, y=0, z=0, **kw):
++    G.poly(pts, col, x, y, z, parent=k.root, **kw)
++
++
++def _flat(k, body, size, x, y, z, col):
++    """Text lying on the ground, readable from the +y side."""
++    t = _ftext(k, body, size, (x, y, z), col)
++    o = k.root.children[-1]
++    o.rotation_euler = (0, 0, math.pi)
++    return t
++
++
++def _kubo_face(k, x, y, z, s, paper=True):
++    """Drawn Kubo portrait: hat, headphones, eyes, grin."""
++    d = 0.02
++    _c(k, G.disc(0, 0, 0.95 * s, 20), "#edbf99", x, y, z, th=0.04, ink=0.05 * s)
++    for q in (-1, 1):
++        _c(k, G.rect(q * 1.0 * s, -0.42 * s, 0.42 * s, 0.84 * s), GREEN, x, y + d, z, th=0.05, ink=0.05 * s)
++        _c(k, G.disc(q * 0.34 * s, 0.10 * s, 0.13 * s, 12), INK, x, y + d * 2, z, th=0.05, ink=0)
++    _c(k, [(-0.42 * s, -0.30 * s), (0.42 * s, -0.30 * s), (0.22 * s, -0.56 * s), (-0.22 * s, -0.56 * s)], "#ffffff", x, y + d * 2, z, th=0.05, ink=0.04 * s)
++    _c(k, G.rect(0, 0.52 * s, 2.6 * s, 0.18 * s), "#7a4e30", x, y + d * 3, z, th=0.05, ink=0.04 * s)
++    _c(k, [(-0.80 * s, 0.70 * s), (0.80 * s, 0.70 * s), (0.62 * s, 1.42 * s), (-0.62 * s, 1.42 * s)], "#7a4e30", x, y + d * 3, z, th=0.05, ink=0.04 * s)
++    _c(k, G.rect(0, 0.72 * s, 1.52 * s, 0.2 * s), INK, x, y + d * 5, z, th=0.05, ink=0)
++
++
++def _book(k, cov, title, sub, t=1.0):
++    k.box((1.9, 0.5, 2.5), (0, 0, 1.25), "#f3ead2", bevel=0.02)
++    for s in (-1, 1):
++        k.box((2.06, 0.09, 2.7), (0, s * 0.29, 1.25), cov, bevel=0.02)
++    k.box((0.1, 0.66, 2.7), (1.03, 0, 1.25), cov, bevel=0.02)
++    k.box((1.7, 0.03, 0.10), (0, 0.345, 2.42), GOLD, bevel=0); k.box((1.7, 0.03, 0.10), (0, 0.345, 0.1), GOLD, bevel=0)
++    _ftext(k, title, 0.42 * t, (0, 0.36, 1.92), "#fff4cf"); _ftext(k, sub, 0.30 * t, (0, 0.36, 1.45), "#fff4cf")
++
++
++def lib_book(k):
++    _book(k, "#2f5a4a", "BRITAIN", "A HISTORY", 0.9); k.box((0.6, 0.04, 0.44), (0.5, 0.36, 0.5), "#fffdf2", bevel=0); _ftext(k, "LIBRARY", 0.13, (0.5, 0.39, 0.5), RED)
++
++
++def guide(k):
++    _book(k, "#c8332f", "BRITAIN", "TOURIST GUIDE", 0.82); G.big_ben(0, 0.40, 1.15, "#f1dfae", "#ffffff", "#8a5a4a", parent=k.root)
++
++
++def umbrella(k):
++    k.cyl(0.07, 5.0, (0, 0, 2.5), WOOD2, sides=10); k.cyl(2.5, 0.95, (0, 0, 5.1), "#23262f", r2=0.12, sides=10, rough=0.6); k.cyl(0.05, 0.4, (0, 0, 5.7), GOLD, sides=8)
++
++
++def popup_book(k):
++    """Open pop-up book lying flat: cover, page, a tiny paper London on it."""
++    k.box((6.0, 3.6, 0.14), (0, 0, 0.07), "#7a2f3a", bevel=0.03); k.box((5.6, 3.3, 0.14), (0, 0, 0.2), PAPER, bevel=0.02)
++    for i in range(7):
++        k.box((5.2, 0.02, 0.01), (0, -1.3 + i * 0.42, 0.276), "#9db4d6", bevel=0)
++    for i, (x, w, h, c) in enumerate(((2.2, 0.8, 1.3, "#e79a86"), (1.5, 0.7, 1.0, "#a9cfd8"), (-2.2, 0.8, 1.2, "#f1dfae"), (-1.4, 0.7, 1.5, "#f2c9a0"))):
++        _c(k, [(-w / 2, 0), (w / 2, 0), (w / 2, h), (0, h + 0.35), (-w / 2, h)], c, x, -0.95 - 0.1 * (i % 2), 0.27, th=0.05, ink=0.035)
++        for r in range(2):
++            for q in (-1, 1):
++                _c(k, G.rect(q * w * 0.22, 0.3 + r * 0.42, 0.14, 0.22), "#5a6ea8", x, -0.90 - 0.1 * (i % 2), 0.27, th=0.04, ink=0)
++    _c(k, G.rect(0, 0, 0.45, 0.95), "#d8342f", -1.9, 0.35, 0.27, th=0.05, ink=0.04)
++
++
++def book_back(k):
++    """Upright half of the pop-up book, hinge at z 0 (pitch 90 closes it forward)."""
++    k.box((6.0, 0.14, 3.6), (0, -0.10, 1.8), "#7a2f3a", bevel=0.03); k.box((5.6, 0.12, 3.3), (0, 0.04, 1.8), "#cfe3ee", bevel=0.02)
++    G.big_ben(1.1, 0.14, 2.9, "#e9c77f", "#fffdf2", "#a9803c", parent=k.root)
++    for x, z, r in ((-1.6, 2.7, 0.3), (-1.2, 2.8, 0.38), (-0.8, 2.68, 0.28)):
++        _c(k, G.disc(0, 0, r, 14), "#ffffff", x, 0.13, z, th=0.04, ink=0.03)
++    _c(k, G.disc(0, 0, 0.3, 14), "#ffd35a", 2.3, 0.13, 3.0, th=0.04, ink=0.03)
++
++
++def book_shut(k):
++    k.box((6.0, 3.6, 0.5), (0, 0, 0.25), "#7a2f3a", bevel=0.05); _flat(k, "MY SPIES", 0.8, 0, 0.0, 0.52, GOLD)
++
++
++def pencil(k):
++    k.cyl(0.12, 2.0, (0, 0, 1.35), "#f5b921", sides=6); k.cyl(0.02, 0.35, (0, 0, 0.18), "#f3d9b0", r2=0.12, sides=6); k.cyl(0.125, 0.14, (0, 0, 2.42), "#c9ced6", sides=12); k.cyl(0.12, 0.2, (0, 0, 2.58), "#e8788a", sides=12)
++
++
++def london_flat(k):
++    """Stage flat: painted London (hinged at the floor)."""
++    k.box((17, 0.3, 17), (0, -0.2, 8.5), "#bfe0ee", bevel=0.02)
++    for s in (-1, 1):
++        k.box((0.5, 0.5, 17), (s * 8.3, -0.6, 8.5), WOOD, bevel=0.03)
++    for z in (3, 14):
++        k.box((16.4, 0.5, 0.5), (0, -0.6, z), WOOD, bevel=0.03)
++    for i, (x, w, h, c) in enumerate(((6.6, 3.4, 7, "#e79a86"), (3.3, 3.0, 5.6, "#a9cfd8"), (-2.8, 3.0, 6.0, "#f1dfae"), (-6.2, 3.6, 7.4, "#e79a86"))):
++        _c(k, [(-w / 2, 0), (w / 2, 0), (w / 2, h), (0, h + 1.5), (-w / 2, h)], c, x, 0.05 + 0.02 * (i % 2), 0, th=0.08, ink=0.1)
++        for r in range(2):
++            for q in (-1, 1):
++                _c(k, G.rect(q * w * 0.22, 2.6 + r * 2.0, 0.6, 1.1), "#5a6ea8", x, 0.14, 0, th=0.05, ink=0.05)
++    G.big_ben(1.9, 0.2, 14, "#e9c77f", "#fffdf2", "#a9803c", parent=k.root)
++    for x, z, r in ((-3.6, 13.4, 1.0), (-4.8, 13.1, 0.8), (-2.5, 13.1, 0.8)):
++        _c(k, G.disc(0, 0, r, 16), "#ffffff", x, 0.05 + 0.03 * (r > 0.9), z, th=0.06, ink=0.07)
++
++
++def _spy(k, coat, hat, eyes=0):
++    """Paper spy cut-out, 5.6 tall, on a small stand."""
++    k.box((2.6, 0.9, 0.16), (0, 0, 0.08), PAPER, bevel=0.02)
++    _c(k, [(-1.0, 0), (1.0, 0), (1.35, 3.0), (1.15, 3.7), (0.5, 3.9), (-0.5, 3.9), (-1.15, 3.7), (-1.35, 3.0)], coat, 0, 0, 0.1, ink=0.09)
++    _c(k, G.disc(0, 4.45, 0.72, 18), "#f3dcc0", 0, 0.05, 0.1, ink=0.07)
++    _c(k, G.rect(0, 4.85, 2.3, 0.2), hat, 0, 0.12, 0.1, ink=0.05); _c(k, [(-0.75, 5.05), (0.75, 5.05), (0.55, 5.75), (-0.55, 5.75)], hat, 0, 0.12, 0.1, ink=0.06)
++    if eyes == 0:
++        _c(k, G.rect(0, 4.42, 1.2, 0.26), INK, 0, 0.16, 0.1, th=0.06, ink=0)
++    else:
++        for s in (-1, 1):
++            _c(k, G.disc(s * 0.27, 4.52, 0.13, 10), INK, 0, 0.16, 0.1, th=0.06, ink=0)
++    if eyes == 2:
++        _c(k, [(-0.5, 4.15), (0, 4.3), (0.5, 4.15), (0.3, 4.05), (-0.3, 4.05)], INK, 0, 0.17, 0.1, th=0.06, ink=0)
++    _c(k, G.rect(0, 0.4, 0.07, 3.2), INK, 0, 0.13, 0.1, th=0.05, ink=0); _c(k, G.rect(0, 1.75, 2.25, 0.28), INK, 0, 0.13, 0.1, th=0.05, ink=0)
++
++
++def spy_a(k): _spy(k, "#8fa6d6", "#40548c", 0)
++def spy_b(k): _spy(k, "#e79a86", "#8e3b34", 2)
++def spy_c(k): _spy(k, "#a9cf9d", "#3f7a55", 1)
++
++
++def widow(k):
++    """Cardboard widow: black dress and veil, drawn tears."""
++    k.box((3.0, 1.0, 0.18), (0, 0, 0.09), PAPER, bevel=0.02)
++    _c(k, [(-1.9, 0), (1.9, 0), (0.85, 2.6), (1.15, 3.6), (0.5, 3.9), (-0.5, 3.9), (-1.15, 3.6), (-0.85, 2.6)], "#3b3f55", 0, 0, 0.1, ink=0.09)
++    _c(k, G.disc(0, 4.55, 0.78, 18), "#f3dcc0", 0, 0.05, 0.1, ink=0.07)
++    _c(k, [(-1.15, 3.6), (-1.0, 5.2), (0, 5.75), (1.0, 5.2), (1.15, 3.6), (0.86, 4.0), (0.74, 4.95), (0, 5.15), (-0.74, 4.95), (-0.86, 4.0)], "#22253a", 0, 0.12, 0.1, ink=0.06)
++    for s in (-1, 1):
++        _c(k, G.disc(s * 0.28, 4.62, 0.12, 10), INK, 0, 0.16, 0.1, th=0.06, ink=0); _c(k, [(s * 0.28 - 0.1, 4.2), (s * 0.28 + 0.1, 4.2), (s * 0.28, 4.48)], "#4f9bd8", 0, 0.16, 0.1, th=0.06, ink=0)
++    _c(k, [(-0.24, 4.05), (0, 4.17), (0.24, 4.05), (0, 4.1)], RED, 0, 0.16, 0.1, th=0.06, ink=0)
++    k.box((1.6, 0.06, 0.6), (0, 0.2, 1.3), PAPER, bevel=0); _ftext(k, "WIDOW", 0.36, (0, 0.24, 1.3), RED)
++
++
++def warship(k):
++    """Paper warship, 15 long, nose +x."""
++    _c(k, [(-7, 1.6), (-6.2, 0), (6.4, 0), (8.2, 2.6), (3, 1.9)], "#8d99b3", ink=0.12)
++    _c(k, [(-3.6, 1.7), (3.4, 1.9), (3.0, 3.8), (1.6, 3.8), (1.6, 5.4), (-0.6, 5.4), (-0.6, 3.8), (-3.2, 3.8)], "#b3bdd0", 0, -0.2, 0, ink=0.1)
++    for x in (-2.4, -1.3):
++        _c(k, [(x - 0.4, 3.7), (x + 0.4, 3.7), (x + 0.3, 6.0), (x - 0.5, 6.0)], "#5d6a88", 0, -0.42, 0, ink=0.08)
++    _c(k, G.rect(0.5, 5.4, 0.14, 3.0), INK, 0, -0.42, 0, ink=0); _c(k, [(0.5, 7.4), (-1.1, 7.9), (0.5, 8.4)], RED, 0, -0.42, 0, ink=0.05)
++    for x in (4.2, -5.0):
++        _c(k, [(x - 0.7, 1.7), (x + 0.7, 1.7), (x + 0.4, 2.7), (x + 2.4, 3.1), (x + 2.4, 3.35), (x - 0.4, 2.9)], "#6d7a98", 0, 0.2, 0, ink=0.07)
++    for i in range(5):
++        _c(k, G.disc(-3.8 + i * 1.7, 0.95, 0.24, 10), INK, 0, 0.12, 0, th=0.08, ink=0)
++
++
++def paper_plane(k):
++    _c(k, [(-4, 0.9), (-3.4, 0), (3.2, 0), (4.4, 0.7), (3.2, 1.5), (-2.8, 1.3), (-3.6, 2.8), (-4.6, 2.8)], "#7f8fb0", ink=0.09)
++    k.box((1.9, 8.6, 0.14), (0.6, 0, 0.75), "#93a2c0", bevel=0); k.box((1.0, 3.2, 0.12), (-3.8, 0, 1.3), "#93a2c0", bevel=0)
++    _c(k, G.disc(-2.0, 0.72, 0.34, 14), "#ffffff", 0, 0.1, 0, th=0.06, ink=0.07)
++
++
++def binocs(k):
++    for s in (-1, 1):
++        k.cyl(0.3, 1.1, (s * 0.36, 0, 0.5), "#23262f", rot=(90, 0, 0), sides=16); k.cyl(0.36, 0.2, (s * 0.36, 0.55, 0.5), "#3b3f4c", rot=(90, 0, 0), sides=16); k.cyl(0.26, 0.04, (s * 0.36, 0.67, 0.5), "#9fd0ff", rot=(90, 0, 0), sides=16)
++    k.box((0.3, 0.4, 0.2), (0, 0, 0.5), "#23262f", bevel=0.02)
++
++
++def stamp_big(k):
++    """Giant rubber stamp; z 0 = printing face."""
++    k.box((8.4, 6.4, 0.5), (0, 0, 0.25), RED, bevel=0.05); k.box((8.8, 6.8, 1.0), (0, 0, 1.0), WOOD, bevel=0.12); k.box((8.0, 6.0, 0.4), (0, 0, 1.7), WOOD2, bevel=0.08)
++    k.cyl(0.9, 3.6, (0, 0, 3.6), WOOD, r2=0.7, sides=24); k.sphere(1.7, (0, 0, 6.2), WOOD); k.torus(0.95, 0.22, (0, 0, 2.05), GOLD)
++
++
++def dead_mark(k):
++    """Flattened paper Kubo on the ground with the red stamp print."""
++    def lay(n0):
++        for o in list(k.root.children)[n0:]:
++            x, y, z = o.location
++            o.rotation_euler = (math.radians(90), 0, 0); o.location = (x, -z, 0.05 + max(0, y))
++    n = len(k.root.children)
++    _c(k, [(-1.7, -1.4), (1.7, -1.4), (1.7, 0.7), (-1.7, 0.7)], PAPER, 0, 0.0, 0, th=0.06, ink=0.08)
++    for s in (-1, 1):
++        _c(k, G.rect(s * 0.52, -3.3, 0.96, 1.9), "#e6dbc0", 0, 0.0, 0, th=0.06, ink=0.08); _c(k, G.rect(s * 2.25, -1.3, 0.96, 2.0), "#e6dbc0", 0, 0.0, 0, th=0.06, ink=0.08)
++    _kubo_face(k, 0, 0.04, 1.75, 1.0)
++    _c(k, [(-3.9, -1.75), (3.9, -1.75), (3.9, 0.35), (-3.9, 0.35)], "#fbe9e4", 0, 0.22, 0, th=0.04, ink=0.2, ink_col=RED)
++    lay(n)
++    _flat(k, "DECEASED", 1.28, 0, 0.72, 0.36, RED)
++
++
++def obit_paper(k):
++    """Newspaper front, 6 x 7.6."""
++    k.box((6.0, 0.10, 7.6), (0, 0, 3.8), "#f3ecd8", bevel=0); k.box((5.6, 0.05, 0.06), (0, 0.06, 6.35), INK, bevel=0); k.box((5.6, 0.05, 0.06), (0, 0.06, 7.35), INK, bevel=0)
++    _ftext(k, "THE DAILY NEWS", 0.62, (0, 0.07, 6.85), INK); _ftext(k, "SPY DIES", 1.12, (0, 0.07, 5.62), INK); _ftext(k, "AFTER LONG ILLNESS", 0.42, (0, 0.07, 4.80), RED)
++    k.box((2.9, 0.05, 3.1), (1.2, 0.06, 2.75), "#d9e3e8", bevel=0); k.box((3.0, 0.04, 3.2), (1.2, 0.045, 2.75), INK, bevel=0); _kubo_face(k, 1.2, 0.12, 2.45, 0.98)
++    for i in range(9):
++        k.box((2.2 - 0.5 * (i % 4 == 3), 0.03, 0.12), (-1.6, 0.06, 4.1 - i * 0.36), "#8a8fa0", bevel=0)
++    for i in range(2):
++        k.box((5.2 - i, 0.03, 0.12), (0.0, 0.06, 0.75 - i * 0.35), "#8a8fa0", bevel=0)
++
++
++def radio_set(k):
++    """Spy radio in a case with a morse key and a big glowing dial."""
++    k.box((3.4, 1.5, 2.0), (0, -0.2, 1.0), "#4a3626", bevel=0.06); k.box((3.1, 0.1, 1.7), (0, 0.56, 1.0), "#23262f", bevel=0.02)
++    k.cyl(0.55, 0.1, (0.75, 0.64, 1.25), "#ffd98a", rot=(90, 0, 0), sides=24, emit=3.0); k.box((0.06, 0.05, 0.5), (0.68, 0.71, 1.42), RED, rot=(0, 25, 0), bevel=0)
++    for i in range(3):
++        k.cyl(0.18, 0.2, (-0.2 - i * 0.5, 0.68, 0.55), "#d9a53c", rot=(90, 0, 0), sides=14)
++    for i in range(4):
++        k.box((1.2, 0.05, 0.08), (-0.75, 0.63, 1.05 + i * 0.2), "#6d7a98", bevel=0)
++    k.box((1.3, 0.8, 0.14), (-0.4, 1.7, 0.07), "#23262f", bevel=0.03); k.box((0.16, 0.8, 0.10), (-0.4, 1.7, 0.32), "#d9a53c", bevel=0.02); k.cyl(0.2, 0.12, (-0.4, 2.05, 0.42), "#23262f", sides=14)
++    k.cyl(0.04, 5.0, (-1.5, -0.6, 4.2), "#c9ced6", sides=8); k.sphere(0.14, (-1.5, -0.6, 6.7), "#ff5a3c", emit=8.0)
++
++
++def tank_toy(k):
++    k.box((1.5, 0.9, 0.34), (0, 0, 0.27), "#5f685e", bevel=0.05); k.box((0.8, 0.6, 0.3), (-0.05, 0, 0.58), "#7b8478", bevel=0.06); k.cyl(0.07, 0.9, (0.75, 0, 0.6), "#5f685e", rot=(0, 90, 0), sides=10)
++    for s in (-1, 1):
++        k.box((1.6, 0.22, 0.4), (0, s * 0.5, 0.2), "#23262f", bevel=0.06)
++
++
++def arrow_red(k):
++    """Flat arrow on the table pointing +y, 3 long."""
++    k.box((0.5, 1.9, 0.10), (0, 0.95, 0.05), RED, bevel=0.01); k.cyl(0.95, 0.10, (0, 2.1, 0.05), RED, rot=(0, 0, 90), sides=3, bevel=0)
++
++
++def x_mark(k):
++    for s in (-1, 1):
++        k.box((0.4, 2.2, 0.09 + 0.02 * s), (0, 0, 0.06), RED, rot=(0, 0, s * 45), bevel=0)
++
++
++def _medal(k, rib, face, sym):
++    for s in (-1, 1):
++        k.box((0.8, 0.14, 2.4), (s * 0.48, 0.02 * s, 3.5), rib[s > 0], rot=(0, s * 16, 0), bevel=0.02)
++    k.cyl(1.35, 0.26, (0, 0, 1.45), face, rot=(90, 0, 0), sides=32, rough=0.25)
++    if sym == "bars":
++        k.box((2.0, 0.10, 0.5), (0, 0.16, 1.45), "#e9edf2", bevel=0.02); k.box((0.5, 0.13, 2.0), (0, 0.16, 1.45), "#e9edf2", bevel=0.02)
++    else:
++        _c(k, G.star(0, 1.45, 1.0), "#fff0b5", 0, 0.16, 0, th=0.1, ink=0.05, ink_col="#a9803c")
++
++
++def medal_ger(k): _medal(k, ("#23262f", "#c9ced6"), "#5a6070", "bars")
++def medal_uk(k): _medal(k, ("#d9486b", "#d9486b"), GOLD, "star")
++
++
++BUILDERS = {n: f for n, f in globals().items() if callable(f) and getattr(f, "__module__", "") == __name__ and not n.startswith("_")}
+diff --git a/bounce/render/garbo_rooms.py b/bounce/render/garbo_rooms.py
+new file mode 100644
+index 0000000..7e26e12
+--- /dev/null
++++ b/bounce/render/garbo_rooms.py
+@@ -0,0 +1,218 @@
++"""Real-world rooms of the Garbo episode. Shared desk: top z 3.1 (x -4..4, y 0..3), chair seat at (0, -1.5). Look flags: late, table (map table instead of the desk)."""
++import math
++import random
++
++import garbo_kit as G
++import paris_kit as Q
++import sets as S
++import sets_school as K
++from sets import Batch, mat, emit_mat, _noise_mat
++
++X, Y0, Y1, H = 12.6, -8.0, 13.5, 12.6
++
++
++def desk(n, wood, dark, brass, panel=True):
++    D = Batch(n + "_desk")
++    D.box((0, 1.5, 2.95), (8.4, 3.4, 0.3), wood)
++    D.box((0, 2.9, 1.6), (7.6, 0.24, 2.4), dark)
++    for s in (-1, 1):
++        D.box((s * 3.2, 1.5, 1.4), (1.3, 2.7, 2.8), dark)
++    for x in (-2.4, 0, 2.4):
++        D.box((x, 3.06, 1.6), (2.0, 0.1, 1.7), wood); D.box((x, 3.14, 1.6), (0.3, 0.1, 0.3), brass)
++    D.box((0, -1.5, 1.42), (2.2, 2.0, 0.34), dark); D.box((0, -2.6, 2.9), (2.2, 0.32, 2.8), dark); D.box((0, -1.5, 0.7), (0.5, 0.5, 1.2), dark)
++    return D
++
++
++def lamp(D, x, y, col, brass, bulb):
++    D.cone((x, y, 3.1), 0.5, 0.4, 0.16, brass, sides=14); D.box((x, y, 3.9), (0.14, 0.14, 1.4), brass); D.cone((x, y, 4.4), 0.85, 0.42, 0.7, col, sides=14); D.box((x, y, 4.42), (0.7, 0.7, 0.06), bulb)
++
++
++def key_lights(late, warm="#fff0d8"):
++    K.area_light((0, 4.2, 12.0), (11.0, 9.0), 330.0 if late else 760.0, "#ffd9a0" if late else warm, shadow=True, square=True)
++    K.area_light((0, -4.4, 11.9), (10.0, 1.6), 240.0, "#ffe9c4", shadow=False, square=True)
++    S.point((3.0, 2.4, 3.9), "#ffd58a", 70.0, 0.4); S.point((-10, 5, 7), "#8fb2ff", 220.0, 1.5)
++
++
++def lisbon(lk):
++    late = bool(lk.get("late"))
++    rng = random.Random(5)
++    wood, dark, brass, wall = mat("lr_wood", "#a5683a", 0.5), mat("lr_dark", "#6b3f22", 0.55), mat("lr_brass", "#d9a53c", 0.3), mat("lr_wall", "#e2b66f", 0.9)
++    white, tile, tile2 = mat("lr_white", "#fbf5e4", 0.7), mat("lr_tile", "#f3f6fb", 0.3), mat("lr_tile2", "#3f74b8", 0.3)
++    cols = [mat("lr_b%d" % i, c, 0.75) for i, c in enumerate(("#b9383a", "#2f6d5a", "#2d4c8a", "#c98a2d", "#6b4a7d", "#efe3c4", "#8a4b2a"))]
++
++    def back(B):
++        for i in range(21):                                                    # azulejo dado
++            for r in range(3):
++                B.box((-12 + i * 1.2, -7.92, 0.62 + r * 1.2), (1.12, 0.12, 1.12), tile); B.box((-12 + i * 1.2, -7.84, 0.62 + r * 1.2), (0.62, 0.08, 0.62), tile2, yaw=0); B.box((-12 + i * 1.2, -7.78, 0.62 + r * 1.2), (0.26, 0.08, 0.26), tile)
++        B.box((0, -7.86, 3.78), (25, 0.28, 0.2), white)
++        for sx in (-1, 1):                                                     # bookshelves
++            x0 = sx * 7.9
++            B.box((x0, -7.1, 5.6), (7.0, 1.0, 11.2), dark)
++            for r in range(5):
++                B.box((x0, -6.5, 1.0 + r * 2.1), (6.5, 0.34, 1.86), mat("lr_in%d" % sx, "#3b2415", 0.8)); B.box((x0, -6.35, 0.05 + r * 2.1), (6.9, 0.9, 0.18), wood)
++                x = x0 - 3.1
++                while x < x0 + 2.9:
++                    w, h = rng.uniform(0.24, 0.46), rng.uniform(1.15, 1.62)
++                    if rng.random() > 0.1:
++                        c = rng.choice(cols); B.box((x + w / 2, -6.16, 0.15 + r * 2.1 + h / 2), (w - 0.04, 0.56, h), c); B.box((x + w / 2, -5.87, 0.15 + r * 2.1 + h * 0.72), (w - 0.10, 0.04, 0.12), brass)
++                    x += w
++        sky = emit_mat("lr_sky", "#22305f" if late else "#8fd0f2", 0.9 if late else 1.5)                    # window over the sea
++        B.box((0, -7.86, 7.4), (6.4, 0.3, 6.2), white); B.box((0, -7.68, 7.4), (5.6, 0.14, 5.4), sky)
++        if not late:
++            B.box((0, -7.585, 5.5), (5.6, 0.05, 1.6), emit_mat("lr_sea", "#2f86c9", 1.0))
++        for i, (x, h) in enumerate(((-2.2, 1.7), (-1.2, 2.3), (0.0, 1.5), (1.1, 2.0), (2.2, 2.6))):
++            B.box((x, -7.52, 4.7 + h / 2), (1.05, 0.06, h), mat("lr_h%d" % i, ("#f4d9c0", "#f7f0e2", "#f3c46b", "#e9a79a", "#fbf5e4")[i] if not late else "#33406e", 0.9)); B.box((x, -7.46, 4.7 + h + 0.12), (1.15, 0.05, 0.26), mat("lr_rf%d" % i, "#c4573a" if not late else "#5a3550", 0.9))
++            B.box((x, -7.46, 4.7 + h * 0.55), (0.24, 0.05, 0.4), emit_mat("lr_hw%d" % i, "#ffd98a" if late else "#6d8fb8", 2.5 if late else 0.8))
++        for q in (0,):
++            B.box((q, -7.38, 7.4), (0.18, 0.12, 5.4), white); B.box((q, -7.38, 8.6), (5.6, 0.12, 0.18), white)
++        for s in (-1, 1):
++            B.box((s * 3.15, -7.3, 7.5), (0.9, 0.3, 6.6), mat("lr_curt", "#b9383a", 0.9)); B.box((s * 3.75, -7.2, 7.5), (0.5, 0.3, 6.6), mat("lr_curt2", "#9c2c30", 0.9))
++        B.box((0, -7.15, 10.95), (8.6, 0.4, 0.3), brass)
++
++    def side(B, s, X_):
++        B.box((X_ - s * 0.12, 3, 1.8), (0.24, 21, 3.6), tile2); B.box((X_ - s * 0.2, 3, 3.7), (0.4, 21, 0.2), white)
++        for i, (y, w, h, c) in enumerate(((-2.5, 3.6, 4.4, "#cfe0b6"), (3.0, 2.6, 3.4, "#a9cfe8"), (7.6, 3.4, 4.0, "#f0d9a8"))):
++            B.box((X_ - s * 0.16, y, 7.4), (0.2, w + 0.5, h + 0.5), dark); B.box((X_ - s * 0.30, y, 7.4), (0.1, w, h), mat("lr_pic%d" % i, c, 0.8))
++            for k in range(5):
++                B.box((X_ - s * 0.37, y + rng.uniform(-w / 3, w / 3), 7.4 + rng.uniform(-h / 3, h / 3)), (0.04, rng.uniform(.4, 1.1), rng.uniform(.3, .9)), rng.choice(cols))
++    Q.room("lr", -X, X, Y0, Y1, H, wall, _noise_mat("lr_floor", "#a8683c", "#95592f", scale=7.0, rough=0.45), mat("lr_ceil", "#f0dfb8", 0.9), back, side)
++    B = Batch("lr_rug"); B.box((0, 2.0, 0.03), (13, 12, 0.05), mat("lr_rug", "#9c2c30", 0.95)); B.box((0, 2.0, 0.065), (11.8, 10.8, 0.02), mat("lr_rug2", "#e2b66f", 0.95)); B.box((0, 2.0, 0.085), (11.2, 10.2, 0.02), mat("lr_rug3", "#2d4c8a", 0.95)); B.build()
++    D = desk("lr", wood, dark, brass)
++    lamp(D, 3.5, 0.7, mat("lr_shade", "#2f8f5a", 0.4), brass, emit_mat("lr_bulb", "#ffe6a8", 9.0))
++    for i, (x, y, c, a) in enumerate(((-3.55, 0.75, 0, 8), (-3.5, 0.8, 1, -6), (-3.6, 0.7, 2, 12), (-3.5, 0.75, 3, 0))):
++        D.box((x, y, 3.27 + i * 0.36), (1.15, 1.6, 0.32), cols[c], yaw=a)
++    D.build(); key_lights(late)
++
++
++def _map_wall(B, z0, sea, land, ink, pin):
++    """Schematic wall map: Britain, the Channel, France (centre x 0, 9.4 x 7)."""
++    B.box((0, -7.72, z0), (10.4, 0.36, 7.6), mat("gm_fr", "#4a3322", 0.5)); B.box((0, -7.5, z0), (9.6, 0.14, 6.9), sea)
++    for x, z, w, h in ((1.0, 1.9, 1.7, 2.4), (0.6, 0.9, 2.6, 1.3), (0.2, 0.1, 3.4, 1.0), (1.6, 2.9, 1.2, 0.9), (3.6, 1.2, 1.3, 1.7), (-0.1, -2.7, 9.0, 1.3), (-2.6, -1.7, 3.6, 1.1), (1.9, -1.75, 1.0, 0.9)):
++        B.box((x, -7.40 + 0.004 * (w % 3), z0 + z), (w, 0.08, h), land)
++    for x, z in ((0.4, 0.2), (1.3, 1.2), (-0.6, 0.5), (1.2, 2.6), (-2.2, -1.6), (1.8, -1.7), (3.5, 1.2)):
++        B.box((x, -7.28, z0 + z), (0.28, 0.16, 0.28), pin)
++
++
++def german(lk):
++    late, table = bool(lk.get("late")), bool(lk.get("table"))
++    wall, wood, dark, brass = mat("go_wall", "#6f7f92", 0.9), mat("go_wood", "#5d4330", 0.5), mat("go_dark", "#3d2b20", 0.5), mat("go_brass", "#c9ced6", 0.3)
++    met = mat("go_met", "#4d5866", 0.4)
++
++    def back(B):
++        B.box((0, -7.8, 1.9), (26, 0.3, 3.8), wood); B.box((0, -7.7, 3.9), (26, 0.5, 0.24), dark)
++        for i in range(12):
++            B.box((-12.1 + i * 2.2, -7.62, 1.9), (0.16, 0.1, 3.4), dark)
++        _map_wall(B, 8.0, mat("gm_sea", "#a9c6d8", 0.9), mat("gm_land", "#d9cfa8", 0.9), None, mat("gm_pin", "#d3322d", 0.4))
++        for s in (-1, 1):
++            for k in range(2):
++                x = s * (7.6 + k * 2.3)
++                B.box((x, -6.7, 3.0), (2.2, 2.0, 6.0), met)
++                for r in range(4):
++                    B.box((x, -5.64, 0.9 + r * 1.45), (1.9, 0.12, 1.26), mat("go_met2", "#5d6a7a", 0.4)); B.box((x, -5.52, 1.1 + r * 1.45), (0.7, 0.14, 0.14), brass)
++        B.box((-9.0, -6.7, 6.5), (1.9, 1.6, 0.9), mat("go_box", "#b98d58", 0.9)); B.cone((8.8, -6.7, 6.0), 0.6, 0.6, 1.2, mat("go_globe0", "#3d2b20", 0.5), sides=12)
++
++    def side(B, s, X_):
++        B.box((X_ - s * 0.12, 3, 1.9), (0.24, 21, 3.8), wood)
++        for y in (0.5, 7.5):
++            B.box((X_ - s * 0.12, y, 7.4), (0.24, 4.4, 6.0), dark); B.box((X_ - s * 0.27, y, 7.4), (0.12, 3.8, 5.4), emit_mat("go_sky", "#26305e" if late else "#b7c6d6", 0.8 if late else 1.4))
++            B.box((X_ - s * 0.36, y, 7.4), (0.1, 0.16, 5.4), dark); B.box((X_ - s * 0.36, y, 8.4), (0.1, 3.8, 0.16), dark)
++    Q.room("go", -X, X, Y0, Y1, H, wall, _noise_mat("go_floor", "#6b5542", "#5d4938", scale=7.0, rough=0.4), mat("go_ceil", "#c3cad2", 0.9), back, side)
++    if table:
++        D = Batch("go_table")
++        D.box((0, 2.0, 2.85), (11.6, 8.0, 0.4), wood); D.box((0, 2.0, 1.3), (9.8, 6.2, 2.6), dark)
++        sea, land, sand = mat("gt_sea", "#7fb2d2", 0.8), mat("gt_land", "#a9c98a", 0.9), mat("gt_sand", "#ecdcae", 0.9)
++        D.box((0, 2.0, 3.08), (11.0, 7.4, 0.06), sea)
++        for x, y, w, h in ((-0.4, -1.2, 9.0, 1.1), (1.0, -0.55, 6.0, 0.5), (-3.4, -0.5, 1.8, 0.7)):            # England (top edge)
++            D.box((x, y, 3.15), (w, h, 0.10 + 0.01 * (w % 2)), land)
++        for x, y, w, h in ((0, 5.0, 10.9, 1.35), (3.0, 4.2, 4.9, 1.0), (-3.6, 3.9, 3.7, 1.6), (-4.2, 2.9, 2.5, 0.8)):   # France
++            D.box((x, y, 3.15), (w, h, 0.10 + 0.01 * (w % 2)), land)
++        D.box((2.6, 3.62, 3.14), (3.6, 0.3, 0.07), sand); D.box((-4.0, 2.42, 3.14), (2.2, 0.26, 0.07), sand)
++        D.build()
++        for t, x, y, z in (("NORMANDY", 2.7, 4.75, 0.62), ("CALAIS", -3.8, 3.55, 0.62), ("BRITAIN", 0.6, -1.0, 0.7)):
++            K.text(t, (x, y, 3.25), z, "#2a2f3d", rot=(0, 0, math.pi), extrude=0.01)
++        K.area_light((0, 3.0, 9.0), (6.0, 5.0), 330.0, "#ffe6b8", shadow=True, square=True)
++    else:
++        D = desk("go", wood, dark, brass)
++        lamp(D, 3.4, 0.8, mat("go_shade", "#2f6d5a", 0.4), brass, emit_mat("go_bulb", "#ffe6a8", 9.0))
++        D.box((-3.2, 1.2, 3.25), (1.5, 1.1, 0.3), mat("go_pap", "#fbf5e4", 0.9)); D.box((-3.2, 1.2, 3.47), (1.5, 1.1, 0.12), mat("go_pap2", "#d9cfa8", 0.9), yaw=8)
++        D.build()
++    key_lights(late, "#eef2fb")
++
++
++def british(lk):
++    late = bool(lk.get("late"))
++    wall, wood, dark, brass = mat("bo_wall", "#3f7a5c", 0.9), mat("bo_wood", "#9a5a32", 0.45), mat("bo_dark", "#64351c", 0.5), mat("bo_brass", "#e0b04a", 0.3)
++    stripe, white = mat("bo_wall2", "#4a8968", 0.9), mat("bo_white", "#f7f1e0", 0.7)
++
++    def back(B):
++        for i in range(13):
++            B.box((-12 + i * 2.0, -7.96, 8), (0.9, 0.06, 8.6), stripe)
++        B.box((0, -7.8, 1.9), (26, 0.3, 3.8), wood); B.box((0, -7.7, 3.9), (26, 0.5, 0.24), dark)
++        B.box((0, -7.72, 8.2), (5.4, 0.3, 6.6), brass); B.box((0, -7.52, 8.2), (4.6, 0.16, 5.8), mat("bo_pic", "#8fb8c9", 0.9))         # painting: a ship at sea
++        B.box((0, -7.41, 6.3), (4.6, 0.06, 2.0), mat("bo_sea", "#2f6d8a", 0.9))
++        for s in (-1, 1):
++            B.box((s * 8.6, -7.0, 5.5), (4.4, 1.1, 11.0), dark)
++            for r in range(5):
++                B.box((s * 8.6, -6.42, 1.1 + r * 2.1), (3.9, 0.2, 1.7), mat("bo_in", "#3b2010", 0.8))
++                for q in range(9):
++                    B.box((s * 8.6 - 1.7 + q * 0.42, -6.2, 1.0 + r * 2.1), (0.36, 0.4, 1.3 + 0.1 * ((q * 7 + r) % 3)), mat("bo_bk%d" % ((q + r) % 4), ("#7a2f3a", "#1f2f5c", "#c98a2d", "#2f5a4a")[(q + r) % 4], 0.7))
++        G.poly([(-1.5, 0), (1.3, 0), (1.8, 0.7), (-1.9, 0.7)], "#5a3a22", 0, -7.34, 6.9, th=0.05, ink=0.05)
++        for q, h in ((-0.7, 2.6), (0.7, 2.2)):
++            G.poly([(q - 0.6, 0.8), (q + 0.6, 0.8), (q + 0.4, h), (q - 0.4, h)], "#fbf5e4", 0, -7.34, 6.9, th=0.05, ink=0.04)
++
++    def side(B, s, X_):
++        B.box((X_ - s * 0.12, 3, 1.9), (0.24, 21, 3.8), wood)
++        for y in (0.5, 7.5):
++            B.box((X_ - s * 0.12, y, 7.4), (0.24, 4.4, 6.0), white); B.box((X_ - s * 0.27, y, 7.4), (0.12, 3.8, 5.4), emit_mat("bo_sky", "#c9d6e2", 1.4)); B.box((X_ - s * 0.36, y, 7.4), (0.1, 0.16, 5.4), white); B.box((X_ - s * 0.36, y, 8.4), (0.1, 3.8, 0.16), white)
++    Q.room("bo", -X, X, Y0, Y1, H, wall, _noise_mat("bo_floor", "#8a5633", "#7b4a2a", scale=7.0, rough=0.4), mat("bo_ceil", "#efe6d0", 0.9), back, side)
++    B = Batch("bo_rug"); B.box((0, 4.0, 0.03), (14, 13, 0.05), mat("bo_rug", "#8e2f3a", 0.95)); B.box((0, 4.0, 0.065), (12.8, 11.8, 0.02), mat("bo_rug2", "#d9b56a", 0.95)); B.box((0, 4.0, 0.085), (12.2, 11.2, 0.02), mat("bo_rug3", "#7a2530", 0.95)); B.build()
++    D = desk("bo", wood, dark, brass)
++    lamp(D, 3.4, 0.8, mat("bo_shade", "#2f8f5a", 0.4), brass, emit_mat("bo_bulb", "#ffe6a8", 9.0))
++    D.cone((-3.0, 1.3, 3.1), 0.62, 0.62, 0.08, white, sides=16); D.cone((-3.0, 1.3, 3.18), 0.24, 0.42, 0.5, white, sides=16); D.cone((-3.0, 1.3, 3.66), 0.36, 0.36, 0.03, mat("bo_tea", "#8a4b1c", 0.2), sides=16)
++    D.build(); key_lights(late, "#fff2dc")
++
++
++def plaza(lk):
++    """Sunny Lisbon seafront: wave mosaic pavement, tiled houses, a yellow tram, palms, the sea."""
++    a, b = mat("lp_a", "#f4efe2", 0.8), mat("lp_b", "#5a6070", 0.8)
++    S.plane("lp_floor", -60, -14, 60, 60, 0.0, a)
++    V, F = [], []
++    for r in range(14):                                                        # calçada waves
++        y0 = -11 + r * 2.6
++        for i in range(120):
++            x0, x1 = -30 + i * 0.5, -29.5 + i * 0.5
++            f = lambda x: y0 + 0.62 * math.sin(x * 0.9)  # noqa: E731
++            o = len(V); V += [(x0, f(x0), .02), (x1, f(x1), .02), (x1, f(x1) + 1.0, .02), (x0, f(x0) + 1.0, .02)]; F.append((o, o + 1, o + 2, o + 3))
++    G._obj("lp_wave", V, F, b)
++    S.plane("lp_sea", -200, -220, 200, -14.2, -1.2, mat("lp_sea", "#2f9fd6", 0.12))
++    B = Batch("lp_wall"); B.box((0, -14, 0.6), (120, 0.8, 1.6), mat("lp_w", "#fbf6e8", 0.8)); B.box((0, -14, 1.5), (120, 1.1, 0.24), mat("lp_w2", "#e6d9b8", 0.8))
++    rng = random.Random(3)
++    for s in (-1, 1):
++        for i in range(5):
++            x, y, h = s * (13.5 + 0.5 * (i % 2)), 1.0 - i * 3.3 + 6, 10 + (i * 5) % 6
++            c = mat("lp_h%d%d" % (i, s), ("#f3c46b", "#f2a497", "#8fc7dc", "#fbf5e4", "#a9d3a0")[(i + (s > 0) * 2) % 5], 0.85)
++            B.box((x, y, h / 2), (6, 3.25, h), c); B.box((x, y, h + 0.3), (6.5, 3.4, 0.6), mat("lp_rf", "#c4573a", 0.8))
++            for r in range(int(h / 3.2)):
++                z = 2.0 + r * 3.1; X_ = x - s * 3.05
++                B.box((X_, y, z), (0.14, 1.5, 2.1), mat("lp_wh", "#ffffff", 0.7)); B.box((X_ - s * 0.10, y, z), (0.12, 1.1, 1.7), mat("lp_gl", "#4f7fae", 0.2))
++                if r:
++                    B.box((X_ - s * 0.5, y, z - 1.1), (0.9, 1.9, 0.12), mat("lp_ir", "#23262f", 0.5)); B.box((X_ - s * 0.9, y, z - 0.6), (0.08, 1.9, 0.9), mat("lp_ir", "#23262f", 0.5))
++    for x, y in ((-7.6, -8.5), (8.0, -10.0)):                                  # palms
++        for k in range(8):
++            B.cone((x + 0.10 * k, y, k * 1.15), 0.42 - 0.02 * k, 0.36 - 0.02 * k, 1.2, mat("lp_tr%d" % (k % 2), ("#8a6440", "#7a5636")[k % 2], 0.9), sides=9)
++        for k in range(8):
++            t = math.radians(45 * k)
++            for j in range(3):
++                B.box((x + 0.8 + (0.9 + j * 1.15) * math.cos(t), y + (0.9 + j * 1.15) * math.sin(t), 9.4 - 0.28 * j * j), (1.4, 0.75 - 0.15 * j, 0.16), mat("lp_lf%d" % (k % 2), ("#3f9b4a", "#52b05a")[k % 2], 0.8), yaw=45 * k)
++    B.build()
++    T = Batch("lp_tram")                                                       # tram 28 style, parked by the sea
++    y, w, y2 = mat("lp_ty", "#ffc52e", 0.3), mat("lp_tw", "#fffaf0", 0.4), -11.0
++    T.box((-1.2, y2, 2.0), (9.0, 2.6, 2.2), y); T.box((-1.2, y2, 4.1), (9.0, 2.5, 2.0), w); T.box((-1.2, y2, 5.35), (9.6, 2.9, 0.5), y); T.box((-1.2, y2, 0.6), (7.0, 2.0, 0.7), mat("lp_tk", "#23262f", 0.6))
++    for i in range(6):
++        T.box((-4.7 + i * 1.4, y2 + 1.3, 4.1), (1.05, 0.14, 1.5), mat("lp_gl2", "#7fb6d9", 0.15))
++    T.box((-1.2, y2 + 1.36, 2.0), (8.8, 0.12, 0.3), mat("lp_tr", "#c8332f", 0.4)); T.build()
++    P = Batch("lp_par")                                                        # beach chair, parasol
++    P.box((5.4, -3.0, 0.9), (1.8, 3.2, 0.2), mat("lp_ch", "#e9486b", 0.7)); P.box((5.4, -4.8, 1.9), (1.8, 0.2, 2.0), mat("lp_ch2", "#fbf5e4", 0.7)); P.box((7.0, -4.0, 3.4), (0.16, 0.16, 6.8), mat("lp_po", "#fbf5e4", 0.6))
++    for i in range(5):
++        P.cone((7.0, -4.0, 6.2 + i * 0.22), 3.0 - i * 0.55, 2.45 - i * 0.55, 0.22, mat("lp_pa%d" % (i % 2), ("#e2453b", "#ffffff")[i % 2], 0.8), sides=12)
++    P.build()
 diff --git a/bounce/render/paris_kit.py b/bounce/render/paris_kit.py
 new file mode 100644
 index 0000000..e78fd2e
@@ -2718,7 +3444,7 @@ index 0000000..695ae21
 +
 +BUILDERS = {n: f for n, f in globals().items() if callable(f) and not n.startswith("_") and n != "math"}
 diff --git a/bounce/render/proplib.py b/bounce/render/proplib.py
-index 87e808e..7486810 100644
+index 87e808e..a55f109 100644
 --- a/bounce/render/proplib.py
 +++ b/bounce/render/proplib.py
 @@ -165,10 +165,18 @@ def pizza_slice(k):
@@ -2813,7 +3539,7 @@ index 87e808e..7486810 100644
  
  
  def soccer_ball(k):
-@@ -606,15 +645,349 @@ def finish_ribbon(k):
+@@ -606,15 +645,351 @@ def finish_ribbon(k):
          k.box((0.45, 0.22, 0.45), (x * 1.1, 0.02, 4.3), "#111827" if x % 2 else "#ffffff", rough=0.6, bevel=0.0)
  
  
@@ -3162,6 +3888,8 @@ index 87e808e..7486810 100644
 +        BUILDERS.update(petrov_props.BUILDERS)
 +        import cooper_props
 +        BUILDERS.update(cooper_props.BUILDERS)
++        import garbo_props
++        BUILDERS.update(garbo_props.BUILDERS)
      k = Kit("prop_" + name)
      BUILDERS[name](k)
      if parent is not None:
@@ -3553,6 +4281,26 @@ index 0000000..2caa32e
 +            B.box((0, s * 3.0, 1.65), (14, 0.2, 0.2), hull)
 +    B.build()
 +    S.point((-3.5, 3.0, 7.0), "#ffd9a0", 420.0, 0.8); S.point((0, -4.5, 6.0), "#bcd0ff", 420.0, 0.8); S.point((0, -88, 16), "#ffcf80", 5000.0, 3.0)
+diff --git a/bounce/render/setlib/brit_office.json b/bounce/render/setlib/brit_office.json
+new file mode 100644
+index 0000000..d42ee09
+--- /dev/null
++++ b/bounce/render/setlib/brit_office.json
+@@ -0,0 +1 @@
++{"use": "British office 1941: green wallpaper, ship painting, desk", "look": "room", "surface": "wood", "stage": [-7, -5.5, 7, 9], "spots": [], "ambience": null, "lanes": [], "regions": []}
+\ No newline at end of file
+diff --git a/bounce/render/setlib/brit_office.py b/bounce/render/setlib/brit_office.py
+new file mode 100644
+index 0000000..10a182d
+--- /dev/null
++++ b/bounce/render/setlib/brit_office.py
+@@ -0,0 +1,6 @@
++"""brit_office: British office 1941: green wallpaper, ship painting, desk (garbo_rooms.british)."""
++import garbo_rooms as G
++
++
++def build(rng, lk):
++    G.british(lk)
 diff --git a/bounce/render/setlib/bunker.json b/bounce/render/setlib/bunker.json
 new file mode 100644
 index 0000000..e731ee8
@@ -4176,6 +4924,26 @@ index 0000000..5b69474
 +    S.point((-3.0, 3.5, 8.6), "#ffdcae", 420.0 if not night else 260.0, 1.5)
 +    K.area_light((0, 1.0, 10.4), (10.0, 8.0), 420.0 if not night else 170.0, "#ffe9cc" if not night else "#a9bcff", shadow=True, square=True)
 +    S.point((-0.2, -6.6, 6.2), "#ffc27a" if not night else "#6f8cff", 420.0, 1.0)
+diff --git a/bounce/render/setlib/ger_office.json b/bounce/render/setlib/ger_office.json
+new file mode 100644
+index 0000000..88a6035
+--- /dev/null
++++ b/bounce/render/setlib/ger_office.json
+@@ -0,0 +1 @@
++{"use": "German intelligence office 1941: wall map, desk; look table = big map table", "look": "room", "surface": "wood", "stage": [-7, -5.5, 7, 9], "spots": [], "ambience": null, "lanes": [], "regions": []}
+\ No newline at end of file
+diff --git a/bounce/render/setlib/ger_office.py b/bounce/render/setlib/ger_office.py
+new file mode 100644
+index 0000000..b10df02
+--- /dev/null
++++ b/bounce/render/setlib/ger_office.py
+@@ -0,0 +1,6 @@
++"""ger_office: German intelligence office 1941: wall map, desk; look table = big map table (garbo_rooms.german)."""
++import garbo_rooms as G
++
++
++def build(rng, lk):
++    G.german(lk)
 diff --git a/bounce/render/setlib/hotel_salon.json b/bounce/render/setlib/hotel_salon.json
 new file mode 100644
 index 0000000..99dae2a
@@ -4359,6 +5127,46 @@ index 0000000..a012703
 +    S.point((2.4, -3.4, 7.3), "#7fa0ff", 380.0, 0.8)
 +    S.point((0, 7.5, 8.5), "#ffd9a0", 520.0, 1.0)
 +    K.area_light((0, 0, 10.6), (6.0, 6.0), 170.0, "#cfdcff", shadow=True, square=True)
+diff --git a/bounce/render/setlib/lisbon_plaza.json b/bounce/render/setlib/lisbon_plaza.json
+new file mode 100644
+index 0000000..9b72544
+--- /dev/null
++++ b/bounce/render/setlib/lisbon_plaza.json
+@@ -0,0 +1 @@
++{"use": "sunny Lisbon seafront: mosaic pavement, tram, palms", "look": "day", "surface": "wood", "stage": [-8, -4, 8, 10], "spots": [], "ambience": null, "lanes": [], "regions": []}
+\ No newline at end of file
+diff --git a/bounce/render/setlib/lisbon_plaza.py b/bounce/render/setlib/lisbon_plaza.py
+new file mode 100644
+index 0000000..4200791
+--- /dev/null
++++ b/bounce/render/setlib/lisbon_plaza.py
+@@ -0,0 +1,6 @@
++"""lisbon_plaza: sunny Lisbon seafront: mosaic pavement, tram, palms (garbo_rooms.plaza)."""
++import garbo_rooms as G
++
++
++def build(rng, lk):
++    G.plaza(lk)
+diff --git a/bounce/render/setlib/lisbon_room.json b/bounce/render/setlib/lisbon_room.json
+new file mode 100644
+index 0000000..68adeba
+--- /dev/null
++++ b/bounce/render/setlib/lisbon_room.json
+@@ -0,0 +1 @@
++{"use": "Pujol's study in Lisbon: bookshelves, tiles, sea window, desk", "look": "room", "surface": "wood", "stage": [-7, -5.5, 7, 9], "spots": [], "ambience": null, "lanes": [], "regions": []}
+\ No newline at end of file
+diff --git a/bounce/render/setlib/lisbon_room.py b/bounce/render/setlib/lisbon_room.py
+new file mode 100644
+index 0000000..b3190d5
+--- /dev/null
++++ b/bounce/render/setlib/lisbon_room.py
+@@ -0,0 +1,6 @@
++"""lisbon_room: Pujol's study in Lisbon: bookshelves, tiles, sea window, desk (garbo_rooms.lisbon)."""
++import garbo_rooms as G
++
++
++def build(rng, lk):
++    G.lisbon(lk)
 diff --git a/bounce/render/setlib/orbit.json b/bounce/render/setlib/orbit.json
 new file mode 100644
 index 0000000..d8cdfb8
@@ -4416,6 +5224,86 @@ index 0000000..e240400
 +        d, s = 330.0, rng.uniform(0.35, 1.2)
 +        T.box((d * math.cos(a) * math.cos(e), d * math.sin(a) * math.cos(e), d * math.sin(e)), (s, s, s), st_[rng.randrange(3)])
 +    T.build(shadows=False)
+diff --git a/bounce/render/setlib/paper_grave.json b/bounce/render/setlib/paper_grave.json
+new file mode 100644
+index 0000000..618424c
+--- /dev/null
++++ b/bounce/render/setlib/paper_grave.json
+@@ -0,0 +1 @@
++{"use": "paper graveyard, funeral", "look": "day", "surface": "wood", "stage": [-9, -4, 9, 9], "spots": [], "ambience": null, "lanes": [], "regions": []}
+\ No newline at end of file
+diff --git a/bounce/render/setlib/paper_grave.py b/bounce/render/setlib/paper_grave.py
+new file mode 100644
+index 0000000..081b92f
+--- /dev/null
++++ b/bounce/render/setlib/paper_grave.py
+@@ -0,0 +1,6 @@
++"""paper_grave: paper graveyard, funeral (Garbo episode, garbo_kit.grave). look {"night": true} = night colours."""
++import garbo_kit as G
++
++
++def build(rng, lk):
++    G.grave(lk)
+diff --git a/bounce/render/setlib/paper_london.json b/bounce/render/setlib/paper_london.json
+new file mode 100644
+index 0000000..9801e7f
+--- /dev/null
++++ b/bounce/render/setlib/paper_london.json
+@@ -0,0 +1 @@
++{"use": "pop-up paper London street, day or night", "look": "day", "surface": "wood", "stage": [-9, -6, 9, 9], "spots": [], "ambience": null, "lanes": [], "regions": []}
+\ No newline at end of file
+diff --git a/bounce/render/setlib/paper_london.py b/bounce/render/setlib/paper_london.py
+new file mode 100644
+index 0000000..e9cf901
+--- /dev/null
++++ b/bounce/render/setlib/paper_london.py
+@@ -0,0 +1,6 @@
++"""paper_london: pop-up paper London street, day or night (Garbo episode, garbo_kit.london). look {"night": true} = night colours."""
++import garbo_kit as G
++
++
++def build(rng, lk):
++    G.london(lk)
+diff --git a/bounce/render/setlib/paper_page.json b/bounce/render/setlib/paper_page.json
+new file mode 100644
+index 0000000..0792527
+--- /dev/null
++++ b/bounce/render/setlib/paper_page.json
+@@ -0,0 +1 @@
++{"use": "blank ruled page, doodles", "look": "day", "surface": "wood", "stage": [-14, -14, 14, 12], "spots": [], "ambience": null, "lanes": [], "regions": []}
+\ No newline at end of file
+diff --git a/bounce/render/setlib/paper_page.py b/bounce/render/setlib/paper_page.py
+new file mode 100644
+index 0000000..e4a2d7b
+--- /dev/null
++++ b/bounce/render/setlib/paper_page.py
+@@ -0,0 +1,6 @@
++"""paper_page: blank ruled page, doodles (Garbo episode, garbo_kit.page). look {"night": true} = night colours."""
++import garbo_kit as G
++
++
++def build(rng, lk):
++    G.page(lk)
+diff --git a/bounce/render/setlib/paper_port.json b/bounce/render/setlib/paper_port.json
+new file mode 100644
+index 0000000..c5dd071
+--- /dev/null
++++ b/bounce/render/setlib/paper_port.json
+@@ -0,0 +1 @@
++{"use": "paper harbour, quay, waves, cranes", "look": "day", "surface": "wood", "stage": [-10, 0, 10, 10], "spots": [], "ambience": null, "lanes": [], "regions": []}
+\ No newline at end of file
+diff --git a/bounce/render/setlib/paper_port.py b/bounce/render/setlib/paper_port.py
+new file mode 100644
+index 0000000..860b98a
+--- /dev/null
++++ b/bounce/render/setlib/paper_port.py
+@@ -0,0 +1,6 @@
++"""paper_port: paper harbour, quay, waves, cranes (Garbo episode, garbo_kit.port). look {"night": true} = night colours."""
++import garbo_kit as G
++
++
++def build(rng, lk):
++    G.port(lk)
 diff --git a/bounce/render/setlib/paris_plaza.json b/bounce/render/setlib/paris_plaza.json
 new file mode 100644
 index 0000000..acdca0e

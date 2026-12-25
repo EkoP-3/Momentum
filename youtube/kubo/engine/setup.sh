@@ -32,12 +32,13 @@ if ! ldconfig -p 2>/dev/null | grep -q libEGL.so.1; then    # bpy render needs E
   (apt-get install -y -q libegl1 libgl1 >/dev/null 2>&1 || (apt-get update -q >/dev/null && apt-get install -y -q libegl1 libgl1 >/dev/null)) || true
 fi
 [ -x "$VENV/bin/python" ] || python3 -m venv "$VENV"
-"$VENV/bin/pip" install -q bpy==5.3.1 scipy opencv-python-headless soundfile pillow numpy
+"$VENV/bin/pip" install -q bpy==5.3.1 pocketsphinx scipy opencv-python-headless soundfile pillow numpy
 "$VENV/bin/python" "$HERE/make_avatars.py"      # agent + pilot (Forever Ticket)
 "$VENV/bin/python" "$HERE/make_costumes.py"      # 1920ler kostümleri (Eiffel Sale)
 "$VENV/bin/python" "$HERE/make_costumes_1518.py"  # 1518 Strazburg kostümleri (Dance Plague)
 "$VENV/bin/python" "$HERE/make_costumes_1983.py"  # 1983 Sovyet üniformaları (Petrov)
 "$VENV/bin/python" "$HERE/make_costumes_1971.py"  # 1971 kostümleri (D.B. Cooper)
+"$VENV/bin/python" "$HERE/make_costumes_1941.py"  # 1941 kostümleri (Garbo)
 mkdir -p assets/generated && cp "$HERE/avatar/cooper_tv.png" assets/generated/   # son sahnedeki TV görüntüsü
 mkdir -p "$HOME/blender_shim"
 sed "s#^PY = .*#PY = \"$VENV/bin/python\"#; 1s#.*#\#!$VENV/bin/python#" "$HERE/blender_shim.py" > "$HOME/blender_shim/blender"
