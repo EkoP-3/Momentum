@@ -1,0 +1,44 @@
+# Üretim notları
+
+Kurulum ve dosyalar: `youtube/kubo/engine/README.md`. Son örnek bölüm: `engine/stories/cooper/` (plan) ve `stories/cooper/` (kurgu).
+
+## Sıra
+1. `engine/setup.sh` motoru, avatarları ve Blender köprüsünü kurar.
+2. Ses → `bounce/tools/vo_prep.py` ile kelime zamanları → `mkplan.py` ile `plan.json`.
+3. Kostüm ve setler. Her karaktere önden ve 3/4 açıdan bak.
+4. Hareketi render etmeden gör: `python bounce/tools/stickview.py <klip> <çıktı.jpg> 1,2,3 6 cam`.
+5. Sahne başına düşük çözünürlükte önizleme: oran, kadraj, yön (yaw -90 = +x'e bakar), anlatılan nesne ekranda mı.
+6. Tam render, `blend_grade.py`, `compose.py`.
+7. Son kontrol: konuşma metinle aynı mı, sessiz boşluk, ses yüksekliği (≈ -14 LUFS), siyah kare, titreme, karelerden oluşan genel görünüm.
+
+## Render
+- Kalite sabit: 720x1280, samples 12. Ekran kartı yok, kare başına yaklaşık 13–18 sn.
+- 4 yardımcı bulut oturumu + bu oturum ile 24 sahne yaklaşık 1 saat sürdü (Cooper). Aynı makinedeki alt ajanlar render'ı hızlandırmaz.
+- Yardımcı oturum: `engine/render_part.sh <hikaye> <klip> "<sahneler>"`, `parts/seg_XX.mp4` dosyasını kendi dalına gönderir. Komutu takip edilen arka plan görevi olarak başlatsın; `nohup` ile oturum boşa düşünce render ölüyor.
+- Gelen mp4'leri `segs/<i>/frames/%04d.png` olarak aç, sonra `SEG=i python bounce/run.py <klip>/story.py --fps 24 --curves --out <klip>/segs/i` ile bake üret, ardından `story_render.py ... --only-post`.
+- Bitince yardımcı oturumları arşivle, yedek zamanlı görevi sil.
+
+## Hareketler (`do`)
+| `do` | ne yapar |
+|---|---|
+| `dash` (to, skid, wind) | geri yaslanır, koşar, kayarak durur. `run` yerine kullan |
+| `sneak` (to) | sinsi yürüyüş |
+| `stumble` (dist) | tökezler, toparlanır |
+| `push_along` (to, prop) | eşyayı iter; `prop` = eşyanın `name`'i |
+| `throw` (item, to, at) | `to` karakterse yakalar, `[x,y,z]` ise yere düşer; `at` en az 0.7 |
+| `dance` (until, style, bpm) | groove, floss, robot, spin |
+| `laugh`, `panic` (until, reach) | gülme; kollar havada koşma |
+| `handshake` (to), `shove` (to, dist), `drag` (target, to) | ikili temas; tokalaşma aralığı 4.2 |
+| `pose` / `point` + `"antic": true` | pozdan önce küçük ters hareket |
+
+Kamera (`shots`): `"via": "whip"` / `"fly"`, `"handheld": 0.6-1.0`, `"track": "side|front|back|low"`, `"crash"`, `"dutch"`, `orbit`, `punch`, height `"top"`, `roll` 0.3–0.5. Plan düzeyinde `"blur": 0.4`. Hızlı koşuda takip kamerasına `"follow": 0.35` ver.
+
+## Tuzaklar
+- **İç içe geçen parçalar** (kullanıcı Cooper'da fark etti): `make_costumes_1971.py` içindeki `fit()` ve `faces()` kullan. Kolları kavuşturan pozlardan (`arms_crossed`) kaçın, yan yana karakterlerin arası en az 5 birim.
+- **Titreyen arka plan:** iki yüzey aynı düzlemdeyse kare kare yer değiştirir. Dekorun ön yüzü arkasındakinden en az 5 cm önde olsun; üst üste iki BLENDED obje kullanma.
+- **Dikey kadraj dar:** 3 kişi 7+ birim aralıklıysa kamera çok uzaklaşır; 5–5.7 aralık ya da daha yakın çekim kullan.
+- Yürüyen kalabalık kadrajın içinden başlasın (x ±3), yoksa ilk saniye boş görünür.
+- Oturan karaktere adlı poz verme, ayağa kalkar. Yalnız kol/kafa kanalı ver: `{"rarm.swing": 118, "rarm.twist": 30}`. Sahne başında oturuyorsa `"seated": true`, kollar masadaysa `"table": true`.
+- Değişen eşya veya ekran için `path` ile zıplatma, `show` / `hide` kullan; yoksa bulanıklıkta ara kareler görünür.
+- Ayna yansıtmaz: aynanın gözünden çek, kurguda `"mirror"` ile ters çevir.
+- `park` seti kare başına `baseplate`'in yaklaşık iki katı sürer.
