@@ -480,7 +480,7 @@ def mix_audio(cfg, out_wav):
                 f"atrim=0:{dur}{tempo},atrim=0:{out_dur:.3f},asplit=2[voice][key]")
     mv = cfg.get("music_vol", 0.22)
     filt.append(f"[1:a]aresample=48000,volume={mv},atrim=0:{out_dur:.3f},"
-                f"afade=t=in:d=0.4,afade=t=out:st={out_dur - 1.8:.3f}:d=1.8[mus]")
+                f"afade=t=in:d={cfg.get('music_fade', 0.4)},afade=t=out:st={out_dur - 1.8:.3f}:d=1.8[mus]")
     filt.append(f"[mus][key]sidechaincompress=threshold=0.04:ratio={cfg.get('duck_ratio', 6)}"
                 f":attack=30:release=350[duck]")
     filt.append(f"[voice][duck]amix=inputs=2:normalize=0:duration=first,"

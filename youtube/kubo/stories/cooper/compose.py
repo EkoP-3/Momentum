@@ -212,7 +212,7 @@ def config(clip, work):
            (c2, at("years") + 0.25, "YEAR", [str(y) for y in range(1972, 1981)])]
     pages = [a + (b - a) * k / len(v) for a, b, _, v in cal for k in range(1, len(v))]
     t_wide = at("with", 2) + 0.62
-    mus = music_env(work, [(0, 1.0), (at("gone") - 0.15, 1.0), (at("gone") + 0.1, 0.0), (s(16) - 0.05, 0.0), (s(16) + 0.05, 1.0), (s(27), 1.0), (s(27) + 0.4, 0.6),
+    mus = music_env(work, [(0, 1.7), (s(1) - 0.3, 1.5), (s(4), 1.0), (at("gone") - 0.15, 1.0), (at("gone") + 0.1, 0.0), (s(16) - 0.05, 0.0), (s(16) + 0.05, 1.0), (s(27), 1.0), (s(27) + 0.4, 0.6),
                            (s(28), 0.6), (at("or"), 0.6), (at("or") + 0.3, 1.0), (s(29), 1.0), (s(29) + 0.3, 0.5), (t_off - 0.02, 0.8), (t_off + 0.05, 0.0)])
     bolts = [1.0, at("nobody"), s(13) + 0.06, at("raging"), at("storm"), s(15) + 0.62]
     return {
@@ -220,7 +220,7 @@ def config(clip, work):
         "frames": os.path.join(clip, "frames"), "frame_fmt": os.path.join(clip, "frames", "%04d.png"), "shots": [],
         "words": os.path.join(HERE, "words.json"),
         "narration": os.path.join(clip, "audio", "final_audio.wav"),
-        "music": mus, "music_start": 0.0, "music_vol": 0.22,
+        "music": mus, "music_start": 0.0, "music_vol": 0.40, "music_fade": 0.02, "duck_ratio": 1.7,
         "caption_y": 205, "caption_size": 62, "caption_mode": "word", "caption_case": "lower",
         "titles": [], "cutaways": [],
         "overlays": [
@@ -243,8 +243,8 @@ def config(clip, work):
         + [(AU("key"), t0 + k / v, 0.3 if k % 3 else 0.38) for t0, m, v in ((at("two"), 8, CPS), (s(1), 25, 32), (at("five"), 6, CPS), (at("fortyfive"), 11, CPS), (t_wide, 9, 22)) for k in range(m)]
         + [(snd("wood_knock_2"), at("his") + 0.3, 0.6)]
         + [(WH[i % 3], t - 0.12, 0.24) for i, t in enumerate(cuts) if t not in quiet]
-        + [(AU("wind"), 0.0, 0.34), (AU("jet"), 0.0, 0.4), (WH[2], 0.28, 0.6), (BOOM, 0.3, 0.4), (AU("glint"), at("two"), 0.3), (AU("fall"), 3.9, 0.4)]
-        + [(AU("thunder"), t + 0.03, 0.42) for t in bolts]
+        + [(AU("wind"), 0.0, 0.12), (AU("jet"), 0.0, 0.14), (WH[2], 0.28, 0.4), (BOOM, 0.3, 0.3), (AU("glint"), at("two"), 0.3), (AU("fall"), 3.9, 0.4)]
+        + [(AU("thunder"), t + 0.03, 0.42 if t > 6 else 0.2) for t in bolts]
         + [(AU("jet"), s(1) - 0.3, 0.16), (snd("ui_confirm_1"), at("ticket"), 0.35), (snd("ui_question_1"), at("name"), 0.3)]
         + [(AU("jet"), s(4) - 0.5, 0.34), (snd("cloth_1"), at("hands"), 0.5), (AU("bomb"), at("has"), 0.12), (BOOM, at("bomb"), 0.6)]
         + [(snd("bodyfall_%d" % k), s(7) + a, 0.55) for k, a in enumerate((0.32, 0.5, 0.62))] + [(snd("bodyfall_%d" % (k + 1)), s(8) + a, 0.5) for k, a in enumerate((0.3, 0.42, 0.6, 0.75))]

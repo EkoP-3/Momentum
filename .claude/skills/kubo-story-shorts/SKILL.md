@@ -201,3 +201,5 @@ Hız ve kontrol:
 - Sahnede değişen eşya/ekran için `path` ile zıplatma, `show` / `hide` kullan; yoksa bulanıklıkta ara kareler görünür.
 - Ekranda yazı olan setlerde altyazı ekranın üstüne binmesin (`caption_y` 205).
 - **Bilgi yazıları (tarih, para, yer):** parlak çerçeveli kart KULLANMA (kullanıcı "alakasız ve düzensiz" buldu). Kutusuz, küçük (≈54 px), hep aynı yerde (sol alt, y≈1010–1040), dönemin yazı stiliyle ve harf harf yaz; mümkünse sahnedeki bir nesnenin üstüne koy (mühür, fiş). Örnek: `stories/cooper/compose.py` içindeki `typed()` ve `stamp()`. Yazı, sahnenin gerçek kesme anında bitsin.
+- **Müzik ilk kareden duyulmalı** (kullanıcı isteği): `music_fade` 0.02, `duck_ratio` ≈1.7, `music_vol` ≈0.40; konuşmadan ~12 dB aşağıda kalsın. Açılıştaki rüzgâr/jet gibi efektler müziği bastırmasın.
+- **Karakter parçaları iç içe geçmesin:** `make_costumes_1971.py` içindeki `fit()` sınırını, katman derinliklerini ve `faces()` ile gözlük/kaş altındaki çizimi silmeyi kullan. Render'dan önce karakterlere tek tek önden ve 3/4 açıdan bak; kollar kapanan pozlardan (`arms_crossed`) kaçın, yan yana duranların arasında en az 5 birim bırak.
