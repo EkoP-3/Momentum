@@ -15,11 +15,12 @@ Kullanıcıyla Türkçe konuş; senaryo İngilizce (global kanal). Sahne kurma, 
 - Gerçek bilgileri kaynaktan doğrula. Teslimde neyin gerçek, neyin bizim eklememiz olduğunu kaynak linkleriyle yaz.
 
 ## Senaryo
-İzleyici sorunu (kullanıcı, 20 Aralık): kanca ilk 3 sn'yi tutuyor, ortada "ben ne izliyorum", sonda "ee?" hissi kalıyor.
+İzleyici sorunu (kullanıcı, 20 Aralık): kanca ilk 3 sn'yi tutuyor, ortada "ben ne izliyorum", sonda "ee?" hissi kalıyor. YouTube Studio'da asıl düşüş 3–5. saniyede; başta tutulan izleyici devam ediyor. Türler arasında belirgin fark yok.
 
 Yapı, çatışma yayı: kanca (0–4 sn) → istek ve yükseliş → çatışma → geri dönüş → ikinci yükseliş → sonuç.
 - Kanca bir soru ya da çelişki açar ve ilk karede hareketle başlar.
-- Kubo ilk 10 sn'de sahnededir ve ne istediği tek cümleyle bellidir. (Cooper'da 28. saniyede geldi, geç kaldı.)
+- **Kancadan hikâyeye geçiş (3–6. sn):** hikâyeyi başa sarma. Aynı aksiyon sürer, kancadaki soru büyür; yıl ve yer küçük yazıyla ya da daha sonra verilir. Cooper'da 6. saniyede "Nineteen seventy-one. A man in a suit buys a ticket." ile başa dönülmüştü.
+- Kubo ilk 5 sn'de sahnededir ve ne istediği tek cümleyle bellidir. (Cooper'da 28. saniyede geldi, geç kaldı.)
 - Çatışma isteğini gerçekten engeller. Cümleler "sonra" ile değil "ama / bu yüzden" ile bağlanır.
 - Geri dönüş beklenmedik ama önceden ipucu verilmiştir. Ortada ikinci bir soru açılır.
 - Son, kancadaki soruyu ya da Kubo'nun isteğini karşılar; tercihen ilk sahneye bağlanır.
