@@ -65,23 +65,21 @@ pt = lambda: coat_torso("paper", "paper2", "ink", "ink", shirt="paper", belt="in
 psl = lambda: sl("paper", "ink", "paper2")  # noqa: E731
 psh = lambda: shoes("paper2", sole="ink", lace="ink")  # noqa: E731
 build("kubo_paper", "kubo", paper_paint, dict(Torso=pt(), Head=fedora("paper2", "ink"), **both(psl), **legs(psh)), keep=HP)
-g = pt()
+g = fit("x", pt())                                                              # fit kolları korumak için x keser: kanat sonra eklenir
 for s in (-1, 1):                                                              # kâğıt kanat
-    g.slab([(s * 0.30, 0.55), (s * 1.10, 1.45), (s * 2.10, 1.60), (s * 2.35, 0.95), (s * 2.0, 0.30), (s * 1.45, -0.05), (s * 0.30, -0.10)], 0.74, 0.84, "paper")
-    g.slab([(s * 0.25, 0.60), (s * 1.08, 1.53), (s * 2.16, 1.69), (s * 2.44, 0.94), (s * 2.05, 0.22), (s * 1.48, -0.13), (s * 0.25, -0.18)], 0.85, 0.90, "ink")
-    for k in range(3):
-        g.b((s * (1.0 + 0.4 * k), 0.75 - 0.06 * k, 0.735), (0.05, 0.75, 0.03), "ink", rz=-s * 22)
+    for col, z0, z1, o in (("paper", 0.74, 0.84, 0.0), ("ink", 0.85, 0.90, 0.09)):   # üç tüylü geniş kanat, kolun dışına taşar
+        for x1, y1, w in ((3.7, 2.35, 0.50), (3.9, 1.35, 0.42), (3.3, 0.45, 0.34)):
+            L = math.hypot(x1, y1 - 0.4); ux, uy = x1 / L, (y1 - 0.4) / L; nx, ny = -uy, ux; w += o; e = o
+            g.slab([(s * (0.3 - nx * 0.3), 0.4 - ny * 0.3), (s * (x1 * .8 - nx * w), 0.4 + (y1 - .4) * .8 - ny * w), (s * (x1 + ux * e), y1 + uy * e), (s * (x1 * .8 + nx * w), 0.4 + (y1 - .4) * .8 + ny * w), (s * (0.3 + nx * 0.3), 0.4 + ny * 0.3)], z0, z1, col)
     g.b((s * 0.30, 0.2, 0.66), (0.2, 0.4, 0.34), "paper2")
 h = P3()
 for k in range(20):                                                            # hâle
     t = 2 * math.pi * k / 20
     h.b((0.72 * math.cos(t), 1.55, 0.72 * math.sin(t)), (0.14, 0.12, 0.27), "yellow", ry=-math.degrees(t))
 h.b((0, 1.10, 0.72), (0.04, 0.95, 0.04), "ink")
-WING_UP = 0.55
-for k in range(len(g.V)):                                                       # kanatlar omzun üstünden görünsün
-    if g.V[k][2] > 0.70 and g.V[k][2] < 0.95:
-        g.V[k][1] = g.V[k][1] * 1.15 + WING_UP; g.V[k][0] *= 1.15
-build("kubo_ghost", "kubo", paper_paint, dict(Torso=fit("x", g), Head=h, **both(psl), **legs(psh)), keep=HP)
+_fit = fit
+fit = lambda part, a: a if a is g else _fit(part, a)  # noqa: E731  (build yeniden kırpmasın)
+build("kubo_ghost", "kubo", paper_paint, dict(Torso=g, Head=h, **both(psl), **legs(psh)), keep=HP)
 
 for _n in ("kubo_paper", "kubo_ghost"):                                        # baş da kâğıt
     jp = os.path.join(A, _n, "avatar.json"); d = json.load(open(jp)); d["parts"]["Head"]["color"] = [0.965, 0.93, 0.85]; json.dump(d, open(jp, "w"))

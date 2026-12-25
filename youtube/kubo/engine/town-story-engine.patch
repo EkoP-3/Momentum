@@ -2307,7 +2307,7 @@ index 0000000..2d2b926
 +    lights(False)
 diff --git a/bounce/render/garbo_props.py b/bounce/render/garbo_props.py
 new file mode 100644
-index 0000000..1f812e3
+index 0000000..25eacf2
 --- /dev/null
 +++ b/bounce/render/garbo_props.py
 @@ -0,0 +1,236 @@
@@ -2529,7 +2529,7 @@ index 0000000..1f812e3
 +
 +def x_mark(k):
 +    for s in (-1, 1):
-+        k.box((0.4, 2.2, 0.09 + 0.02 * s), (0, 0, 0.06), RED, rot=(0, 0, s * 45), bevel=0)
++        k.box((0.42, 2.4, 0.09 + 0.02 * s), (0, 0, 0.06), "#23262f", rot=(0, 0, s * 45), bevel=0)
 +
 +
 +def _medal(k, rib, face, sym):
