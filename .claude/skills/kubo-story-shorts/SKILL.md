@@ -203,3 +203,24 @@ Hız ve kontrol:
 - **Bilgi yazıları (tarih, para, yer):** parlak çerçeveli kart KULLANMA (kullanıcı "alakasız ve düzensiz" buldu). Kutusuz, küçük (≈54 px), hep aynı yerde (sol alt, y≈1010–1040), dönemin yazı stiliyle ve harf harf yaz; mümkünse sahnedeki bir nesnenin üstüne koy (mühür, fiş). Örnek: `stories/cooper/compose.py` içindeki `typed()` ve `stamp()`. Yazı, sahnenin gerçek kesme anında bitsin.
 - **Müzik ilk kareden duyulmalı** (kullanıcı isteği): `music_fade` 0.02, `duck_ratio` ≈1.7, `music_vol` ≈0.40; konuşmadan ~12 dB aşağıda kalsın. Açılıştaki rüzgâr/jet gibi efektler müziği bastırmasın.
 - **Karakter parçaları iç içe geçmesin:** `make_costumes_1971.py` içindeki `fit()` sınırını, katman derinliklerini ve `faces()` ile gözlük/kaş altındaki çizimi silmeyi kullan. Render'dan önce karakterlere tek tek önden ve 3/4 açıdan bak; kollar kapanan pozlardan (`arms_crossed`) kaçın, yan yana duranların arasında en az 5 birim bırak.
+
+## Senaryo dersleri (kullanıcının gönderdiği videolardan)
+
+Kaynak 1: Jack Craig, "I BLEW UP a YouTube Channel in 7 Days with AI" (1r0eyM7suUg). Yalnız transkript okundu, görüntüler izlenmedi. "(yorum)" yazanlar videoda geçmez, bizim uyarlamamızdır.
+
+**Çatışma yayı** (düz anlatım yerine): kanca → yükseliş → çatışma → geri dönüş → ikinci yükseliş → sonuç. Düz yapı: fikir → fikir uygulanır → kutlama; tahmin edilebilir. Uzun hikâyede iki çatışmalı "döngülü yay" da olur.
+50 sn için yaklaşık zamanlar (yorum): kanca 0–4, istek ve yükseliş 4–14, çatışma 14–22, geri dönüş 22–32, ikinci yükseliş 32–42, sonuç 42–50.
+
+- **Kanca ilk karede hareketle başlar:** örneklerde karakter kameraya doğru koşuyor.
+- **Sonuç, çatışmanın cevabıdır:** onun örneğinde karakter kendisine zarar verenden öcünü alır. Açık son yapılacaksa bile Kubo'nun kendi meselesi kapanmalı (yorum).
+- **Kanıtlanmış parçaları birleştir:** 3 başarılı videoyu sahne sahne yaz (ne oluyor, kaç sn, izlenme), ortak yanları bul; yorum sayısı olağandışı yüksek videonun yorumlarında insanların neyi konuştuğuna bak ve o fikri çatışma/geri dönüş olarak kullan. Kopyalama, birleştirip geliştir.
+- **Kesme 1–3 sn.** Duygusal anlarda bizim 1.5–2 sn tutma kuralımızla uyumlu.
+- **Abartıyı inandırıcı tut:** kendi "hacker" çatışmasının fazla abartılı olduğunu, izleyiciyi uzaklaştırdığını söylüyor.
+- **Tutan iskeleti değiştirme:** ikinci videoda konu değişti, hikâye iskeleti kaldı.
+
+Senaryo onaya gitmeden önce (yorum):
+- [ ] Kubo ilk 10 sn'de sahnede mi ve ne istediği tek cümleyle belli mi?
+- [ ] Çatışma onun isteğini gerçekten engelliyor mu?
+- [ ] Geri dönüş beklenmedik ama önceden ipucu verilmiş mi?
+- [ ] Cümleler "ve sonra" ile değil "ama / bu yüzden" ile mi bağlanıyor?
+- [ ] Son, kancadaki soruyu ya da Kubo'nun isteğini karşılıyor mu?
