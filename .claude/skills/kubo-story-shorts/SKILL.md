@@ -1,6 +1,6 @@
 ---
 name: kubo-story-shorts
-description: Kubo kanalı için Roblox tarzı 3D, gerçek tarih olaylarını anlatan Shorts hazırlarken kullan. Konu, senaryo, ses, altyazı, müzik ve teslim kuralları. Üretime geçince uretim.md dosyasını da oku.
+description: Kubo kanalı için Roblox tarzı 3D Shorts hazırlarken (kurgu kasaba hikâyesi ya da gerçek olay) kullan. Konu, senaryo, ses, altyazı, müzik ve teslim kuralları. Üretime geçince uretim.md dosyasını da oku.
 ---
 
 # Kubo Shorts
@@ -8,8 +8,9 @@ description: Kubo kanalı için Roblox tarzı 3D, gerçek tarih olaylarını anl
 Kullanıcıyla Türkçe konuş; senaryo İngilizce (global kanal). Sahne kurma, render ve kurgu ayrıntıları `uretim.md` içinde; yalnız o aşamada oku.
 
 ## Bölüm
-- **Seri:** Kubo gerçek tarihin içinde. Olayın içindeki acemi odur; olayı dışarıdan anlatmaz, yaşar. Asıl tarihî kişi gerçektir.
-- **Konu:** ciddi ve merak uyandıran gerçek olay; finans ve felsefe de olur. Kullanıcı Emu Savaşı'nı "saçma" buldu. Kullanılmış konular `youtube/kubo/stories/` altındaki klasör adlarıdır, tekrar etme.
+- **Seri:** Kubo olayın içindedir; dışarıdan anlatmaz, yaşar.
+- **Konu:** tek kurallı kurgu kasaba hikâyesi ya da merak uyandıran gerçek olay; tarih şart değil (kullanıcı, 26 Aralık).
+- **Sade tut:** tek kural, tek mekân, en çok iki ana karakter. Garbo (iki ülke, 27 casus) kullanıcıya karışık geldi. Kullanıcı Emu Savaşı'nı "saçma" buldu. Kullanılmış konular `youtube/kubo/stories/` altındaki klasör adlarıdır, tekrar etme.
 - **Süre:** 45–55 sn, yaklaşık 900 karakter. Kullanıcı farklı süre isterse o geçerli.
 - **Kubo:** turuncu kapüşonlu, lacivert pantolon, neon yeşil kulaklık, kel. Döneme göre kostüm giyer, kulaklık kalır.
 - Gerçek bilgileri kaynaktan doğrula. Teslimde neyin gerçek, neyin bizim eklememiz olduğunu kaynak linkleriyle yaz.

@@ -48,3 +48,6 @@ Kamera (`shots`): `"via": "whip"` / `"fly"`, `"handheld": 0.6-1.0`, `"track": "s
 - Değişen eşya veya ekran için `path` ile zıplatma, `show` / `hide` kullan; yoksa bulanıklıkta ara kareler görünür.
 - Ayna yansıtmaz: aynanın gözünden çek, kurguda `"mirror"` ile ters çevir.
 - `park` seti kare başına `baseplate`'in yaklaşık iki katı sürer.
+- **Yok olma efekti:** sahneye `vanish={"k": [[0, 0], ["@kelime", 0.4, 0.8]]}` yaz (0 tam, 1 yok; üçüncü sayı süre). Önce eller, sonra bacak, gövde, baş gider; değer azalınca geri gelir.
+- **Bakış yönü:** kamera karşıdayken +x ekranın solu; oturan kişide `look` için artı değer ekranın soluna döndürür. 45°'yi geçince yüz kaybolur.
+- **Özel isim okunuşu:** Kokoro "Kubo"yu "Cuba" okuyor; `tools/kokoro_vo.py` içindeki `SAY` sözlüğüne yaz ve Whisper dökümüyle doğrula.
