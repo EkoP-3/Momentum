@@ -1,6 +1,8 @@
 # Üretim notları
 
-Kurulum ve dosyalar: `youtube/kubo/engine/README.md`. Son örnek bölüm: `engine/stories/cooper/` (plan) ve `stories/cooper/` (kurgu).
+Kurulum ve dosyalar: `youtube/kubo/engine/README.md`. Son örnek bölüm: `engine/stories/garbo/` (plan) ve `stories/garbo/` (kurgu).
+
+Araçlar (`engine/tools/`): `kokoro_vo.py` (ses), `preview.sh` (sahnelerin küçük önizleme tablosu, `TMPDIR` ver), `lineup.py` (karakter sırası), `unpack_parts.py` (yardımcı oturum mp4'lerini kareye açar, sayıyı denetler), `blend_grade.py`. Kâğıt dünya parçaları: motorun `bounce/render/garbo_kit.py` dosyasındaki `poly()`.
 
 ## Sıra
 1. `engine/setup.sh` motoru, avatarları ve Blender köprüsünü kurar.
@@ -34,6 +36,8 @@ Kurulum ve dosyalar: `youtube/kubo/engine/README.md`. Son örnek bölüm: `engin
 Kamera (`shots`): `"via": "whip"` / `"fly"`, `"handheld": 0.6-1.0`, `"track": "side|front|back|low"`, `"crash"`, `"dutch"`, `orbit`, `punch`, height `"top"`, `roll` 0.3–0.5. Plan düzeyinde `"blur": 0.4`. Hızlı koşuda takip kamerasına `"follow": 0.35` ver.
 
 ## Tuzaklar
+- `fit()` gövde parçalarını kol hizasında keser: kanat, pelerin gibi geniş parçaları kırpmadan muaf tut (`make_costumes_1941.py`, melek Kubo).
+- Eski bölümün eşyasını kullanırken üstündeki yazıya bak (`note` = "I have a bomb").
 - **İç içe geçen parçalar** (kullanıcı Cooper'da fark etti): `make_costumes_1971.py` içindeki `fit()` ve `faces()` kullan. Kolları kavuşturan pozlardan (`arms_crossed`) kaçın, yan yana karakterlerin arası en az 5 birim.
 - **Titreyen arka plan:** iki yüzey aynı düzlemdeyse kare kare yer değiştirir. Dekorun ön yüzü arkasındakinden en az 5 cm önde olsun; üst üste iki BLENDED obje kullanma.
 - **Dikey kadraj dar:** 3 kişi 7+ birim aralıklıysa kamera çok uzaklaşır; 5–5.7 aralık ya da daha yakın çekim kullan.

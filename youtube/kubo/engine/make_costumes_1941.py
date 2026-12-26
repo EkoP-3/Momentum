@@ -15,7 +15,7 @@ KS = "#EDBF99"
 
 
 # ------------------------------------------------------------ trençkot (gerçek ve kâğıt)
-def coat_torso(m, d, btn, tie, shirt="white", belt=None):
+def coat_torso(m, d, btn, tie, shirt="white", belt=None, skirt=True):
     a = P3()
     for s in (-1, 1):
         a.slab([(s * 0.05, 0.10), (s * 0.30, 0.95), (s * 0.80, 0.95), (s * 0.74, 0.52), (s * 0.52, 0.50), (s * 0.46, 0.30)], -0.58, -0.49, d)
@@ -26,9 +26,18 @@ def coat_torso(m, d, btn, tie, shirt="white", belt=None):
     a.slab([(-0.09, 0.84), (0.09, 0.84), (0.06, 0.62), (-0.06, 0.62)], -0.65, -0.49, tie).slab([(-0.05, 0.64), (0.05, 0.64), (0.06, 0.24), (-0.06, 0.24)], -0.57, -0.49, tie)
     a.b((0, -0.50, 0), (1.98, 0.17, 1.10), belt or d).b((0, -0.50, -0.575), (0.30, 0.25, 0.05), btn).b((0, -0.50, -0.605), (0.17, 0.12, 0.03), belt or d)
     a.b((0, 0.60, 0.53), (1.90, 0.60, 0.10), d)                                # sırt pelerini
+    if not skirt:                                                              # etek bacaklarda (tail): koşarken bacak eteği delmez
+        return a
     for w, dz, y in ((2.02, 1.10, -1.08), (2.12, 1.20, -1.25), (2.20, 1.30, -1.42)):
         a.b((0, y, 0), (w, 0.18, dz), m)
     return a.b((0, -1.52, 0), (2.22, 0.05, 1.32), d)
+
+
+def tail(m, d):
+    a = shoes("dkbr")
+    for y, w, dz in ((0.86, 1.06, 1.08), (0.62, 1.12, 1.14)):
+        a.b((0, y, 0), (w, 0.26, dz), m)
+    return a.b((0, 0.47, 0), (1.15, 0.06, 1.17), d)
 
 
 def trench_paint(skin):
@@ -60,7 +69,7 @@ def paper_paint(part, x, y, z, n):
 
 
 sl = lambda m, d, w="white": P3().b((0, -0.50, 0), (1.09, 0.14, 1.09), d).b((0, -0.62, 0), (1.04, 0.08, 1.04), w).b((0, 0.98, 0), (0.66, 0.09, 0.94), d)  # noqa: E731
-build("kubo_spy", "kubo", trench_paint(KS), dict(Torso=coat_torso("trench", "trench2", "brown", "black", belt="brown"), Head=fedora("brn", "black"), **both(lambda: sl("trench", "trench2")), **legs(lambda: shoes("dkbr"))), keep=HP)
+build("kubo_spy", "kubo", trench_paint(KS), dict(Torso=coat_torso("trench", "trench2", "brown", "black", belt="brown", skirt=False), Head=fedora("brn", "black"), **both(lambda: sl("trench", "trench2")), **legs(lambda: tail("trench", "trench2"))), keep=HP)
 pt = lambda: coat_torso("paper", "paper2", "ink", "ink", shirt="paper", belt="ink")  # noqa: E731
 psl = lambda: sl("paper", "ink", "paper2")  # noqa: E731
 psh = lambda: shoes("paper2", sole="ink", lace="ink")  # noqa: E731
