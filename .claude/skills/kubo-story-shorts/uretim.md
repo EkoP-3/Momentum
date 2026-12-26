@@ -36,6 +36,8 @@ Araçlar (`engine/tools/`): `kokoro_vo.py` (ses), `preview.sh` (sahnelerin küç
 Kamera (`shots`): `"via": "whip"` / `"fly"`, `"handheld": 0.6-1.0`, `"track": "side|front|back|low"`, `"crash"`, `"dutch"`, `orbit`, `punch`, height `"top"`, `roll` 0.3–0.5. Plan düzeyinde `"blur": 0.4`. Hızlı koşuda takip kamerasına `"follow": 0.35` ver.
 
 ## Tuzaklar
+- İçbükey plaka (yaka gibi) yelpaze üçgenlenirse kendi üstüne katlanır ve titrer; `slab()` artık `ears()` ile bölüyor. Yeni yüzey yazarken aynısını kullan.
+- Uzun palto eteği gövdeye değil bacaklara bağlanır (`make_costumes_1941.py` → `tail()`), yoksa koşarken bacak eteği deler.
 - `fit()` gövde parçalarını kol hizasında keser: kanat, pelerin gibi geniş parçaları kırpmadan muaf tut (`make_costumes_1941.py`, melek Kubo).
 - Eski bölümün eşyasını kullanırken üstündeki yazıya bak (`note` = "I have a bomb").
 - **İç içe geçen parçalar** (kullanıcı Cooper'da fark etti): `make_costumes_1971.py` içindeki `fit()` ve `faces()` kullan. Kolları kavuşturan pozlardan (`arms_crossed`) kaçın, yan yana karakterlerin arası en az 5 birim.

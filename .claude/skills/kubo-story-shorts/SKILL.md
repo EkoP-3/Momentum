@@ -28,6 +28,12 @@ Yapı, çatışma yayı: kanca (0–4 sn) → istek ve yükseliş → çatışma
 - **Referanslardan (kullanıcının gönderdikleri):**
   - *Fair Is Fair* (18,8M, 2:42): ilk cümlede tek ve net kural. Başkaları dener, her deneme zekice ama başarısız. Kahramanın planı olduğu söylenir, ne olduğu saklanır. Son, baştaki kuralın kendisiyle kazanılır ve aynı cümleyle kapanır.
   - *Every Kid He Takes Home* (12,6M, 26 sn): gerçek olay. İzleyici yanlış şeye inandırılır, son cümle anlamı tersine çevirir.
+  - *Mağara ve ip* (7,9M), *Kaldırılamayan kılıç* (7,1M), *Cesurlar duvarın dışında* (0,9M): üçü de aynı iskelet.
+    1. İlk cümle kural, ikinci ya da üçüncü cümle "ama benimki farklı" ("Mine threw the rope back").
+    2. Kahramanın küçük düşüren bir lakabı ya da kaybı var; izleyici onun kazanmasını istiyor.
+    3. Çözümün ipucu ortada iki kez, önemsiz ayrıntı gibi geçer (yolun altındaki gürültü, sığlaşan iz, başkanın kulak tıkacı). Son, bu ipucunu açıklar; yeni bilgi getirmez.
+    4. Duygu söylenmez, eşya ve sayıyla gösterilir ("sold her wedding ring for six more bricks").
+    5. Son cümle küçük bir eşyaya döner ("there was nothing to sweep").
   - Uygulama: kuralı ilk 3 sn'de tek cümleyle söyle ("I don't exist"), finali aynı sözle kapat.
 - Abartı inandırıcı kalsın. Başka kanalın hikâyesini kopyalama; tutan yapıyı ve fikirleri birleştir.
 

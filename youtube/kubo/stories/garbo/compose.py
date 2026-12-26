@@ -129,7 +129,7 @@ def config(clip, work):
         "words": os.path.join(HERE, "words.json"),
         "narration": os.path.join(clip, "audio", "final_audio.wav"),
         "music": mus, "music_start": 0.0, "music_vol": 0.40, "music_fade": 0.02, "duck_ratio": 1.7,
-        "caption_y": 205, "caption_size": 62, "caption_mode": "word", "caption_case": "lower",
+        "caption_y": 205, "caption_y_at": [(at("newspaper") - 0.02, cut(19) + 0.03, 1185)], "caption_size": 62, "caption_mode": "word", "caption_case": "lower",
         "titles": [], "cutaways": [],
         "overlays": [
             {"start": s(3) + 0.1, "end": cut(4), "draw": typed([("a true story", 1)], y=1150, cps=26)},
