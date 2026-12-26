@@ -55,11 +55,7 @@ def config(clip, work):
     s = lambda i: st[i]  # noqa: E731
     END = 46.3
     W0 = s(21)                                                              # "Walter!"
-    BUB = [
-        (0.42, "say my name?? \U0001f62d", -3, 1110),
-        (at("family") - 0.05, "my plus one \U0001f480", 3, 1130),
-        (at("slammed") + 0.22, "cuh \U0001f62d", -3, 1120),
-    ]
+    BUB = []                                                                # konuşma balonu yok (kullanıcı, 26 Aralık)
     cuts = [t for t in st if t > 0.5]
     mus = music_env(work, [(0, 1.7), (s(3), 1.5), (s(6), 1.15), (s(10) - 0.05, 1.1), (s(10) + 0.25, 0.55), (at("quiet"), 0.35), (at("quiet") + 0.35, 0.0), (s(11) - 0.05, 0.0),
                            (s(11) + 0.05, 0.75), (s(12), 1.35), (s(13) - 0.05, 1.3), (s(13) + 0.1, 0.6), (s(14), 0.7), (s(14) + 0.6, 1.2), (s(15), 1.2), (s(16) - 0.05, 1.0), (s(17), 0.8), (s(18), 0.65),
