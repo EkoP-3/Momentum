@@ -33,7 +33,7 @@ index d5149bf..6f6109a 100644
  
  def on(S, name, fn, *args, actor=None, after=None, before=None, offset=0.0, first=False, **kw):
 diff --git a/bounce/core/anim.py b/bounce/core/anim.py
-index c747333..9d29bee 100644
+index c747333..1bc8eac 100644
 --- a/bounce/core/anim.py
 +++ b/bounce/core/anim.py
 @@ -343,7 +343,8 @@ class Actor:
@@ -46,7 +46,7 @@ index c747333..9d29bee 100644
          return dict(loc=(x, y, z), yaw=math.radians(p["root.yaw"]), eul=eul, pose=p)
  
      def bounds(self, t, hair=0.6):
-@@ -354,13 +355,47 @@ class Actor:
+@@ -354,13 +355,59 @@ class Actor:
          yw = w["yaw"]
          c, s_ = math.cos(yw), math.sin(yw)
          lx, ly, lz = w["loc"]
@@ -65,6 +65,18 @@ index c747333..9d29bee 100644
          mx = tuple(max(q[i] for q in wp) for i in range(3))
          return dict(min=mn, max=mx, head=hw, top=max(mx[2], hw[2] + 0.6 + hair))
  
++    def vanish_at(self, t):
++        """How much of the body has dissolved at t (plan_story "vanish"): 0 = whole, 1 = gone."""
++        g = 0.0
++        for (t0, val, dur) in sorted(getattr(self, "vanish_keys", []) or []):
++            if t >= t0 + dur:
++                g = val
++            elif t > t0:
++                return g + (val - g) * (t - t0) / dur
++            else:
++                break
++        return g
++
 +    def gray_at(self, t):
 +        """Hair gray 0..1 at t from gray_keys [(t0, value, dur)] (plan_story "grays"): 0 = own colour, 1 = all gray."""
 +        g = 0.0
@@ -96,7 +108,7 @@ index c747333..9d29bee 100644
      def event(self, t, name, **data):
          """Record a key moment of a move (e.g. "land", "impact", "contact", "sit", "stop") so cameras and
          effects can hook onto it: Scene.events("land")."""
-@@ -571,6 +606,40 @@ class Camera:
+@@ -571,6 +618,40 @@ class Camera:
                      sy=v["sy"])
  
  
@@ -137,18 +149,20 @@ index c747333..9d29bee 100644
  def drift(t0, t1=1e9, **rates):
      """Constant-rate camera drift layer (STYLE 4: the camera never stops). rates per second, e.g.
      dist=-0.6 (push in 0.6 stud/s), az=3 (orbit 3 deg/s), roll=4, tz=0.1."""
-@@ -665,6 +734,10 @@ class Scene:
+@@ -665,6 +746,12 @@ class Scene:
                          else:
                              break
                      fr["actors"][a.name]["girth"] = round(g, 4)
 +                if getattr(a, "size_keys", None):
 +                    fr["actors"][a.name]["size"] = round(a.size_at(t), 4)
++                if getattr(a, "vanish_keys", None):
++                    fr["actors"][a.name]["vanish"] = round(a.vanish_at(t), 4)
 +                if getattr(a, "gray_keys", None):
 +                    fr["actors"][a.name]["gray"] = round(a.gray_at(t), 4)
                  if getattr(a, "bug_keys", None):                      # cooties stage 0..3 (plan_story bug/cure)
                      g = 0.0
                      for (t0, val, dur) in sorted(a.bug_keys):
-@@ -679,6 +752,8 @@ class Scene:
+@@ -679,6 +766,8 @@ class Scene:
              frames.append(fr)
          _hide_blocking_extras(self, frames)
          extra = {"look": self.look} if self.look else {}
@@ -158,13 +172,24 @@ index c747333..9d29bee 100644
                      actors={a.name: a.avatar for a in self.actors},
                      captions=self.captions, effects=self.effects, props=self.props, events=self.events(),
 diff --git a/bounce/core/propinfo.py b/bounce/core/propinfo.py
-index 505fd48..d6149eb 100644
+index 505fd48..feea29c 100644
 --- a/bounce/core/propinfo.py
 +++ b/bounce/core/propinfo.py
-@@ -11,11 +11,137 @@ Use in plan.json:
+@@ -11,11 +11,148 @@ Use in plan.json:
  # hold: the right arm points forward and the item sits upright in the fist, its front (+y) pointing away from the
  # body (grip computed by grip()). Optional per-item "grip" (x, y, z in arm space) / "hold_rot" overrides.
  PROPS = {
++    # Say My Name episode (render/smn_props.py)
++    "door_k":       dict(size=(3.6, 0.5, 7.5)),
++    "door_w":       dict(size=(3.6, 0.5, 7.5)),
++    "env_w":        dict(size=(2.3, 0.1, 1.5), hand=True),
++    "env_b":        dict(size=(2.3, 0.1, 1.5), hand=True),
++    "photo_w":      dict(size=(2.5, 0.3, 2.1), hand=True),
++    "wall_pic":     dict(size=(1.5, 0.2, 1.8)),
++    "wall_pic2":    dict(size=(1.9, 0.2, 1.4)),
++    "party_table":  dict(size=(4.0, 4.0, 4.2)),
++    "cactus_guest": dict(size=(2.1, 1.9, 5.4)),
++    "cal3":         dict(size=(5.0, 0.4, 6.2)),
 +    # Garbo episode (render/garbo_props.py)
 +    "lib_book":     dict(size=(2.1, 0.7, 2.7), hand=True),
 +    "guide":        dict(size=(2.1, 0.7, 2.7), hand=True),
@@ -299,7 +324,7 @@ index 505fd48..d6149eb 100644
      "toothbrush":   dict(size=(0.18, 1.5, 0.2), hand=True),
      "ticket":       dict(size=(1.0, 0.04, 0.55), hand=True),
      "remote":       dict(size=(0.4, 1.3, 0.18), hand=True),
-@@ -29,6 +155,14 @@ PROPS = {
+@@ -29,6 +166,14 @@ PROPS = {
      "lamp_broken":  dict(size=(3.0, 2.4, 0.6)),
      "mud":          dict(size=(4.5, 3.5, 0.06)),
      "cookie_jar":   dict(size=(1.3, 1.3, 1.7)),
@@ -314,7 +339,7 @@ index 505fd48..d6149eb 100644
      "plates_broken": dict(size=(3.2, 2.6, 0.2)),
      "plate_stack":  dict(size=(1.6, 1.6, 0.7)),
      "pizza_box":    dict(size=(2.4, 2.4, 0.5), hand=True),          # held flat, like a tray
-@@ -58,6 +192,7 @@ PROPS = {
+@@ -58,6 +203,7 @@ PROPS = {
      "slide":        dict(size=(3.0, 11.0, 6.4)),
      "jungle_gym":   dict(size=(6.4, 3.4, 5.0)),
      "exam_bed":     dict(size=(2.7, 6.1, 3.2)),
@@ -322,7 +347,7 @@ index 505fd48..d6149eb 100644
      "medical_cabinet": dict(size=(4.1, 1.7, 5.2)),
      # the maze (2026-11-20)
      "maze_door":    dict(size=(7.4, 2.0, 36.0)),
-@@ -71,25 +206,66 @@ PROPS = {
+@@ -71,25 +217,67 @@ PROPS = {
      "map_pile":     dict(size=(3.0, 2.0, 0.4)),
      "pizza_box_open": dict(size=(2.4, 2.4, 2.6), hand=True),
      "finish_ribbon": dict(size=(8.4, 0.6, 4.8)),
@@ -364,6 +389,7 @@ index 505fd48..d6149eb 100644
  SEATS = {
 +    "cabin71": {"r%d%s%s" % (i, sd, k): ((1 if sd == "l" else -1) * x, -1.5 - 5.6 * i, 0.0, 1.6)
 +                for i in range(4) for sd in "lr" for k, x in (("a", 3.5), ("b", 6.3))},
++    "smn_twin": {"w": (5.6, -1.3, 0.0, 1.6), "bed": (-2.6, -0.9, 0.0, 2.0)},
 +    "lisbon_room": {"chair": (0.0, -1.5, 0.0, 1.6)},
 +    "ger_office": {"chair": (0.0, -1.5, 0.0, 1.6)},
 +    "brit_office": {"chair": (0.0, -1.5, 0.0, 1.6)},
@@ -389,7 +415,7 @@ index 505fd48..d6149eb 100644
  }
  SWING_SEATS = ((-2.2, 0.0), (2.2, 0.0))       # seat offsets inside a swing_set prop; seat top 1.66
  
-@@ -106,6 +282,9 @@ def seat(set_name, name, props=()):
+@@ -106,6 +294,9 @@ def seat(set_name, name, props=()):
                  x, y = p["pos"][0] + ox * c - oy * s, p["pos"][1] + ox * s + oy * c
                  return dict(x=x, y=y, yaw=p.get("yaw", 0), h=1.66)
          raise ValueError("sit on %r: the beat has no swing_set prop" % name)
@@ -972,7 +998,7 @@ index 0000000..8b6e30f
 +    _rest(b, te + 5 * F)
 +    return te
 diff --git a/bounce/render/blender_render.py b/bounce/render/blender_render.py
-index 22d0662..69862d3 100644
+index 22d0662..ea88ee9 100644
 --- a/bounce/render/blender_render.py
 +++ b/bounce/render/blender_render.py
 @@ -68,7 +68,8 @@ if FR:
@@ -1438,7 +1464,7 @@ index 22d0662..69862d3 100644
          r.rotation_euler = (0, 0, st["yaw"])
          r.keyframe_insert("location", frame=f)
          r.keyframe_insert("rotation_euler", frame=f)
-@@ -565,6 +930,147 @@ if dof_log:
+@@ -565,6 +930,245 @@ if dof_log:
      print("DOF (frame, framed h, px, f-stop):", dof_log[:: max(1, len(dof_log) // 8)])
  
  
@@ -1527,6 +1553,104 @@ index 22d0662..69862d3 100644
 +            v.outputs[0].default_value = 0.0 if g <= 0.001 else g * 1.02
 +            v.outputs[0].keyframe_insert("default_value", frame=_fi + 1)
 +
++# ------------------------------------------------------------------ vanish: the body dissolves hands first, glowing edge, flakes drift off
++VAN_BAND = {"Arm": (0.0, 0.42), "Leg": (0.14, 0.56), "Torso": (0.42, 0.80), "Head": (0.70, 1.0)}
++VAN_K = 1.16                                    # amount 1 clears field + noise
++
++
++def _vanish_mat(mat):
++    """Cut the surface where field + noise < amount and light the rim of the cut. Returns the Value node."""
++    nt = mat.node_tree
++    N, L = nt.nodes, nt.links.new
++    out = next(n for n in N if n.type == "OUTPUT_MATERIAL")
++    src = out.inputs[0].links[0].from_socket
++    at_ = N.new("ShaderNodeAttribute"); at_.attribute_name = "van_f"
++    tc = N.new("ShaderNodeTexCoord")
++    vo = N.new("ShaderNodeTexVoronoi"); vo.distance = "CHEBYCHEV"; vo.inputs["Scale"].default_value = 4.5     # blocky flakes
++    L(tc.outputs["Object"], vo.inputs["Vector"])
++    sp = N.new("ShaderNodeSeparateColor"); L(vo.outputs["Color"], sp.inputs[0])
++
++    def m(op, a, b):
++        n = N.new("ShaderNodeMath"); n.operation = op
++        for i, q in enumerate((a, b)):
++            if isinstance(q, (int, float)):
++                n.inputs[i].default_value = q
++            else:
++                L(q, n.inputs[i])
++        return n.outputs[0]
++    val = N.new("ShaderNodeValue"); val.name = "van_amt"
++    d = m("SUBTRACT", m("ADD", at_.outputs["Fac"], m("MULTIPLY", sp.outputs[0], 0.15)), m("SUBTRACT", m("MULTIPLY", val.outputs[0], VAN_K), 0.001))
++    gone, rim = m("LESS_THAN", d, 0.0), m("LESS_THAN", d, 0.024)
++    em = N.new("ShaderNodeEmission"); em.inputs[0].default_value = (0.25, 0.80, 1.0, 1); em.inputs[1].default_value = 2.6
++    lit = m("MULTIPLY", rim, m("GREATER_THAN", val.outputs[0], 0.004))
++    m1, m2, tr = N.new("ShaderNodeMixShader"), N.new("ShaderNodeMixShader"), N.new("ShaderNodeBsdfTransparent")
++    L(lit, m1.inputs[0]); L(src, m1.inputs[1]); L(em.outputs[0], m1.inputs[2])
++    L(gone, m2.inputs[0]); L(m1.outputs[0], m2.inputs[1]); L(tr.outputs[0], m2.inputs[2]); L(m2.outputs[0], out.inputs[0])
++    mat.surface_render_method = "DITHERED"
++    return val
++
++
++def _vanish(name):
++    rig, amt = rigs[name], [_f["actors"].get(name, {}).get("vanish", 0.0) for _f in frames]
++    parts = {o: k for k, o in rig["parts"].items()}
++    cloud, mats = [], {}
++    rng = __import__("random").Random(sum(map(ord, name)))
++    for ob in rig["collection"].objects:
++        part = parts.get(ob) or parts.get(ob.parent)
++        if ob.type != "MESH" or part is None or not ob.material_slots:
++            continue
++        lo, hi = next(v for k, v in VAN_BAND.items() if k in part)
++        me = ob.data
++        f = [lo + (hi - lo) * min(1.0, max(0.0, (v.co.z + 1.0) / 2.0 if "Head" not in part else (v.co.z + 0.6) / 1.6)) for v in me.vertices]
++        me.attributes.new("van_f", "FLOAT", "POINT").data.foreach_set("value", f)
++        for sl in ob.material_slots:
++            if sl.material and sl.material.name not in mats:
++                mats[sl.material.name] = _vanish_mat(sl.material)
++        if ob in parts:
++            xs, ys, zs = zip(*[tuple(v.co) for v in me.vertices])
++            for _ in range(26 if part == "Torso" else 16):
++                u = rng.random(); face = rng.randrange(4)
++                q = [rng.uniform(min(xs), max(xs)), rng.uniform(min(ys), max(ys))]
++                q[face % 2] = (min, max)[face // 2]((xs, ys)[face % 2])
++                cloud.append((ob, Vector((q[0], q[1], min(zs) + u * (max(zs) - min(zs)))), lo + (hi - lo) * u + 0.07))
++    for fi, g in enumerate(amt):
++        for v in mats.values():
++            v.outputs[0].default_value = g; v.outputs[0].keyframe_insert("default_value", frame=fi + 1)
++    em = bsets.emit_mat("van_flake", "#8fe6ff", 2.4)
++    me = bpy.data.meshes.new("van_flake")
++    me.from_pydata([(x, y, z) for x in (-.5, .5) for y in (-.5, .5) for z in (-.5, .5)], [], [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)])
++    me.materials.append(em)
++    fps_, ev, n = data["fps"], {}, 0
++    for i in range(1, len(amt)):
++        for c in cloud:
++            a, b = amt[i - 1] * VAN_K, amt[i] * VAN_K
++            if a < c[2] <= b or b < c[2] <= a:
++                ev.setdefault(i, []).append((c, 1 if b > a else -1))
++    for i, lst in sorted(ev.items()):
++        scene.frame_set(i + 1)
++        for (ob, q, _), way in lst:
++            p0 = ob.matrix_world @ q
++            w = bpy.data.objects.new("flake", me); scene.collection.objects.link(w); n += 1
++            s, life = rng.uniform(0.08, 0.19), int(rng.uniform(0.45, 0.95) * fps_)
++            dr = Vector((rng.uniform(-1.1, 1.1), rng.uniform(-0.6, 1.0), rng.uniform(1.0, 2.8)))
++            w.visible_shadow = False; w.hide_render = True; w.keyframe_insert("hide_render", frame=0)
++            for k in range(life + 1):                        # way -1 plays backwards: flakes fly home before the spot turns solid
++                fr_ = i + 1 + k * way
++                if fr_ < 1:
++                    break
++                u = k / life
++                w.location = p0 + dr * (u ** 0.8); w.scale = (s * (1 - u) ** 0.7,) * 3; w.rotation_euler = (u * 5, u * 4, u * 3)
++                for ch in ("location", "scale", "rotation_euler"):
++                    w.keyframe_insert(ch, frame=fr_)
++            a, b = sorted((i + 1, i + 1 + life * way))
++            w.hide_render = False; w.keyframe_insert("hide_render", frame=max(1, a)); w.hide_render = True; w.keyframe_insert("hide_render", frame=b)
++    print("VANISH", name, len(mats), "materials", n, "flakes")
++
++
++for _name in rigs:
++    if any(_fr["actors"].get(_name, {}).get("vanish") for _fr in frames):
++        _vanish(_name)
++
 +# ------------------------------------------------------------------ wig: a copy of the hair (own colour) blows off
 +for _p in data.get("props", []):
 +    if _p.get("kind") != "wig" or _p["who"] not in rigs:
@@ -1586,7 +1710,7 @@ index 22d0662..69862d3 100644
  # visibility of children follows root via a handler (hide_render does not inherit)
  def _apply_frame(scn, *_):
      i = max(0, min(len(frames) - 1, scn.frame_current - 1))
-@@ -597,7 +1103,8 @@ def _apply_frame(scn, *_):
+@@ -597,7 +1201,8 @@ def _apply_frame(scn, *_):
          fn = st.get("face")
          if name in face_nodes:
              node, orig = face_nodes[name]
@@ -1596,7 +1720,7 @@ index 22d0662..69862d3 100644
      bsets.update_effects(scn.frame_current, data, fr)
      bsets.update_cutaways(fr["cam"]["pos"], fr["cam"].get("target"))
      bsets.apply_shot_hides(fr.get("cut", 0), (scn.frame_current - 1) / data["fps"])   # per shot, never mid-shot
-@@ -613,6 +1120,27 @@ for _fi, _fr in enumerate(frames):
+@@ -613,6 +1218,27 @@ for _fi, _fr in enumerate(frames):
              HOLE_Z[(_n, _fi + 1)] = _ground_z(_st["loc"][0], _st["loc"][1])
  bpy.app.handlers.frame_change_pre.append(_apply_frame)
  
@@ -1624,7 +1748,7 @@ index 22d0662..69862d3 100644
  # linear interpolation between the per-frame keys (motion blur samples between frames)
  for ob in list(bpy.data.objects) + [cam.data]:
      ad = getattr(ob, "animation_data", None)
-@@ -621,8 +1149,9 @@ for ob in list(bpy.data.objects) + [cam.data]:
+@@ -621,8 +1247,9 @@ for ob in list(bpy.data.objects) + [cam.data]:
              for fc in ad.action.fcurves:
                  if fc.data_path == "hide_render":
                      continue
@@ -1636,7 +1760,7 @@ index 22d0662..69862d3 100644
          except AttributeError:  # Blender 5 layered actions
              for layer in ad.action.layers:
                  for strip in layer.strips:
-@@ -632,8 +1161,31 @@ for ob in list(bpy.data.objects) + [cam.data]:
+@@ -632,8 +1259,31 @@ for ob in list(bpy.data.objects) + [cam.data]:
                                  for kp in fc.keyframe_points:
                                      kp.interpolation = "CONSTANT"
                                  continue
@@ -3444,7 +3568,7 @@ index 0000000..695ae21
 +
 +BUILDERS = {n: f for n, f in globals().items() if callable(f) and not n.startswith("_") and n != "math"}
 diff --git a/bounce/render/proplib.py b/bounce/render/proplib.py
-index 87e808e..a55f109 100644
+index 87e808e..f89ea05 100644
 --- a/bounce/render/proplib.py
 +++ b/bounce/render/proplib.py
 @@ -165,10 +165,18 @@ def pizza_slice(k):
@@ -3539,7 +3663,7 @@ index 87e808e..a55f109 100644
  
  
  def soccer_ball(k):
-@@ -606,15 +645,351 @@ def finish_ribbon(k):
+@@ -606,15 +645,353 @@ def finish_ribbon(k):
          k.box((0.45, 0.22, 0.45), (x * 1.1, 0.02, 4.3), "#111827" if x % 2 else "#ffffff", rough=0.6, bevel=0.0)
  
  
@@ -3890,6 +4014,8 @@ index 87e808e..a55f109 100644
 +        BUILDERS.update(cooper_props.BUILDERS)
 +        import garbo_props
 +        BUILDERS.update(garbo_props.BUILDERS)
++        import smn_props
++        BUILDERS.update(smn_props.BUILDERS)
      k = Kit("prop_" + name)
      BUILDERS[name](k)
      if parent is not None:
@@ -5966,6 +6092,63 @@ index 0000000..e8bdf0f
 +                w = rng.uniform(26, 48)
 +                B.box((r * math.cos(a) + rng.uniform(-9, 9), r * math.sin(a) + rng.uniform(-9, 9), z), (w, w, w * 0.62), cols[rng.randrange(3)], yaw=math.degrees(a)); z += w * 0.42
 +    B.build(shadows=False)
+diff --git a/bounce/render/setlib/smn_hall.json b/bounce/render/setlib/smn_hall.json
+new file mode 100644
+index 0000000..ef7e800
+--- /dev/null
++++ b/bounce/render/setlib/smn_hall.json
+@@ -0,0 +1 @@
++{"use": "Apartment corridor with two doors", "look": "room", "surface": "wood", "stage": [-12, -6, 12, 9], "spots": [], "ambience": null, "lanes": [], "regions": []}
+diff --git a/bounce/render/setlib/smn_hall.py b/bounce/render/setlib/smn_hall.py
+new file mode 100644
+index 0000000..61e50ee
+--- /dev/null
++++ b/bounce/render/setlib/smn_hall.py
+@@ -0,0 +1,6 @@
++"""smn_hall: Apartment corridor with two doors (smn_rooms.hall)."""
++import smn_rooms as R
++
++
++def build(rng, lk):
++    R.hall(lk)
+diff --git a/bounce/render/setlib/smn_street.json b/bounce/render/setlib/smn_street.json
+new file mode 100644
+index 0000000..58392bd
+--- /dev/null
++++ b/bounce/render/setlib/smn_street.json
+@@ -0,0 +1 @@
++{"use": "Sunny town square", "look": "day", "surface": "wood", "stage": [-12, -6, 12, 9], "spots": [], "ambience": null, "lanes": [], "regions": []}
+diff --git a/bounce/render/setlib/smn_street.py b/bounce/render/setlib/smn_street.py
+new file mode 100644
+index 0000000..b96a1af
+--- /dev/null
++++ b/bounce/render/setlib/smn_street.py
+@@ -0,0 +1,6 @@
++"""smn_street: Sunny town square (smn_rooms.street)."""
++import smn_rooms as R
++
++
++def build(rng, lk):
++    R.street(lk)
+diff --git a/bounce/render/setlib/smn_twin.json b/bounce/render/setlib/smn_twin.json
+new file mode 100644
+index 0000000..6d18466
+--- /dev/null
++++ b/bounce/render/setlib/smn_twin.json
+@@ -0,0 +1 @@
++{"use": "Two flats sharing one wall, cutaway, Kubo's room and the neighbour's", "look": "room", "surface": "wood", "stage": [-12, -6, 12, 9], "spots": [], "ambience": null, "lanes": [], "regions": []}
+diff --git a/bounce/render/setlib/smn_twin.py b/bounce/render/setlib/smn_twin.py
+new file mode 100644
+index 0000000..123d3c4
+--- /dev/null
++++ b/bounce/render/setlib/smn_twin.py
+@@ -0,0 +1,6 @@
++"""smn_twin: Two flats sharing one wall, cutaway, Kubo's room and the neighbour's (smn_rooms.twin)."""
++import smn_rooms as R
++
++
++def build(rng, lk):
++    R.twin(lk)
 diff --git a/bounce/render/setlib/stras_hall.json b/bounce/render/setlib/stras_hall.json
 new file mode 100644
 index 0000000..91b7ee8
@@ -8785,6 +8968,394 @@ index 2b04b22..7b538cd 100644
      place("park_bench", (30.0, 3.9, 0.16), yaw=180, occ=True)
      for x in (-40.0, 70.0):
          place("mailbox", (x, 4.2, 0.16), yaw=180, occ=True)
+diff --git a/bounce/render/smn_props.py b/bounce/render/smn_props.py
+new file mode 100644
+index 0000000..05f738c
+--- /dev/null
++++ b/bounce/render/smn_props.py
+@@ -0,0 +1,121 @@
++"""Props of the Say My Name episode (sizes in core/propinfo.py). Base at z 0, front = +y."""
++import math
++
++import garbo_kit as G
++from proplib import _ftext
++
++WOOD, DARK, BRASS, CREAM, INK = "#8f5a33", "#4a2c1a", "#d9a53c", "#fbf5e4", "#26304f"
++
++
++def _c(k, pts, col, x=0, y=0, z=0, **kw):
++    G.poly(pts, col, x, y, z, parent=k.root, **kw)
++
++
++def _door(k, col, col2, plate):
++    """Hinge at x 0, leaf toward -x; yaw 0 closed, 95 open inward."""
++    k.box((3.54, 0.24, 7.44), (-1.8, 0, 3.74), col, bevel=0.03)
++    for z, h in ((1.75, 2.5), (5.1, 2.4)):
++        for x in (-0.98, -2.62):
++            k.box((1.24, 0.06, h), (x, 0.135, z), col2, bevel=0.02); k.box((0.92, 0.05, h - 0.34), (x, 0.18, z), col, bevel=0.02)
++    k.box((0.2, 0.1, 0.62), (-3.24, 0.17, 3.5), BRASS, bevel=0.03); k.cyl(0.17, 0.2, (-3.24, 0.32, 3.6), BRASS, rot=(math.radians(90), 0, 0), sides=14)
++    k.box((1.9, 0.08, 0.66), (-1.8, 0.17, 6.75), BRASS, bevel=0.03); k.box((1.74, 0.05, 0.50), (-1.8, 0.22, 6.75), "#fffaf0", bevel=0.01)
++    if plate:
++        _ftext(k, plate, 0.44, (-1.8, 0.26, 6.75), INK)
++    k.cyl(0.10, 0.05, (-1.8, 0.16, 5.95), "#16181f", rot=(math.radians(90), 0, 0), sides=12)
++
++
++def door_k(k):
++    _door(k, "#f07a1c", "#c95f0e", "KUBO")
++
++
++def door_w(k):
++    _door(k, "#5b6f4a", "#45563a", None)
++
++
++def env_w(k):
++    k.box((2.3, 0.07, 1.5), (0, 0, 0.75), "#fffaf0", bevel=0.01)
++    for i in range(12):                                                       # airmail edge
++        c = ("#c8322f", "#2f4c8a")[i % 2]
++        for z in (0.045, 1.455):
++            k.box((0.19, 0.02, 0.07), (-1.05 + i * 0.191, 0.042, z), c, bevel=0)
++    k.box((0.34, 0.03, 0.42), (-0.88, 0.045, 1.14), "#4f9b6a", bevel=0); k.box((0.24, 0.02, 0.3), (-0.88, 0.066, 1.14), "#cfe8d4", bevel=0)
++    _ftext(k, "WALTER", 0.37, (0.05, 0.055, 0.78), INK); _ftext(k, "Flat 3B", 0.19, (0.05, 0.055, 0.45), INK)
++    for z in (1.2, 1.1):
++        k.box((0.6, 0.02, 0.035), (0.7, 0.045, z), "#9aa3b5", bevel=0)
++
++
++def env_b(k):
++    """The same letter from behind: flap, stamp marks, no name."""
++    k.box((2.3, 0.07, 1.5), (0, 0, 0.75), "#fffaf0", bevel=0.01)
++    _c(k, [(-1.12, 1.48), (0, 0.62), (1.12, 1.48)], "#f1e8d2", 0, 0.05, 0, th=0.03, ink=0.03)
++    for i in range(12):
++        k.box((0.19, 0.02, 0.07), (-1.05 + i * 0.191, 0.042, 0.045), ("#c8322f", "#2f4c8a")[i % 2], bevel=0)
++    _c(k, G.disc(0, 0, 0.17, 14), "#c8322f", 0, 0.09, 0.70, th=0.03, ink=0.02)
++
++
++def photo_w(k):
++    """Walter and his wife."""
++    k.box((2.5, 0.2, 2.1), (0, 0, 1.05), BRASS, bevel=0.04); k.box((2.16, 0.06, 1.76), (0, 0.12, 1.05), CREAM, bevel=0); k.box((1.96, 0.05, 1.56), (0, 0.16, 1.05), "#a9cfd8", bevel=0); k.box((1.96, 0.04, 0.4), (0, 0.18, 0.47), "#8fbf7a", bevel=0)
++    for s, body, hair, r in ((1, "#55703f", "#e8e4da", 0.30), (-1, "#d9486b", "#cfcac0", 0.29)):
++        x = s * 0.42; y = 0.215
++        _c(k, [(-0.34, 0), (0.34, 0), (0.26, 0.52), (-0.26, 0.52)], body, x, y, 0.29, th=0.03, ink=0.02)
++        if s < 0:
++            _c(k, G.disc(0, 0, 0.36, 18), hair, x, y, 1.12, th=0.03, ink=0.02); _c(k, G.disc(0, 0, 0.17, 14), hair, x, y, 1.52, th=0.03, ink=0.02)
++        _c(k, G.disc(0, 0, r, 18), "#edbf99", x, y + 0.02, 1.08, th=0.03, ink=0.02)
++        for q in (-1, 1):
++            _c(k, G.disc(q * 0.10, 0.06, 0.035, 8), INK, x, y + 0.04, 1.08, th=0.03, ink=0)
++        if s > 0:
++            _c(k, [(-0.2, -0.02), (0.2, -0.02), (0.14, -0.13), (-0.14, -0.13)], hair, x, y + 0.045, 1.08, th=0.03, ink=0)
++            for q in (-1, 1):
++                _c(k, G.disc(q * 0.27, 0.04, 0.09, 8), hair, x, y + 0.03, 1.08, th=0.03, ink=0)
++        else:
++            _c(k, [(-0.1, -0.08), (0.1, -0.08), (0.05, -0.15), (-0.05, -0.15)], "#c22b2b", x, y + 0.045, 1.08, th=0.03, ink=0)
++    _c(k, [(0, -0.12), (0.13, 0.04), (0.07, 0.12), (0, 0.07), (-0.07, 0.12), (-0.13, 0.04)], "#e2453b", 0, 0.24, 1.62, th=0.03, ink=0)
++
++
++def wall_pic(k):
++    k.box((1.5, 0.14, 1.8), (0, 0, 0.9), "#2f4c8a", bevel=0.03); k.box((1.2, 0.05, 1.5), (0, 0.09, 0.9), CREAM, bevel=0); _c(k, G.disc(0, 0, 0.36, 16), "#ffd23f", 0, 0.13, 0.95, th=0.03, ink=0.03)
++
++
++def wall_pic2(k):
++    k.box((1.9, 0.14, 1.4), (0, 0, 0.7), "#d8342f", bevel=0.03); k.box((1.6, 0.05, 1.1), (0, 0.09, 0.7), "#a9dcf0", bevel=0); _c(k, [(-0.7, 0.2), (0.7, 0.2), (0.3, 0.85), (0, 0.5), (-0.3, 0.75)], "#5f9f6a", 0, 0.13, 0, th=0.03, ink=0)
++
++
++def party_table(k):
++    k.cyl(2.0, 0.2, (0, 0, 2.6), CREAM, sides=28); k.cyl(0.3, 2.4, (0, 0, 1.3), "#c4c9d4", sides=12); k.cyl(1.0, 0.16, (0, 0, 0.1), "#c4c9d4", sides=20)
++    k.cyl(0.95, 0.10, (0, 0, 2.76), "#ffffff", sides=24); k.cyl(0.80, 0.55, (0, 0, 3.08), "#ff9ec4", sides=24); k.cyl(0.84, 0.16, (0, 0, 3.40), "#fff4e4", sides=24)
++    for i in range(10):
++        a = i * math.pi / 5; k.box((0.15, 0.15, 0.24), (0.8 * math.cos(a), 0.8 * math.sin(a), 3.28), "#fff4e4", bevel=0.05)
++    k.cyl(0.06, 0.5, (0, 0, 3.72), "#5fb0ff", sides=10); k.box((0.10, 0.10, 0.22), (0, 0, 4.06), "#ffc53a", emit=7.0, bevel=0.04)
++
++
++def cactus_guest(k):
++    """The only guest: a cactus on a chair, in a party hat."""
++    k.box((1.7, 1.7, 0.26), (0, 0, 1.6), WOOD, bevel=0.03); k.box((1.7, 0.24, 2.4), (0, -0.8, 2.8), WOOD, bevel=0.03)
++    for x in (-0.7, 0.7):
++        for y in (-0.7, 0.7):
++            k.box((0.2, 0.2, 1.5), (x, y, 0.75), DARK, bevel=0.02)
++    k.cyl(0.55, 0.8, (0, 0, 2.13), "#c4673a", r2=0.7, sides=16); k.cyl(0.46, 1.9, (0, 0, 3.4), "#3f9b4a", sides=12)
++    for s in (-1, 1):
++        k.box((0.5, 0.36, 0.36), (s * 0.6, 0, 3.1 + 0.3 * (s > 0)), "#3f9b4a", bevel=0.12); k.box((0.36, 0.36, 0.8), (s * 0.85, 0, 3.4 + 0.3 * (s > 0)), "#3f9b4a", bevel=0.12)
++    for s in (-1, 1):
++        k.box((0.12, 0.06, 0.18), (s * 0.18, 0.47, 3.75), INK, bevel=0.03)
++    k.box((0.3, 0.06, 0.06), (0, 0.47, 3.5), INK, bevel=0.02)
++    k.cyl(0.42, 0.95, (0, 0, 4.8), "#d9486b", r2=0.03, sides=14); k.cyl(0.13, 0.2, (0, 0, 5.3), "#ffd23f", sides=10)
++
++
++def cal3(k):
++    """Big tear-off calendar: every day crossed out."""
++    k.box((5.0, 0.24, 6.0), (0, 0, 3.0), "#fffaf0", bevel=0.03); k.box((5.0, 0.3, 1.35), (0, 0.02, 5.4), "#d8342f", bevel=0.03)
++    _ftext(k, "DAY 1,095", 0.74, (0, 0.2, 5.38), "#ffffff")
++    for r in range(4):
++        for c in range(5):
++            x, z = 1.88 - c * 0.94, 4.05 - r * 1.02
++            k.box((0.84, 0.03, 0.92), (x, 0.125, z), "#e9e2d0", bevel=0)
++            for q in (-1, 1):
++                _c(k, [(-0.34, -0.38), (-0.22, -0.38), (0.34, 0.38), (0.22, 0.38)] if q > 0 else [(0.34, -0.38), (0.22, -0.38), (-0.34, 0.38), (-0.22, 0.38)], "#c8232c", x, 0.17 + 0.01 * (q > 0), z, th=0.03, ink=0)
++    for x in (-1.5, 1.5):
++        k.cyl(0.14, 0.5, (x, 0.1, 6.05), "#8b93a3", sides=10)
++
++
++BUILDERS = {n: f for n, f in globals().items() if callable(f) and getattr(f, "__module__", "") == __name__ and not n.startswith("_")}
+diff --git a/bounce/render/smn_rooms.py b/bounce/render/smn_rooms.py
+new file mode 100644
+index 0000000..3c104c5
+--- /dev/null
++++ b/bounce/render/smn_rooms.py
+@@ -0,0 +1,255 @@
++"""Say My Name: two flats that share one wall, the corridor in front of them, and the town street.
++Twin: shared wall at x = 0; Walter lives at x > 0 (screen left), Kubo at x < 0 (screen right). Open front (+y)."""
++import math
++import os
++import random
++
++import bpy
++
++import garbo_kit as G
++import paris_kit as Q
++import sets as S
++import sets_school as K
++from sets import Batch, mat, emit_mat, _noise_mat
++
++GEN = os.path.join(S.ROOT, "assets", "generated")
++W, YB, YF, H, T = 12.4, -7.0, 7.0, 10.4, 0.45                                  # flat width, back, front, height, half shared wall
++
++
++def picture(name, img, corners, rough=0.85, emit=0.0):
++    """Textured quad; corners = lower-left, lower-right, upper-right, upper-left as seen from the room."""
++    m = bpy.data.materials.new(name); m.use_nodes = True
++    b = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED"); b.inputs["Roughness"].default_value = rough
++    t = m.node_tree.nodes.new("ShaderNodeTexImage"); t.image = bpy.data.images.load(os.path.join(GEN, img), check_existing=True)
++    m.node_tree.links.new(t.outputs[0], b.inputs["Base Color"])
++    me = bpy.data.meshes.new(name); me.from_pydata(corners, [], [(0, 1, 2, 3)]); uv = me.uv_layers.new(name="UVMap")
++    for i, q in enumerate(((0, 0), (1, 0), (1, 1), (0, 1))):
++        uv.data[i].uv = q
++    me.materials.append(m); ob = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(ob)
++    return ob
++
++
++def window(B, x, z, w, h, night, trim, cur):
++    sky = emit_mat("sm_sky", "#1c2a5e" if night else "#9fd8f4", 1.0 if night else 1.5)
++    y = YB
++    B.box((x, y + 0.10, z), (w + 0.7, 0.2, h + 0.7), trim); B.box((x, y + 0.26, z), (w, 0.14, h), sky)
++    if night:
++        B.cone((x - w * 0.24, y + 0.36, z + h * 0.16), 0.0, 0.0, 0.01, trim)
++        G.poly(G.disc(0, 0, 0.42, 18), "#fff3c4", x - w * 0.22, y + 0.38, z + h * 0.24, th=0.04, ink=0, emit=2.2)
++    for i in range(4):                                                        # roofs outside
++        hh = (0.9, 1.5, 0.7, 1.2)[i]
++        B.box((x - w / 2 + w * (i + 0.5) / 4, y + 0.37, z - h / 2 + hh / 2), (w / 4 - 0.05, 0.05, hh), mat("sm_far%d" % (i % 2 + 2 * night), ("#c98f7a", "#b7c5d8", "#2c3868", "#354479")[i % 2 + 2 * night], 0.9))
++        B.box((x - w / 2 + w * (i + 0.5) / 4, y + 0.42, z - h / 2 + hh * 0.55), (0.2, 0.04, 0.28), emit_mat("sm_fw%d" % night, "#ffd98a" if night else "#6d8fb8", 2.4 if night else 0.8))
++    B.box((x, y + 0.50, z), (0.16, 0.08, h), trim); B.box((x, y + 0.50, z + h * 0.12), (w, 0.08, 0.16), trim); B.box((x, y + 0.5, z - h / 2 - 0.35), (w + 1.1, 0.7, 0.2), trim)
++    for s in (-1, 1):
++        for k in range(3):
++            B.box((x + s * (w / 2 + 0.55 - k * 0.34), y + 0.62 + 0.10 * (k % 2), z + 0.1), (0.32, 0.2, h + 1.3), cur[k % 2])
++    B.box((x, y + 0.72, z + h / 2 + 0.72), (w + 2.6, 0.16, 0.16), mat("sm_rod", "#b98a3a", 0.35))
++
++
++def shell(night):
++    brick, slab = S._brick_mat("sm_brick"), mat("sm_slab", "#d8cdbb", 0.8)
++    B = Batch("sm_shell")
++    for s in (-1, 1):                                                          # outer walls and facade
++        B.box((s * (W + 0.45), (YB + YF) / 2, H / 2), (0.9, YF - YB, H), brick)
++    B.box((0, (YB + YF) / 2, H + 0.45), (2 * W + 2.6, YF - YB + 0.4, 0.9), slab); B.box((0, (YB + YF) / 2, -0.45), (2 * W + 2.6, YF - YB + 0.4, 0.86), slab)
++    B.box((0, (YB + YF) / 2, H + 3.0), (2 * W + 1.8, YF - YB, 4.2), brick)
++    for x in (-9.6, -3.2, 3.2, 9.6):                                          # upstairs neighbours
++        B.box((x, YF + 0.05, H + 3.1), (3.0, 0.2, 2.9), slab); B.box((x, YF + 0.17, H + 3.1), (2.5, 0.14, 2.4), emit_mat("sm_up%d" % (abs(x) > 5), "#ffcf7a" if abs(x) > 5 else "#31407c", 2.0 if abs(x) > 5 else 0.7))
++        B.box((x, YF + 0.27, H + 3.1), (0.14, 0.06, 2.4), slab)
++    B.box((0, 0, -3.4), (2 * W + 1.8, 13.0, 5.0), brick)
++    B.build()
++    if night:
++        r = random.Random(2)
++        for i in range(26):
++            G.poly(G.star(0, 0, r.uniform(0.25, 0.5)), "#fff6cf", r.uniform(-34, 34), -26, r.uniform(-4, 34), th=0.05, ink=0, emit=2.0)
++
++
++def plank(name, x0, x1, c1, c2):
++    B = Batch(name)
++    n = 0
++    y = YB
++    while y < YF - 0.01:
++        x = x0 - (n % 3) * 1.3
++        k = n
++        while x < x1:
++            a, b = max(x0, x), min(x1, x + 3.9)
++            if b > a:
++                B.box(((a + b) / 2, y + 0.5, 0.0), (b - a - 0.03, 0.97, 0.06), (c1, c2)[(k * 7 + n) % 3 == 0])
++            x += 3.9; k += 1
++        y += 1.0; n += 1
++    B.build(shadows=False)
++
++
++def walter(night):
++    P = lambda n, c, r=0.7: mat("sw_" + n, c, r)  # noqa: E731
++    wall, wood, dark, white, brass = P("wall", "#dbc79c", 0.9), P("wood", "#8f5a33", 0.45), P("dark", "#5b3620", 0.5), P("white", "#f6efdd"), P("brass", "#d9a53c", 0.3)
++    B = Batch("sw_back"); B.box((T + (W - T) / 2, YB - 0.3, H / 2), (W - T, 0.6, H), wall)
++    B.box((T + (W - T) / 2, YB + 0.08, 0.5), (W - T, 0.16, 1.0), wood); B.box((T + (W - T) / 2, YB + 0.1, H - 0.2), (W - T, 0.2, 0.4), white)
++    window(B, 9.6, 6.2, 2.9, 4.0, night, white, (P("cu", "#7a8f5a", 0.95), P("cu2", "#6a7f4c", 0.95)))
++    B.box((W - 0.1, 0, 0.5), (0.2, YF - YB, 1.0), wood); B.box((W - 0.06, 0, H / 2), (0.12, YF - YB, H), P("wall2", "#cfb988", 0.9))
++    for y, z, c in ((-3.6, 6.4, "#8fb0a0"), (-0.6, 6.9, "#c98f6a"), (2.4, 6.3, "#7f95b8")):      # old pictures, right wall
++        B.box((W - 0.2, y, z), (0.18, 2.1, 2.5), dark); B.box((W - 0.32, y, z), (0.08, 1.6, 2.0), white); B.box((W - 0.38, y, z), (0.06, 1.1, 1.4), P("pi" + c[1:3], c))
++    B.build()
++    picture("sw_scrawl_a", "smn_wall_a.jpg", [(T + 0.03, YB, 1.0), (T + 0.03, YF, 1.0), (T + 0.03, YF, H - 0.4), (T + 0.03, YB, H - 0.4)])
++    picture("sw_scrawl_b", "smn_wall_b.jpg", [(7.2, YB + 0.03, 1.0), (T, YB + 0.03, 1.0), (T, YB + 0.03, H - 0.4), (7.2, YB + 0.03, H - 0.4)])
++    plank("sw_floor", T, W, P("fl", "#9a6238", 0.5), P("fl2", "#8a5530", 0.5))
++    R = Batch("sw_rug")
++    for i, c in enumerate(("#7a2f3a", "#d9b56a", "#8e3b45")):
++        R.box((6.4, 1.2, 0.045 + i * 0.022), (9.0 - i * 0.9, 7.0 - i * 0.9, 0.02), P("rug%d" % i, c, 0.95))
++    R.build()
++    for x, c, c2 in ((5.6, "#55703f", "#465e33"), (9.7, "#a8576a", "#8f4658")):                 # his armchair, and the empty one
++        A = Batch("sw_chair%d" % int(x)); a, b = P("ar%d" % int(x), c, 0.95), P("ar2%d" % int(x), c2, 0.95)
++        A.box((x, -1.6, 0.85), (2.7, 2.7, 0.9), b); A.box((x, -1.4, 1.42), (2.1, 2.3, 0.34), a); A.box((x, -2.75, 2.7), (2.9, 0.7, 3.4), a); A.box((x, -2.70, 4.45), (2.3, 0.6, 0.5), b)
++        for s in (-1, 1):
++            A.box((x + s * 1.36, -1.5, 1.6), (0.44, 2.7, 1.5), b); A.box((x + s * 1.36, -1.4, 2.42), (0.60, 2.8, 0.24), a)
++            for y in (-2.6, -0.5):
++                A.box((x + s * 1.1, y, 0.2), (0.26, 0.26, 0.4), dark)
++        if x > 9:                                                             # her knitting, still there
++            A.box((x, -1.3, 1.68), (1.3, 0.9, 0.18), P("knit", "#f0b7c4", 0.95)); A.cone((x + 0.4, -0.9, 1.68), 0.34, 0.2, 0.5, P("yarn", "#d9486b", 0.95), sides=12)
++            A.box((x - 0.3, -1.1, 1.9), (0.06, 1.5, 0.06), white, yaw=30); A.box((x - 0.2, -1.1, 1.9), (0.06, 1.5, 0.06), white, yaw=-24)
++        A.build()
++    D = Batch("sw_deco")
++    D.box((7.65, -2.0, 1.9), (1.0, 1.5, 0.18), wood); D.box((7.65, -2.0, 0.95), (0.3, 0.3, 1.8), dark); D.box((7.65, -2.0, 0.12), (0.9, 1.0, 0.2), dark)
++    D.cone((2.2, -5.6, 0.0), 0.7, 0.6, 0.2, brass, sides=16); D.box((2.2, -5.6, 3.2), (0.14, 0.14, 6.2), brass); D.cone((2.2, -5.6, 5.9), 1.15, 0.65, 1.2, P("sh", "#f1d9a0"), sides=18); D.cone((2.2, -5.6, 5.92), 0.9, 0.9, 0.06, emit_mat("sw_bulb", "#ffe2a0", 7.0), sides=16)
++    D.box((11.3, -5.9, 3.6), (1.6, 1.3, 7.2), dark); D.box((11.3, -5.2, 5.8), (1.2, 0.1, 1.4), white); D.box((11.3, -5.2, 2.9), (1.1, 0.1, 3.2), P("cl", "#3b2212")); D.box((11.3, -5.12, 3.6), (0.1, 0.06, 2.0), brass); D.cone((11.3, -5.1, 2.3), 0.3, 0.3, 0.08, brass, sides=14)
++    D.box((11.3, -5.12, 6.0), (0.08, 0.05, 0.5), dark); D.box((11.12, -5.12, 5.8), (0.4, 0.05, 0.08), dark)
++    for k in range(7):
++        D.box((6.0 - k * 0.42, YB + 0.55, 1.5), (0.32, 0.5, 2.1), white)
++    D.build()
++    K.area_light((6.4, 2.0, H - 0.3), (8.5, 6.0), 300.0 if night else 620.0, "#ffd9a0" if night else "#fff0d8", shadow=True, square=True)
++    S.point((2.6, -4.6, 5.6), "#ffc873", 260.0, 0.7)
++
++
++def kubo(night, friends):
++    P = lambda n, c, r=0.7: mat("sk_" + n, c, r)  # noqa: E731
++    wall, wood, dark, white = P("wall", "#7fa6d6", 0.9), P("wood", "#e0a868", 0.5), P("dark", "#3a4260", 0.5), P("white", "#f8f6f0")
++    cx = -(T + (W - T) / 2)
++    B = Batch("sk_back"); B.box((cx, YB - 0.3, H / 2), (W - T, 0.6, H), wall); B.box((cx, YB + 0.08, 0.4), (W - T, 0.16, 0.8), white); B.box((cx, YB + 0.1, H - 0.2), (W - T, 0.2, 0.4), white)
++    window(B, -6.9, 6.4, 3.2, 3.8, night, white, (P("cu", "#f07a1c", 0.95), P("cu2", "#dc6a12", 0.95)))
++    B.box((-T - 0.02, 0, H / 2), (0.1, YF - YB, H), P("wall2", "#8db3e0", 0.9)); B.box((-T - 0.12, 0, 0.4), (0.12, YF - YB, 0.8), white)
++    B.box((-W + 0.05, 0, H / 2), (0.1, YF - YB, H), P("wall3", "#7299c8", 0.9)); B.box((-W + 0.14, 0, 0.4), (0.12, YF - YB, 0.8), white)
++    B.build()
++    plank("sk_floor", -W, -T, P("fl", "#d9a870", 0.5), P("fl2", "#cc9860", 0.5))
++    R = Batch("sk_rug")
++    for i, (r, c) in enumerate(((3.4, "#f07a1c"), (2.7, "#fbf5e4"), (2.0, "#2f4c8a"), (1.2, "#ffd23f"))):
++        R.cone((-7.2, 1.6, 0.04 + i * 0.022), r, r, 0.02, P("rug%d" % i, c, 0.95), sides=36)
++    R.build()
++    D = Batch("sk_bed")                                                        # bed along the shared wall, foot toward the camera
++    D.box((-2.6, -3.4, 0.7), (3.9, 6.8, 0.7), wood); D.box((-2.6, -3.4, 1.45), (3.6, 6.5, 0.8), white); D.box((-2.6, -2.4, 1.80), (3.8, 4.7, 0.42), P("bl", "#2f4c8a", 0.95)); D.box((-2.6, -4.6, 1.88), (3.82, 0.8, 0.4), P("bl2", "#fbf5e4", 0.95))
++    D.box((-2.6, -6.75, 2.0), (4.0, 0.35, 3.6), wood); D.box((-2.6, -5.9, 2.05), (2.6, 1.2, 0.5), P("pil", "#ffffff", 0.95))
++    for i in range(3):
++        D.box((-2.6, -3.6 + i * 1.3, 2.03), (3.84, 0.34, 0.04), P("st", "#ffd23f", 0.95))
++    for sx in (-1, 1):
++        D.box((-2.6 + sx * 1.7, -0.2, 0.25), (0.4, 0.4, 0.5), wood)
++    D.build()
++    E = Batch("sk_desk")
++    E.box((-10.6, -5.7, 2.9), (3.2, 2.2, 0.24), wood)
++    for sx in (-1, 1):
++        E.box((-10.6 + sx * 1.4, -5.7, 1.4), (0.24, 2.0, 2.8), dark)
++    E.box((-10.6, -6.2, 4.5), (2.7, 0.2, 1.7), dark); E.box((-10.6, -6.08, 4.5), (2.45, 0.06, 1.45), emit_mat("sk_scr", "#6fe0ff", 1.8)); E.box((-10.6, -6.2, 3.3), (0.4, 0.4, 0.8), dark); E.box((-10.6, -5.2, 3.07), (1.8, 0.6, 0.1), dark)
++    for k, c in enumerate(("#ff5fa2", "#ffd23f", "#64e08a")):
++        E.box((-11.2 + k * 0.6, -6.04, 4.3 + 0.15 * k), (0.42, 0.04, 0.5 + 0.2 * k), emit_mat("sk_sc%d" % k, c, 1.6))
++    E.box((-10.7, -3.9, 1.6), (1.5, 1.5, 0.3), P("ch", "#d8342f", 0.8)); E.box((-10.7, -3.2, 2.9), (1.5, 0.3, 2.6), P("ch", "#d8342f", 0.8)); E.box((-10.7, -3.9, 0.8), (0.3, 0.3, 1.4), dark); E.box((-10.7, -3.9, 0.15), (1.5, 1.5, 0.2), dark)
++    E.box((-11.9, -1.2, 6.6), (0.5, 3.4, 0.2), wood)
++    for k, (h, c) in enumerate(((1.0, "#c8322f"), (1.2, "#2f9b5a"), (0.9, "#ffd23f"), (1.1, "#7a4fc0"))):
++        E.box((-11.9, -2.3 + k * 0.36, 6.7 + h / 2), (0.4, 0.3, h), P("bk%d" % k, c))
++    E.cone((-11.85, 0.0, 6.7), 0.3, 0.36, 0.5, P("pot", "#c4673a"), sides=12); E.cone((-11.85, 0.0, 7.1), 0.5, 0.1, 0.9, P("cac", "#3f9b4a"), sides=8)
++    E.build()
++    if friends:                                                               # what Kubo wrote on his own side
++        F = Batch("sk_fr"); F.box((-2.6, YB + 0.10, 6.0), (4.0, 0.12, 2.5), P("fr", "#d8342f")); F.build()
++        picture("sk_walter", "smn_walter.jpg", [(-0.75, YB + 0.20, 4.9), (-4.45, YB + 0.20, 4.9), (-4.45, YB + 0.20, 7.1), (-0.75, YB + 0.20, 7.1)])
++    K.area_light((-6.4, 2.0, H - 0.3), (8.5, 6.0), 230.0 if night else 640.0, "#b9c8ff" if night else "#fff6e8", shadow=True, square=True)
++    S.point((-10.2, -4.4, 4.6), "#7fe0ff", 110.0, 0.6)
++    if night:
++        E2 = Batch("sk_nl"); E2.box((-5.4, -6.0, 1.1), (1.3, 1.4, 2.2), wood); E2.cone((-5.4, -6.0, 2.2), 0.3, 0.2, 0.5, white, sides=12); E2.cone((-5.4, -6.0, 2.65), 0.7, 0.42, 0.8, emit_mat("sk_lamp", "#ffb45e", 2.6), sides=16); E2.build(); S.point((-5.4, -4.9, 3.4), "#ffb45e", 170.0, 0.5)
++
++
++def twin(lk):
++    night = not lk.get("sunny")
++    shell(night); walter(night); kubo(night, bool(lk.get("friends")))
++    B = Batch("sm_party")                                                      # the shared wall seen end-on
++    B.box((0, 0, H / 2), (2 * T - 0.06, YF - YB, H), S._brick_mat("sm_part")); B.build()
++
++
++def hall(lk):
++    """Third-floor corridor: Kubo's door at x -4.2 (screen right), the neighbour's at x 4.2; doors are props."""
++    P = lambda n, c, r=0.7: mat("sh_" + n, c, r)  # noqa: E731
++    wall, low, trim, brass, dark = P("wall", "#e8cf9f", 0.9), P("low", "#4f8f86", 0.7), P("trim", "#f8f1de"), P("brass", "#d9a53c", 0.3), P("dark", "#3b2a22")
++    X, Y, HH = 17.0, -4.0, 10.6
++    B = Batch("sh_back")
++    xs = [-X, -6.0, -2.4, 2.4, 6.0, X]
++    for i in (0, 2, 4):
++        a, b = xs[i], xs[i + 1]; c, w = (a + b) / 2, b - a
++        B.box((c, Y - 0.3, HH / 2), (w, 0.6, HH), wall); B.box((c, Y + 0.06, 1.7), (w, 0.14, 3.4), low); B.box((c, Y + 0.10, 3.5), (w, 0.24, 0.22), trim); B.box((c, Y + 0.12, 0.3), (w, 0.28, 0.6), trim)
++        k = a + 0.8
++        while k < b - 0.6:
++            B.box((k + 0.45, Y + 0.15, 1.95), (1.1, 0.05, 1.9), P("pan", "#5fa096", 0.7)); k += 1.7
++    for x in (-4.2, 4.2):
++        B.box((x, Y - 0.3, 9.05), (3.6, 0.6, 3.1), wall)
++        for s in (-1, 1):
++            B.box((x + s * 1.95, Y + 0.05, 3.8), (0.36, 0.5, 7.6), trim)
++        B.box((x, Y + 0.05, 7.68), (4.26, 0.5, 0.4), trim)
++        B.box((x, Y - 4.6, 4), (6.4, 0.3, 8), P("in%d" % (x > 0), "#dbc79c" if x > 0 else "#7fa6d6", 0.9))
++        B.box((x, Y - 2.6, 0.0), (6.4, 4.0, 0.06), P("inf", "#9a6238"))
++        for s in (-1, 1):
++            B.box((x + s * 3.1, Y - 2.6, 4), (0.2, 4.0, 8), P("in%d" % (x > 0), "#dbc79c", 0.9))
++        B.box((x + 1.2, Y - 3.9, 1.4), (1.6, 1.0, 2.8), P("cab", "#8f5a33")); B.box((x + 1.2, Y - 3.9, 3.3), (0.5, 0.5, 1.0), emit_mat("sh_in", "#ffd58a", 4.0))
++        B.box((x, Y - 2.6, 8.1), (6.4, 4.2, 0.3), trim)
++        S.point((x, Y - 2.2, 5.5), "#ffcf8a", 170.0, 0.5)
++        B.box((x, Y + 1.2, 0.05), (3.0, 1.5, 0.08), P("mat%d" % (x > 0), "#7a4a30" if x > 0 else "#f07a1c", 0.95))
++    B.box((0, Y + 0.16, 6.2), (2.2, 0.2, 2.9), dark); B.box((0, Y + 0.30, 6.2), (1.8, 0.1, 2.5), P("pic", "#9fc7d8")); B.box((0, Y + 0.37, 5.6), (1.8, 0.05, 1.2), P("pic2", "#6a9a5a")); B.cone((0.4, Y + 0.4, 6.7), 0.3, 0.3, 0.03, P("pic3", "#ffd23f"), sides=12)
++    for s in (-1, 1):                                                          # side walls
++        B.box((s * (X + 0.2), 2, HH / 2), (0.4, 13, HH), wall); B.box((s * (X - 0.05), 2, 1.7), (0.14, 13, 3.4), low)
++    B.box((10.6, Y + 0.3, 5.6), (4.4, 0.6, 3.6), P("mb", "#a9b2bf", 0.35))                       # mailboxes
++    for r in range(3):
++        for c in range(4):
++            B.box((9.05 + c * 1.04, Y + 0.64, 4.4 + r * 1.15), (0.92, 0.1, 1.0), P("mb2", "#c4ccd8", 0.35)); B.box((9.05 + c * 1.04, Y + 0.72, 4.65 + r * 1.15), (0.6, 0.06, 0.1), dark)
++    B.box((-11, Y + 0.2, 6.0), (4.2, 0.3, 4.6), trim); B.box((-11, Y + 0.38, 6.0), (3.6, 0.12, 4.0), emit_mat("sh_w", "#22305f" if lk.get("late") else "#9fd8f4", 1.0)); B.box((-11, Y + 0.48, 6.0), (0.16, 0.08, 4.0), trim); B.box((-11, Y + 0.48, 6.4), (3.6, 0.08, 0.16), trim)
++    B.box((0, 2.0, HH + 0.2), (2 * X, 14, 0.4), trim)
++    for x in (-10, 0, 10):
++        B.cone((x, 0.5, HH - 0.5), 0.9, 1.2, 0.4, emit_mat("sh_l", "#fff0cc", 4.0), sides=18)
++    B.build()
++    F = Batch("sh_floor")
++    for i in range(24):
++        for j in range(16):
++            F.box((-17 + i * 1.5, -3.5 + j * 1.5, 0), (1.46, 1.46, 0.05), P("t%d" % ((i + j) % 2), ("#d8c3a0", "#b9826a")[(i + j) % 2], 0.35))
++    F.box((0, 1.0, 0.045), (34, 3.8, 0.04), P("run", "#9c2c30", 0.95))
++    for s in (-1, 1):
++        F.box((0, 1.0 + s * 1.65, 0.075), (34, 0.16, 0.03), P("run2", "#e2b66f", 0.95))
++    F.build(shadows=False)
++    for x in (-10, 0, 10):
++        K.area_light((x, 1.6, HH - 0.3), (6, 5), 260.0 if lk.get("late") else 420.0, "#ffe2b0", shadow=x == 0, square=True)
++    D = Batch("sh_pl"); D.cone((7.6, -2.9, 0), 0.7, 0.9, 1.4, P("pot", "#c4673a"), sides=14)
++    for k in range(9):
++        a = k * 0.7; D.box((7.6 + 0.5 * math.cos(a), -2.9 + 0.5 * math.sin(a), 2.4 + 0.25 * (k % 3)), (0.9, 0.16, 1.9), P("lf%d" % (k % 2), ("#3f9b4a", "#57b35c")[k % 2]), yaw=40 * k)
++    D.build()
++
++
++def street(lk):
++    """Sunny town square: pastel houses, cobbles, lamps, trees, bench."""
++    rng = random.Random(11)
++    S.plane("ss_g", -70, -40, 70, 60, 0.0, mat("ss_g", "#cfc3b0", 0.9))
++    C = Batch("ss_cob")
++    for i in range(34):
++        for j in range(16):
++            if rng.random() < 0.55:
++                C.box((-25 + i * 1.5 + 0.7 * (j % 2), -8 + j * 1.5, 0.02), (1.4, 1.4, 0.04), mat("ss_c%d" % (rng.randrange(3)), ("#d8cdbb", "#c3b5a0", "#cabfb0")[rng.randrange(3)], 0.9))
++    C.build(shadows=False)
++    M = Q.facade_mats(False)
++    pal = ("#f2a497", "#8fc7dc", "#f3c46b", "#a9d3a0", "#d9b3e0", "#fbf0da")
++    M = dict(M, walls=[mat("ss_w%d" % i, c, 0.85) for i, c in enumerate(pal)], roof=mat("ss_r", "#b5523a", 0.8), roof2=mat("ss_r2", "#9c4430", 0.8))
++    B = Batch("ss_h")
++    for i, (x, w, f) in enumerate(((-26, 9, 3), (-17, 8.4, 2), (-8.4, 8.2, 3), (0.2, 8.4, 2), (8.8, 8.2, 3), (17.4, 8.4, 2), (26, 8.6, 3))):
++        Q.house(B, x, -15.5, 0, w, 7, f, "y+", dict(M, walls=[M["walls"][i % 6]]), rng, shop=True, fh=4.8)
++    for s in (-1, 1):
++        for k in range(3):
++            Q.house(B, s * 23, -5.5 + k * 9.0, 0, 8.6, 7, 2 + k % 2, "x-" if s > 0 else "x+", dict(M, walls=[M["walls"][(k + 2 + s) % 6]]), rng, shop=False, fh=4.8)
++    for x, y in ((-12.5, -8.5), (12.5, -8.5), (-13.5, 3.5), (13.5, 3.5)):
++        Q.lamp(B, x, y)
++    for x, y in ((-6.0, -9.0), (6.8, -9.4)):
++        Q.tree(B, x, y, 0.8, rng=rng)
++    B.box((0, -9.0, 1.4), (4.6, 1.3, 0.22), mat("ss_b", "#a5683a", 0.6)); B.box((0, -9.6, 2.4), (4.6, 0.2, 1.4), mat("ss_b", "#a5683a", 0.6))
++    for s in (-1, 1):
++        B.box((s * 1.9, -9.0, 0.7), (0.24, 1.2, 1.4), mat("ss_i", "#2b2e38", 0.5))
++    B.build()
 diff --git a/bounce/render/strasbourg_kit.py b/bounce/render/strasbourg_kit.py
 new file mode 100644
 index 0000000..8c13bcc
@@ -9219,7 +9790,7 @@ index 0000000..0cc8cbd
 +
 +BUILDERS = {n: f for n, f in globals().items() if callable(f) and not n.startswith("_") and n != "math"}
 diff --git a/bounce/tools/plan_story.py b/bounce/tools/plan_story.py
-index 5d795e3..e0b7cad 100644
+index 5d795e3..726cd8f 100644
 --- a/bounce/tools/plan_story.py
 +++ b/bounce/tools/plan_story.py
 @@ -26,11 +26,18 @@ plan.json
@@ -9306,7 +9877,7 @@ index 5d795e3..e0b7cad 100644
      cast = plan.p["cast"]
      who = set(b.get("place", {})) | {d["who"] for d in b.get("do", []) if "who" in d}
      actors = {}
-@@ -475,15 +486,40 @@ def build_beat(plan, i):
+@@ -475,15 +486,45 @@ def build_beat(plan, i):
              actors[name].bug_start = float(st)
              bug_to(actors[name], 0.0, float(st), 0.0)
      for name, h in (b.get("flying") or {}).items():     # "flying": {"fogg": 5} = starts the beat in the air
@@ -9328,6 +9899,11 @@ index 5d795e3..e0b7cad 100644
 +            keys = [[0, gy]] if isinstance(gy, (int, float)) else gy
 +            actors[name].gray_keys = [(0.0 if k[0] == 0 else max(0.0, at(k[0])), float(k[1]),
 +                                       float(k[2]) if len(k) > 2 else 0.0) for k in keys]
++    for name, vn in (b.get("vanish") or {}).items():  # "vanish": {"kubo": 0.4} or {"kubo": [[0, 0], ["@my", 0.4, 0.8]]}: 0 = whole, 1 = gone, hands first
++        if name in actors:
++            keys = [[0, vn]] if isinstance(vn, (int, float)) else vn
++            actors[name].vanish_keys = [(0.0 if k[0] == 0 else max(0.0, at(k[0])), float(k[1]),
++                                         float(k[2]) if len(k) > 2 else 0.0) for k in keys]
 +    for name in (b.get("gray_strip") or []):          # "gray_strip": ["ben"]: gray grows as a centre stripe, not a side sweep
 +        if name in actors:
 +            S.props.append(dict(kind="gray_strip", who=name))
@@ -9347,7 +9923,7 @@ index 5d795e3..e0b7cad 100644
          if verb == "sfx":
              S.effect(t, "sfx", name=d["name"], gain=d.get("gain", 0.8), dur=d.get("dur"))
              continue
-@@ -535,7 +571,79 @@ def build_beat(plan, i):
+@@ -535,7 +576,79 @@ def build_beat(plan, i):
              J.jump(a, t, dx=d.get("dx", 0.0), dy=d.get("dy", 0.0), height=d.get("height"), scene=S)
          elif verb == "hop":
              J.hop(a, t, scene=S)
@@ -9427,7 +10003,7 @@ index 5d795e3..e0b7cad 100644
              A.pose(a, t, d["pose"], face=d.get("face"))
              reactions.append((t, a))
          elif verb == "look":
-@@ -590,7 +698,7 @@ def build_beat(plan, i):
+@@ -590,7 +703,7 @@ def build_beat(plan, i):
              item = d.get("item", "phone")
              hold_item(a, item, t, t_end)
              if item not in ("phone", "camera") and d.get("arm") != "down":   # classic Roblox tool hold
@@ -9436,7 +10012,7 @@ index 5d795e3..e0b7cad 100644
                  if t_end < dur - 0.2:
                      A.pose(a, t_end, {"rarm.swing": 0, "rarm.raise": 0})
          elif verb == "selfie":                       # arm up, flash, click, sinks a notch
-@@ -622,9 +730,15 @@ def build_beat(plan, i):
+@@ -622,9 +735,15 @@ def build_beat(plan, i):
              if on == "floor":
                  st_ = dict(h=0.0)
              else:
@@ -9453,7 +10029,7 @@ index 5d795e3..e0b7cad 100644
              if on.startswith("swing"):
                  done = U.hold_ropes(a, done)
              SI.sit_idle(a, done, at(d["until"]) if "until" in d else dur)
-@@ -637,7 +751,9 @@ def build_beat(plan, i):
+@@ -637,7 +756,9 @@ def build_beat(plan, i):
              else:
                  lx, ly = d.get("x", a.value("root.x", t)), d.get("y", a.value("root.y", t))
                  lz, lyaw = d.get("z", 0.0), d.get("yaw", 0.0)
@@ -9464,7 +10040,7 @@ index 5d795e3..e0b7cad 100644
              if verb == "sleep":
                  U.sleep_layer(a, done, dur)
          elif verb == "eat":                          # pair with "hold" of a cookie / pizza_slice
-@@ -745,8 +861,49 @@ def build_beat(plan, i):
+@@ -745,8 +866,49 @@ def build_beat(plan, i):
          elif verb == "fly":                          # {"h": 5 (studs), "dur"}: hover with a buzz bob
              fly_to(a, t, d.get("h", 5.0), d.get("dur", 0.6))
              S.effect(t, "sfx", name="whoosh", gain=0.5)
@@ -9514,7 +10090,7 @@ index 5d795e3..e0b7cad 100644
          elif verb == "hide":
              a.show(t, False)
          elif verb == "vanish":                       # gone forever: poof of sparkles and the person disappears
-@@ -802,6 +959,14 @@ def build_beat(plan, i):
+@@ -802,6 +964,14 @@ def build_beat(plan, i):
          S.props.append(dict(kind="sign", text=sg["text"], pos=pos, vis=vis, show=show, color=sg.get("color", "#facc15"),
                              size=sg.get("size", 1.0), name="sign"))
          S.effect(show, "sfx", name=sg.get("sfx", "ding"), gain=0.5)
@@ -9529,7 +10105,7 @@ index 5d795e3..e0b7cad 100644
      for pr in b.get("props", []):
          if pr.get("prop"):                           # prop library: {"prop": "cookie_jar", "on": "dining_table", "x"}
              if pr.get("on"):
-@@ -819,6 +984,9 @@ def build_beat(plan, i):
+@@ -819,6 +989,9 @@ def build_beat(plan, i):
                  for k_ in range(len(lp["path"])):    # pad z with the prop's own height so 4-value keys keep it
                      if len(lp["path"][k_]) == 4:
                          lp["path"][k_] = lp["path"][k_] + (pz,)
@@ -9539,7 +10115,7 @@ index 5d795e3..e0b7cad 100644
              if pr.get("show") is not None or pr.get("hide") is not None:      # {"show": "w3", "hide": "w9"}
                  sh = at(pr["show"]) if pr.get("show") is not None else 0.0
                  lp["vis"] = [[0.0, sh <= 0.0]] + ([[sh, True]] if sh > 0 else [])
-@@ -851,6 +1019,13 @@ def build_beat(plan, i):
+@@ -851,6 +1024,13 @@ def build_beat(plan, i):
      group = list(actors.values())
      if b.get("shots"):
          for sh in b["shots"]:
@@ -9553,7 +10129,7 @@ index 5d795e3..e0b7cad 100644
              on = sh.get("on")
              if isinstance(on, dict):                 # frame a spot (e.g. a turkey): invisible stand-in actor there
                  px = S.actor("_spot%d" % len(S.actors), avatar="red", x=on["x"], y=on["y"], yaw=on.get("yaw", 0))
-@@ -873,6 +1048,11 @@ def build_beat(plan, i):
+@@ -873,6 +1053,11 @@ def build_beat(plan, i):
                  subj = [_res(n) for n in on] if isinstance(on, list) else (_res(on) if on else group)
              t = at(sh.get("at", 0.0))
              t = 0.0 if t < 0.06 else t
@@ -9565,7 +10141,7 @@ index 5d795e3..e0b7cad 100644
              subj_list = subj if isinstance(subj, list) else [subj]
              others = [x for x in actors.values() if x not in subj_list]
              c = None
-@@ -881,7 +1061,7 @@ def build_beat(plan, i):
+@@ -881,7 +1066,7 @@ def build_beat(plan, i):
                  c = C.shot(S, t, subj, size=sh.get("size", "medium"), height=sh.get("height", "chest"),
                             az=base_az + daz, move=sh.get("move", "push"), amount=sh.get("amount", 0.25),
                             follow=sh.get("follow", False), pose_t=at(sh["pose_at"]) if "pose_at" in sh else None,
@@ -9574,7 +10150,7 @@ index 5d795e3..e0b7cad 100644
                  if not others or not _blocked(S, t, others):
                      break
                  S.cuts.pop()
-@@ -889,7 +1069,25 @@ def build_beat(plan, i):
+@@ -889,7 +1074,25 @@ def build_beat(plan, i):
              if c is None:
                  c = C.shot(S, t, subj, size=sh.get("size", "medium"), height=sh.get("height", "chest"),
                             az=base_az, move=sh.get("move", "push"), amount=sh.get("amount", 0.25),

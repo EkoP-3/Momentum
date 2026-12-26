@@ -39,7 +39,9 @@ fi
 "$VENV/bin/python" "$HERE/make_costumes_1983.py"  # 1983 Sovyet üniformaları (Petrov)
 "$VENV/bin/python" "$HERE/make_costumes_1971.py"  # 1971 kostümleri (D.B. Cooper)
 "$VENV/bin/python" "$HERE/make_costumes_1941.py"  # 1941 kostümleri (Garbo)
+"$VENV/bin/python" "$HERE/make_costumes_walter.py"  # komşu Walter (Say My Name)
 mkdir -p assets/generated && cp "$HERE/avatar/cooper_tv.png" assets/generated/   # son sahnedeki TV görüntüsü
+cp "$HERE"/avatar/smn_*.jpg assets/generated/   # Walter'ın duvarı ve tablosu
 mkdir -p "$HOME/blender_shim"
 sed "s#^PY = .*#PY = \"$VENV/bin/python\"#; 1s#.*#\#!$VENV/bin/python#" "$HERE/blender_shim.py" > "$HOME/blender_shim/blender"
 chmod +x "$HOME/blender_shim/blender"

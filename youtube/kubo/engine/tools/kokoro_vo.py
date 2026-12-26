@@ -9,9 +9,12 @@ src, dst = sys.argv[1:3]
 voice = sys.argv[3] if len(sys.argv) > 3 else 'bm_george'
 speed = float(sys.argv[4]) if len(sys.argv) > 4 else 1.12
 gap = float(sys.argv[5]) if len(sys.argv) > 5 else 0.12
+SAY = {'Kubo': '[Kubo](/kˈubQ/)' if voice[0] == 'b' else '[Kubo](/kˈubO/)'}      # yoksa 'Cuba' gibi okuyor
 p = KPipeline(lang_code=voice[0], repo_id='hexgrad/Kokoro-82M')
 out = []
 for l in (l.strip() for l in open(src) if l.strip()):
+    for w, q in SAY.items():
+        l = l.replace(w, q)
     a = np.concatenate([x.audio.numpy() for x in p(l, voice=voice, speed=speed)])
     k = np.where(np.abs(a) > 0.012)[0]                      # satır başı/sonu sessizliğini at
     a = a[max(0, k[0] - 480):k[-1] + 1200]
