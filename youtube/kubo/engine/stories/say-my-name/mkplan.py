@@ -48,7 +48,7 @@ PHOTO = PR("photo_w", 7.65, -1.9, 1.99, 8, scale=0.62)
 SITW = lambda face, **k: dict(dict(who="w", do="sit", at=0, on="w", seated=True, face=face), **k)  # noqa: E731
 SITK = lambda face, **k: dict(dict(who="k", do="sit", at=0, on="bed", seated=True, face=face), **k)  # noqa: E731
 BED, CHAIR = [-2.6, -0.9, 0], [5.6, -1.3, 0]
-cast = dict(k="kubo", w="walter", v="stew", mia="mia", dex="dex")
+cast = dict(k="kubo", w="walter", m="walter_mad", v="stew", mia="mia", dex="dex")
 
 # ---------------------------------------------------------------- the rule
 beat("In my town, if nobody says your name for a day, you disappear.", "smn_street", {"v": [0.9, 0.4, 0], "k": [-2.9, 1.4, 0], "mia": [6.8, -4.2, -90], "dex": [-7.2, -5.4, 90]},
@@ -65,7 +65,7 @@ beat("No friends. No family.", "smn_twin", {"k": [-7.0, -1.3, 0]}, [F("k", "grin
      props=[PR("party_table", -7.0, 1.4), PR("cactus_guest", -10.0, 0.6, 0, -30)],
      shots=[PATH([0, -7.6, 13.6, 6.4, -8.1, 0, 3.7, 46], [0.8, -7.8, 12.6, 6.0, -8.2, 0, 3.8, 45]), PATH([0, -8.8, 6.8, 5.0, -9.9, 0.5, 4.0, 44, 4], [0.8, -8.9, 6.0, 4.8, -9.9, 0.5, 4.1, 42, 0], at="@no:2")])
 # ---------------------------------------------------------------- the neighbour
-beat("Just a grumpy neighbor,", "smn_hall", {"w": [4.2, -3.0, 0], "k": [1.0, 2.0, 140]}, [F("w", "angry"), P("w", {"head.nod": 8}, 0, "angry"), F("w", "furious", "@neighbor"), D("k", "wave", 0.05)], look=HALL, props=[KD(), WD(95)],
+beat("Just a grumpy neighbor,", "smn_hall", {"m": [4.2, -3.0, 0], "k": [1.0, 2.0, 140]}, [F("m", "angry"), P("m", {"head.nod": 8}, 0, "angry"), F("m", "furious", "@neighbor"), D("k", "wave", 0.05)], look=HALL, props=[KD(), WD(95)],
      shots=[PATH([0, 0.6, 9.4, 4.8, 3.6, -3, 4.3, 48], [0.45, 1.4, 8.2, 4.7, 3.8, -3, 4.3, 46]), PATH([0, 4.6, 5.4, 4.2, 4.2, -3, 4.4, 40, -4], [0.6, 4.4, 4.0, 4.3, 4.2, -3, 4.5, 38, 0], at="@neighbor")])
 H1 = [0.12, 0.32, 0.52, 1.02, 1.22, 1.42]
 beat("who bangs on my wall every night.", "smn_twin", {"k": BED}, [SITK("angry"), D("k", "look", 0.15, turn=-50), P("k", {"arms.swing": [172, 172], "arms.raise": [8, 8]}, 0.55, "furious"), D("k", "look", "@every", turn=0, nod=0), F("k", "terror", "@every")], look=NIGHT,
@@ -73,9 +73,9 @@ beat("who bangs on my wall every night.", "smn_twin", {"k": BED}, [SITK("angry")
      shots=[PATH([0, -11.0, 5.6, 5.2, -1.8, -1.6, 4.5, 48], [0.9, -10.0, 5.2, 5.0, -1.8, -1.6, 4.5, 47], handheld=1.8), PATH([0, -4.2, 6.6, 5.6, -2.5, -0.9, 4.9, 42, 5], [0.7, -4.0, 5.8, 5.5, -2.5, -0.9, 5.0, 40, 2], at="@every", handheld=2.0)])
 beat("Once, I got his mail by mistake.", "smn_hall", {"k": [0.2, 1.4, 0]}, [D("k", "hold", 0, item="env_b", pre=True), F("k", "neutral"), D("k", "look", 0.1, turn=0, nod=14), F("k", "sus", "@his"), D("k", "look", "@by", turn=-45)], look=HALL, props=[KD(), WD()],
      shots=[PATH([0, 0.6, 13.6, 4.8, 0.2, 0, 4.3, 46], [0.7, 0.4, 12.4, 4.7, 0.2, 0, 4.2, 45]), PATH([0, -1.4, 8.2, 4.6, -0.4, 1.4, 3.8, 42, -4], [1.1, -1.2, 7.4, 4.5, -0.4, 1.4, 3.9, 41, 0], at="@his")])
-beat("He snatched it,", "smn_hall", {"k": [0.0, 0.6, -90], "w": [4.5, 0.6, 90]}, [D("k", "hold", 0, item="env_b", pre=True, until=0.16), F("k", "shock", 0.16), F("w", "furious"), P("w", {"rarm.swing": 92, "torso.pitch": 12}, 0, "furious"), D("w", "hold", 0.16, item="env_b", pre=True), P("w", {"torso.pitch": -8, "torso.twist": 20}, 0.24, "angry"), P("k", {"torso.pitch": -14, "arms.raise": [40, 40]}, 0.2, "shock")], look=HALL, props=[KD(), WD(95)],
+beat("He snatched it,", "smn_hall", {"k": [0.0, 0.6, -90], "m": [4.5, 0.6, 90]}, [D("k", "hold", 0, item="env_b", pre=True, until=0.16), F("k", "shock", 0.16), F("m", "furious"), P("m", {"rarm.swing": 92, "torso.pitch": 12}, 0, "furious"), D("m", "hold", 0.16, item="env_b", pre=True), P("m", {"torso.pitch": -8, "torso.twist": 20}, 0.24, "angry"), P("k", {"torso.pitch": -14, "arms.raise": [40, 40]}, 0.2, "shock")], look=HALL, props=[KD(), WD(95)],
      shots=[PATH([0, 2.2, 16.2, 4.4, 2.2, 0, 4.0, 46, -3], [0.9, 2.4, 15.0, 4.4, 2.3, 0, 4.0, 45, 1], handheld=1.0)])
-beat("and slammed the door.", "smn_hall", {"k": [2.7, 1.4, 170], "w": [4.5, -5.4, 0]}, [F("w", "furious"), F("k", "shock"), P("k", {"torso.pitch": -16, "arms.raise": [48, 48]}, 0.3)], look=HALL, props=[KD(), MV("door_w", "dw", [[0, 6.0, -4.16, 95, 0], [0.08, 6.0, -4.16, 95, 0], [0.25, 6.0, -4.16, 0, 0], [0.30, 6.0, -4.16, 3, 0], [0.36, 6.0, -4.16, 0, 0]])],
+beat("and slammed the door.", "smn_hall", {"k": [2.7, 1.4, 170], "m": [4.5, -5.4, 0]}, [F("m", "furious"), F("k", "shock"), P("k", {"torso.pitch": -16, "arms.raise": [48, 48]}, 0.3)], look=HALL, props=[KD(), MV("door_w", "dw", [[0, 6.0, -4.16, 95, 0], [0.08, 6.0, -4.16, 95, 0], [0.25, 6.0, -4.16, 0, 0], [0.30, 6.0, -4.16, 3, 0], [0.36, 6.0, -4.16, 0, 0]])],
      shots=[PATH([0, 4.6, 9.6, 5.0, 4.0, -3, 4.3, 48, 2], [0.95, 4.4, 10.6, 5.0, 4.0, -3, 4.3, 48, 0], handheld=1.2)])
 # ---------------------------------------------------------------- silence
 beat("Then last night, the wall was quiet.", "smn_twin", {"k": BED}, [SITK("neutral"), D("k", "look", 0.5, turn=-28), F("k", "sus", "@wall"), F("k", "worried", "@quiet")], look=NIGHT, props=PIC,

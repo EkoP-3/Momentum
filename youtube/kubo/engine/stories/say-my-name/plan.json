@@ -2,6 +2,7 @@
  "cast": {
   "k": "kubo",
   "w": "walter",
+  "m": "walter_mad",
   "v": "stew",
   "mia": "mia",
   "dex": "dex"
@@ -697,7 +698,7 @@
    "text": "Just a grumpy neighbor,",
    "set": "smn_hall",
    "place": {
-    "w": [
+    "m": [
      4.2,
      -3.0,
      0
@@ -710,13 +711,13 @@
    },
    "do": [
     {
-     "who": "w",
+     "who": "m",
      "do": "face",
      "face": "angry",
      "at": 0
     },
     {
-     "who": "w",
+     "who": "m",
      "do": "pose",
      "pose": {
       "head.nod": 8
@@ -725,7 +726,7 @@
      "face": "angry"
     },
     {
-     "who": "w",
+     "who": "m",
      "do": "face",
      "face": "furious",
      "at": "w3"
@@ -1504,7 +1505,7 @@
      0.6,
      -90
     ],
-    "w": [
+    "m": [
      4.5,
      0.6,
      90
@@ -1526,13 +1527,13 @@
      "at": 0.16
     },
     {
-     "who": "w",
+     "who": "m",
      "do": "face",
      "face": "furious",
      "at": 0
     },
     {
-     "who": "w",
+     "who": "m",
      "do": "pose",
      "pose": {
       "rarm.swing": 92,
@@ -1542,14 +1543,14 @@
      "face": "furious"
     },
     {
-     "who": "w",
+     "who": "m",
      "do": "hold",
      "at": 0.16,
      "item": "env_b",
      "pre": true
     },
     {
-     "who": "w",
+     "who": "m",
      "do": "pose",
      "pose": {
       "torso.pitch": -8,
@@ -1642,7 +1643,7 @@
      1.4,
      170
     ],
-    "w": [
+    "m": [
      4.5,
      -5.4,
      0
@@ -1650,7 +1651,7 @@
    },
    "do": [
     {
-     "who": "w",
+     "who": "m",
      "do": "face",
      "face": "furious",
      "at": 0

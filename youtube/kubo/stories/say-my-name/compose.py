@@ -71,7 +71,7 @@ def config(clip, work):
         "words": os.path.join(HERE, "words.json"),
         "narration": os.path.join(clip, "audio", "final_audio.wav"),
         "music": mus, "music_start": 0.0, "music_vol": 0.40, "music_fade": 0.6, "duck_ratio": 1.7,
-        "caption_y": 205, "caption_size": 62, "caption_mode": "word", "caption_case": "lower",
+        "caption_y": 205, "caption_y_at": [(s(1) - 0.02, s(2) - 0.03, 1120)], "caption_size": 62, "caption_mode": "word", "caption_case": "lower",
         "titles": [], "cutaways": [], "overlays": [],
         "bubbles": [{"text": x, "start": a, "end": min([a + 1.1] + [c for c in cuts if c - a > 0.3]), "x": 360, "y": y, "tilt": tl} for a, x, tl, y in BUB],
         "hide_captions": [], "grades": [],
