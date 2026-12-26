@@ -11,6 +11,20 @@ PAL = list(C.values())
 I = {k: i for i, k in enumerate(C)}
 
 
+def ears(pts):
+    """Saat yönünün tersindeki çokgeni üst üste binmeyen üçgenlere böler (kulak kesme)."""
+    cr = lambda a, b, c: (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])  # noqa: E731
+    P, out = list(pts), []
+    while len(P) > 3:
+        for i in range(len(P)):
+            a, b, c = P[i - 1], P[i], P[(i + 1) % len(P)]
+            if cr(a, b, c) > 1e-9 and not any(min(cr(a, b, q), cr(b, c, q), cr(c, a, q)) >= -1e-9 for q in P if q not in (a, b, c)):
+                out.append((a, b, c)); P.pop(i); break
+        else:
+            break
+    return out + [tuple(P)]
+
+
 class P3(Acc):
     """Acc + eğik kutu ve çokgen plaka; renkler ada göre."""
     def b(self, c, s, col, rz=0.0, rx=0.0, ry=0.0):
@@ -28,7 +42,8 @@ class P3(Acc):
         """xy çokgeni (saat yönü farketmez), z0 (ön) ile z1 arasında."""
         if sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(pts, pts[1:] + pts[:1])) < 0:
             pts = pts[::-1]
-        self._face([(x, y, z0) for x, y in pts[::-1]], (0, 0, -1), I[col]); self._face([(x, y, z1) for x, y in pts], (0, 0, 1), I[col])
+        for t in ears(pts):                                                    # içbükey çokgen yelpaze bölünürse kendi üstüne katlanır ve titrer
+            self._face([(x, y, z0) for x, y in t[::-1]], (0, 0, -1), I[col]); self._face([(x, y, z1) for x, y in t], (0, 0, 1), I[col])
         for a, b in zip(pts, pts[1:] + pts[:1]):
             n = (b[1] - a[1], a[0] - b[0], 0); L = math.hypot(n[0], n[1]) or 1
             self._face([(a[0], a[1], z0), (b[0], b[1], z0), (b[0], b[1], z1), (a[0], a[1], z1)], (n[0] / L, n[1] / L, 0), I[col])
