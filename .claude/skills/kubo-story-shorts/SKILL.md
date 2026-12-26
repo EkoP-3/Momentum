@@ -25,6 +25,10 @@ Yapı, çatışma yayı: kanca (0–4 sn) → istek ve yükseliş → çatışma
 - Geri dönüş beklenmedik ama önceden ipucu verilmiştir. Ortada ikinci bir soru açılır.
 - Son, kancadaki soruyu ya da Kubo'nun isteğini karşılar; tercihen ilk sahneye bağlanır.
 - Hikâye ciddi akar. Mizah kısa yan tepkilerdedir: 1–3 konuşma balonu, güncel argo (`lil bro`, `fam`, `cuh`, `W`). `huzz` kullanma.
+- **Referanslardan (kullanıcının gönderdikleri):**
+  - *Fair Is Fair* (18,8M, 2:42): ilk cümlede tek ve net kural. Başkaları dener, her deneme zekice ama başarısız. Kahramanın planı olduğu söylenir, ne olduğu saklanır. Son, baştaki kuralın kendisiyle kazanılır ve aynı cümleyle kapanır.
+  - *Every Kid He Takes Home* (12,6M, 26 sn): gerçek olay. İzleyici yanlış şeye inandırılır, son cümle anlamı tersine çevirir.
+  - Uygulama: kuralı ilk 3 sn'de tek cümleyle söyle ("I don't exist"), finali aynı sözle kapat.
 - Abartı inandırıcı kalsın. Başka kanalın hikâyesini kopyalama; tutan yapıyı ve fikirleri birleştir.
 
 ## Görüntü
@@ -35,7 +39,7 @@ Yapı, çatışma yayı: kanca (0–4 sn) → istek ve yükseliş → çatışma
 ## Yazı, ses, müzik
 - **Altyazı:** kelime kelime, küçük harf, noktalamasız, `caption_size` 62, `caption_y` 205. Yüzün, tabelanın ve ekranın üstüne gelmesin.
 - **Bilgi yazıları** (tarih, para, yer): kutusuz, küçük (≈54 px), hep sol altta, dönemin yazı stiliyle; sahnenin gerçek kesme anında biter. Örnek: `stories/cooper/compose.py` içinde `typed()`, `stamp()`.
-- **Anlatım:** hızlı, sessiz boşluksuz. ElevenLabs aboneliği 25 Aralık 2026'da iptal edildi. Yedek: ücretsiz Kokoro `am_liam`, hız 1.12 (`engine/stories/secret-count/kokoro_vo.py`). Yeni bölümde hangi sesin kullanılacağını kullanıcıyla netleştir.
+- **Anlatım:** hızlı, sessiz boşluksuz. ElevenLabs aboneliği iptal. Kullanıcı ücretsiz seslerden 3 ve 5 numarayı seçti (sakin, anlamlı); kullanılan: Kokoro **George** (`bm_george`), hız 1.2, `engine/tools/kokoro_vo.py`.
 - **Müzik:** kullanıcının parçası `youtube/kubo/stories/pet-rock/audio/music_numbers.m4a`. Depoya eklenmez, yeni makinede yoksa kullanıcıdan iste. İlk kareden duyulur (`music_vol` 0.40, `music_fade` 0.02, `duck_ratio` 1.7); açılış efektleri bastırmaz. Gerilimin zirvesinde susar.
 
 ## Akış
