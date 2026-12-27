@@ -231,15 +231,15 @@ def finale(s):
     sit = dict(SIT, la_s=50, ra_s=50, la_t=30, ra_t=30, ht=30, hn=2); mp = dict(sit, la_s=26, la_r=3, la_t=51, la_b=110); m.key(0, pose(**mp)); m.key(5, pose(**mp)); d.key(0, pose(**sit)); d.key(g0 - 0.3, pose(**sit)); d.key(g0, pose(**dict(sit, ra_s=56, ra_t=0, ra_b=20, tp=2))); p = dict(sit, ra_s=58, ra_b=0, ra_t=-14, tp=12); d.key(g1, pose(**p)); d.key(5, pose(**p)); d.nospring(["rarm"], g0, 5)
     faces(k, (0, "crunch"), (0.52, "awake"), (on, "panic"), (1.24, "panic_l")); faces(d, (0, "full_r"), (2.1, "full"), (2.4, "full_r"), (g0, "full_lid"), (g1 + 0.1, "full_r")); faces(m, (0, "full_r"), (2.2, "full_l"), (2.55, "full_r"))
     c1 = anim.PathCamera([[0, 0.05, 5.6, 3.0, 0, 0.7, 2.95, 36, 0], [on, 0.05, 6.2, 3.0, 0, 0.7, 2.95, 37, 0], [1.26, 0.1, 6.2, 3.0, 0, 0.7, 2.95, 37, 0], [1.46, 0.6, 6.4, 3.0, 0.6, 0.7, 3.0, 38, 0]])
-    c2 = anim.PathCamera([[1.46, 7.3, 10.9, 4.3, 7.5, -0.6, 4.1, 51, 0], [2.55, 7.3, 9.9, 4.2, 7.5, -0.6, 4.1, 50, 0]]); c3 = anim.PathCamera([[2.55, 8.3, 8.8, 4.5, 8.5, 0, 3.9, 47, 0], [3.55, 7.9, 8.4, 4.5, 8.2, 0, 3.8, 47, 0]])
+    c2 = anim.PathCamera([[1.46, 7.15, 10.9, 4.3, 7.35, -0.6, 4.1, 53.5, 0], [2.55, 7.15, 10.1, 4.2, 7.35, -0.6, 4.1, 53, 0]]); c3 = anim.PathCamera([[2.55, 8.3, 8.8, 4.5, 8.5, 0, 3.9, 47, 0], [3.55, 7.9, 8.4, 4.5, 8.2, 0, 3.8, 47, 0]])
     s.cam = c1; s.cuts += [(1.46, c2), (2.55, c3)]; breathe(d, 0.4); breathe(m, 0.4, 0.8)
 
 
 def family(s):
     """Busted together: three chips, one CRONCH."""
-    ts = [0.5, 1.45]; k = actor(s, "k", "kubo_k", x=3.55, y=1.0, yaw=44); d = actor(s, "d", "kubo_dad", x=8.4, y=-1.0); m = actor(s, "m", "kubo_mom", x=6.0, y=-1.0); s.stage_data.update(ts=ts)
+    ts = [0.5, 1.45]; k = actor(s, "k", "kubo_k", x=3.5, y=0.2, yaw=-6); d = actor(s, "d", "kubo_dad", x=8.4, y=-1.0); m = actor(s, "m", "kubo_mom", x=6.0, y=-1.0); s.stage_data.update(ts=ts)
     R1, R2 = dict(ra_s=20, ra_r=40, ra_t=37, ra_b=104), dict(ra_s=47, ra_r=17, ra_t=52, ra_b=110); L1, L2 = dict(la_s=20, la_r=40, la_t=37, la_b=104), dict(la_s=47, la_r=17, la_t=52, la_b=110)
-    for a, lo, hi, rest, h in ((k, L1, L2, dict(ra_s=12, ra_r=2), -30), (d, R1, R2, dict(la_s=50, la_t=30), 0), (m, L1, L2, dict(ra_s=50, ra_t=30), 0)):
+    for a, lo, hi, rest, h in ((k, L1, L2, dict(ra_s=30, ra_r=4, ll_b=78, rl_b=78), 0), (d, R1, R2, dict(la_s=50, la_t=30), 0), (m, L1, L2, dict(ra_s=50, ra_t=30), 0)):
         a.key(0, {"root.z": 1.59, "root.pivot": 1}); b = dict(SIT, ht=h, **rest)
         a.key(0, pose(**b, **lo)); a.key(0.12, pose(**b, **lo)); t0 = 0
         for t in ts:
@@ -250,7 +250,7 @@ def family(s):
     faces(k, (0, "awake_r"), (0.34, "awake"), (0.5, "crunch"), (0.76, "full")); faces(d, (0, "full"), (0.5, "crunch"), (0.76, "full"), (1.1, "full_lid")); faces(m, (0, "full"), (0.5, "crunch"), (0.76, "full"))
     for a in (k, d, m):
         faces(a, (1.45, "crunch"), (1.7, "full"))
-    c = cam(s, [[0, 5.3, 12.7, 4.9, 5.75, 0, 3.8, 60, 0], [1.9, 5.4, 12.0, 4.8, 5.75, 0, 3.8, 60, 0]]); quake(c, ts, 0.6, 0.3)
+    c = cam(s, [[0, 5.6, 12.7, 4.9, 5.95, 0, 3.75, 61, 0], [1.9, 5.65, 12.1, 4.8, 5.95, 0, 3.75, 61, 0]]); quake(c, ts, 0.6, 0.3)
 
 
 def build():
