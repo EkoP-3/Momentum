@@ -70,3 +70,14 @@ Yapı, çatışma yayı: kanca (0–4 sn) → istek ve yükseliş → çatışma
 - Karakter genel planda kadraj yüksekliğinin yarısı kadar olsun; kollar yüzü kapatmasın.
 - MyInstants sesleri depoya girmez, `fetch_sounds.sh` ile indirilir. Film ya da dizi müziği kullanma (telif).
 - Mekân gerçek bir yer gibi dursun, dekor gibi değil: kamera duvara dik değil açılı baksın, tavan ve köşe görünsün, yaşanmışlık eşyası olsun (ayakkabı, çamaşır, paspas, kapı).
+
+## Uzun video (16:9, 8 dakika civarı; Shorts kuralları yerine bunlar)
+- **İlk 15 saniye:** tıklanan başlığı doğrula, soruyu aç, cevabın geleceğini göster. Kanal tanıtımı yok. Beş kanca yaz, puanla, en iyisini kullan.
+- **Senaryo:** her cümlenin yanında "ekranda ne var" satırı, her bölümün sonunda "nasıl bağlanıyor" satırı. 20-30 saniyede bir yeni mekân ya da yeni numara. Bilgi, Kubo'nun başına gelen olayla anlatılır.
+- **Görüntü:** hikâye 3D (12 kare/sn, hızlı kamera hareketinde 24), açıklama kesme kâğıt 2D (render gerekmez, sürenin üçte biri).
+- **Geçiş:** mekândan mekâna düz kesme yok. Etikete dalma, sayfa çevirme, araba ya da raf direği süpürmesi, kapı, fiş şeridi, yuvarlaktan yuvarlağa. Aynısı arka arkaya gelmez, iki yakası aynı yönde akar, hepsi kare kare kontrol edilir. Reyon içi şakada sert kesme serbest.
+- **Ses:** müzik kodla bestelenir (`score.py`), her bölümde havası değişir. Gömülü altyazı yok, `.srt` ayrı verilir.
+- **Bilgi:** her iddianın okunmuş kaynağı olur; kaynağı zayıfsa cümle "can" ya da "it depends" ile yumuşar, bulunamazsa çıkar.
+- **Teslim:** video, 60 karakterden kısa 3 başlık, en çok 3 kelimelik ve başlığı tekrar etmeyen küçük resim, kaynaklı açıklama, bölüm zamanları, ayrıca render edilen 1 dikey tanıtım.
+- **Yayından sonra:** izlenme grafiğindeki tek en büyük düşüş bulunur, notu sonraki senaryoya girer.
+- Örnek ve araçlar: `youtube/kubo/engine/stories/market-tricks/` (`shots.py` zaman, `story.py` 3D, `pages.py` 2D, `transitions.py` + `compose.py` geçiş ve kurgu, `score.py` + `sound.py` ses, `helper_render.sh` yardımcı oturum).
