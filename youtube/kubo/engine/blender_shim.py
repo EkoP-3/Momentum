@@ -19,6 +19,18 @@ n = len(json.load(open(rest[0]))["frames"])
 CH = int(os.environ.get("SHIM_CHUNK", "5"))
 STEP = int(os.environ.get("SHIM_STEP", "0"))      # preview stills: only every STEP-th frame
 spans = [(a, a) for a in range(1, n + 1, STEP)] if STEP else [(a, min(n, a + CH - 1)) for a in range(1, n + 1, CH)]
+def good(f):
+    """A finished picture (a PNG cut short by a crash does not count)."""
+    p = os.path.join(rest[1], "%04d.png" % f)
+    return os.path.exists(p) and open(p, "rb").read()[-8:-4] == b"IEND"
+KEEP = os.environ.get("SHIM_KEEP", "")            # finished frames of an interrupted run: use them, draw only the rest
+if KEEP and os.path.isdir(KEEP) and not STEP:
+    os.makedirs(rest[1], exist_ok=True)
+    for f in os.listdir(KEEP): os.replace(os.path.join(KEEP, f), os.path.join(rest[1], f))
+    for f in range(1, n + 1):                      # the renderer skips files that exist: drop the broken ones
+        p = os.path.join(rest[1], "%04d.png" % f)
+        if os.path.exists(p) and not good(f): os.remove(p)
+    spans = [(a, b) for a, b in spans if not all(good(f) for f in range(a, b + 1))]
 for a, b in spans:
     for attempt in range(3):
         r = subprocess.run([PY, script, "--"] + rest + ["--frames", "%d-%d" % (a, b)], capture_output=True, text=True)
