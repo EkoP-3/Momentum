@@ -10310,7 +10310,7 @@ index 0000000..ca1973e
 +for k_, v in out.items(): print(k_, [round(x, 1) for x in v[0][:3]], [round(x, 1) for x in v[12][:3]], [round(x, 1) for x in v[-1][:3]], round(max(abs(a - b) for a, b in zip(v[-1][:3], v[-3][:3])), 3))
 diff --git a/bounce/render/snack_stage.py b/bounce/render/snack_stage.py
 new file mode 100644
-index 0000000..a35ead8
+index 0000000..f790691
 --- /dev/null
 +++ b/bounce/render/snack_stage.py
 @@ -0,0 +1,486 @@
@@ -10712,12 +10712,12 @@ index 0000000..a35ead8
 +    def fn(t):
 +        f = int(round(t * K.fps)) + 1; p = (L[f].to_translation() + Rr[f].to_translation()) / 2; g = sm(t, 0.1, tp); j = 0.05 * g * math.sin(t * 80); return dict(loc=(p.x + j, p.y + 0.35, p.z + 0.15), rot=(0, 3 * j * 20, 0), scale=(1 + 0.22 * g, 1 + 0.5 * g, 1 + 0.05 * g))
 +    K.bake(b, fn); K.show(b, -1, tp); f = int(round(tp * K.fps)) + 1; c = (L[f].to_translation() + Rr[f].to_translation()) / 2; c = (c.x, c.y + 0.35, c.z + 0.2)
-+    crumbs(K, 60, tp, c); shock(K, tp, (c[0], c[1] + 0.2, c[2]), "#fff0b8", 7.0, 0.3); puff(K, tp, (c[0], c[1], c[2] - 0.4), 14, 2.6, 0.5, "#ffe39a", 4, 1.0)
++    crumbs(K, 60, tp, c); shock(K, tp, (c[0], c[1] + 0.2, c[2]), "#fff0b8", 7.0, 0.3); puff(K, tp, (c[0], c[1] - 0.3, c[2] - 1.5), 9, 2.4, 0.34, "#ffe39a", 4, 0.55)
 +    r = random.Random(2)
 +    for i in range(7):                                                         # shreds of the bag
 +        s = Q.quad("shred", [(0.22, 0, -0.18), (-0.2, 0, -0.24), (-0.16, 0, 0.2), (0.2, 0, 0.16)], P("#c81f2f" if i % 2 else "#ffd23f", 0.3, 0.2)); a, v = r.uniform(0, 6.28), r.uniform(2, 5); w = r.uniform(-500, 500)
 +        K.bake(s, lambda t, a=a, v=v, w=w: dict(loc=(c[0] + v * math.cos(a) * (1 - math.exp(-3 * max(0, t - tp))), c[1] + 0.8 * max(0, t - tp), max(0.05, c[2] + v * math.sin(a) * (1 - math.exp(-3 * max(0, t - tp))) + 1.2 * max(0, t - tp) - 2.6 * max(0, t - tp) ** 2)), rot=(w * (t - tp), w * 0.7 * (t - tp), 40 * a))); K.show(s, tp)
-+    fl = Q.lamp_light("flash", "POINT", (c[0], c[1] + 1.0, c[2]), "#ffe09a", 0.0, 0.5); K.val(fl.data, "energy", lambda t: 900 * math.exp(-14 * (t - tp)) if t >= tp else 0.0)
++    fl = Q.lamp_light("flash", "POINT", (c[0], c[1] + 1.0, c[2]), "#ffe09a", 0.0, 0.5); K.val(fl.data, "energy", lambda t: 420 * math.exp(-16 * (t - tp)) if t >= tp else 0.0)
 +    ch = Q.crisp("last", 0.3); tl = T["land"]; H = K.hands("k", "Right Arm", (0.0, 0.42, -1.05))               # the only survivor floats down into the hand
 +    def lf(t):
 +        f = int(round(t * K.fps)) + 1; q = H[f].to_translation()
