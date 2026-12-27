@@ -92,6 +92,12 @@ def sneaker(up, acc, sole="sole", lace="sole", cuff=None, cuff2=None, pocket=Non
     for k in range(3):
         a.b((0, -0.655 - 0.035 * k, -0.47 - 0.055 * k), (0.50, 0.03, 0.045), lace)
     a.b((side * 0.525, -0.76, 0.0), (0.03, 0.10, 0.50), acc)
+    # tabanın altı: kauçuk plaka ve tırtıklar (oturunca düz beyaz taban etek gibi görünüyordu)
+    a.b((0, -1.030, -0.07), (0.94, 0.025, 1.10), "gum")
+    for k in range(5):
+        for q in (-1, 1):
+            a.b((q * 0.205, -1.046, -0.50 + 0.155 * k), (0.40, 0.022, 0.075), "coco", ry=q * 24)
+    a.b((0, -1.046, 0.335), (0.74, 0.022, 0.20), "coco")
     if cuff:
         a.b((0, -0.585, 0), (1.09, 0.15, 1.09), cuff)
         a.b((0, -0.515, 0), (1.10, 0.02, 1.10), cuff2 or cuff)
