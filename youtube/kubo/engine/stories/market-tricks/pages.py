@@ -222,7 +222,7 @@ def d_moved(P, t):
 def d_never(P, t):
     b, a, c = at(33, "buy"), at(33, "told", 2), at(33, "myself"); P.bg("#f29a4a", "rays", "#ffd29a"); P.pic("sign_limit", 420, 300, 470, -2 + 2 * math.sin(2 * t)); P.eyes(420, 122, 30, (0.6, 0.4), 0 if int(t * 1.5) % 4 else 1); [P.c.drawLine(420 + g * 90, 468, 420 + g * 90, 660, pt("#8a5a2a", stroke=20)) for g in (-1, 1)]
     P.spr("k:stand" if t < a else "k:sad", 750, 700, 380); v = sm(t, a - 0.1, a + 0.2)
-    if v: P.spr("k:smug", 1130 + 260 * (1 - v), 700, 380, flip=True); P.poly([(1060, 392), (960, 340), (960, 450)], YEL); P.rect(1070, 394, 30, 42, INK, 6); [P.c.drawArc(skia.Rect(900 - 30 * i, 395 - 46 - 18 * i, 960, 395 + 46 + 18 * i), 145, 70, False, pt(RED, stroke=9)) for i in range(3) if t > a + 0.15 * i]
+    if v: P.spr("k:smug", 1130 + 260 * (1 - v), 700, 380); P.poly([(1060, 392), (960, 340), (960, 450)], YEL); P.rect(1070, 394, 30, 42, INK, 6); [P.c.drawArc(skia.Rect(900 - 30 * i, 395 - 46 - 18 * i, 960, 395 + 46 + 18 * i), 145, 70, False, pt(RED, stroke=9)) for i in range(3) if t > a + 0.15 * i]
     if b < t < a: k = pop(t, b); P.c.save(); P.c.translate(420, 300); P.c.scale(k, k); P.c.drawCircle(0, 0, 40, pt(WHITE, 0)); P.c.restore(); P.label(420, 600, "I SAID STOP!", 46, WHITE, INK, 3, k)
 
 

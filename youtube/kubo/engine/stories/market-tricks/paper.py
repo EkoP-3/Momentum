@@ -4,7 +4,7 @@ import numpy as np, skia
 HERE = os.path.dirname(os.path.realpath(__file__)); sys.path.insert(0, HERE)
 import art as A
 from art import hx, pt, font, text
-W, H = 1280, 720; GEN = os.path.expanduser("~/town-story-engine/assets/generated/mk_")
+W, H = (720, 1280) if os.environ.get("VERT") else (1280, 720); GEN = os.path.expanduser("~/town-story-engine/assets/generated/mk_")
 SPR_DIR = os.environ.get("MK_SPRITES", "/tmp/claude-0/s/413832936471/scratchpad/mk")
 INK, RED, BLUE, YEL, GRN, CREAM, WHITE, PURP = "#26272d", "#d8302f", "#1f5fae", "#ffd23f", "#3f8a5b", "#f6eedc", "#fffdf6", "#5a2f8f"
 LIN = skia.SamplingOptions(skia.CubicResampler.Mitchell()); SHD = skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 7)
