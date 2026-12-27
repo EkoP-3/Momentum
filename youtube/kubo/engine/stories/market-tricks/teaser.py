@@ -32,12 +32,12 @@ def pic(t, seg_t=None):
     s = skia.Surface(W, H); c = s.getCanvas()
     if 1.92 <= t < 5:                                                          # kanca: tabela, kırmızı kalem
         im = C.src3d("l_sign", X.start("l_sign") + X.dur("l_sign") - 0.7 + 0.16 * (t - 1.92)); z = 1 + 0.03 * (t - 1.92); c.translate(W / 2, H / 2); c.scale(z, z); c.translate(-W / 2, -H / 2); c.drawImageRect(im, skia.Rect(0, 0, W, H), C.LIN); P = Page(c, t)
-        G._mark(P, t, 2.06, *MARK1); G._mark(P, t, 2.91, *MARK2, -2); G._arrow(P, t, 3.45, 90, MARK2[1] + 300, 210, MARK2[1] + 130); G._arrow(P, t, 3.57, 630, MARK2[1] + 300, 510, MARK2[1] + 130); return s.makeImageSnapshot()
+        G._mark(P, t, 2.06, *MARK1); G._mark(P, t, 2.91, *MARK2, -2); G._arrow(P, t, 3.45, 90, MARK2[1] + 270, 210, MARK2[1] + 100); G._arrow(P, t, 3.57, 630, MARK2[1] + 270, 510, MARK2[1] + 100); return s.makeImageSnapshot()
     if X.start("d_never") <= t < 175: never(c, t); return s.makeImageSnapshot()
     n = X.ORDER[C.at_time(t)]; return C.layer(n, t)
 
 
-MARK1 = (360, 560, 520, 210); MARK2 = (360, 745, 640, 230)
+MARK1 = (358, 533, 430, 128); MARK2 = (355, 688, 540, 124)
 
 
 def frame(t):
