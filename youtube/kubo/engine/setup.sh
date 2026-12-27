@@ -40,6 +40,7 @@ fi
 "$VENV/bin/python" "$HERE/make_costumes_1971.py"  # 1971 kostümleri (D.B. Cooper)
 "$VENV/bin/python" "$HERE/make_costumes_1941.py"  # 1941 kostümleri (Garbo)
 "$VENV/bin/python" "$HERE/make_costumes_walter.py"  # komşu Walter (Say My Name)
+"$VENV/bin/python" "$HERE/make_kubo_looks.py"  # Kubo'nun yeni görünüşleri (kubo_a..d)
 mkdir -p assets/generated && cp "$HERE/avatar/cooper_tv.png" assets/generated/   # son sahnedeki TV görüntüsü
 cp "$HERE"/avatar/smn_*.jpg assets/generated/   # Walter'ın duvarı ve tablosu
 mkdir -p "$HOME/blender_shim"
