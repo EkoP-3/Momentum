@@ -13,17 +13,17 @@ Kubo walks into a supermarket with twenty dollars and a list of five things. He 
 
 Chapters
 0:00 The $47.12 receipt
-0:33 Three hours earlier
-1:01 The missing cent
-1:42 The shelf at eye level
-2:25 Limit 8 per customer
-3:10 The box on a diet
-3:49 Why is the milk so far away?
-4:26 The last ten feet
-5:02 Five rules
-5:37 Round two
-6:55 The sneakiest trick
-7:37 The cake
+0:39 Three hours earlier
+1:07 The missing cent
+1:48 The shelf at eye level
+2:31 Limit 8 per customer
+3:16 The box on a diet
+3:55 Why is the milk so far away?
+4:32 The last ten feet
+5:08 Five rules
+5:43 Round two
+7:01 The sneakiest trick
+7:43 The cake
 
 Sources
 - Prices ending in .99: https://www.chicagobooth.edu/review/retailers-underestimate-power-penny-pricing and https://www.restud.com/more-than-a-pennys-worth-left-digit-bias-and-firm-pricing/
@@ -39,6 +39,7 @@ Sources
 The store, the brands and the prices in this video are made up. The studies are real.
 
 **Yükleme notları**
+- Bitiş ekranı: son 9 saniyede sağ taraf boş. Abone düğmesi ve önerilen video oraya konur.
 - "Çocuklara özel" sorusunu kanal sahibi yanıtlar; metin genç ve yetişkin kitleye göre yazıldı.
 - Gömülü altyazı yok, `.srt` dosyası YouTube'a ayrıca yüklenir.
 - Ses ve görüntü yapay zekâ yardımıyla üretildi; YouTube'un açıklama kutusu buna göre işaretlenir.

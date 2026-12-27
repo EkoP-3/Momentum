@@ -15,6 +15,7 @@ for s in S: i = L.index(min(L)); L[i] += X.dur(s) * (2 if s in X.FPS24 else 1); 
 print(" ".join(sorted(B[g - 1], key=X.ORDER.index)))
 Q
 )
+[ -n "$SHOTS" ] && LIST="$SHOTS"      # yalnız adı verilen çekimler (yükü yeniden paylaştırmak için)
 T0=$(date +%s); for n in $LIST; do echo $n; done | xargs -n 2 | while read -r four; do
   todo=""; for n in $four; do [ -f "$P/$n.mp4" ] || todo="$todo $n"; done; [ -z "$todo" ] && continue
   bash "$HERE/render_shots.sh" "$OUT" $todo < /dev/null
