@@ -17,8 +17,8 @@ Q
 )
 T0=$(date +%s); for n in $LIST; do echo $n; done | xargs -n 4 | while read -r four; do
   todo=""; for n in $four; do [ -f "$P/$n.mp4" ] || todo="$todo $n"; done; [ -z "$todo" ] && continue
-  bash "$HERE/render_shots.sh" "$OUT" $todo
+  bash "$HERE/render_shots.sh" "$OUT" $todo < /dev/null
   for n in $todo; do f=$("$V/bin/python" -c "import sys; sys.path.insert(0,'$HERE'); import shots as X; f=24 if '$n' in X.FPS24 else 12; print(f, round(X.dur('$n')*f))"); set -- $f; have=$(ls "$OUT/$n/frames" 2>/dev/null | wc -l)
-    [ "$have" -ge "$2" ] && ffmpeg -v error -y -framerate $1 -i "$OUT/$n/frames/%04d.png" -c:v libx264 -crf $CRF -preset slow -pix_fmt yuv420p "$P/$n.mp4" || echo "$n EKSIK $have/$2"; done
+    [ "$have" -ge "$2" ] && ffmpeg -nostdin -v error -y -framerate $1 -i "$OUT/$n/frames/%04d.png" -c:v libx264 -crf $CRF -preset slow -pix_fmt yuv420p "$P/$n.mp4" || echo "$n EKSIK $have/$2"; done
   push; echo "$(ls "$P" | wc -l) hazir, $(( ($(date +%s) - T0) / 60 )) dk"; done
 miss=0; for n in $LIST; do [ -f "$P/$n.mp4" ] || { echo "missing $n"; miss=1; }; done; [ $miss = 0 ] && echo HELPER_DONE || echo HELPER_FAILED missing

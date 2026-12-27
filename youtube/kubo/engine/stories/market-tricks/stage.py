@@ -83,7 +83,7 @@ def hide(*names):
 
 # ------------------------------------------------------------------ giriş
 def e_enter(K):
-    a = K.a; b, l = bill(), sheet("list", "list0", 1.0, 1.45); onehand(K, b, "k", "Right Arm", (0.0, 0.6, 0.45), roll=-8, t0=a["bill"]); onehand(K, l, "k", "Left Arm", (0.0, 0.6, 0.75), roll=6, t0=a["list"])
+    a = K.a; b, l = bill(), sheet("list", "list0", 1.0, 1.45); onehand(K, b, "k", "Right Arm", (0.95, 0.6, 0.35), roll=-8, t0=a["bill"]); onehand(K, l, "k", "Left Arm", (0.0, 0.6, 0.75), roll=6, t0=a["list"])
 
 
 def e_cart(K): cart_on(K)
@@ -155,8 +155,8 @@ def y_low(K): bunny(K)
 def y_sad(K):
     """The cheap bag gets a face for one second: two dots and a small frown."""
     bunny(K); m = P("#1b1c22", 0.4)
-    for s_ in (-1, 1): S.box("fe", (-1.66 + s_ * 0.17, -3.02, 1.46), (0.09, 0.05, 0.13), m, bevel=0.03)
-    for i in range(7): a = math.pi * (0.2 + 0.6 * i / 6); S.box("fm", (-1.66 + 0.18 * math.cos(a), -3.02, 1.00 + 0.13 * math.sin(a)), (0.08, 0.05, 0.05), m, bevel=0.01)
+    for s_ in (-1, 1): S.box("fe", (-1.95 + s_ * 0.17, -3.02, 1.69), (0.09, 0.05, 0.13), m, bevel=0.03)
+    for i in range(7): a = math.pi * (0.2 + 0.6 * i / 6); S.box("fm", (-1.95 + 0.18 * math.cos(a), -3.02, 1.38 + 0.13 * math.sin(a)), (0.08, 0.05, 0.05), m, bevel=0.01)
 
 
 def y_look(K): pass
@@ -217,7 +217,7 @@ def notes(K, x, y, z, t0):
         s0 = t0 + 0.3 * i; dx = (-1) ** i * (0.8 + 0.2 * i % 3); K.bake(e, lambda t, s0=s0, dx=dx: dict(loc=(x + dx + 0.3 * math.sin(4 * (t - s0)), y + 0.6, z + 1.4 * (t - s0)), rot=(0, 15 * math.sin(5 * t), 0), scale=max(0.001, sm(t, s0, s0 + 0.15) * (1 - sm(t, s0 + 0.9, s0 + 1.2)))))
 
 
-def m_back(K): inhand(K); fishstand(K, K.a["fishx"])
+def m_back(K): onehand(K, M.item("milk", s=1.0), "k", "Right Arm", yaw=-65); fishstand(K, K.a["fishx"])
 def m_fish(K): fishstand(K, K.a["fishx"], K.a["sing"]); notes(K, K.a["fishx"], 0.0, 5.2, K.a["sing"])
 def m_price(K): fishstand(K, K.a["fishx"], K.a["sing"])
 
@@ -384,7 +384,7 @@ def R_mont(K):
     for n, t0, x, dx, img in (("butter", K.a["b"], 0.62, 2.3, "tag_butter"), ("milk", K.a["m"], -0.26, -2.3, "tag_milk")):
         o = M.item(n, center=False); g = Q.empty("tg"); M.imgq("tg", 0, 0, 0, 1.9, 1.19, img, 1, g)
         K.bake(o, lambda t, t0=t0, x=x, dx=dx: dict(loc=(0.2 + x * 0 + dx * (1 - sm(t, t0, t0 + 0.45)) + (x - 0.2) * sm(t, t0, t0 + 0.45), 1.2, 3.6 - 2.6 * sm(t, t0 + 0.1, t0 + 0.45) + 1.2 * math.sin(math.pi * sm(t, t0, t0 + 0.45))), rot=(0, 0, 200 * (1 - sm(t, t0, t0 + 0.45))), scale=max(0.001, 1.25 * sm(t, t0 - 0.5, t0 - 0.3))))
-        K.bake(g, lambda t, t0=t0, dx=dx: dict(loc=(0.2 + dx, 1.3, 5.0), rot=(0, 5 * math.sin(3 * t), 0), scale=max(0.001, sm(t, t0 - 0.5, t0 - 0.3))))
+        K.bake(g, lambda t, t0=t0, dx=dx: dict(loc=(0.2 + dx, 1.3, 4.5), rot=(0, 5 * math.sin(3 * t), 0), scale=max(0.001, sm(t, t0 - 0.5, t0 - 0.3))))
 
 
 def R_long(K): bask(K, load=B4)

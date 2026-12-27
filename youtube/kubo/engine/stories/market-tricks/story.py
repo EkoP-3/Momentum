@@ -428,7 +428,7 @@ def R_walk(s):
 
 
 @shot("aisle1")
-def R_sugar(s): k = kubo(s, 5.0, -0.7, 116); a = sync(s, 72, "big"); lo = dict(tp=34, hn=-6, ll_s=-8, rl_s=8, ra_s=30, ra_b=40, **BK); ky(k, 0, **dict(IDLE, **BK)); pop(k, 0.25, dict(IDLE, **BK), lo); face(k, (0, "neutral"), (a, "sus")); cam(s, (0, -0.6, 7.0, 3.6, 3.2, -1.6, 2.9, 40), ("1", 0.2, 5.0, 2.9, 2.6, -2.2, 2.3, 38))
+def R_sugar(s): k = kubo(s, 5.0, -0.7, 116); a = sync(s, 72, "big"); lo = dict(tp=34, hn=-6, ll_s=-8, rl_s=8, ra_s=30, ra_b=40, **BK); ky(k, 0, **dict(IDLE, **BK)); pop(k, 0.25, dict(IDLE, **BK), lo); face(k, (0, "neutral"), (a, "sus")); cam(s, (0, -0.6, 7.0, 3.6, 3.2, -1.6, 2.9, 40), ("1", -0.4, 6.2, 3.4, 3.1, -1.7, 2.8, 39))
 
 
 @shot("dairy")
