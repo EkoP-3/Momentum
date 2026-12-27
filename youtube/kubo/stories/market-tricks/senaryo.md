@@ -2,6 +2,13 @@
 
 Süre: yaklaşık 8 dakika. Her bölümde önce Türkçe özet, sonra İngilizce metin var.
 
+
+## 0. Açılış
+
+Market koridoru, sonra üç gerçek numara kırmızı kalemle işaretlenir: $4.99 etiketi, LIMIT 8, incelmiş kutu.
+
+- **Kubo:** Supermarkets are full of little tricks that make you spend more. Today, they worked on me.
+
 ## 1. Kasa: 47,12 dolar
 
 Kubo 20 dolarla girmiş, 47,12 tutmuş. Elinde şeftali konserveleri ve şarkı söyleyen balık var, pastanın 5 malzemesinden yalnızca 2'si var.
@@ -178,3 +185,7 @@ Biraz yamuk ama ev yapımı pasta. Anne içeri giriyor: "Bize bir şey aldım, i
 - **Anne:** Oh, honey, it's perfect! And I got something for us too! It was on sale!
 - **Balık:** Take me home!
 - **Anne:** Limit eight!
+
+## 13. Beğeni ve abone
+
+Konuşma yok. Stantta "LIKE + SUBSCRIBE, $0.00, LIMIT 1 PER CUSTOMER" yazar. Kubo düğmeye basar, düğme SUBSCRIBED olur, parmak maviye döner. Sağ taraf bitiş ekranı için boş kalır.

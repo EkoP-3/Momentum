@@ -48,8 +48,19 @@ def walk(a, t0, t1, x0, y0, x1, y1, arms=None, freq=2.1, amp=30, yaw=None, tp=5,
         q.update(arms if arms else dict(la_s=-s * A * 0.8 * e, ra_s=s * A * 0.8 * e, la_b=16, ra_b=16)); q.update(ex); a.key(t, pose(**q)); a.key(t, {"root.x": x0 + (x1 - x0) * u, "root.y": y0 + (y1 - y0) * u}, "linear")
 
 
+VERT = os.environ.get("VERT")      # dikey tanıtım Short'u: aynı çekim, dar kadraja göre kamera
+VCAM = {
+    "l_sign": [(0, 3.0, 6.4, 1.6, 0, -3, 5.6, 64), (1.9, 1.6, 5.6, 4.6, 0, -4, 7.4, 58), ("1", 0.3, 4.4, 7.0, 0, -4.4, 7.8, 52)],
+    "l_think": [(0, -1.0, 14.6, 5.0, 1.0, 2.6, 4.9, 50), (2.6, 0.2, 13.4, 4.9, 1.1, 3.8, 4.8, 46), ("1", 0.8, 12.6, 4.9, 1.2, 4.2, 4.8, 44)],
+    "l_only": [(0, -0.7, 17.0, 5.6, -0.8, 3.4, 4.9, 60), ("1", -0.8, 16.0, 5.4, -0.9, 3.4, 4.8, 58)],
+    "l_flat": [(0, 1.3, 14.2, 5.2, 1.3, 4.2, 5.0, 40), ("1", 1.3, 13.8, 5.2, 1.3, 4.2, 5.0, 40)],
+    "l_zero": [(0, 0.8, 14.2, 5.6, 2.1, 3.6, 4.5, 49), ("1", 1.1, 12.8, 5.4, 2.1, 3.6, 4.4, 47)],
+}
+
+
 def cam(s, *K):
     """Keys: (t, x, y, z, tx, ty, tz, fov[, roll]); t as a fraction of the shot when it is a string like '1'."""
+    if VERT: K = VCAM.get(os.environ.get("SHOT")) or [tuple(k[:7]) + (min(70, k[7] * 1.4),) + tuple(k[8:]) for k in K]
     s.cam = anim.PathCamera([[float(k[0]) * s.duration if isinstance(k[0], str) else k[0]] + list(k[1:8]) + [k[8] if len(k) > 8 else 0] for k in K]); return s.cam
 
 
@@ -568,6 +579,16 @@ def i_open(s):
     k = kubo(s, 0, 2.6, 90); walk(k, 0, s.duration, 7.5, 2.7, 3.4, 2.7, PUSH, 2.4, 30, 90, stop=False); face(k, (0, "happy")); track(s, k); cam(s, (0, -8.6, 3.9, 4.6, 4.0, 2.2, 3.9, 62), ("1", -7.0, 3.8, 4.5, 3.0, 2.3, 3.8, 60))
 
 
+@shot("peaches")
+def cover(s):
+    """Thumbnail: he hugs his bargain, the manager behind him knows better."""
+    k = kubo(s, -1.9, 5.0, 12); ky(k, 0, **dict(CARRY, tp=-4, hl=6)); face(k, (0, "epic")); m = boss(s, 1.6, 3.7, 16); ky(m, 0, **dict(HIPS, tp=6, hl=10)); face(m, (0, "grin")); s.blur = 0.0
+    cam(s, (0, 0.9, 15.2, 5.3, 1.35, 5.0, 4.9, 33.5))
+
+
+SPR = {"cover": 0.25}
+
+
 def build():
     n = os.environ["SHOT"]; f = 24 if n in FPS24 else 12; s = anim.Scene("mk_" + n, X.dur(n) if n in X.T else SPR[n], ZONE[n] if ZONE[n][:5] == "snack" else "mk_" + ZONE[n]); s.fps_ = f; s.t0 = X.start(n) if n in X.T else 0; s.look = CURB if ZONE[n] == "curb" else HOME if ZONE[n] == "snack_kitchen" else LOOK
     s.stage = os.path.join(HERE, "stage.py"); s.stage_data = {"shot": n}; s.blur = 0.22; FN[n](s); return s
@@ -586,7 +607,7 @@ def sprite(order, who, name, x, fov=30, tz=2.75):
     f.__name__ = name; ZONE[name] = "void"; FN[name] = f; SPR[name] = len(order) / 12
 
 
-SPR = {}
+SPR = globals().get("SPR", {})
 def wk(i):
     q = [(30, 0, 0), (12, 0, 46), (-30, 0, 0), (-12, 46, 0)][i]; return dict(ll_s=q[0], rl_s=-q[0], ll_b=q[1], rl_b=q[2], tp=5, la_s=-q[0] * 0.8, ra_s=q[0] * 0.8, la_b=16, ra_b=16)
 KP = [("stand", "neutral", 0, IDLE), ("happy", "joy", 0, dict(IDLE, tp=-3)), ("cheer", "laugh", 0, dict(la_s=150, ra_s=150, la_r=28, ra_r=28, la_b=14, ra_b=14, tp=-6)), ("think", "sus", 12, dict(IDLE, la_s=40, la_b=70, la_t=30, ra_s=60, ra_b=112, ra_t=24, hn=5)), ("sad", "sad", 0, dict(IDLE, tp=8, hn=14)), ("shock", "shock", 0, dict(la_s=50, ra_s=50, la_r=40, ra_r=40, la_b=50, ra_b=50, tp=-9)), ("smug", "smug", -8, dict(HIPS, tp=-4)), ("shrug", "worried", 0, dict(la_s=46, ra_s=46, la_r=44, ra_r=44, la_b=70, ra_b=70, hl=10)), ("look", "sus", 40, dict(IDLE, ra_s=66, ra_b=34, tp=12, hn=8)), ("pointR", "grin", 0, dict(IDLE, la_s=88, la_r=72, la_b=2, tp=-2)), ("pointL", "grin", 0, dict(IDLE, ra_s=88, ra_r=72, ra_b=2, tp=-2)), ("up", "sparkle", 0, dict(IDLE, tp=-12, hn=-22)), ("dizzy", "dizzy", 0, dict(IDLE, tr=8, hl=14))] + [("walk%d" % i, "smug", 74, wk(i)) for i in range(4)] + [("sit", "worried", 0, dict(SITC, la_s=30, ra_s=30, la_b=60, ra_b=60, tp=8)), ("write", "happy", 24, dict(IDLE, ra_s=60, ra_b=60, la_s=50, la_b=70, tp=12, hn=16)), ("flat", "blank", 0, IDLE)]

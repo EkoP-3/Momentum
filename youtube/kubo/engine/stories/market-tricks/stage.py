@@ -180,6 +180,7 @@ def l_take(K):
 
 
 def l_zero(K): cart_on(K, LOAD3)
+def cover(K): l_take(K)
 
 
 # ------------------------------------------------------------------ küçülen kutu
