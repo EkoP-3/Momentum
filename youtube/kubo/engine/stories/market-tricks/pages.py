@@ -317,11 +317,12 @@ def d_proof(P, t):
 # ------------------------------------------------------------------ beş kural
 def d_rules(P, t):
     """The list turns over; a pencil writes the five rules."""
-    s0 = start("d_rules"); P.bg("#cfa876", "check", "#bf9460"); R_ = [("1", "Round up", at(64, "round")), ("2", "Look down", at(64, "look")), ("3", "MY number", at(64, "my")), ("4", "Price per ounce", at(64, "check")), ("5", "Touch nothing", at(64, "checkout"))]; u = sm(t, s0 + 0.5, s0 + 1.1); sx = math.cos(math.pi * u); c = P.c
+    s0 = start("d_rules"); P.bg("#cfa876", "check", "#bf9460"); R_ = [("1", "Round up", at(64, "round")), ("2", "Look down", at(64, "look")), ("3", "MY number", at(64, "my")), ("4", "Price per ounce", at(64, "check")), ("5", "Touch nothing", at(64, "checkout"))]; tw, tf = at(63, "wrote"), at(63, "five"); u = sm(t, at(63, "over") - 0.55, at(63, "over") + 0.1); sx = math.cos(math.pi * u); c = P.c
     c.save(); c.translate(560, 360); c.scale(max(0.03, abs(sx)), 1); c.translate(-560, -360)
     if sx > 0: notebook(P, 560, 360, 760, 670); [P.txt(470, 230 + 84 * i, n, 56, INK, heavy=False) for i, (n, _) in enumerate(ROWS)]
     else:
-        notebook(P, 560, 360, 760, 670, title="5 RULES"); pen = None
+        notebook(P, 560, 360, 760, 670, title=""); pen = None; q = lin(t, tw - 0.1, tw + 0.6); c.save(); c.clipRect(skia.Rect(400, 40, 420 + 290 * q, 150)); P.txt(560, 98, "5 RULES", 62, RED); c.restore(); pen = (420 + 280 * q, 112 + 8 * math.sin(40 * t) * (q < 1)) if q > 0 else None
+        for i in range(5): z = pop(t, tf - 0.05 + 0.13 * i, 0.26); P.c.drawCircle(300, 205 + 100 * i, 32 * z, pt("#d9cba6", stroke=6)) if z > 0 else None
         for i, (n, s, t0) in enumerate(R_):
             y = 205 + 100 * i
             if t > t0 - 0.05:
