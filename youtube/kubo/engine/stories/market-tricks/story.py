@@ -48,8 +48,19 @@ def walk(a, t0, t1, x0, y0, x1, y1, arms=None, freq=2.1, amp=30, yaw=None, tp=5,
         q.update(arms if arms else dict(la_s=-s * A * 0.8 * e, ra_s=s * A * 0.8 * e, la_b=16, ra_b=16)); q.update(ex); a.key(t, pose(**q)); a.key(t, {"root.x": x0 + (x1 - x0) * u, "root.y": y0 + (y1 - y0) * u}, "linear")
 
 
+VERT = os.environ.get("VERT")      # dikey tanıtım Short'u: aynı çekim, dar kadraja göre kamera
+VCAM = {
+    "l_sign": [(0, 3.0, 6.4, 1.6, 0, -3, 5.6, 64), (1.9, 1.6, 5.6, 4.6, 0, -4, 7.4, 58), ("1", 0.3, 4.4, 7.0, 0, -4.4, 7.8, 52)],
+    "l_think": [(0, -1.0, 14.6, 5.0, 1.0, 2.6, 4.9, 50), (2.6, 0.2, 13.4, 4.9, 1.1, 3.8, 4.8, 46), ("1", 0.8, 12.6, 4.9, 1.2, 4.2, 4.8, 44)],
+    "l_only": [(0, -0.7, 17.0, 5.6, -0.8, 3.4, 4.9, 60), ("1", -0.8, 16.0, 5.4, -0.9, 3.4, 4.8, 58)],
+    "l_flat": [(0, 1.3, 14.2, 5.2, 1.3, 4.2, 5.0, 40), ("1", 1.3, 13.8, 5.2, 1.3, 4.2, 5.0, 40)],
+    "l_zero": [(0, 0.8, 14.2, 5.6, 2.1, 3.6, 4.5, 49), ("1", 1.1, 12.8, 5.4, 2.1, 3.6, 4.4, 47)],
+}
+
+
 def cam(s, *K):
     """Keys: (t, x, y, z, tx, ty, tz, fov[, roll]); t as a fraction of the shot when it is a string like '1'."""
+    if VERT: K = VCAM.get(os.environ.get("SHOT")) or [tuple(k[:7]) + (min(70, k[7] * 1.4),) + tuple(k[8:]) for k in K]
     s.cam = anim.PathCamera([[float(k[0]) * s.duration if isinstance(k[0], str) else k[0]] + list(k[1:8]) + [k[8] if len(k) > 8 else 0] for k in K]); return s.cam
 
 

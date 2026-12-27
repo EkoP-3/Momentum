@@ -7,6 +7,7 @@ MODE=$1; G=$2; NG=$3; BR=$4; PT=${5:-all}; HERE="$(cd "$(dirname "$0")" && pwd)"
 [ -d "$HOME/town-story-engine/assets/avatars_classic/morris" ] || ( cd "$HOME/town-story-engine" && "$V/bin/python" "$HERE/../../make_market_cast.py" ) || { echo HELPER_FAILED cast; exit 1; }
 git -C "$ROOT" checkout -q -B "$BR" 2>/dev/null
 if [ "$MODE" = draft ]; then export Q=preview RES=480x270 SA=4 JOBS=4 SHIM_CHUNK=10; CRF=16; else export Q=final RES=1280x720 SA=12 JOBS=2 SHIM_CHUNK=8; CRF=10; fi
+[ -n "$VERT" ] && { export VERT RES=720x1280; OUT="${OUT}_short"; P="${P}_short"; mkdir -p "$OUT" "$P"; }      # dikey tanıtım Short'u
 push(){ git -C "$ROOT" add "$P"; git -C "$ROOT" diff --cached --quiet && return; git -C "$ROOT" commit -qm "Market video: $MODE render parts (group $G)"; for i in 1 2 3 4; do git -C "$ROOT" push -q -u origin "$BR" && return; sleep $((4 * i)); done; }
 LIST=$("$V/bin/python" - "$HERE" "$G" "$NG" "$PT" <<'Q'
 import sys; sys.path.insert(0, sys.argv[1]); import shots as X
@@ -15,6 +16,7 @@ for s in S: i = L.index(min(L)); L[i] += X.dur(s) * (2 if s in X.FPS24 else 1); 
 print(" ".join(sorted(B[g - 1], key=X.ORDER.index)))
 Q
 )
+[ -n "$SHOTS" ] && LIST="$SHOTS"      # yalnız adı verilen çekimler (yükü yeniden paylaştırmak için)
 T0=$(date +%s); for n in $LIST; do echo $n; done | xargs -n 2 | while read -r four; do
   todo=""; for n in $four; do [ -f "$P/$n.mp4" ] || todo="$todo $n"; done; [ -z "$todo" ] && continue
   bash "$HERE/render_shots.sh" "$OUT" $todo < /dev/null
