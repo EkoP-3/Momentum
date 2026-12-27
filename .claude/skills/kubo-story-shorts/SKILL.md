@@ -79,5 +79,9 @@ Yapı, çatışma yayı: kanca (0–4 sn) → istek ve yükseliş → çatışma
 - **Ses:** müzik kodla bestelenir (`score.py`), her bölümde havası değişir. Gömülü altyazı yok, `.srt` ayrı verilir.
 - **Bilgi:** her iddianın okunmuş kaynağı olur; kaynağı zayıfsa cümle "can" ya da "it depends" ile yumuşar, bulunamazsa çıkar.
 - **Teslim:** video, 60 karakterden kısa 3 başlık, en çok 3 kelimelik ve başlığı tekrar etmeyen küçük resim, kaynaklı açıklama, bölüm zamanları, ayrıca render edilen 1 dikey tanıtım.
+- **İlk kare gerçek mekân olsun:** açılışta çizim değil 3D market göründü ve konu ilk cümlede söylendi; kullanıcı eski açılışı "çizgi film gibi, ne izlediğim belli değil" diye bulmuştu.
+- **Dış mekân:** pencereden görünen sokak da yaşanmış olsun (balkon, saksı, tente, park etmiş araba).
+- **Abone isteği konuşmadan, hikâyenin diliyle:** markette "LIKE + SUBSCRIBE $0.00, LIMIT 1" tezgâhı. Son 9 saniyede sağ taraf bitiş ekranı için boş kalır.
+- **Render:** 8 dakika = 84 çekim, 9 yardımcı oturumla yaklaşık 4 saat. Arka plan komutu 2 saatte kesilir, aynı komut kaldığı yerden sürer. Eksik çekimlerin dışındaki bölümler beklerken birleştirilir.
 - **Yayından sonra:** izlenme grafiğindeki tek en büyük düşüş bulunur, notu sonraki senaryoya girer.
 - Örnek ve araçlar: `youtube/kubo/engine/stories/market-tricks/` (`shots.py` zaman, `story.py` 3D, `pages.py` 2D, `transitions.py` + `compose.py` geçiş ve kurgu, `score.py` + `sound.py` ses, `helper_render.sh` yardımcı oturum).
