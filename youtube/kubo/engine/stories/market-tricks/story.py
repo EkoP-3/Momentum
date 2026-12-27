@@ -579,6 +579,16 @@ def i_open(s):
     k = kubo(s, 0, 2.6, 90); walk(k, 0, s.duration, 7.5, 2.7, 3.4, 2.7, PUSH, 2.4, 30, 90, stop=False); face(k, (0, "happy")); track(s, k); cam(s, (0, -8.6, 3.9, 4.6, 4.0, 2.2, 3.9, 62), ("1", -7.0, 3.8, 4.5, 3.0, 2.3, 3.8, 60))
 
 
+@shot("peaches")
+def cover(s):
+    """Thumbnail: he hugs his bargain, the manager behind him knows better."""
+    k = kubo(s, -1.9, 5.0, 12); ky(k, 0, **dict(CARRY, tp=-4, hl=6)); face(k, (0, "epic")); m = boss(s, 1.6, 3.7, 16); ky(m, 0, **dict(HIPS, tp=6, hl=10)); face(m, (0, "grin")); s.blur = 0.0
+    cam(s, (0, 0.9, 15.2, 5.3, 1.35, 5.0, 4.9, 33.5))
+
+
+SPR = {"cover": 0.25}
+
+
 def build():
     n = os.environ["SHOT"]; f = 24 if n in FPS24 else 12; s = anim.Scene("mk_" + n, X.dur(n) if n in X.T else SPR[n], ZONE[n] if ZONE[n][:5] == "snack" else "mk_" + ZONE[n]); s.fps_ = f; s.t0 = X.start(n) if n in X.T else 0; s.look = CURB if ZONE[n] == "curb" else HOME if ZONE[n] == "snack_kitchen" else LOOK
     s.stage = os.path.join(HERE, "stage.py"); s.stage_data = {"shot": n}; s.blur = 0.22; FN[n](s); return s
@@ -597,7 +607,7 @@ def sprite(order, who, name, x, fov=30, tz=2.75):
     f.__name__ = name; ZONE[name] = "void"; FN[name] = f; SPR[name] = len(order) / 12
 
 
-SPR = {}
+SPR = globals().get("SPR", {})
 def wk(i):
     q = [(30, 0, 0), (12, 0, 46), (-30, 0, 0), (-12, 46, 0)][i]; return dict(ll_s=q[0], rl_s=-q[0], ll_b=q[1], rl_b=q[2], tp=5, la_s=-q[0] * 0.8, ra_s=q[0] * 0.8, la_b=16, ra_b=16)
 KP = [("stand", "neutral", 0, IDLE), ("happy", "joy", 0, dict(IDLE, tp=-3)), ("cheer", "laugh", 0, dict(la_s=150, ra_s=150, la_r=28, ra_r=28, la_b=14, ra_b=14, tp=-6)), ("think", "sus", 12, dict(IDLE, la_s=40, la_b=70, la_t=30, ra_s=60, ra_b=112, ra_t=24, hn=5)), ("sad", "sad", 0, dict(IDLE, tp=8, hn=14)), ("shock", "shock", 0, dict(la_s=50, ra_s=50, la_r=40, ra_r=40, la_b=50, ra_b=50, tp=-9)), ("smug", "smug", -8, dict(HIPS, tp=-4)), ("shrug", "worried", 0, dict(la_s=46, ra_s=46, la_r=44, ra_r=44, la_b=70, ra_b=70, hl=10)), ("look", "sus", 40, dict(IDLE, ra_s=66, ra_b=34, tp=12, hn=8)), ("pointR", "grin", 0, dict(IDLE, la_s=88, la_r=72, la_b=2, tp=-2)), ("pointL", "grin", 0, dict(IDLE, ra_s=88, ra_r=72, ra_b=2, tp=-2)), ("up", "sparkle", 0, dict(IDLE, tp=-12, hn=-22)), ("dizzy", "dizzy", 0, dict(IDLE, tr=8, hl=14))] + [("walk%d" % i, "smug", 74, wk(i)) for i in range(4)] + [("sit", "worried", 0, dict(SITC, la_s=30, ra_s=30, la_b=60, ra_b=60, tp=8)), ("write", "happy", 24, dict(IDLE, ra_s=60, ra_b=60, la_s=50, la_b=70, tp=12, hn=16)), ("flat", "blank", 0, IDLE)]
