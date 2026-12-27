@@ -51,3 +51,9 @@ Kamera (`shots`): `"via": "whip"` / `"fly"`, `"handheld": 0.6-1.0`, `"track": "s
 - **Yok olma efekti:** sahneye `vanish={"k": [[0, 0], ["@kelime", 0.4, 0.8]]}` yaz (0 tam, 1 yok; üçüncü sayı süre). Önce eller, sonra bacak, gövde, baş gider; değer azalınca geri gelir.
 - **Bakış yönü:** kamera karşıdayken +x ekranın solu; oturan kişide `look` için artı değer ekranın soluna döndürür. 45°'yi geçince yüz kaybolur.
 - **Özel isim okunuşu:** Kokoro "Kubo"yu "Cuba" okuyor; `tools/kokoro_vo.py` içindeki `SAY` sözlüğüne yaz ve Whisper dökümüyle doğrula.
+
+## Konuşmasız kısa (3 AM Snack) düzeni
+- Her plan ayrı bir sahne: `engine/stories/snack-3am/story.py` (elle pozlanmış oyunculuk), `render/snack_stage.py` (plana özel eşyalar), `preview.sh "<planlar>" çıktı.jpg` (hızlı kare tablosu), `render_shots.sh "<planlar>"` (son kalite, yaklaşık 26 sn/kare, beş makineye bölünür), `stories/snack-3am/{sound,compose}.py` (ses ve kurgu).
+- `scene.stage` verilen planlarda motorun "yerde çukur" özelliği kapalıdır; karakter yere oturup yatabilir.
+- Kollar ve bacaklar tek parça kalır ama yumuşak bükülür (`*.bend`), `root.squash` ve `head.squash` darbede ezilip uzatır. Kameraya yakın kol yüzü kapatıyorsa o kolu geriye al (`ra_s=-34`), eli ağza götürmek için `ra 47/17/52/110`.
+- Sesi telefona göre dengele: 220 Hz altını kesip plan plan ölç. Derin gümbürtü telefonda duyulmaz, orta bant (150-1500 Hz) eklenmeli.

@@ -10310,10 +10310,10 @@ index 0000000..ca1973e
 +for k_, v in out.items(): print(k_, [round(x, 1) for x in v[0][:3]], [round(x, 1) for x in v[12][:3]], [round(x, 1) for x in v[-1][:3]], round(max(abs(a - b) for a, b in zip(v[-1][:3], v[-3][:3])), 3))
 diff --git a/bounce/render/snack_stage.py b/bounce/render/snack_stage.py
 new file mode 100644
-index 0000000..eb20bfb
+index 0000000..f790691
 --- /dev/null
 +++ b/bounce/render/snack_stage.py
-@@ -0,0 +1,484 @@
+@@ -0,0 +1,486 @@
 +"""3 AM Snack: animated props and lights, one function per shot. stage(ctx) is called by blender_render."""
 +import json
 +import math
@@ -10688,10 +10688,10 @@ index 0000000..eb20bfb
 +    K.bake(l, sp); puff(K, T["go"] + 0.42, (0, 0.4, 0.1), 12, 3.0, 0.5, seed=5); puff(K, T["go"] + 0.6, (0.4, 0.8, 0.1), 12, 3.4, 0.5, seed=8)
 +
 +
-+def crumbs(K, n, t0, c, seed=3, v=(5.0, 8.0), g=26.0, floor=0.03):
++def crumbs(K, n, t0, c, seed=3, v=(5.0, 8.0), g=26.0, floor=0.03, size=(0.17, 0.27), tag="cr"):
 +    r = random.Random(seed)
 +    for i in range(n):
-+        o = Q.crisp("cr%d" % i, r.uniform(0.17, 0.27)); a = r.uniform(0, 2 * math.pi); s = r.uniform(*v); el = r.uniform(0.1, 1.35); d = (s * math.cos(a) * math.cos(el), s * 0.55 * math.sin(a) * math.cos(el) + 1.0, s * math.sin(el)); w = [r.uniform(-900, 900) for _ in range(3)]; tl = (d[2] + math.sqrt(d[2] ** 2 + 2 * g * (c[2] - floor))) / g; fl = floor + r.uniform(0, 0.06)
++        o = Q.crisp("%s%d" % (tag, i), r.uniform(*size)); a = r.uniform(0, 2 * math.pi); s = r.uniform(*v); el = r.uniform(0.1, 1.35); d = (s * math.cos(a) * math.cos(el), s * 0.55 * math.sin(a) * math.cos(el) + 1.0, s * math.sin(el)); w = [r.uniform(-900, 900) for _ in range(3)]; tl = (d[2] + math.sqrt(d[2] ** 2 + 2 * g * (c[2] - floor))) / g; fl = floor + r.uniform(0, 0.06)
 +        def fn(t, d=d, w=w, tl=tl, fl=fl):
 +            u = t - t0
 +            if u < 0:
@@ -10712,12 +10712,12 @@ index 0000000..eb20bfb
 +    def fn(t):
 +        f = int(round(t * K.fps)) + 1; p = (L[f].to_translation() + Rr[f].to_translation()) / 2; g = sm(t, 0.1, tp); j = 0.05 * g * math.sin(t * 80); return dict(loc=(p.x + j, p.y + 0.35, p.z + 0.15), rot=(0, 3 * j * 20, 0), scale=(1 + 0.22 * g, 1 + 0.5 * g, 1 + 0.05 * g))
 +    K.bake(b, fn); K.show(b, -1, tp); f = int(round(tp * K.fps)) + 1; c = (L[f].to_translation() + Rr[f].to_translation()) / 2; c = (c.x, c.y + 0.35, c.z + 0.2)
-+    crumbs(K, 60, tp, c); shock(K, tp, (c[0], c[1] + 0.2, c[2]), "#fff0b8", 7.0, 0.3); puff(K, tp, (c[0], c[1], c[2] - 0.4), 14, 2.6, 0.5, "#ffe39a", 4, 1.0)
++    crumbs(K, 60, tp, c); shock(K, tp, (c[0], c[1] + 0.2, c[2]), "#fff0b8", 7.0, 0.3); puff(K, tp, (c[0], c[1] - 0.3, c[2] - 1.5), 9, 2.4, 0.34, "#ffe39a", 4, 0.55)
 +    r = random.Random(2)
 +    for i in range(7):                                                         # shreds of the bag
 +        s = Q.quad("shred", [(0.22, 0, -0.18), (-0.2, 0, -0.24), (-0.16, 0, 0.2), (0.2, 0, 0.16)], P("#c81f2f" if i % 2 else "#ffd23f", 0.3, 0.2)); a, v = r.uniform(0, 6.28), r.uniform(2, 5); w = r.uniform(-500, 500)
 +        K.bake(s, lambda t, a=a, v=v, w=w: dict(loc=(c[0] + v * math.cos(a) * (1 - math.exp(-3 * max(0, t - tp))), c[1] + 0.8 * max(0, t - tp), max(0.05, c[2] + v * math.sin(a) * (1 - math.exp(-3 * max(0, t - tp))) + 1.2 * max(0, t - tp) - 2.6 * max(0, t - tp) ** 2)), rot=(w * (t - tp), w * 0.7 * (t - tp), 40 * a))); K.show(s, tp)
-+    fl = Q.lamp_light("flash", "POINT", (c[0], c[1] + 1.0, c[2]), "#ffe09a", 0.0, 0.5); K.val(fl.data, "energy", lambda t: 900 * math.exp(-14 * (t - tp)) if t >= tp else 0.0)
++    fl = Q.lamp_light("flash", "POINT", (c[0], c[1] + 1.0, c[2]), "#ffe09a", 0.0, 0.5); K.val(fl.data, "energy", lambda t: 420 * math.exp(-16 * (t - tp)) if t >= tp else 0.0)
 +    ch = Q.crisp("last", 0.3); tl = T["land"]; H = K.hands("k", "Right Arm", (0.0, 0.42, -1.05))               # the only survivor floats down into the hand
 +    def lf(t):
 +        f = int(round(t * K.fps)) + 1; q = H[f].to_translation()
@@ -10730,7 +10730,7 @@ index 0000000..eb20bfb
 +def chip_close(K):
 +    T = K.a; mess(); pantry_doors(K, lambda t: 96.0); ch = Q.crisp("bite", 0.34); H = K.hands("k", "Right Arm", (0.0, 0.30, -1.12)); tb = T["bite"]
 +    K.bake(ch, lambda t: dict(loc=H[int(round(t * K.fps)) + 1].to_translation(), rot=(70, 0, 20))); K.show(ch, -1, tb)
-+    crumbs(K, 12, tb, (0.0, T["y"], 2.75), 8, (1.0, 2.6), 16.0); shock(K, tb, (0.0, T["y"] - 0.9, 2.95), "#fff0b8", 4.5, 0.26)
++    crumbs(K, 34, tb, (0.0, T["y"], 2.75), 8, (2.6, 7.5), 20.0, size=(0.05, 0.13)); shock(K, tb, (0.0, T["y"] - 0.9, 2.95), "#fff0b8", 4.5, 0.26)
 +
 +
 +def street(K):
@@ -10764,6 +10764,8 @@ index 0000000..eb20bfb
 +        em.inputs["Strength"].default_value = 0.02 + 14 * f_(t); em.inputs["Strength"].keyframe_insert("default_value", frame=f)
 +    L = Q.lamp_light("pend", "SPOT", (6.4, 1.2, 7.8), "#ffd08a", 0.0, 0.35, (0, 0, 0), 150); K.val(L.data, "energy", lambda t: 2600 * f_(t))
 +    L2 = Q.lamp_light("pendf", "AREA", (5.0, 7.0, 8.2), "#ffd9a6", 0.0, (6, 4), (rad(-38), 0, 0), None, False); K.val(L2.data, "energy", lambda t: 330 * f_(t))
++    sg = Q.empty("rule", (5.95, 2.25, 2.67)); sg.rotation_euler = (rad(-9), 0, rad(-5))                                  # mom's own rule, right in front of mom
++    Q.adopt([S.box("rule_b", (0, -0.05, 0.62), (1.06, 0.07, 1.28), P("#7a4c2b", 0.5), bevel=0.03)], sg); Q.quad("rule_q", [(0.46, 0.0, 0.06), (-0.46, 0.0, 0.06), (-0.46, 0.0, 1.19), (0.46, 0.0, 1.19)], Q.image_mat("rule_m", "snack_draw2.jpg"), sg)
 +    r = random.Random(6)
 +    for i in range(30):
 +        o = Q.crisp("tc%d" % i, r.uniform(0.15, 0.2)); a, d = r.uniform(0, 6.28), r.uniform(0.1, 1.0); o.location = (7.2 + 1.9 * d * math.cos(a), 0.9 + 0.75 * d * math.sin(a), 2.70 + r.uniform(0, 0.07)); o.rotation_euler = (r.uniform(-0.3, 0.3), r.uniform(-0.3, 0.3), a)
@@ -10786,14 +10788,14 @@ index 0000000..eb20bfb
 +
 +
 +def family(K):
-+    T = K.a; lit_kitchen(K, lambda t: 1.0); src = [o for o in bpy.data.objects if o.name.startswith("chair")][0]; c = bpy.data.objects.new("chair3", None); bpy.context.scene.collection.objects.link(c); c.location = (3.55, 1.0, 0); c.rotation_euler = (0, 0, rad(44))
++    T = K.a; lit_kitchen(K, lambda t: 1.0); src = [o for o in bpy.data.objects if o.name.startswith("chair")][0]; c = bpy.data.objects.new("chair3", None); bpy.context.scene.collection.objects.link(c); c.location = (3.5, 0.2, 0); c.rotation_euler = (0, 0, rad(-6))
 +    for o in src.children:
 +        q = o.copy(); bpy.context.scene.collection.objects.link(q); q.parent = c; q.matrix_parent_inverse = o.matrix_parent_inverse.copy()
-+    b = Q.chips(w=1.05, h=1.45); b.location = (5.85, 2.3, 3.36); b.rotation_euler = (rad(-8), 0, rad(8))
++    b = Q.chips(w=1.05, h=1.45); b.location = (8.6, 2.1, 3.36); b.rotation_euler = (rad(-8), 0, rad(8))
 +    for who, part in (("k", "Left Arm"), ("d", "Right Arm"), ("m", "Left Arm")):
 +        hand_chip(K, who, part, -1, T["ts"][0]); H = K.hands(who, part, (0.0, -0.1, -1.3))
 +        for i, t in enumerate(T["ts"]):
-+            p = H[int(round(t * K.fps)) + 1].to_translation(); crumbs(K, 9, t, (p.x, p.y, p.z), 11 + i, (0.8, 2.0), 16.0)
++            p = H[int(round(t * K.fps)) + 1].to_translation(); crumbs(K, 22, t, (p.x, p.y, p.z), 11 + i, (2.2, 6.0), 20.0, size=(0.06, 0.13), tag="c" + who)
 +
 +
 +def stage(ctx):
