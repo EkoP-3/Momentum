@@ -291,7 +291,7 @@ CARTS = dict(grandma=(9.2, 1.0), dad=(3.4, 1.0), tess=(-2.4, 1.0))
 @shot("checkout")
 def h_total(s):
     """First frame: the number, his face, a mile of receipt."""
-    a, b = sync(s, 0, "fortyseven"), sync(s, 0, "twelve"); k = kubo(s, 2.1, 1.2, -8); m = boss(s, -1.5, -4.5, 6); w = dict(la_s=20, ra_s=20, la_b=50, ra_b=50, la_r=26, ra_r=26, tp=-6); ky(k, 0, **w); pop(k, a, w, dict(la_s=110, ra_s=110, la_r=48, ra_r=48, la_b=40, ra_b=40, tp=-10, hn=-6), k=1.5); pop(k, b, dict(la_s=110, ra_s=110, la_r=48, ra_r=48, la_b=40, ra_b=40, tp=-10, hn=-6), dict(la_s=120, ra_s=120, la_r=20, ra_r=20, la_b=88, ra_b=88, tp=8, hn=8)); face(k, (0, "shock"), (a + 0.1, "scream"), (b + 0.1, "pain"))
+    a, b = sync(s, 0, "fortyseven"), sync(s, 0, "twelve"); k = kubo(s, 2.1, 1.2, -8); m = boss(s, -1.5, -4.5, 6); w = dict(la_s=20, ra_s=20, la_b=50, ra_b=50, la_r=26, ra_r=26, tp=-6); ky(k, 0, **w); pop(k, a, w, dict(la_s=34, ra_s=34, la_r=74, ra_r=74, la_b=46, ra_b=46, tp=-10, hn=-6), k=1.5); pop(k, b, dict(la_s=34, ra_s=34, la_r=74, ra_r=74, la_b=46, ra_b=46, tp=-10, hn=-6), dict(la_s=120, ra_s=120, la_r=20, ra_r=20, la_b=88, ra_b=88, tp=8, hn=8)); face(k, (0, "shock"), (a + 0.1, "scream"), (b + 0.1, "pain"))
     ky(m, 0, **HIPS); face(m, (0, "joy")); c = cam(s, (0, 1.2, 11.2, 4.7, 0.3, -0.4, 4.0, 36), (a, 1.0, 10.8, 4.7, 0.2, -0.4, 4.1, 36), (a + 0.14, 0.5, 9.4, 4.7, 0.0, -0.4, 4.4, 36), ("1", 0.3, 8.9, 4.7, -0.1, -0.4, 4.5, 35)); shake(s, [a + 0.05, b], 0.35)
 
 

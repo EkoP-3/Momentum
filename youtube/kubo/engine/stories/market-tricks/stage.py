@@ -174,7 +174,7 @@ def l_only(K): pass
 def l_take(K):
     e = Q.empty("tower")
     for i in range(8): o = M.item("can", parent=e); o.location = ((i - 2) * 0.72 if i < 5 else (i - 6) * 0.72, 0, 0 if i < 5 else 0.87); o.rotation_euler = (0, 0, rad(25 * i))
-    mid(K, "k", e, (0, 0.05, 0.25))
+    mid(K, "k", e, (0, 0.10, -0.60))
     for f, t in K.ts(): K.c["scene"].frame_set(f); e.rotation_quaternion = Euler((0, rad(3.5 * math.sin(5.2 * t)), 0)).to_quaternion() @ e.rotation_quaternion; e.keyframe_insert("rotation_quaternion", frame=f)
     K.c["scene"].frame_set(1)
 
@@ -275,7 +275,7 @@ def h_wallet(K): b = bill(w=1.9); onehand(K, b, "k", "Left Arm", (0.15, 0.45, 0.
 def h_haul(K):
     e = Q.empty("load")
     for i in range(8): o = M.item("can", parent=e); o.location = ((i - 2) * 0.72 if i < 5 else (i - 6) * 0.72, 0, 0 if i < 5 else 0.87); o.rotation_euler = (0, 0, rad(25 * i))
-    mid(K, "k", e, (0, 0.05, 0.2)); q = fish_at(K, (0, 0, 0), 0, K.a["fish"], 0.85); H = K.hands("k", "Left Arm", (0, 0, -1.0)); a = K.a["fish"]
+    mid(K, "k", e, (0, 0.10, -0.35)); q = fish_at(K, (0, 0, 0), 0, K.a["fish"], 0.85); H = K.hands("k", "Left Arm", (0, 0, -1.0)); a = K.a["fish"]
     K.bake(q, lambda t: dict(loc=Vector((-3.2, 2.6, 1.2 + 3.4 * sm(t, a - 0.05, a + 0.2) - 0.25 * sm(t, a + 0.2, a + 0.32))), rot=(0, 6 * math.sin(6 * t), 8), scale=1.0))
 
 
