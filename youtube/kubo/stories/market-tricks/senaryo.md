@@ -125,7 +125,7 @@ Annesi arıyor: "Bir şey getirmene gerek yok." Kubo listenin arkasına beş kur
 - **Anne:** Hi, honey! You really don't have to bring anything tonight. I just want you there.
 - **Kubo:** That's what moms say, right before you absolutely have to bring something.
 - **Kubo:** I told her everything was fine. I was sitting on the curb, next to a trash can.
-- **Kubo:** So I sat down outside, turned my list over, and wrote down five rules.
+- **Kubo:** So I turned my shopping list over, and I wrote down five rules.
 - **Kubo:** Round up. Look down. My number, not theirs. Check the price per ounce. And at the checkout, touch nothing.
 - **Kubo:** Round two.
 

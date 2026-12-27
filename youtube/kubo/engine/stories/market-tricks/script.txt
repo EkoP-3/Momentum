@@ -70,7 +70,7 @@ K|And then, my phone rang. It was my mom.
 W|Hi, honey! You really don't have to bring anything tonight. I just want you there.
 K|That's what moms say, right before you absolutely have to bring something.
 K|I told her everything was fine. I was sitting on the curb, next to a trash can.
-K|So I sat down outside, turned my list over, and wrote down five rules.
+K|So I turned my shopping list over, and I wrote down five rules.
 K|Round up. Look down. My number, not theirs. Check the price per ounce. And at the checkout, touch nothing.
 K|Round two.
 # rematch
