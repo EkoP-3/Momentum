@@ -24,6 +24,40 @@ def listpage(P, t, shown, marks=None, boxes=None):
         if marks: marks(i, y)
 
 
+# ------------------------------------------------------------------ giriş: videodan gerçek anlar, numara kırmızı kalemle işaretlenir
+SRC = None
+
+
+def _shot(P, t, d, src, tail, fps=24):
+    """Plays the end of a 3D shot under the marker. tail = seconds left when the teaser ends."""
+    c = P.c; im = SRC(src, start(src) + max(0, dur(src) - tail - (start(d) + dur(d) - t))); u = (t - start(d)) / dur(d); z = 1.0 + 0.045 * u; c.save(); c.translate(W / 2, H / 2); c.scale(z, z); c.translate(-W / 2, -H / 2); c.clear(hx("#c8c8c8")); c.drawImageRect(im, skia.Rect(0, 0, W, H), LIN) if im else None
+
+
+def _mark(P, t, t0, x, y, w, h, rot=-3):
+    """Red marker loop drawn around something by hand."""
+    u = lin(t, t0, t0 + 0.26)
+    if u <= 0: return
+    p = skia.Path(); n = 60; N_ = int(n * 1.12 * u) + 1
+    for i in range(N_): a = -2.2 + 2 * math.pi * i / n; k = 1 + 0.045 * math.sin(a * 2 + 1) + 0.07 * i / n; q = (w / 2 * k * math.cos(a), h / 2 * k * math.sin(a)); p.moveTo(*q) if i == 0 else p.lineTo(*q)
+    c = P.c; c.save(); c.translate(x, y); c.rotate(rot)
+    for col, s in (("#ffffff", 25), (RED, 15)): q = pt(col, stroke=s); q.setStrokeCap(skia.Paint.kRound_Cap); q.setStrokeJoin(skia.Paint.kRound_Join); c.drawPath(p, q)
+    c.restore()
+
+
+def _arrow(P, t, t0, x0, y0, x1, y1):
+    u = lin(t, t0, t0 + 0.16)
+    if u <= 0: return
+    x, y = x0 + (x1 - x0) * u, y0 + (y1 - y0) * u; a = math.atan2(y1 - y0, x1 - x0)
+    for col, s in (("#ffffff", 27), (RED, 16)):
+        q = pt(col, stroke=s); q.setStrokeCap(skia.Paint.kRound_Cap); P.c.drawLine(x0, y0, x, y, q); [P.c.drawLine(x, y, x - 42 * math.cos(a + g), y - 42 * math.sin(a + g), q) for g in (-0.62, 0.62)]
+
+
+def d_t1(P, t): _shot(P, t, "d_t1", "n_tag", 0.05); _mark(P, t, start("d_t1") + 0.14, 640, 440, 520, 350); P.c.restore()
+def d_t2(P, t): _shot(P, t, "d_t2", "l_sign", 0.05); _mark(P, t, start("d_t2") + 0.08, 640, 418, 610, 200, -2); P.c.restore()
+def d_t3(P, t): s = start("d_t3"); _shot(P, t, "d_t3", "s_turn", 0.05); _arrow(P, t, s + 0.12, 170, 250, 362, 262); _arrow(P, t, s + 0.24, 690, 160, 488, 218); P.c.restore()
+def d_t4(P, t): _shot(P, t, "d_t4", "l_take", 0.05); P.c.restore()
+
+
 def d_list(P, t):
     w = [at(2, a) for a in ("flour", "sugar", "eggs", "butter", "milk")]; listpage(P, t, lambda i: lin(t, w[i] - 0.05, w[i] + 0.25), boxes=lambda i: at(2, "five") - 0.1 + 0.13 * i); m = at(2, "bake"); P.spr("k:happy" if t > at(2, "mom") else "k:write", 270, 700 - 26 * abs(math.sin(7 * t)) * (1 if at(2, "five") - 0.1 < t < at(2, "five") + 0.7 else 0), 400)
     c = pop(t, m - 0.1); q = 1 - sm(t, w[0] - 0.4, w[0] - 0.1)

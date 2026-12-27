@@ -492,7 +492,7 @@ def R_mother(s): m = boss(s, -0.6, -4.0, -6); a, b = sync(s, 83, "huh"), sync(s,
 @shot("checkout")
 def R_even(s):
     """Both hold up their lists."""
-    k = kubo(s, 2.6, 1.4, 58); m = boss(s, -2.4, 1.4, -58); o = sync(s, 84, "traps"); q = dict(IDLE, ra_s=70, ra_b=50, ra_r=20); q2 = dict(IDLE, la_s=70, la_b=50, la_r=20); ky(k, 0, **q2); ky(m, 0, **IDLE); pop(m, o, IDLE, q); q = q2; w = sync(s, 84, "one"); ky(k, w, **q); ky(k, w + 0.3, **dict(q, hn=-14)); ky(k, w + 0.5, **dict(q, hn=6)); face(k, (0, "smug")); face(m, (0, "neutral"), (o, "worried"), (w, "smug")); s.stage_data["own"] = o + 0.08; push(s, (0.2, 13.0, 4.8, 0.0, 1.4, 3.8, 33), 1.2)
+    k = kubo(s, 3.35, 1.4, 58); m = boss(s, -3.15, 1.4, -58); o = sync(s, 84, "traps"); q = dict(IDLE, ra_s=70, ra_b=50, ra_r=20); q2 = dict(IDLE, la_s=70, la_b=50, la_r=20); ky(k, 0, **q2); ky(m, 0, **IDLE); pop(m, o, IDLE, q); q = q2; w = sync(s, 84, "one"); ky(k, w, **q); ky(k, w + 0.3, **dict(q, hn=-14)); ky(k, w + 0.5, **dict(q, hn=6)); face(k, (0, "smug")); face(m, (0, "neutral"), (o, "worried"), (w, "smug")); s.stage_data["own"] = o + 0.08; push(s, (0.2, 13.8, 4.8, 0.1, 1.4, 3.8, 35), 1.2)
 
 
 # ================================================================== son numara
@@ -548,6 +548,24 @@ def o_end(s):
     t = c + 1.2; i = 0
     while t < e: ky(w, t, **dict(up, tr=5 * (-1) ** i, hl=8 * (-1) ** i)); ky(k, t, **dict(IDLE, ht=30 if t < c + 2.2 else 0, hn=2 + 4 * (i % 2) * (t > c + 5))); t += 0.45; i += 1
     face(k, (0, "scream"), (c + 0.6, "shock"), (c + 2.5, "blank")); face(w, (0, "joy"), (c, "laugh"), (c + 3, "joy")); s.stage_data["cans"] = c + 0.35; cam(s, (0, 6.0, 11.8, 5.0, 6.9, 0, 4.0, 40), (c + 2.4, 5.6, 11.4, 5.0, 6.8, 0, 4.0, 39), ("1", 4.6, 12.5, 5.5, 6.2, 0, 4.2, 50))
+
+
+@shot("promo")
+def o_sub(s):
+    """No words: the LIMIT trick, played on the viewer. Right side of the picture stays free for the end screen."""
+    k = kubo(s, -2.0, -0.4, 0); m = boss(s, 7.9, -0.9, -8); r, p = 1.75, 3.1; walk(k, 0, 1.45, -9.5, 0.6, -2.0, -0.4, None, 2.3, 32, -90); k.key(1.4, {"root.yaw": -90}); k.key(1.65, {"root.yaw": -112}); k.key(2.35, {"root.yaw": -112}); k.key(2.6, {"root.yaw": -14})
+    up = dict(IDLE, ht=-20, tp=-4); ky(k, 1.5, **IDLE); pop(k, r, IDLE, up); ky(k, 2.4, **up); re = dict(IDLE, ra_s=20, ra_r=118, ra_b=8, tr=-6, hn=4); hit = dict(IDLE, ra_s=30, ra_r=70, ra_b=4, tr=10, hn=8, sq=-0.05); ky(k, p - 0.35, **IDLE); ky(k, p - 0.12, **re); ky(k, p, "in", **hit); ky(k, p + 0.22, **hit); yes = dict(la_s=8, ra_s=8, la_r=152, ra_r=152, la_b=10, ra_b=10, tp=-6); pop(k, p + 0.45, hit, yes, k=1.4)
+    face(k, (0, "neutral"), (r, "shock"), (2.4, "smug"), (p + 0.1, "joy"), (p + 0.45, "laugh")); w = dict(IDLE, la_s=10, la_r=130, la_b=14); t = p + 0.95; i = 0; e = s.duration
+    while t < e + 0.3: ky(k, t, **(dict(yes, sq=-0.04 if i % 2 else 0.03, tr=3 * (-1) ** i) if t < p + 2.3 else dict(w, la_r=122 + 32 * (i % 2), tr=2 * (-1) ** i, sq=-0.02 * (i % 2)))); t += 0.36; i += 1
+    k.face(p + 2.4, "happy"); g = dict(HIPS, tp=-4); ky(m, 0, **HIPS); face(m, (0, "smug"), (p + 0.2, "laugh"), (p + 2.6, "happy")); pop(m, p + 0.3, HIPS, dict(la_s=8, ra_s=8, la_r=140, ra_r=140, la_b=14, ra_b=14, tp=-6), k=1.3); t = p + 1.0; i = 0
+    while t < e + 0.3: ky(m, t, **(dict(la_s=8, ra_s=8, la_r=134 + 14 * (i % 2), ra_r=134 + 14 * ((i + 1) % 2), la_b=14, ra_b=14, tp=-5) if t < p + 2.2 else dict(g, hl=5 * (-1) ** (i // 2), sq=-0.015 * (i % 2)))); t += 0.40; i += 1
+    s.stage_data["press"] = p; cam(s, (0, 0.2, 17.0, 5.4, 1.0, -1, 4.6, 46), (1.6, 0.8, 15.4, 5.4, 1.9, -1, 4.8, 45), (3.4, 0.8, 14.6, 5.3, 2.0, -1, 4.7, 45), ("1", 0.2, 16.4, 5.4, 0.4, -1, 4.7, 47))
+
+
+@shot("aisle1")
+def i_open(s):
+    """First frame of the video: a supermarket, both shelves, and Kubo with a cart."""
+    k = kubo(s, 0, 2.6, 90); walk(k, 0, s.duration, 7.5, 2.7, 3.4, 2.7, PUSH, 2.4, 30, 90, stop=False); face(k, (0, "happy")); track(s, k); cam(s, (0, -8.6, 3.9, 4.6, 4.0, 2.2, 3.9, 62), ("1", -7.0, 3.8, 4.5, 3.0, 2.3, 3.8, 60))
 
 
 def build():

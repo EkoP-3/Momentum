@@ -21,6 +21,9 @@ def src3d(n, t):
     return _I[key]
 
 
+G.SRC = src3d
+
+
 def layer(n, t):
     """Whole picture of shot n at time t (before its start: first frame; after its end: goes on / holds)."""
     s = skia.Surface(W, H); c = s.getCanvas()

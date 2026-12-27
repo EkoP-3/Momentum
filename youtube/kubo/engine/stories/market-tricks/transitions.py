@@ -1,5 +1,6 @@
 """Hangi çekime hangi geçişle girilir: ad -> (tür, süre, ayar). Yazılmayanlar reyon içi düz kesme."""
 TR = {
+    "d_t1": ("whip", 0.30, {"d": "r"}), "d_t4": ("whip", 0.34, {"d": "r"}), "h_total": ("whip", 0.36, {"d": "r"}), "o_sub": ("wipe", 0.75, {"ob": "can"}),
     "d_list": ("flip", 0.75, {}), "h_haul": ("page", 0.70, {}), "d_list2": ("slide", 0.50, {}), "h_boss": ("slide", 0.50, {"out": 1}), "d_rewind": ("strip", 0.80, {}), "e_enter": ("match", 0.90, {"a": (1190, 560, 210, 118)}),
     "d_forty": ("whip", 0.45, {"d": "r"}), "d_study": ("push", 0.60, {"d": "r"}), "n_aisle": ("wipe", 0.80, {"ob": "cart"}),
     "d_hat": ("match", 0.95, {"a": (625, 178, 110, 70), "b": (640, 380, 470, 291), "mode": "grow"}), "d_brain": ("push", 0.60, {"d": "r"}), "d_cents": ("push", 0.60, {"d": "d"}), "n_penny": ("page", 0.70, {}), "y_flour": ("whip", 0.50, {"d": "r"}),

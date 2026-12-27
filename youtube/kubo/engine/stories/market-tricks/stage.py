@@ -405,7 +405,7 @@ def R_five(K):
 
 
 def R_how(K): till(K, "$16.95", x=1.9, y=-1.6)
-def R_list(K): l = sheet("list", "rules", 1.5, 2.15); onehand(K, l, "k", "Right Arm", (0.25, 0.45, 0.25), roll=-4)
+def R_list(K): l = sheet("list", "rules", 1.5, 2.15); onehand(K, l, "k", "Right Arm", (0.28, 0.48, 0.25), roll=-4)
 def R_mother(K): pass
 def R_even(K): l = sheet("list", "list_m", 1.1, 1.6); onehand(K, l, "m", "Right Arm", (0.2, 0.5, 0.2), t0=K.a["own"], roll=4, yaw=40); l2 = sheet("list2", "rules", 1.1, 1.6); onehand(K, l2, "k", "Left Arm", (0.2, 0.5, 0.2), yaw=-40)
 
@@ -420,7 +420,9 @@ def z_paying(K):
     o = M.item("choc", s=1.5); onehand(K, o, "k", "Left Arm", (0, 0.35, 0.25), t1=K.a["put"], rest=lambda t: dict(loc=(5.6, -1.62, 3.85)))
 
 
-def z_pocket(K): bag(K); b = bill("one", 1.2, "1"); onehand(K, b, "k", "Right Arm", (0.0, 0.3, 0.35), t1=K.a["in"], rest=lambda t: dict(loc=(0, 0, -30)))
+def z_pocket(K):
+    bag(K); b = bill("one", 1.2, "1"); H_ = K.hands("k", "Right Arm", (0, 0, -1.0)); HP = lambda t: H_[int(round(t * K.fps)) + 1].to_translation()  # shrinks inside the hand: no smear
+    onehand(K, b, "k", "Right Arm", (0.0, 0.3, 0.35), t1=K.a["in"], rest=lambda t: dict(loc=HP(t), scale=0.001))
 
 
 def bag(K, who="k", part="Left Arm"):
@@ -482,6 +484,30 @@ def o_end(K):
 
 
 # ------------------------------------------------------------------ kâğıt sahneler için kesme figürler (saydam zemin)
+def thumb(name, col):
+    """Blocky thumbs-up."""
+    e = Q.empty(name); m, w = P(col, 0.4, coat=0.3), P("#ffffff", 0.6); B = Batch(name)
+    [B.box((0.12, 0, 0.30 + 0.31 * i), (1.02 - 0.05 * abs(i - 1.5), 0.86, 0.28), m) for i in range(4)]; B.box((-0.34, 0, 0.76), (0.44, 0.84, 1.18), m); B.box((-0.30, 0, 1.72), (0.42, 0.52, 0.96), m, 0); B.box((-0.86, 0, 0.70), (0.42, 1.06, 1.30), w)
+    for o in fin(B, 0.07, 3): o.parent = e
+    return e
+
+
+def o_sub(K):
+    """Kubo slaps the button: it turns grey, the thumb turns blue, everybody is happy."""
+    p = K.a["press"]; on, off = Q.empty("on"), Q.empty("off"); X0 = 1.75; gone = lambda d: dict(d, scale=0.001)  # swaps in place: no motion-blur streak
+   
+    for e, im, c in ((on, "sub_on", "#b81513"), (off, "sub_off", "#a9acb3")):
+        b = S.box("btn", (0, 0, 0), (3.3, 0.40, 1.22), P(c, 0.4, coat=0.4), bevel=0.12); b.parent = e; M.imgq("bi", 0, 0.215, 0, 3.0, 1.0, im, parent=e, emit=0.12)
+    S.box("base", (X0, -1.25, 2.66), (3.5, 1.3, 0.20), P("#2b2d33", 0.5), bevel=0.05); sq = lambda t: 1 - 0.45 * sm(t, p - 0.06, p + 0.02) * (1 - sm(t, p + 0.08, p + 0.30))
+    pos = lambda t: dict(loc=(X0, -1.2, 2.95 + 0.42 * sq(t)), rot=(24, 0, 0), scale=1 + 0.10 * math.sin(math.pi * min(1, max(0, (t - p - 0.02) / 0.35))))
+    K.bake(on, lambda t: pos(t) if t < p else gone(pos(t))); K.bake(off, lambda t: gone(pos(t)) if t < p else pos(t)); a, b = thumb("th0", "#c9ccd3"), thumb("th1", "#2f7be8"); q = p + 0.35
+    def th(t): u = t - q; h = abs(math.sin(4.2 * u)) * math.exp(-1.5 * u) * 1.1 if u > 0 else 0; return dict(loc=(4.9, -1.3, 2.57 + h), rot=(0, 14 * math.sin(8 * u) * math.exp(-1.6 * u) if u > 0 else 0, 0), scale=1.0)
+    K.bake(a, lambda t: th(t) if t < q else gone(th(t))); K.bake(b, lambda t: gone(th(t)) if t < q else th(t)); T.shock(K, p, (X0, -0.6, 3.3), "#ffe27a", 3.0, 0.4); sparkle(K, (4.9, -0.6, 4.2), q, 9, 1.6, 0.2)
+
+
+def i_open(K): cart_on(K, [("cereal", 0.5, 1.2, 2.1, 20, 0), ("milk", -0.5, 1.5, 2.1, -30, 0), ("crackers", 0.2, 2.4, 2.0, 10, 0)])
+
+
 def clear():
     sc = bpy.context.scene; sc.render.film_transparent = True; sc.render.image_settings.color_mode = "RGBA"
 

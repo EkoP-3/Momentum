@@ -1,6 +1,6 @@
 """python srt.py <çıktı.srt>: anlatımdan altyazı. En çok 2 satır, satır başına 42 harf; cümle sonunda ve uzun duraklarda bölünür."""
 import json, os, re, sys, textwrap
-HERE = os.path.dirname(os.path.realpath(__file__)); VO = json.load(open(os.path.join(HERE, "../../../stories/market-tricks/audio/vo.json")))
+HERE = os.path.dirname(os.path.realpath(__file__)); VO = json.load(open(os.path.join(HERE, "../../../stories/market-tricks/audio/vo_intro.json"))) + json.load(open(os.path.join(HERE, "../../../stories/market-tricks/audio/vo.json")))
 def ts(t): m = int(round(t * 1000)); return "%02d:%02d:%02d,%03d" % (m // 3600000, m // 60000 % 60, m // 1000 % 60, m % 1000)
 C = []
 for L in VO:

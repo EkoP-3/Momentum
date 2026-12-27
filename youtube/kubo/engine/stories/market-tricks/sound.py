@@ -61,6 +61,8 @@ def cues():
         elif kd == "hinge": cue(c0 - .12, "door_close_1" if os.path.exists(E + "door_close_1.wav") else "door_close", .40); cue(a, swish(d * .5, True, 30), .16)
         elif kd == "doors": cue(a + .02, chime(), .24); cue(a, slide(d * .45), .26); cue(a + d * .52, slide(d * .45), .26)
     # hikâye anları (aynı anda tek ana efekt)
+    for n, o, d in (("d_t1", .14, .26), ("d_t2", .08, .26), ("d_t3", .12, .26)): cue(S(n) + o, paper(d), .30)              # kalem
+    cue(S("o_sub") + 3.08, thud(), .34); cue(S("o_sub") + 3.14, ding(), .30); cue(S("o_sub") + 3.45, boing(), .16)      # düğmeye basış
     cue(at(0, "twelve") - .02, register(), .34)
     for w in ("flour", "sugar", "eggs", "butter", "milk"): cue(at(2, w) - .03, blip(620 + 90 * ["flour", "sugar", "eggs", "butter", "milk"].index(w)), .16)
     cue(at(4, "two"), blip(1150), .18); cue(at(11, "bigger"), boing(), .20); cue(at(11, "real") - .10, "garbo/audio/stamp.wav", .42)

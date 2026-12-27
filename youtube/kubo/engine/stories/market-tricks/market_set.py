@@ -98,13 +98,9 @@ def backdrop_store(G, rng, x=-30.0, back=-15.5, right=40.0):
 
 
 def outside(y, z=-0.2):
-    """Street behind the windows: asphalt, a low skyline, two parked cars."""
-    B = Batch("street"); B.box((0, y - 40, z - 0.1), (260, 80, 0.2), S.asphalt_mat()); r = random.Random(4); x = -110
-    while x < 110:
-        w, h = r.uniform(9, 16), r.uniform(12, 26); B.box((x + w / 2, y - 62, h / 2), (w, 8, h), P(r.choice(["#c9a58a", "#a9b6c4", "#d8c9ae", "#b98f86", "#9fb0a4"]), 0.95)); x += w + 0.4
-        for i in range(int(w / 3)):
-            for j in range(int(h / 4)): B.box((x - w + 1.2 + i * 3, y - 57.9, 2.5 + j * 4), (1.3, 0.2, 1.9), P("#5f7486", 0.3))
-    B.build(shadows=False); S._car(-13, y - 13, "#3b82f6", name="car_a"); S._car(9, y - 15, "#e0a63a", flip=True, name="car_b"); Q.lamp_light("sunny", "SUN", (0, y - 30, 40), "#fff3dc", 2.6, 0.03, (rad(-38), rad(18), 0), shadow=False)
+    """Street behind the windows (street.py): houses with balconies and flower pots, shops, trees, parked cars."""
+    import street
+    street.build(y); Q.lamp_light("sunny", "SUN", (0, y - 30, 40), "#fff3dc", 2.6, 0.03, (rad(-38), rad(18), 0), shadow=False)
 
 
 def aisle(lk, kind="1", door=None):
@@ -145,6 +141,13 @@ def peaches(lk):
     p = Batch("pole"); p.box((0, -4.55, 5.0), (0.16, 0.16, 8.2), P("#c9ccd2", 0.3, 0.9)); p.box((0, -4.5, 8.35), (4.3, 0.12, 3.1), P("#a8221f", 0.5)); fin(p, 0.02, 1); M.imgq("limit", 0, -4.42, 8.35, 4.15, 2.95, "sign_limit"); lights()
 
 
+def promo(lk):
+    """Closing gag: a stand that sells one like and one subscription, for nothing."""
+    rng = random.Random(9); G = M.Goods(); floor(); ceiling(); backdrop_store(G, rng); shelf(G, -26, 26, -9.5, 1, rng); G.build(); hang("sign_big", -9.5, -8.0, 11.8, 7, 1.75)
+    B = Batch("stand"); r, w = P("#d8302f", 0.45, coat=0.2), P("#f1f1ee", 0.5); B.box((2.9, -1.5, 1.2), (6.4, 2.2, 2.4), r); B.box((2.9, -1.5, 0.12), (6.6, 2.4, 0.24), P("#8f1f1e", 0.6)); B.box((2.9, -1.5, 2.48), (6.7, 2.5, 0.18), w); fin(B, 0.05)
+    p = Batch("pole"); [p.box((3.1 + g * 2.2, -2.5, 4.9), (0.14, 0.14, 5.0), P("#c9ccd2", 0.3, 0.9)) for g in (-1, 1)]; p.box((3.1, -2.5, 8.1), (5.5, 0.14, 3.5), P("#a8221f", 0.5)); fin(p, 0.02, 1); M.imgq("sub", 3.1, -2.41, 8.1, 5.3, 3.31, "sign_sub"); [M.imgq("tz%d" % i, x, -0.38, 1.35, 1.9, 1.19, "tag_zero") for i, x in enumerate((1.75, 4.8))]; lights()
+
+
 def dairy(lk, door=2):
     rng = random.Random(8); G = M.Goods(); floor(); ceiling(); d = cooler(G, -15.3, 15.1, -4.0, rng, True, door); B = Batch("dw"); B.box((0, -6.9, H / 2), (92, 0.5, H), P("#e4ddcf", 0.9)); B.box((0, -6.6, 11.6), (92, 0.2, 1.0), P("#2a6fc4", 0.6)); B.build(); side_walls(); shelf(G, 16.5, 36, -4.4, 1, rng); shelf(G, -40, -17.0, -4.4, 1, rng)
     G.build(); lights(e=0.85); return d
@@ -173,7 +176,7 @@ def checkout(lk):
     lane(0, -2.0, 3); lane(-3, -12.0, 2); candy(G, 7.6, -2.2, 1, rng); candy(G, -11.4, -5.0, 1, rng)
     W = Batch("front"); br = P("#d9cfbd", 0.9); y = -20.0
     W.box((0, y, 12.6), (92, 0.6, 5.0), br); W.box((0, y, 0.6), (92, 0.6, 1.2), br)
-    for i in range(-5, 6): W.box((i * 8.0, y, 5.8), (0.7, 0.6, 9.6), P("#5b6068", 0.4, 0.5))
+    for i in range(-5, 6): W.box((i * 8.0, y, 5.66), (0.7, 0.62, 8.92), P("#5b6068", 0.4, 0.5))
     W.build(shadows=False); outside(y); side_walls(); hang("sign_big", 2, -9.5, 12.0, 8.4, 2.1); G.build(); lights()
 
 
@@ -220,4 +223,4 @@ def void(lk): lights(e=0.8)
 
 
 def build(zone, lk):
-    return dict(void=lambda: void(lk), aisle1=lambda: aisle(lk, "1"), aisle3=lambda: aisle(lk, "3"), peaches=lambda: peaches(lk), dairy=lambda: dairy(lk), checkout=lambda: checkout(lk), entrance=lambda: entrance(lk), curb=lambda: curb(lk))[zone]()
+    return dict(void=lambda: void(lk), aisle1=lambda: aisle(lk, "1"), aisle3=lambda: aisle(lk, "3"), peaches=lambda: peaches(lk), dairy=lambda: dairy(lk), promo=lambda: promo(lk), checkout=lambda: checkout(lk), entrance=lambda: entrance(lk), curb=lambda: curb(lk))[zone]()

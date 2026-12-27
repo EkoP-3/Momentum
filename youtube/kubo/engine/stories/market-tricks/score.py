@@ -186,7 +186,7 @@ def build():
     groove(S("R_again"), S("R_total") - .05, slow=(a(70, "slowed"), a(70, "slowed") + 1.3, S("R_walk") + 2.6, S("R_walk") + 3.7)); bossa(S("R_total") + .9, S("z_won"), 116, 55, 12)
     stroll(S("z_won"), a(86, "last") - .5, 132, 57, 16, marimba, 1.1, True); sneak(a(86, "last"), S("d_aus"), 92, 47, 17); stroll(S("d_aus"), S("d_reinv") + 3.4, 106, 53, 18, vibes); sneak(S("d_reinv") + 3.5, S("z_paying"), 96, 53, 19)
     waltz(S("z_paying"), S("o_cake") - .1, 96, 55, 20, vibes, 1.0, True); waltz(S("o_cake"), a(94, "limit") - .05, 138, 55, 21); button(a(94, "eight") + .55)
-    bossa(a(94, "eight") + 3.0, X.TOTAL + 1.5, 116, 53, 22)      # bitiş ekranının altında çalar, sonda kısılır
+    bossa(S("o_sub") - .1, X.TOTAL + 1.5, 116, 53, 22)      # bitiş ekranının altında çalar, sonda kısılır
 
 
 if __name__ == "__main__":
