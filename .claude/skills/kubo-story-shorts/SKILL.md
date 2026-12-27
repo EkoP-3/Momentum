@@ -55,3 +55,7 @@ Yapı, çatışma yayı: kanca (0–4 sn) → istek ve yükseliş → çatışma
 2. Onaydan sonra ara soru sorma; küçük belirsizlikte makul olanı seç ve teslimde söyle.
 3. Para ya da kredi harcayan üretimden önce sor.
 4. Teslim: video, kısa not, 3 başlık önerisi, sabit yorum sorusu, bilinen kusurlar.
+
+## Kubo'nun görünüşü (kullanıcı, 27 Aralık)
+- Ana Kubo `kubo_k`: **kel**, bordo-krem kolej ceketi (göğüste K), gri kapüşon, koyu pantolon, krem kulaklık. Eski `kubo` (turuncu, lacivert, neon yeşil) yeni bölümlerde kullanılmaz.
+- Kellik ve kulaklık her kostümde kalır, saç eklenmez. Kıyafet hikâyeye göre değişebilir: sakin ana renk + tek vurgu, gerçek 3D parça. Araçlar: `youtube/kubo/engine/make_kubo_looks.py`.

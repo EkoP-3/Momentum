@@ -12,6 +12,11 @@ SK = skin_of("kubo")
 hx = lambda k: C[k]  # noqa: E731
 
 
+def cloth(base, x, y, z, amt=0.06):
+    """Desensiz kumaş: yalnız alta doğru hafif gölge (kareli doku uzaktan titriyordu)."""
+    return rgb(base) * (1 + amt * y)[:, None]
+
+
 def folds(c, x, y, z, part):
     """Kumaş kıvrımı: dirsek, diz ve bel çevresinde yumuşak koyu çizgiler, alt kenara doğru gölge."""
     s = np.zeros(len(x))
@@ -19,7 +24,7 @@ def folds(c, x, y, z, part):
     w = np.exp(-((y - ctr[0]) / ctr[1]) ** 2)
     for f, p, a in ((9, 0.0, 2.4), (13, 1.7, -3.1), (17, 0.6, 1.8)):
         s += np.clip(np.sin(y * f + (x + z) * a + p) - 0.72, 0, 1)
-    return c * (1 - 0.42 * w * s)[:, None]
+    return c * (1 - 0.16 * w * s)[:, None]
 
 
 def paint_k(top, sleeve, leg, inner=None, neck=0.0, rib=None, stripe=None):
@@ -96,14 +101,14 @@ def sneaker(up, acc, sole="sole", lace="sole", cuff=None, cuff2=None, pocket=Non
 
 def cans(col, pad, acc, r=(0.82, 1.03), y0=0.0):
     """Kulaklık: iki katmanlı bant, yastık, kapak ve renkli halka; saçın dışından geçer."""
-    a = P3(); n = 16
+    a = P3(); n = 28
     for k in range(n):
         t = math.pi * (k + 0.5) / n
         x, y = r[0] * math.cos(t), y0 + 0.16 + (r[1] - 0.16) * math.sin(t)
         d = math.degrees(math.atan2((r[1] - 0.16) * math.cos(t), -r[0] * math.sin(t)))
         L = math.pi * r[0] / n * 1.22
         a.b((x, y, 0), (L, 0.09, 0.22), col, rz=d)
-        if 3 <= k < n - 3:
+        if 5 <= k < n - 5:
             a.b((x * 0.965, y - 0.05, 0), (L, 0.06, 0.17), pad, rz=d)
     for s in (-1, 1):
         a.b((s * (r[0] - 0.13), y0, 0), (0.22, 0.50, 0.46), pad).b((s * (r[0] + 0.03), y0, 0), (0.13, 0.42, 0.40), col)
@@ -143,6 +148,7 @@ LB = dict(paint=paint_k(hx("wine"), hx("bone"), hx("ink"), hx("ash"), neck=2), t
           arm=lambda s: arm("bone2", "bone", "wine", lambda a: a.b((0, 0.97, 0), (0.72, 0.07, 0.98), "wine").b((0, -0.36, 0), (1.03, 0.07, 1.03), "wine")),
           leg=lambda s: sneaker("bone", "wine", cuff="ink2", cuff2="ink", side=s))
 wear("kubo_b", LB, cans("bone", "ink", "wine"), ("red", "Messy"), "#5a3a28")
+wear("kubo_k", LB, cans("bone", "ink", "wine", r=(0.80, 0.74)))                    # ANA KUBO (kullanıcı seçti): kolej ceketi, kel
 
 # ------------------------------------------------------------ C: şişme yelek
 t = hood(P3(), "ink2", "ink", "ink", "bone")
