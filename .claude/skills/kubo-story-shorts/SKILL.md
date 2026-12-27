@@ -59,3 +59,13 @@ Yapı, çatışma yayı: kanca (0–4 sn) → istek ve yükseliş → çatışma
 ## Kubo'nun görünüşü (kullanıcı, 27 Aralık)
 - Ana Kubo `kubo_k`: **kel**, bordo-krem kolej ceketi (göğüste K), gri kapüşon, koyu pantolon, krem kulaklık. Eski `kubo` (turuncu, lacivert, neon yeşil) yeni bölümlerde kullanılmaz.
 - Kellik ve kulaklık her kostümde kalır, saç eklenmez. Kıyafet hikâyeye göre değişebilir: sakin ana renk + tek vurgu, gerçek 3D parça. Araçlar: `youtube/kubo/engine/make_kubo_looks.py`.
+
+## İzleyici tutma ve sadelik (27 Aralık geri bildirimi)
+- Video tek cümleyle anlatılabilmeli ve o cümle ilk 2 saniyede görülmeli. İki ayrı başlık ya da iki ayrı kural konuyu bölüyor.
+- En güçlü an başta: ilk vuruş en geç 1. saniyede. Giriş, uyanma, hazırlık yok.
+- Grafik nerede düşüyorsa orası onarılır: başta düşüyorsa kanca, ortada düşüyorsa boşluk ve tekrar, sonda düşüyorsa uzayan final. Her videoda tek şey değiştirilir, sonra grafikler karşılaştırılır.
+- Final şakası biter bitmez kes; son kare mümkünse ilk kareye bağlansın.
+- Aynı anda tek ana ses. Efektin etkisi önündeki ve ardındaki sessizlikten gelir.
+- Yüzler: `kubo_k/faces` içindeki gerçek Roblox seti (worried, shock, laugh, smug, epic, neutral, evil, joy). Yeni çizim yüz ve kafa esnetme yok.
+- Karakter genel planda kadraj yüksekliğinin yarısı kadar olsun; kollar yüzü kapatmasın.
+- MyInstants sesleri depoya girmez, `fetch_sounds.sh` ile indirilir. Film ya da dizi müziği kullanma (telif).
