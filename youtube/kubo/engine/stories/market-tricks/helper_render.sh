@@ -4,7 +4,7 @@
 MODE=$1; G=$2; NG=$3; BR=$4; HERE="$(cd "$(dirname "$0")" && pwd)"; ROOT="$(git -C "$HERE" rev-parse --show-toplevel)"; V="$HOME/kubo-venv"; OUT="$HOME/market_$MODE"; P="$ROOT/youtube/kubo/stories/market-tricks/parts_$MODE"; mkdir -p "$OUT" "$P"
 [ -f "$HOME/town-story-engine/settings.json" ] || bash "$HERE/../../setup.sh" > "$HOME/setup.log" 2>&1 || { tail -20 "$HOME/setup.log"; echo HELPER_FAILED setup; exit 1; }
 "$V/bin/python" -c "import skia" 2>/dev/null || "$V/bin/pip" install -q skia-python==144.1 || "$V/bin/pip" install -q skia-python
-[ -d "$HOME/town-story-engine/assets/avatars_classic/morris" ] || "$V/bin/python" "$HERE/../../make_market_cast.py" || { echo HELPER_FAILED cast; exit 1; }
+[ -d "$HOME/town-story-engine/assets/avatars_classic/morris" ] || ( cd "$HOME/town-story-engine" && "$V/bin/python" "$HERE/../../make_market_cast.py" ) || { echo HELPER_FAILED cast; exit 1; }
 git -C "$ROOT" checkout -q -B "$BR" 2>/dev/null
 if [ "$MODE" = draft ]; then export Q=preview RES=480x270 SA=4 JOBS=4 SHIM_CHUNK=10; CRF=16; else export Q=final RES=1280x720 SA=12 JOBS=2 SHIM_CHUNK=8; CRF=10; fi
 push(){ git -C "$ROOT" add "$P"; git -C "$ROOT" diff --cached --quiet && return; git -C "$ROOT" commit -qm "Market video: $MODE render parts (group $G)"; for i in 1 2 3 4; do git -C "$ROOT" push -q -u origin "$BR" && return; sleep $((4 * i)); done; }

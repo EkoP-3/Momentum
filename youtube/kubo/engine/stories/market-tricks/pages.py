@@ -14,17 +14,18 @@ def notebook(P, x, y, w, h, rot=0, title="MOM'S CAKE", tc=RED):
     c.drawLine(-w / 2 + 62, -h / 2, -w / 2 + 62, h / 2, pt("#f0a8a8", stroke=3)); [c.drawCircle(-w / 2 + 28, -h / 2 + 70 + i * 120, 11, pt("#d8cdb4")) for i in range(int(h // 125))]; text(c, title, 26, -h / 2 + 60, 58, tc, fit=w * 0.7); c.restore()
 
 
-def listpage(P, t, shown, marks=None):
+def listpage(P, t, shown, marks=None, boxes=None):
     P.bg("#e9b872", "check", "#d79c50"); notebook(P, 850, 372, 640, 640, 1.2)
     for i, (n, sp) in enumerate(ROWS):
-        y = 206 + i * 78 + 40; k = shown(i)
+        y = 206 + i * 78 + 40; k = shown(i); q = pop(t, boxes(i), 0.26) if boxes else 1.0
+        if boxes and q > 0 and k <= 0: P.c.drawRoundRect(skia.Rect(645 - 23 * q, y - 1 - 23 * q, 645 + 23 * q, y - 1 + 23 * q), 8, 8, pt(INK, stroke=5)); P.txt(740, y, str(i + 1), 46 * q, "#d9cba6")
         if k <= 0: continue
         P.c.save(); P.c.translate(0, 0); P.c.drawRoundRect(skia.Rect(622, y - 24, 668, y + 22), 8, 8, pt(INK, stroke=5)); f = font(50, False); P.c.save(); P.c.clipRect(skia.Rect(690, y - 60, 690 + 330 * min(1, k), y + 60)); P.c.drawString(n, 694, y + 18, f, pt(INK)); P.c.restore(); P.c.restore()
         if marks: marks(i, y)
 
 
 def d_list(P, t):
-    w = [at(2, a) for a in ("flour", "sugar", "eggs", "butter", "milk")]; listpage(P, t, lambda i: lin(t, w[i] - 0.05, w[i] + 0.25)); m, k = at(2, "mom"), at(2, "cake"); P.spr("k:happy" if t > m else "k:write", 270, 700, 400)
+    w = [at(2, a) for a in ("flour", "sugar", "eggs", "butter", "milk")]; listpage(P, t, lambda i: lin(t, w[i] - 0.05, w[i] + 0.25), boxes=lambda i: at(2, "five") - 0.1 + 0.13 * i); m = at(2, "bake"); P.spr("k:happy" if t > at(2, "mom") else "k:write", 270, 700 - 26 * abs(math.sin(7 * t)) * (1 if at(2, "five") - 0.1 < t < at(2, "five") + 0.7 else 0), 400)
     c = pop(t, m - 0.1); q = 1 - sm(t, w[0] - 0.4, w[0] - 0.1)
     if c * q > 0: P.blob([(110, 60), (300, 0), (500, 50), (540, 140), (450, 225), (250, 240), (90, 180)], WHITE); P.circ(300, 262, 11, WHITE, sh=None) if q > 0.5 else None; P.spr("i:cake", 315, 205, 165, k=c)
     for i, (n, sp) in enumerate(ROWS):
@@ -243,9 +244,9 @@ def d_pepper(P, t):
     """Everyone looks at the price; the weight sits in the dark; then pepper shrinks and nobody notices."""
     pr, w, pe, sm_, mi = at(40, "price"), at(40, "weight"), at(40, "pepper"), at(40, "smaller"), at(40, "missed"); P.bg("#e8d3a8", "check", "#d6ba82"); o = sm(t, at(40, "when") - 0.25, at(40, "when") + 0.15)
     if o < 1:
-        P.c.save(); P.c.translate(0, -760 * o); P.rect(640, 330, 640, 500, "#1766b0", 16); P.txt(640, 135, "QUACK-O'S", 70, WHITE); price(P, 640, 320, 380, "5", "79"); P.c.saveLayerAlpha(None, 95 if t < w else 240); P.txt(812, 536, "NET WT 12 OZ", 30, WHITE); P.c.restore(); R_ = random.Random(1)
+        P.c.save(); P.c.translate(0, -760 * o); P.rect(640, 330, 640, 500, "#1766b0", 16); P.txt(640, 135, "QUACK-O'S", 70, WHITE); bt = max(0, 1 - abs(t - pr - 0.12) / 0.22); price(P, 640, 320, 380 * (1 + 0.10 * bt), "5", "79"); P.c.saveLayerAlpha(None, 95 if t < w else 240); hd = at(40, "hardly"); P.txt(812, 536 - (16 * abs(math.sin(8 * (t - hd))) if hd < t < w + 0.2 else 0), "NET WT 12 OZ", 30, WHITE); P.c.restore(); R_ = random.Random(1)
         if t > w - 0.1: k = pop(t, w - 0.1); P.c.drawArc(skia.Rect(700, 480, 780, 560), 180, 90, False, pt("#cfe0f0", stroke=3)); [P.c.drawLine(960, 566, 960 - 60 * math.cos(a) * k, 566 - 60 * math.sin(a) * k, pt("#cfe0f0", stroke=3)) for a in (0.1, 0.5, 0.9, 1.3)]; [P.c.drawArc(skia.Rect(960 - r, 566 - r, 960 + r, 566 + r), 180, 90, False, pt("#cfe0f0", stroke=2.5)) for r in (22, 40, 58)]
-        for i in range(4): x = (90, 235, 1045, 1190)[i]; P.head(x, 590, 54, i, (0.9 if i < 2 else -0.9, -1.0 if t > pr - 0.3 else 0))
+        for i in range(4): u = sm(t, start("d_pepper") + 0.05 + 0.18 * (i % 2), start("d_pepper") + 0.75 + 0.18 * (i % 2)); x = (90, 235, 1045, 1190)[i] + (1 - u) * (-320 if i < 2 else 320); P.head(x, 590 - 9 * abs(math.sin((9 if u < 1 else 3.2) * t + i)), 54, i, (0.9 if i < 2 else -0.9, -1.0 if t > pr - 0.3 else 0))
         P.c.restore()
     if o > 0:
         P.c.save(); P.c.translate(0, 760 * (1 - o)); z = 1 - 0.26 * sm(t, sm_ - 0.1, sm_ + 0.35); x = 640; hh = 330 * z; y = 440
