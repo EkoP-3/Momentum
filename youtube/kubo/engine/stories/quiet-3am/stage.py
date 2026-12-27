@@ -20,7 +20,7 @@ def shoes(x, y, yaw, col, s=1.0):
 def home_hall():
     """Signs that people live here: Kubo's room, shoes, laundry, a ball, coats, a ceiling lamp."""
     y = R.WY; x = R.HX["door"]; B = Batch("kroom"); B.box((x, y + 0.42, 8.15), (2.5, 0.12, 0.86), P("#7a2436", 0.5)); fin(B, 0.05); Q.text("KUBO", 0.5, P("#f7efda", 0.6), loc=(x, y + 0.50, 8.15))
-    shoes(6.55, y + 1.25, 8, "#c8322f"); shoes(-3.7, y + 1.2, -6, "#4a3528", 1.35); shoes(-5.4, y + 1.2, 5, "#c65b7c", 1.1)
+    shoes(6.55, y + 1.25, 8, "#c8322f"); shoes(-6.9, y + 1.2, -6, "#4a3528", 1.35); shoes(-8.5, y + 1.2, 5, "#c65b7c", 1.1)
     L = Batch("basket"); w = P("#d9c49a", 0.8); bx, by = 4.2, y + 1.35
     for k in range(5):
         for s in (-1, 1):
