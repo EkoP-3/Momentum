@@ -69,3 +69,4 @@ Yapı, çatışma yayı: kanca (0–4 sn) → istek ve yükseliş → çatışma
 - Yüzler: `kubo_k/faces` içindeki gerçek Roblox seti (worried, shock, laugh, smug, epic, neutral, evil, joy). Yeni çizim yüz ve kafa esnetme yok.
 - Karakter genel planda kadraj yüksekliğinin yarısı kadar olsun; kollar yüzü kapatmasın.
 - MyInstants sesleri depoya girmez, `fetch_sounds.sh` ile indirilir. Film ya da dizi müziği kullanma (telif).
+- Mekân gerçek bir yer gibi dursun, dekor gibi değil: kamera duvara dik değil açılı baksın, tavan ve köşe görünsün, yaşanmışlık eşyası olsun (ayakkabı, çamaşır, paspas, kapı).
