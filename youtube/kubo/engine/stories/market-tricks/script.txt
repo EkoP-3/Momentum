@@ -1,0 +1,107 @@
+# hook
+K|Forty-seven dollars, and twelve cents.
+K|I had twenty.
+K|I came in for five things, to bake my mom a birthday cake. Flour. Sugar. Eggs. Butter. Milk.
+K|I'm leaving with eight cans of peaches. And a singing fish.
+K|And only two of the five.
+K|Nobody robbed me. Nobody lied to me. This store beat me with a few quiet tricks, and they work on almost everybody.
+K|So let's rewind the receipt, and catch them one by one. Because the party starts at six, and I'm going back in.
+# entrance
+K|Three hours earlier. Twenty dollars. One list. What could go wrong?
+M|Welcome to Shop More! Take a big cart!
+K|That's Mister Morris, the manager. Remember that smile.
+K|I needed a basket. I took the cart.
+K|Now, you may have heard that a bigger cart makes people buy forty percent more. It's a great number. I went looking for the study behind it, and I couldn't find one. So today, we only catch tricks with real receipts.
+# ninetynine
+K|Aisle one. Sprinkles. Not on my list. But look at that. Four ninety-nine.
+K|That's four dollars! Basically!
+K|It is not four dollars. It's five dollars, wearing a tiny hat.
+K|Your brain reads the left number first, and then it kind of stops listening.
+K|An economist checked thousands of products from twenty-five grocery chains. Shoppers reacted to that one missing cent as if it were fifteen to twenty-five cents.
+K|So the store gives you one penny. And you feel like you got a quarter.
+K|The fix is easy. Round up, out loud. Five dollars, for sprinkles. See? Now it hurts. Good.
+K|I did not round up.
+# eyelevel
+K|Flour! Finally, something from my list. Right in front of my face. Golden Cloud. Five forty-nine.
+K|I thought it was the only flour they had. It wasn't. It was just the only one I could see without moving my neck.
+K|A shelf is real estate. Brands can pay a supermarket just to get a spot on it. And when researchers moved products around in real stores, the spot made a big difference to what people bought.
+K|And down here, bottom shelf, next to a dust bunny? Also flour. Two twenty-nine.
+K|He just can't afford the view.
+K|So before you grab the one that's looking at you, look down. Then look up. Then decide.
+K|I grabbed the one that was looking at me.
+# limit
+K|And then, I saw the sign.
+K|Peaches. A dollar twenty-five. Limit, eight per customer.
+K|I don't even like peaches.
+K|But, limit eight? Why would they need to stop me? Unless this deal is too good!
+M|I'm sorry, sir. Only eight.
+K|Only eight? Fine! I'll take eight!
+K|Here's the funny part. The sign never told me to buy eight. I told myself.
+K|Researchers studied this with real grocery sales. A limit can make a deal look more valuable, and sell more of it. A sign that says stop can work like a sign that says go.
+K|So before you read the number on the sign, ask what your number was. Mine was zero.
+K|And right there, my twenty dollars were gone. I just didn't know it yet.
+# shrink
+K|Aisle three. Cereal. My old friend. Same box. Same duck. Same price as last year.
+K|And then, he turned sideways.
+K|They didn't raise the price. They put the box on a diet.
+K|It works, because we all check the price, and hardly anyone checks the weight. When a black pepper package got smaller, researchers found that almost every shopper missed it.
+K|But there's one number that can't hide. Down in the corner of the tag, really tiny. The unit price. What you pay for one ounce.
+K|The box can act big. That little number can't.
+K|I didn't look at the little number. I looked at the duck.
+# milk
+K|Okay. Milk. All the way at the back of the store. And everybody knows why, right? So you have to walk past everything else.
+K|Well, maybe that's only half of it. Milk comes off a cold truck, and the trucks and the big fridges are at the back. People still argue about which reason matters more.
+K|Either way, it's a long walk. And on that walk, I met him.
+F|Don't go, don't go, take me home!
+K|A singing fish. Nine ninety-nine.
+K|I want to be honest with you. There is no trick here. I just really wanted the fish.
+K|He needed batteries. Four ninety-eight.
+# checkout
+K|And that brings us to the last ten feet. The checkout. You're tired. You're bored. You're standing still. Right next to the chocolate.
+K|When supermarkets in Britain promised to clear sweets and chips away from the checkout, people took home about seventeen percent fewer small packs of them. That's not perfect proof. But it's a pretty good hint.
+K|My store had not cleared the checkout.
+M|Forty-seven twelve, please.
+K|I had twenty.
+M|Would you like to put something back?
+K|I put back everything. Even the fish. He sang the whole way.
+# rules
+K|Four o'clock. Two hours left. No cake.
+K|And then, my phone rang. It was my mom.
+W|Hi, honey! You really don't have to bring anything tonight. I just want you there.
+K|That's what moms say, right before you absolutely have to bring something.
+K|I told her everything was fine. I was sitting on the curb, next to a trash can.
+K|So I sat down outside, turned my list over, and wrote down five rules.
+K|Round up. Look down. My number, not theirs. Check the price per ounce. And at the checkout, touch nothing.
+K|Round two.
+# rematch
+M|Welcome back! Big cart?
+K|Basket.
+K|Sprinkles, four ninety-nine? Five dollars, for sprinkles. Goodbye.
+K|Flour. Look down. Hello again, dust bunny. Two twenty-nine.
+K|Mister Morris noticed. So he slowed down the music.
+K|There's a famous old study that says slow music makes people shop slower, and spend more. Newer studies say, it depends. So I just walked at my normal speed. It looked ridiculous.
+K|Sugar. The big bag is usually cheaper per ounce. Usually. Today, it wasn't. The tiny number knew. Two forty-nine.
+M|Eggs! Limit three per customer!
+K|My number is one.
+K|Three ninety-nine. Butter, four twenty-nine. Milk, three eighty-nine. And then, the long walk back.
+F|You came back for me!
+K|I looked him right in the eye. And I kept walking. Hardest thing I've ever done.
+K|Checkout. Chocolate on the left. Gum on the right. I looked at the ceiling.
+M|Sixteen, ninety-five.
+K|All five. And three dollars and five cents left over.
+M|How did you do that?
+K|I showed him my list.
+M|Huh. My mother makes me shop with a list, too.
+K|Even the guy who sets the traps doesn't walk in without one.
+# last
+K|I won! I beat the supermarket! I saved so much money, I should get myself a little something!
+K|And that is the last trick. It's the sneakiest one, because the store doesn't even do it. You do.
+K|In Australia, researchers taught shoppers to use that tiny number, the unit price. And it worked. By the end, they were saving around eleven to thirteen percent.
+K|But when they went back through the receipts, they found that shoppers were putting those savings right back into the cart. More groceries.
+K|Paying less is not the same as saving. You only save it, if it leaves the store with you.
+K|So I put my three dollars in my pocket. And I left.
+# home
+K|Six o'clock. One cake. A little crooked. Completely homemade.
+W|Oh, honey, it's perfect! And I got something for us too! It was on sale!
+F|Take me home!
+W|Limit eight!
