@@ -22,6 +22,7 @@ def at(line, word=None, nth=1, end=False):
 FPS24 = {"n_tag", "s_tag", "e_smile"}      # hızlı kamera: her kare render edilir
 # Son render iki parti: a = kullanıcının 27 Aralık notlarından etkilenmeyenler, b = kasa + giriş (yeni binalar) ve kapanış
 BATCH_B = set("e_enter e_cart e_smile e_basket R_again R_bask z_pocket h_total h_wallet h_haul h_boss h_crowd c_queue c_bored c_wall c_total c_had c_back R_music R_ceil R_total R_five R_how R_list R_mother R_even z_won z_treat z_you z_paying o_end".split())
+DONE = {"n_tag", "n_joy", "y_flour", "n_aisle", "n_toss"}      # stil testinde son kalitede çıktı
 CUTS = [
     ("h_total", 0, None, 9, 1), ("h_wallet", 1, None, .25, 1), ("d_list", 2, None, .2, 1), ("h_haul", 3, None, .1, 1), ("d_list2", 4, None, .1, 1), ("h_boss", 5, None, .1, 1), ("h_crowd", 5, "store", .3, 1), ("d_rewind", 6, None, .1, 1),
     ("e_enter", 7, None, .5, 1), ("e_cart", 8, None, .45, 1), ("e_smile", 9, None, .15, 1), ("e_basket", 10, None, .3, 1), ("d_forty", 11, None, .15, 1), ("d_study", 11, "went", .3, 1),

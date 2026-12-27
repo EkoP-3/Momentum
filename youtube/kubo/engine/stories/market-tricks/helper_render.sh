@@ -10,7 +10,7 @@ if [ "$MODE" = draft ]; then export Q=preview RES=480x270 SA=4 JOBS=4 SHIM_CHUNK
 push(){ git -C "$ROOT" add "$P"; git -C "$ROOT" diff --cached --quiet && return; git -C "$ROOT" commit -qm "Market video: $MODE render parts (group $G)"; for i in 1 2 3 4; do git -C "$ROOT" push -q -u origin "$BR" && return; sleep $((4 * i)); done; }
 LIST=$("$V/bin/python" - "$HERE" "$G" "$NG" "$PT" <<'Q'
 import sys; sys.path.insert(0, sys.argv[1]); import shots as X
-g, n = int(sys.argv[2]), int(sys.argv[3]); S = sorted([s for s in X.ORDER if s[:2] != "d_" and (sys.argv[4] == "all" or (s in X.BATCH_B) == (sys.argv[4] == "b"))], key=lambda s: -X.dur(s) * (2 if s in X.FPS24 else 1)); L = [0.0] * n; B = [[] for _ in range(n)]
+g, n = int(sys.argv[2]), int(sys.argv[3]); S = sorted([s for s in X.ORDER if s[:2] != "d_" and (sys.argv[4] == "all" or (s not in X.DONE and (s in X.BATCH_B) == (sys.argv[4] == "b")))], key=lambda s: -X.dur(s) * (2 if s in X.FPS24 else 1)); L = [0.0] * n; B = [[] for _ in range(n)]
 for s in S: i = L.index(min(L)); L[i] += X.dur(s) * (2 if s in X.FPS24 else 1); B[i].append(s)
 print(" ".join(sorted(B[g - 1], key=X.ORDER.index)))
 Q
