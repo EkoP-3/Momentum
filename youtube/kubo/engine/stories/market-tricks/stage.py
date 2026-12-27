@@ -194,7 +194,7 @@ def s_turn(K):
 
 
 def s_tag(K): pass
-def s_love(K): mid(K, "k", M.item(K.a["hold"]), (0, 0.05, 0.10))
+def s_love(K): mid(K, "k", M.item(K.a["hold"], s=1.2), (0, 0.05, -0.30))
 
 
 # ------------------------------------------------------------------ süt
@@ -230,9 +230,9 @@ def battery(parent, x):
 
 
 def m_batt(K):
-    e, *_ = M.fish(); e2 = Q.empty("fh"); e.parent = e2; e.scale = (0.8,) * 3; onehand(K, e2, "k", "Left Arm", (0.3, 0.55, 0.2)); b = Q.empty("pack"); o = S.box("card", (0, -0.17, 0.05), (1.5, 0.05, 1.25), P("#d8302f", 0.6), bevel=0.02); o.parent = b; Q.text("4.98", 0.3, P("#ffd23f", 0.5), b, (0, -0.13, 0.50), 0.01)
+    e, *_ = M.fish(); e2 = Q.empty("fh"); e.parent = e2; e.scale = (0.8,) * 3; onehand(K, e2, "k", "Left Arm", (-0.45, 0.55, -0.1)); b = Q.empty("pack"); o = S.box("card", (0, -0.17, 0.05), (1.5, 0.05, 1.25), P("#d8302f", 0.6), bevel=0.02); o.parent = b; Q.text("4.98", 0.3, P("#ffd23f", 0.5), b, (0, -0.13, 0.50), 0.01)
     for i in range(4): battery(b, -0.51 + 0.34 * i)
-    onehand(K, b, "k", "Right Arm", (0, 0.55, 0.5))
+    onehand(K, b, "k", "Right Arm", (0.55, 0.55, -0.15))
 
 
 # ------------------------------------------------------------------ kasa

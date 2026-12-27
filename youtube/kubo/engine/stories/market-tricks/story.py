@@ -7,7 +7,7 @@ anim, pose, actor, breathe = Z.anim, Z.pose, Z.actor, Z.breathe
 LOOK = dict(base="hall", exposure=-0.30, contrast=0.16, sat=1.12, dof=[[16.0, 0.0], [10.0, 1.6], [5.5, 3.6]])
 CURB = dict(base="day", exposure=0.35, dof=[[16.0, 0.0], [10.0, 1.6], [5.5, 3.6]])
 HOME = dict(base="hall", exposure=0.15, contrast=0.10, sat=1.10, dof=[[16.0, 0.0], [10.0, 1.4], [5.5, 3.2]])
-FPS24 = set()                                                              # shots with fast camera travel render every frame
+FPS24 = X.FPS24                                                              # shots with fast camera travel render every frame
 ZONE = {}; FN = {}
 rad = math.radians
 # arms: 2 hands holding in front / cart push / hanging / etc.
@@ -16,7 +16,7 @@ HIPS = dict(la_s=-8, ra_s=-8, la_r=38, ra_r=38, la_b=78, ra_b=78, la_t=40, ra_t=
 
 
 def shot(zone, fps=12):
-    def deco(f): ZONE[f.__name__] = zone; FN[f.__name__] = f; FPS24.add(f.__name__) if fps == 24 else None; return f
+    def deco(f): ZONE[f.__name__] = zone; FN[f.__name__] = f; return f
     return deco
 
 
@@ -122,7 +122,7 @@ def n_joy(s):
 def n_penny(s):
     """The manager gives him one cent on a velvet cushion."""
     k = kubo(s, 3.2, 0.2, 62); m = boss(s, -1.6, 0.2, -66); g = sync(s, 17, "penny"); q = sync(s, 17, "quarter"); lo = dict(HOLD, tp=2); ky(m, 0, **dict(HOLD, la_s=20, ra_s=20)); pop(m, g - 0.35, dict(HOLD, la_s=20, ra_s=20), dict(HOLD, la_s=66, ra_s=66, la_b=20, ra_b=20, tp=14, hn=8)); ky(k, 0, **IDLE)
-    pop(k, g, IDLE, dict(la_s=60, ra_s=60, la_b=80, ra_b=80, la_r=14, ra_r=14, tp=8, hn=14)); pop(k, q - 0.25, dict(la_s=60, ra_s=60, la_b=80, ra_b=80, la_r=14, ra_r=14, tp=8, hn=14), dict(la_s=126, ra_s=126, la_r=26, ra_r=26, la_b=30, ra_b=30, tp=-8, hn=8), k=1.5)
+    pop(k, g, IDLE, dict(la_s=60, ra_s=60, la_b=80, ra_b=80, la_r=14, ra_r=14, tp=8, hn=14)); pop(k, q - 0.25, dict(la_s=60, ra_s=60, la_b=80, ra_b=80, la_r=14, ra_r=14, tp=8, hn=14), dict(la_s=78, ra_s=78, la_r=30, ra_r=30, la_b=24, ra_b=24, tp=-8, hn=2), k=1.5)
     face(m, (0, "smug"), (q, "evil")); face(k, (0, "neutral"), (g, "sparkle"), (q - 0.2, "love")); s.stage_data.update(show=g - 0.35, big=q - 0.25); cam(s, (0, 1.4, 11.0, 4.5, 0.8, 0.2, 3.6, 34), (g, 1.0, 9.8, 4.4, 0.8, 0.2, 3.6, 32), ("1", 0.7, 8.6, 4.4, 0.8, 0.2, 3.9, 32))
 
 
@@ -239,7 +239,7 @@ def s_turn(s):
 
 
 @shot("aisle3")
-def s_tag(s): cam(s, (0, 1.2, 4.8, 4.9, 0.4, -3, 4.3, 34), ("0.45", 0.6, 1.8, 4.2, 0.2, -3, 3.8, 24), ("1", -0.05, -1.2, 3.80, 0.0, -3, 3.72, 20)); s.stage_data["tagx"] = 1
+def s_tag(s): cam(s, (0, 0.6, 4.8, 4.9, 1.0, -3, 4.3, 34), ("0.45", 1.6, 1.8, 4.2, 1.8, -3, 3.8, 26), ("1", 1.85, -0.2, 3.80, 1.85, -3, 3.68, 22)); s.stage_data["tagx"] = 1
 
 
 @shot("aisle3")
@@ -280,7 +280,7 @@ def m_honest(s):
 
 @shot("dairy")
 def m_batt(s):
-    k = kubo(s, 0.0, 3.2, 10); a = sync(s, 50, "batteries"); h = dict(la_s=74, la_b=84, la_t=34, ra_s=70, ra_b=50); ky(k, 0, **h); pop(k, a, h, dict(h, ra_s=92, ra_r=22, ra_b=40)); face(k, (0, "happy"), (sync(s, 50, "ninetyeight"), "worried")); s.stage_data["batt"] = a; push(s, (1.8, 10.8, 4.6, 0.0, 3.0, 3.9, 34), 0.7)
+    k = kubo(s, 0.0, 3.2, 10); a = sync(s, 50, "batteries"); h = dict(la_s=74, la_b=84, la_t=34, ra_s=70, ra_b=50); ky(k, 0, **h); pop(k, a, h, dict(h, ra_s=76, ra_r=34, ra_b=40)); face(k, (0, "happy"), (sync(s, 50, "ninetyeight"), "worried")); s.stage_data["batt"] = a; push(s, (1.8, 10.8, 4.6, 0.0, 3.0, 3.9, 34), 0.7)
 
 
 # ================================================================== açılış

@@ -19,6 +19,7 @@ def at(line, word=None, nth=1, end=False):
 
 
 # name, line, word, lead seconds (cut this much before the word), nth
+FPS24 = {"n_tag", "s_tag", "e_smile"}      # hızlı kamera: her kare render edilir
 CUTS = [
     ("h_total", 0, None, 9, 1), ("h_wallet", 1, None, .25, 1), ("d_list", 2, None, .2, 1), ("h_haul", 3, None, .1, 1), ("d_list2", 4, None, .1, 1), ("h_boss", 5, None, .1, 1), ("h_crowd", 5, "store", .3, 1), ("d_rewind", 6, None, .1, 1),
     ("e_enter", 7, None, .5, 1), ("e_cart", 8, None, .45, 1), ("e_smile", 9, None, .15, 1), ("e_basket", 10, None, .3, 1), ("d_forty", 11, None, .15, 1), ("d_study", 11, "went", .3, 1),
