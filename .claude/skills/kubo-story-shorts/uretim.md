@@ -57,3 +57,7 @@ Kamera (`shots`): `"via": "whip"` / `"fly"`, `"handheld": 0.6-1.0`, `"track": "s
 - `scene.stage` verilen planlarda motorun "yerde çukur" özelliği kapalıdır; karakter yere oturup yatabilir.
 - Kollar ve bacaklar tek parça kalır ama yumuşak bükülür (`*.bend`), `root.squash` ve `head.squash` darbede ezilip uzatır. Kameraya yakın kol yüzü kapatıyorsa o kolu geriye al (`ra_s=-34`), eli ağza götürmek için `ra 47/17/52/110`.
 - Sesi telefona göre dengele: 220 Hz altını kesip plan plan ölç. Derin gümbürtü telefonda duyulmaz, orta bant (150-1500 Hz) eklenmeli.
+- Düzeltme turu: `engine/stories/snack-3am/redo.sh "<eski commit>" "<plan:ilk-son> ..."` yalnız gereken kareleri yeniden çizer.
+- Kırıntı/parça patlamasında parçalar küçük (0,05-0,13) ve hızlı (2,6-7,5) olsun; büyük ve yavaş olunca tek topak görünür. Duman yüzü kapatmasın.
+- Oturan karakter tabanlarını kameraya gösterir: ayakkabı tabanında desen olmalı ya da dizler bükülmeli (`ll_b=78`).
+- Son sesi `-aac_coder fast -b:a 256k` ile sıkıştır; varsayılan kodlayıcı sert efektlerde tepeyi 5 dB aşırıyor.
