@@ -33,14 +33,14 @@ def _shot(P, t, d, src, tail, fps=24):
     c = P.c; im = SRC(src, start(src) + max(0, dur(src) - tail - (start(d) + dur(d) - t))); u = (t - start(d)) / dur(d); z = 1.0 + 0.045 * u; c.save(); c.translate(W / 2, H / 2); c.scale(z, z); c.translate(-W / 2, -H / 2); c.clear(hx("#c8c8c8")); c.drawImageRect(im, skia.Rect(0, 0, W, H), LIN) if im else None
 
 
-def _mark(P, t, t0, x, y, w, h, rot=-3):
+def _mark(P, t, t0, x, y, w, h, rot=-3, edge=True):
     """Red marker loop drawn around something by hand."""
     u = lin(t, t0, t0 + 0.26)
     if u <= 0: return
     p = skia.Path(); n = 60; N_ = int(n * 1.12 * u) + 1
     for i in range(N_): a = -2.2 + 2 * math.pi * i / n; k = 1 + 0.045 * math.sin(a * 2 + 1) + 0.07 * i / n; q = (w / 2 * k * math.cos(a), h / 2 * k * math.sin(a)); p.moveTo(*q) if i == 0 else p.lineTo(*q)
     c = P.c; c.save(); c.translate(x, y); c.rotate(rot)
-    for col, s in (("#ffffff", 25), (RED, 15)): q = pt(col, stroke=s); q.setStrokeCap(skia.Paint.kRound_Cap); q.setStrokeJoin(skia.Paint.kRound_Join); c.drawPath(p, q)
+    for col, s in (("#ffffff", 25), (RED, 15))[0 if edge else 1:]: q = pt(col, stroke=s); q.setStrokeCap(skia.Paint.kRound_Cap); q.setStrokeJoin(skia.Paint.kRound_Join); c.drawPath(p, q)
     c.restore()
 
 
