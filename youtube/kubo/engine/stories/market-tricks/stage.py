@@ -513,6 +513,40 @@ def clear():
     sc = bpy.context.scene; sc.render.film_transparent = True; sc.render.image_settings.color_mode = "RGBA"
 
 
+def wire(name, pts, r, m, parent=None, smooth=True):
+    cu = bpy.data.curves.new(name, "CURVE"); cu.dimensions = "3D"; cu.bevel_depth = r; cu.bevel_resolution = 6; cu.materials.append(m); cu.use_fill_caps = True
+    sp = cu.splines.new("NURBS" if smooth else "POLY"); sp.points.add(len(pts) - 1)
+    for q, v in zip(sp.points, pts): q.co = (*v, 1)
+    if smooth: sp.use_endpoint_u = True; sp.order_u = 3
+    o = bpy.data.objects.new(name, cu); bpy.context.scene.collection.objects.link(o); o.parent = parent; return o
+
+
+def trap(K):
+    """Giant mousetrap on a table; the bait is a price tag. Left of the picture is +x."""
+    clear(); TZ = 2.02; dark = Q.grain("tbl", "#2a1710", "#4a2b1c", "x", 0.6, 0.05); wood = Q.grain("trapw", "#b9783e", "#dda566", "x", 0.5, 0.15); st = P("#c3c9d2", 0.22, 1.0); rope = P("#d9b98a", 0.9)
+    B = Batch("table")
+    for i in range(7): B.box((0, 1.35 + i * 1.3, TZ - 0.2), (30, 1.27, 0.4), dark)
+    fin(B, 0.03); e = Q.empty("trap", (1.30, 2.0, TZ)); e.rotation_euler = (0, 0, rad(7)); e.scale = (0.68,) * 3; b = S.box("board", (0, 0, 0.2), (6.6, 2.9, 0.4), wood, bevel=0.07); b.parent = e
+    n = 13; coil = []                                                         # spring across the board
+    for i in range(n * 16 + 1): a = 2 * math.pi * i / 16; coil.append((0.35 + 0.33 * math.cos(a), -0.95 + 1.9 * i / (n * 16), 0.80 + 0.33 * math.sin(a)))
+    wire("coil", coil, 0.062, st, e); wire("rod", [(0.35, -1.25, 0.80), (0.35, 1.25, 0.80)], 0.07, st, e, False)
+    for y in (-1.2, 1.2): S.box("clamp", (0.35, y, 0.60), (0.24, 0.12, 0.5), st, bevel=0.03).parent = e
+    L, U = 2.75, rad(24); f = lambda d, y: (0.35 + d * math.cos(U), y, 0.80 + d * math.sin(U))   # noqa: E731
+    wire("bar", [f(0, -1.08), f(L - 0.25, -1.08), f(L - 0.06, -1.02), f(L, -0.85), f(L, 0.85), f(L - 0.06, 1.02), f(L - 0.25, 1.08), f(0, 1.08)], 0.085, st, e, False)
+    pl = S.box("pedal", (-1.95, 0.15, 0.50), (1.9, 1.7, 0.07), P("#d6a63a", 0.28, 1.0), bevel=0.03); pl.parent = e; S.box("hinge", (-0.95, 0.15, 0.48), (0.22, 1.3, 0.16), st, bevel=0.03).parent = e
+    t = Q.empty("tag", (-1.95, 0.35, 1.13), e); t.rotation_euler = (rad(-14), rad(-6), rad(-4)); w, h, d = 1.18, 0.56, 0.05
+    P5 = [(-w, -h), (w - 0.35, -h), (w, -h + 0.38), (w, h - 0.38), (w - 0.35, h), (-w, h)]; vs = [(x, d, z) for x, z in P5] + [(x, -d, z) for x, z in P5]; k = len(P5)
+    me = bpy.data.meshes.new("tagm"); me.from_pydata(vs, [], [tuple(range(k)), tuple(reversed(range(k, 2 * k)))] + [(i, i + k, (i + 1) % k + k, (i + 1) % k) for i in range(k)]); ym = P("#ffcf1f", 0.45).copy(); q = ym.node_tree.nodes["Principled BSDF"]; q.inputs["Emission Color"].default_value = (1.0, 0.55, 0.03, 1); q.inputs["Emission Strength"].default_value = 0.12; me.materials.append(ym)
+    o = bpy.data.objects.new("tagm", me); bpy.context.scene.collection.objects.link(o); o.parent = t; md = o.modifiers.new("b", "BEVEL"); md.width = 0.035; md.segments = 3
+    Q.text("$0.99", 0.80, P("#d3121a", 0.5), t, (-0.14, d + 0.012, -0.01), 0.02); ho = Q.lathe("eye", [(0.06, -0.07), (0.13, -0.07), (0.13, 0.07), (0.06, 0.07), (0.06, -0.07)], st, t, 24, (w - 0.22, 0, 0)); ho.rotation_euler = (math.pi / 2, 0, 0)
+    bpy.context.view_layer.update(); eye = t.matrix_world @ Vector((w - 0.22, 0, 0)); ha, hb = [K.hands("m", p, (0, 0.1, -1.08))[1].to_translation() for p in ("Right Arm", "Left Arm")]
+    print("HANDS", ha, hb, "KUBO", *[K.hands("k", p)[1].to_translation() for p in ("Right Arm", "Left Arm")], "TAG", eye); near, far = sorted((ha, hb), key=lambda v: v.x)
+    wire("rope", [eye, eye.lerp(near, 0.35) + Vector((0, 0, -0.22)), eye.lerp(near, 0.75) + Vector((0, 0, -0.12)), near], 0.045, rope); wire("rope2", [near, near.lerp(far, 0.5) + Vector((0, 0.05, -0.18)), far, far + Vector((0.12, 0.05, -0.5)), far + Vector((0.05, 0.1, -0.95))], 0.045, rope)
+    for o in bpy.data.lights: o.energy *= 0.52
+    c = t.matrix_world.translation; Q.aim(Q.lamp_light("spot", "SPOT", (-1.6, 4.5, 11.0), "#ffe2a8", 2600, 0.5, spot=48), (-1.4, 1.6, 3.0)); Q.lamp_light("glow", "POINT", (c.x, c.y + 0.75, c.z + 0.5), "#ffc23a", 34, 0.4); Q.aim(Q.lamp_light("boss", "SPOT", (2.6, 3.0, 7.5), "#fff0d8", 700, 0.6, spot=30), (1.3, -2.0, 4.3))
+    Q.aim(Q.lamp_light("rv", "AREA", (8, -5, 7), "#8a5cff", 420, (3, 7)), (1.5, -0.5, 3.8)); Q.aim(Q.lamp_light("rb", "AREA", (-8, -5, 7), "#5a7bff", 380, (3, 7)), (-2.5, 0, 3.8))
+
+
 def ref_kubo(K): clear()
 def ref_morris(K): clear()
 def sp_kubo(K):

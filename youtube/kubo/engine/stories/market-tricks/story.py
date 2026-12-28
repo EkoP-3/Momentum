@@ -586,7 +586,15 @@ def cover(s):
     cam(s, (0, 0.9, 15.2, 5.3, 1.35, 5.0, 4.9, 33.5))
 
 
-SPR = {"cover": 0.25}
+@shot("void")
+def trap(s):
+    """Second thumbnail: a price tag as bait on a giant mousetrap."""
+    k = kubo(s, -2.25, -0.1, -32); ky(k, 0, **dict(IDLE, tp=9, hn=-2, hl=-7, ht=12, ra_s=64, ra_r=0, ra_b=0, la_s=20, la_r=14, la_b=20)); face(k, (0, "epic_l"))
+    m = boss(s, 1.32, -2.3, 14); ky(m, 0, **dict(HOLD, la_s=58, ra_s=58, la_b=40, ra_b=40, tp=12, hn=6, hl=6)); face(m, (0, "grin")); s.blur = 0.0
+    cam(s, (0, 0.1, 9.7, 5.7, 0.05, 0.0, 3.45, 32))
+
+
+SPR = {"cover": 0.25, "trap": 1 / 12}
 
 
 def build():

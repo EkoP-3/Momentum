@@ -68,3 +68,5 @@ arm = lambda: P3().b((0, -0.62, 0), (1.08, 0.12, 1.08), "card2")  # noqa: E731
 leg = lambda: P3().b((0, -0.955, -0.05), (1.04, 0.09, 1.14), "coco").b((0, -0.83, -0.08), (1.04, 0.18, 1.10), "shoe2")  # noqa: E731
 build("mom_day", "mom", paint_w, {"Torso": t, "Head": h, "Right Arm": arm(), "Left Arm": arm(), "Right Leg": leg(), "Left Leg": leg()}, keep=()); copyfaces("mom_day")
 print("market kadrosu hazır")
+from PIL import Image as _I, ImageOps as _O                                   # kapak: sola bakan sevinçli yüz
+_O.mirror(_I.open(os.path.join(A, "kubo_k", "faces", "epic.png"))).save(os.path.join(A, "kubo_k", "faces", "epic_l.png"))
