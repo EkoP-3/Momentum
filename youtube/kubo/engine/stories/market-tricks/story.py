@@ -614,5 +614,7 @@ KP = [("stand", "neutral", 0, IDLE), ("happy", "joy", 0, dict(IDLE, tp=-3)), ("c
 MP = [("stand", "happy", 0, IDLE), ("proud", "joy", 0, dict(HIPS, tp=-5)), ("evil", "evil", 0, dict(HUG, tp=8)), ("wave", "grin", 0, dict(HIPS, ra_s=130, ra_r=34, ra_b=24)), ("shock", "shock", 0, dict(la_s=50, ra_s=50, la_r=40, ra_r=40, la_b=50, ra_b=50, tp=-9)), ("pointL", "smug", 0, dict(IDLE, ra_s=88, ra_r=72, ra_b=2, tp=-2)), ("sad", "worried", 0, dict(IDLE, tp=8, hn=12))]
 IT = ["sprinkles", "flour_gold", "flour_plain", "sugar", "eggs", "butter", "milk", "can", "cereal", "thin", "choc", "gum", "cookies", "crackers", "cart", "basket", "fish", "fish2", "cake", "bunny", "coin"]
 sprite(KP, "kubo_k", "sp_kubo", 13.0); sprite(MP, "morris", "sp_morris", 13.0); sprite(IT, None, "sp_items", 8.0, 24, 1.3)
+REF = lambda f: [("front", f, 0, IDLE), ("side", f, 38, IDLE), ("back", f, 180, IDLE)]      # kapak için karakter referansları
+sprite(REF("epic"), "kubo_k", "ref_kubo", 13.0, 29, 2.75); sprite(REF("grin"), "morris", "ref_morris", 13.0, 29, 2.75)
 if __name__ == "__main__":
     print(" ".join(n for n in X.ORDER if n[:2] != "d_" and n not in FN) or "eksik yok"); print(len(FN), "çekim yazıldı"); print("sprites", " ".join(SPR))

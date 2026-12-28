@@ -513,6 +513,8 @@ def clear():
     sc = bpy.context.scene; sc.render.film_transparent = True; sc.render.image_settings.color_mode = "RGBA"
 
 
+def ref_kubo(K): clear()
+def ref_morris(K): clear()
 def sp_kubo(K):
     clear(); a = K.a["order"]
     def only(o, n): K.show(o, a.index(n) / K.fps - 0.01, (a.index(n) + 1) / K.fps - 0.01)
