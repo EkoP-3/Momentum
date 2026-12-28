@@ -12,7 +12,7 @@ Kullanıcıyla Türkçe konuş; senaryo İngilizce (global kanal). Sahne kurma, 
 - **Konu:** tek kurallı kurgu kasaba hikâyesi ya da merak uyandıran gerçek olay; tarih şart değil (kullanıcı, 26 Aralık).
 - **Sade tut:** tek kural, tek mekân, en çok iki ana karakter. Garbo (iki ülke, 27 casus) kullanıcıya karışık geldi. Kullanıcı Emu Savaşı'nı "saçma" buldu. Kullanılmış konular `youtube/kubo/stories/` altındaki klasör adlarıdır, tekrar etme.
 - **Süre:** 45–55 sn, yaklaşık 900 karakter. Kullanıcı farklı süre isterse o geçerli.
-- **Kubo:** turuncu kapüşonlu, lacivert pantolon, neon yeşil kulaklık, kel. Döneme göre kostüm giyer, kulaklık kalır.
+- **Kubo:** aşağıdaki "Kubo'nun görünüşü" bölümüne bak.
 - Gerçek bilgileri kaynaktan doğrula. Teslimde neyin gerçek, neyin bizim eklememiz olduğunu kaynak linkleriyle yaz.
 
 ## Senaryo
@@ -37,6 +37,22 @@ Yapı, çatışma yayı: kanca (0–4 sn) → istek ve yükseliş → çatışma
     5. Son cümle küçük bir eşyaya döner ("there was nothing to sweep").
   - Uygulama: kuralı ilk 3 sn'de tek cümleyle söyle ("I don't exist"), finali aynı sözle kapat.
 - Abartı inandırıcı kalsın. Başka kanalın hikâyesini kopyalama; tutan yapıyı ve fikirleri birleştir.
+
+## Fikir kalıpları (kullanıcının gönderdiği @leyungman videosu, 28 Aralık)
+Konu ararken önce bunları dene. Videodaki "her zaman tutar" sözü o kişinin iddiası, kanıt değil; kalıp hikâyenin yerini tutmaz.
+
+| Kalıp | Neden izletir | Kubo'ya uyarlama örneği |
+|---|---|---|
+| Level 1 to 100 ___ | Her basamak bir öncekini aşar, son basamak beklenir | Level 1 to 100 Hiding Spots |
+| 7 Levels of ___ | İzleyici kendini bir seviyeye koyar | 7 Levels of Being Broke |
+| Cheapest vs Most Expensive ___ | Fark ilk karede görülür | $1 vs $1,000,000 Haircut (Kubo kel) |
+| I Tested the World's Most ___ ___ | Uç bir iddia, sonucu merak edilir | I Tested the World's Most Useless Job |
+| Doing ___ Until I ___ | Bitiş koşulu baştan belli, ne zaman geleceği değil | Saying Yes Until I Go Broke |
+
+- Kalıbı Kubo'nun isteği ve çatışmasıyla doldur; düz liste yapma. Basamaklar "ama / bu yüzden" ile bağlansın, en iyi basamak sonda olsun.
+- Shorts'ta 3-5 basamak yeter ("Level 1, 10, 50, 100"). Hepsini saymak uzun videoya kalır.
+- Gerçek test yapılmadıysa gerçekmiş gibi sunma: ya açıkça kurgu olsun ya da kaynaklı bilgi kullan.
+- Videonun kendi yapısından: söz ilk 2 sn'de verilir, selam ve tanıtım yok; her madde 2-3 sn sürer ve görsel örneğiyle gelir; takip isteği en sonda, tek cümle ve izleyicinin kazancıyla söylenir. (Ekrana yazı bindirmesini alma, bizde bilgi eşyada durur.)
 
 ## Görüntü
 - Her cümlede yeni görüntü ya da yeni kamera açısı. Aksiyonda kesme 1–3 sn, duygusal anda 1.5–2 sn tut.
