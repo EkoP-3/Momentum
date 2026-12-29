@@ -66,3 +66,4 @@ Kamera (`shots`): `"via": "whip"` / `"fly"`, `"handheld": 0.6-1.0`, `"track": "s
 - `engine/stories/baby-asleep/stage.py` içindeki `baby(K, [(sn, yüz)])` rig değil, sahne kuklasıdır; `attach()` ile gövdeye, `string()` ile iki nokta arasına ip bağlanır. Yüzler `faces.py` ile klasik Roblox yüzlerinden üretilir.
 - `nursery.py`: `room` (beşik, akvaryum, dönence) ve `hall` (kapılı koridor). Döşeme aralıklarından ışık sızmasın diye zeminin altında koyu taban gerekir.
 - Kucaktaki kukla kafayı kapatmasın: göğüs altında tut. Yakın çekimde yüz, üst yazının altında kalmalı.
+- Ses (kullanıcının düzeltmesi): çığlık ve ağlama kısık olmalı, kayıt temiz ve nefes aralıklı seçilir (patlak kayıt "yırtınma" gibi duyuluyor). Müzik ilk saniyeden sona kadar hiç kesilmez, yalnız kısık tutulur; gürültüde susturma numarası yapma.

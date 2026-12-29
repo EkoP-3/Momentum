@@ -6,6 +6,7 @@ from scipy.signal import butter, sosfilt, lfilter
 HERE = os.path.dirname(os.path.abspath(__file__)); sp = importlib.util.spec_from_file_location("snd4", os.path.join(HERE, "..", "quiet-3am", "sound.py")); Q = importlib.util.module_from_spec(sp); sp.loader.exec_module(Q)
 SR, lib, nz, load = Q.SR, Q.lib, Q.nz, Q.load
 ORDER = [("cry", 2.25), ("lay", 5.0), ("duck", 4.5), ("phone", 3.75), ("dance", 6.5)]
+CRY, MUSIC = .17, .20                                                       # user: crying was too loud; music low but constant
 S0, _f = {}, 0
 for n, d in ORDER:
     S0[n] = _f / 24; _f += round(d * 24)
@@ -27,19 +28,18 @@ def build():
     X = np.zeros((int(SR * (TOTAL + 1)), 2)); at = lambda s, t: S0[s] + t  # noqa: E731
     def put(x, t, v, pan=0.0):
         i = int(t * SR); m = min(len(x), len(X) - i); X[i:i + m, 0] += v * x[:m] * (1 - max(0, pan)); X[i:i + m, 1] += v * x[:m] * (1 + min(0, pan))
-    end = at("dance", 5.6); tail = TOTAL - end; put(web("crying-baby-sound", 0.25, tail), end, .95); put(web("crying-baby-sound", 0.25 + tail, 1.3), 0, .95)
+    soft = lambda x: low(x, 5200)  # noqa: E731
+    end = at("dance", 5.6); put(soft(web("infant-cry", 2.45, TOTAL - end)), end, CRY); put(soft(web("infant-cry", 3.5, 1.3)), 0, CRY)      # one cry, one breath, next cry: the loop runs on
     mp = os.path.join(HERE, "..", "pet-rock", "audio", "music_numbers.m4a")
-    if os.path.exists(mp):                                                     # user's track: only while he is safe
-        m = load(mp, 0, 30); pos = 0.0
-        for t0, t1, v in ((at("cry", 1.75), at("lay", 1.2), .30), (at("duck", 3.72), at("phone", .3), .42), (at("dance", 1.15), at("dance", 4.35), .85)):
-            n = int((t1 - t0) * SR); x = m[int(pos * SR):int(pos * SR) + n].copy(); put(nz(x, np.abs(x).max(), 0.01, 0.02), t0, v); pos += t1 - t0
-    put(lib("cloth_2"), at("lay", .75), .4); put(stretch(1.75), at("lay", 1.2), .55, -.15); put(web("cartoon-boing_7vRWDlc"), at("lay", 2.95), 1.0); put(lib("ui_pop_2"), at("lay", 3.6), .55); put(lib("ui_pop_0"), at("lay", 4.35), .4)
-    put(web("squeaky-dog-toy"), at("duck", .54), 1.0); put(web("squeaky-dog-toy-slow", 0.0, 1.66), at("duck", 1.95), .62); put(lib("ui_pop_1"), at("duck", 3.62), .5)
-    ring = web("phone-ringing-to-call"); ring = ring[np.flatnonzero(np.abs(ring) > .1)[0]:]; cut = int(1.6 * SR); put(nz(ring[:cut].copy(), .9, .002, .01), at("phone", .3), .6); put(web("water-drop-plop"), at("phone", 1.9), 1.0); put(nz(low(low(np.tile(ring, 2)[cut:cut + int(1.05 * SR)], 480), 480), .9, .01, .02), at("phone", 1.93), .40)
+    if os.path.exists(mp):                                                     # user's track: whole video, never stops, always low
+        m = load(mp, 0, 40); k = np.flatnonzero(np.abs(m) > 0.12)[0]; put(m[k:k + int(TOTAL * SR)], 0, MUSIC)
+    put(lib("cloth_2"), at("lay", .75), .4); put(stretch(1.75), at("lay", 1.2), .4, -.15); put(web("cartoon-boing_7vRWDlc"), at("lay", 2.95), .6); put(lib("ui_pop_2"), at("lay", 3.6), .55); put(lib("ui_pop_0"), at("lay", 4.35), .4)
+    put(web("squeaky-dog-toy"), at("duck", .54), .5); put(web("squeaky-dog-toy-slow", 0.0, 1.66), at("duck", 1.95), .33); put(lib("ui_pop_1"), at("duck", 3.62), .5)
+    ring = web("phone-ringing-to-call"); ring = ring[np.flatnonzero(np.abs(ring) > .1)[0]:]; cut = int(1.6 * SR); put(nz(ring[:cut].copy(), .9, .002, .01), at("phone", .3), .27); put(web("water-drop-plop"), at("phone", 1.9), .5); put(nz(low(low(np.tile(ring, 2)[cut:cut + int(1.05 * SR)], 480), 480), .9, .01, .02), at("phone", 1.93), .2)
     for i, t in enumerate((.28, .56, .84)): put(lib("step_wood_%d" % i), at("dance", t), .22)
     put(lib("door_close_1"), at("dance", .82), .45)
     for i in range(12): put(lib("step_carpet_%d" % (i % 5)), at("dance", 1.4 + .24 * i), .22, .25 * (-1) ** i)
-    put(web("baby-laughing_6etPntD", 0.0, 0.85), at("dance", 4.5), .6, -.3)
+    put(web("baby-laughing_6etPntD", 0.0, 0.85), at("dance", 4.5), .36, -.3)
     Y = sosfilt(butter(2, 45, "high", fs=SR, output="sos"), X[:int(TOTAL * SR)], axis=0); amb = lib("amb_night"); amb = np.tile(amb, int(len(Y) / len(amb)) + 1)[:len(Y)]; Y += 0.05 * amb[:, None] / np.abs(amb).max(); Y = np.tanh(Y * 0.95); Y[-300:] *= np.linspace(1, 0, 300)[:, None]; return Y
 
 
