@@ -61,3 +61,8 @@ Kamera (`shots`): `"via": "whip"` / `"fly"`, `"handheld": 0.6-1.0`, `"track": "s
 - Kırıntı/parça patlamasında parçalar küçük (0,05-0,13) ve hızlı (2,6-7,5) olsun; büyük ve yavaş olunca tek topak görünür. Duman yüzü kapatmasın.
 - Oturan karakter tabanlarını kameraya gösterir: ayakkabı tabanında desen olmalı ya da dizler bükülmeli (`ll_b=78`).
 - Son sesi `-aac_coder fast -b:a 256k` ile sıkıştır; varsayılan kodlayıcı sert efektlerde tepeyi 5 dB aşırıyor.
+
+## Bebek ve çocuk odası (baby-asleep)
+- `engine/stories/baby-asleep/stage.py` içindeki `baby(K, [(sn, yüz)])` rig değil, sahne kuklasıdır; `attach()` ile gövdeye, `string()` ile iki nokta arasına ip bağlanır. Yüzler `faces.py` ile klasik Roblox yüzlerinden üretilir.
+- `nursery.py`: `room` (beşik, akvaryum, dönence) ve `hall` (kapılı koridor). Döşeme aralıklarından ışık sızmasın diye zeminin altında koyu taban gerekir.
+- Kucaktaki kukla kafayı kapatmasın: göğüs altında tut. Yakın çekimde yüz, üst yazının altında kalmalı.
