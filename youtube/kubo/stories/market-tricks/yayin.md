@@ -5,7 +5,12 @@
 2. I Had $20. The Supermarket Took $47.
 3. Every Supermarket Trick, Explained by a Block Guy
 
-**Küçük resim yazısı:** SO SNEAKY
+**Fayda odaklı yeni başlıklar (`thumbnail_save.jpg` ile)**
+1. 5 Supermarket Rules That Cut My Bill in Half (önerilen; videoda gerçekten 5 kural var, 47.12 → 16.95)
+2. How to Stop Overspending at the Supermarket
+3. Supermarket Tricks That Quietly Empty Your Wallet
+
+**Küçük resimler:** `thumbnail_save.jpg` ($47 → $17, SAME LIST), `thumbnail.jpg` (SO SNEAKY), `thumbnail_trap.jpg` (IT'S A TRAP)
 
 **Açıklama**
 

@@ -594,7 +594,14 @@ def trap(s):
     cam(s, (0, 0.1, 9.7, 5.7, 0.05, 0.0, 3.45, 32))
 
 
-SPR = {"cover": 0.25, "trap": 1 / 12}
+@shot("void")
+def save(s):
+    """Third thumbnail: $47 receipt against $17 receipt."""
+    k = kubo(s, 0, 0, 0); ky(k, 0, tp=-2, hn=2, hl=-5, ht=-8, la_s=38, ra_s=38, la_b=26, ra_b=26, la_r=74, ra_r=74); face(k, (0, "epic")); s.blur = 0.0
+    cam(s, (0, 0.0, 11.6, 4.1, 0.0, 0.0, 3.86, 28))
+
+
+SPR = {"cover": 0.25, "trap": 1 / 12, "save": 1 / 12}
 
 
 def build():

@@ -547,6 +547,33 @@ def trap(K):
     Q.aim(Q.lamp_light("rv", "AREA", (8, -5, 7), "#8a5cff", 420, (3, 7)), (1.5, -0.5, 3.8)); Q.aim(Q.lamp_light("rb", "AREA", (-8, -5, 7), "#5a7bff", 380, (3, 7)), (-2.5, 0, 3.8))
 
 
+def ribbon(name, img, w, pts, x=0.0, lean=0.0, n=160):
+    """Printed paper strip along a smooth path of (y, z) points, top of the print first; the print faces the outside of the path."""
+    from mathutils.geometry import interpolate_bezier  # noqa: F401
+    cu = bpy.data.curves.new("tmp", "CURVE"); cu.dimensions = "3D"; sp = cu.splines.new("NURBS"); sp.points.add(len(pts) - 1)
+    for q, v in zip(sp.points, pts): q.co = (*v, 1)
+    sp.use_endpoint_u = True; sp.order_u = 4; sp.resolution_u = 24; o = bpy.data.objects.new("tmp", cu); bpy.context.scene.collection.objects.link(o); bpy.context.view_layer.update(); me = o.to_mesh(); V = [v.co.copy() for v in me.vertices]; o.to_mesh_clear(); bpy.data.objects.remove(o)
+    d = [0.0]
+    for a, b in zip(V, V[1:]): d.append(d[-1] + (b - a).length)
+    vs, fs, uv = [], [], []
+    for p in V: vs += [(p.x + w / 2, p.y, p.z), (p.x - w / 2, p.y, p.z)]
+    for i in range(len(V) - 1): fs.append((2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2)); uv += [(0, 1 - d[i] / d[-1]), (1, 1 - d[i] / d[-1]), (1, 1 - d[i + 1] / d[-1]), (0, 1 - d[i + 1] / d[-1])]
+    me = bpy.data.meshes.new(name); me.from_pydata(vs, [], fs); l = me.uv_layers.new(name="UVMap")
+    for k, q in enumerate(uv): l.data[k].uv = q
+    for f in me.polygons: f.use_smooth = True
+    me.materials.append(Q.image_mat(name, img, 0.85, 0.0)); o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o); print("RIBBON", name, round(d[-1] / w, 2)); return o
+
+
+def save(K):
+    """Third thumbnail: same shopping list, two receipts, dark studio."""
+    fl = P("#0d3a30", 0.22, coat=0.6); S.box("fl", (0, 0, -0.15), (60, 60, 0.3), fl, bevel=0); S.box("bk", (0, -9.0, 10), (60, 0.4, 40), P("#0b3029", 0.9), bevel=0)
+    for o in bpy.data.lights: o.energy *= 0.0
+    A, B = [K.hands("k", p, (0, 0.0, -1.0))[1].to_translation() for p in ("Left Arm", "Right Arm")]; h, l = (A, B) if A.x < B.x else (B, A); x = l.x + 0.42
+    z = l.z + 0.12; ribbon("rl", "mk_sv_long.png", 1.95, [(x, l.y + 0.50, z), (x, l.y + 0.62, z - 0.5), (x + 0.03, l.y + 0.95, z - 1.2), (x + 0.05, l.y + 0.70, z - 2.0), (x + 0.02, l.y + 1.05, z - 2.9), (x, l.y + 0.8, z - 3.8), (x, l.y + 1.1, z - 4.3)])
+    x = h.x - 0.42; z = h.z + 0.12; ribbon("rs", "mk_sv_short.png", 1.95, [(x, h.y + 0.50, z), (x, h.y + 0.60, z - 0.6), (x, h.y + 0.80, z - 1.3), (x, h.y + 0.68, z - 1.9), (x, h.y + 0.95, z - 2.4)])
+    Q.aim(Q.lamp_light("key", "AREA", (-3, 13, 9.5), "#fff1dc", 1650, (6, 5)), (0, 0, 3.4)); Q.aim(Q.lamp_light("fil", "AREA", (8, 10, 5), "#cfe8ff", 420, (6, 6)), (0, 0, 3)); Q.aim(Q.lamp_light("rr", "AREA", (6, -4, 8), "#ff6a5a", 700, (2, 7)), (1.5, 0, 3.8)); Q.aim(Q.lamp_light("rg", "AREA", (-6, -4, 8), "#45ffa8", 700, (2, 7)), (-1.5, 0, 3.8)); Q.aim(Q.lamp_light("halo", "SPOT", (0, -2, 9.5), "#4fe8b0", 5200, 2.5, spot=130), (0, -9, 4.6))
+
+
 def ref_kubo(K): clear()
 def ref_morris(K): clear()
 def sp_kubo(K):
