@@ -1099,7 +1099,7 @@ index 0000000..8b6e30f
 +    _rest(b, te + 5 * F)
 +    return te
 diff --git a/bounce/render/blender_render.py b/bounce/render/blender_render.py
-index 22d0662..5951a7b 100644
+index 22d0662..03a916c 100644
 --- a/bounce/render/blender_render.py
 +++ b/bounce/render/blender_render.py
 @@ -68,7 +68,8 @@ if FR:
@@ -1954,7 +1954,7 @@ index 22d0662..5951a7b 100644
          except AttributeError:  # Blender 5 layered actions
              for layer in ad.action.layers:
                  for strip in layer.strips:
-@@ -632,8 +1343,31 @@ for ob in list(bpy.data.objects) + [cam.data]:
+@@ -632,12 +1343,36 @@ for ob in list(bpy.data.objects) + [cam.data]:
                                  for kp in fc.keyframe_points:
                                      kp.interpolation = "CONSTANT"
                                  continue
@@ -1988,6 +1988,11 @@ index 22d0662..5951a7b 100644
  
  os.makedirs(outdir, exist_ok=True)
  scene.render.filepath = os.path.join(outdir, "")
+ scene.render.use_file_extension = True
+ print("LOOK", LOOK["name"], "quality", QUALITY, "dof", "auto" if DOF == 0 else DOF)
++scene.frame_step = int(os.environ.get("BQ_STEP", "1"))   # drafts: every n-th frame, one scene load per chunk
+ bpy.ops.render.render(animation=True)
+ print("RENDERED", scene.frame_start, scene.frame_end, "->", outdir)
 diff --git a/bounce/render/cooper_props.py b/bounce/render/cooper_props.py
 new file mode 100644
 index 0000000..76e1c2a

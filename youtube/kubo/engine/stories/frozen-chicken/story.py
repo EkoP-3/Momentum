@@ -80,7 +80,7 @@ def knew(s):
 
 
 def build():
-    n = os.environ["SHOT"]; s = anim.Scene("chick_" + n, round(dict(ORDER)[n] * 24) / 24, "fc_kitchen"); s.look = dict(LK); s.stage = os.path.join(HERE, "stage.py"); s.stage_data = {"shot": n}; s.blur = 0.25; globals()[n](s); return s
+    n = os.environ["SHOT"]; s = anim.Scene("chick_" + n, round(dict(ORDER)[n] * 24) / 24, "fc_kitchen"); s.look = dict(LK); s.stage = os.path.join(HERE, "stage.py"); s.stage_data = {"shot": n}; s.blur = float(os.environ.get("KB_BLUR", 0.25)); globals()[n](s); return s
 
 
 if __name__ == "__main__":
