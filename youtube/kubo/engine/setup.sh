@@ -32,7 +32,7 @@ if ! ldconfig -p 2>/dev/null | grep -q libEGL.so.1; then    # bpy render needs E
   (apt-get install -y -q libegl1 libgl1 >/dev/null 2>&1 || (apt-get update -q >/dev/null && apt-get install -y -q libegl1 libgl1 >/dev/null)) || true
 fi
 [ -x "$VENV/bin/python" ] || python3 -m venv "$VENV"
-"$VENV/bin/pip" install -q bpy==5.3.1 pocketsphinx scipy opencv-python-headless soundfile pillow numpy
+"$VENV/bin/pip" install -q bpy==5.3.1 skia-python==144.1 pocketsphinx scipy opencv-python-headless soundfile pillow numpy
 "$VENV/bin/python" "$HERE/make_avatars.py"      # agent + pilot (Forever Ticket)
 "$VENV/bin/python" "$HERE/make_costumes.py"      # 1920ler kostümleri (Eiffel Sale)
 "$VENV/bin/python" "$HERE/make_costumes_1518.py"  # 1518 Strazburg kostümleri (Dance Plague)
