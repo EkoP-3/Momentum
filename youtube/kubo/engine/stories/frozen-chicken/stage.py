@@ -110,14 +110,9 @@ def dry(K):
 
 def hen(K):
     """Sits on it like a hen; it freezes to the seat of the pants."""
-    a = K.a; c = chicken(); up = a["up"]; M = frames(K, "k", "Torso"); base = Vector((a["x"], a["y"], 0.72)); rel = M[fr(K, up)].inverted() @ (Matrix.Translation(base) @ Euler((0, 0, rad(a["cyaw"]))).to_matrix().to_4x4())
-    def fn(t):
-        if t < up: return dict(loc=base, rot=(0, 0, a["cyaw"]))
-        l, q, _ = (M[fr(K, t)] @ rel).decompose(); return dict(loc=l, quat=q)
-    def fn2(t):
-        d = fn(t)
-        if "rot" in d: d = dict(loc=d["loc"], quat=Euler((0, 0, rad(a["cyaw"]))).to_quaternion())
-        return d
+    a = K.a; c = chicken(); up = a["up"]; M = frames(K, "k", "Torso"); base = Vector((a["x"], a["y"], 0.72)); q0 = Euler((0, 0, rad(a["cyaw"]))).to_quaternion(); q1 = M[fr(K, 2.2)].to_quaternion().inverted() @ Euler((0, 0, rad(a["cyaw"] + 6))).to_quaternion()
+    def fn2(t):                                                                  # on the floor, then hanging off his backside
+        u = sm(t, up + 0.02, up + 0.2); m = M[fr(K, t)]; return dict(loc=base.lerp(m @ Vector((0, -1.32, -0.95)), u), quat=q0.slerp(m.to_quaternion() @ q1, u))
     K.bake(c, fn2); r = random.Random(3); B = Batch("nest")                       # nest of kitchen towels
     for i in range(26): an = 2 * math.pi * i / 26 + r.uniform(-.1, .1); d = r.uniform(1.25, 1.5); B.box((a["x"] + d * math.cos(an), a["y"] + 0.85 * d * math.sin(an), 0.16 + 0.16 * (i % 3) * (math.sin(an) < 0.2)), (0.75, 0.42, 0.26), P(("#f3efe2", "#e5746f", "#7fb0c9", "#f2c14e")[i % 4], 0.95), yaw=math.degrees(an) + 90 + r.uniform(-20, 20))
     fin(B, 0.10, 3); m = emit_mat("br", "#eaf7ff", 0.8, 0.35); HD = frames(K, "k", "Head")

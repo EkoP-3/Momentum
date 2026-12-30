@@ -38,10 +38,10 @@ def dry(s):
 
 def hen(s):
     """Brooding on it. Then he gets up, and so does the chicken."""
-    up = 1.2; s.stage_data.update(up=up, x=1.0, y=1.0, cyaw=0, breath=[0.25, 0.75]); k = actor(s, "k", "kubo_k", x=0.15, y=1.0, yaw=58); k.key(0, {"root.z": -0.42, "root.pivot": 1, "root.ground": 0}); W = lambda a: dict(la_r=30 + a, ra_r=16 + a, la_b=112, ra_b=104, la_s=-6, ra_s=-22, la_t=60, ra_t=-60, ht=-30)  # noqa: E731
+    up = 1.2; s.stage_data.update(up=up, x=0.55, y=1.0, cyaw=0, breath=[0.25, 0.75]); k = actor(s, "k", "kubo_k", x=0.15, y=1.0, yaw=58); k.key(0, {"root.z": -0.42, "root.pivot": 1, "root.ground": 0}); W = lambda a: dict(la_r=30 + a, ra_r=16 + a, la_b=112, ra_b=104, la_s=-6, ra_s=-22, la_t=60, ra_t=-60, ht=-30)  # noqa: E731
     S_ = dict(ll_s=84, rl_s=84, ll_r=10, rl_r=10, ll_b=80, rl_b=80); t = 0.0; i = 0
     while t < 0.9: k.key(t, pose(hn=(-4, 8)[i % 2], tp=(2, 6)[i % 2], sq=(0.02, -0.03)[i % 2], **W((34, 0)[i % 2]), **S_)); t += 0.15; i += 1
-    Z.tremble(k, 0, up, 1.4); k.key(up - 0.12, pose(tp=24, hn=10, ht=-30, la_s=30, ra_s=30, la_b=20, ra_b=20, **S_)); U = dict(ll_s=4, rl_s=-4, ll_r=6, rl_r=6, la_s=14, ra_s=-16, la_r=24, ra_r=12, la_b=10, ra_b=4); k.key(up, pose(tp=20, hn=6, ht=-30, la_s=40, ra_s=40, la_b=20, ra_b=20, **S_)); k.key(up + 0.24, pose(tp=8, sq=0.05, ht=-30, **U)); k.key(1.6, pose(tp=8, ht=-10, **U)); k.key(1.85, pose(tp=8, ht=-62, hn=14, tw=-14, **U)); k.key(2.25, pose(tp=8, ht=-64, hn=14, tw=-14, **U))
+    Z.tremble(k, 0, up, 1.4); k.key(up - 0.12, pose(tp=24, hn=10, ht=-30, la_s=30, ra_s=30, la_b=20, ra_b=20, **S_)); U = dict(ll_s=4, rl_s=-4, ll_r=6, rl_r=6, la_s=30, ra_s=34, la_r=16, ra_r=8, la_b=22, ra_b=20); k.key(up, pose(tp=20, hn=6, ht=-30, la_s=40, ra_s=40, la_b=20, ra_b=20, **S_)); k.key(up + 0.24, pose(tp=8, sq=0.05, ht=-30, **U)); k.key(1.6, pose(tp=8, ht=-10, **U)); k.key(1.85, pose(tp=8, ht=-62, hn=4, tw=-14, **U)); k.key(2.25, pose(tp=8, ht=-64, hn=4, tw=-14, **U))
     for t, z, w in ((up, -0.42, 58), (up + 0.24, 0.05, 62), (1.5, 0.0, 72), (2.25, 0.0, 74)): k.key(t, {"root.z": z, "root.yaw": w})
     face(k, (0, "joy"), (0.8, "worried"), (up + 0.2, "smug"), (1.8, "shock")); cam(s, [[0, 1.6, 11.0, 4.2, 0.35, 0.4, 3.0, 45, 0], [up, 1.4, 10.4, 4.1, 0.35, 0.4, 3.1, 45, 0], [1.6, 1.2, 11.4, 4.3, 0.6, 0.4, 3.4, 46, 0], [2.25, 1.1, 11.0, 4.2, 0.65, 0.4, 3.4, 45, 0]])
 
