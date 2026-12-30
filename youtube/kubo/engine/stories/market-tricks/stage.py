@@ -585,6 +585,9 @@ def sp_kubo(K):
 def sp_morris(K): clear()
 
 
+def pp_kubo(K): clear()
+
+
 def sp_items(K):
     clear()
     for i, n in enumerate(K.a["order"]):
