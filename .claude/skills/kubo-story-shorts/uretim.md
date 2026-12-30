@@ -67,3 +67,9 @@ Kamera (`shots`): `"via": "whip"` / `"fly"`, `"handheld": 0.6-1.0`, `"track": "s
 - `nursery.py`: `room` (beşik, akvaryum, dönence) ve `hall` (kapılı koridor). Döşeme aralıklarından ışık sızmasın diye zeminin altında koyu taban gerekir.
 - Kucaktaki kukla kafayı kapatmasın: göğüs altında tut. Yakın çekimde yüz, üst yazının altında kalmalı.
 - Ses (kullanıcının düzeltmesi): çığlık ve ağlama kısık olmalı, kayıt temiz ve nefes aralıklı seçilir (patlak kayıt "yırtınma" gibi duyuluyor). Müzik ilk saniyeden sona kadar hiç kesilmez, yalnız kısık tutulur; gürültüde susturma numarası yapma.
+
+## Uzun videonun tanıtım Short'u (market-promo)
+- İlk karede sonuç yan yana durur (iki fiş, $47.12 ve $16.95), sonra 2-4 saniyelik üç numara, en sonda cevabı uzun videoda kalan tek soru. Tek numarayı uzun anlatma.
+- Uzun videonun setleri yeniden kullanılır, sahneler dikey kadraj için ayrıca kurulur. Örnek: `engine/stories/market-promo/` (`preview.sh`, `helper_render.sh`, `compose.py`).
+- Dikeyde yan yana iki eşya ancak x=±2 içinde sığar; ekran ve fişleri Kubo'ya yaklaştır.
+- 476 kare, bir makine ve 3 yardımcıyla 1 saat 50 dakikada bitti. Bu makine tek işle (`JOBS=1`) kareyi yaklaşık 20 sn'de çiziyor.

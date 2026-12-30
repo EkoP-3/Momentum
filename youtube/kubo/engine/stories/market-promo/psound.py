@@ -19,7 +19,7 @@ def build(out):
     Q += [(at(3, w) - .02, K.blip(520 + 70 * i), .14) for i, w in enumerate(("time", "fell", "every", "trick", "shelf"))] + [(st(s) - .19, K.swish(.40, bright=7), .20) for s in ("p_47", "p_17", "p_fell", "p_box", "p_full")] + [(st("p_shelf") - .25, K.swish(.5, True, 14), .16), (at(5, "by") - .05, K.swish(.45, False, 9), .20), (st("p_beat") - .27, K.swish(.55, True, 14), .20)]
     for t, x, g in Q: x = K.load(x) if isinstance(x, str) else x; i = max(0, int(t * R)); m = min(len(x), n - i); mix[i:i + m] += g * x[:m]
     mix += vo[:, None]; f = int(.12 * R); mix[-f:] *= np.linspace(1, 0, f)[:, None]; w = out + ".raw.wav"; wavfile.write(w, R, (mix / np.abs(mix).max() * 32000).astype("<i2"))
-    I = float(subprocess.run(["ffmpeg", "-hide_banner", "-i", w, "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr.rsplit("I:", 1)[1].split("LUFS")[0]); subprocess.check_call(["ffmpeg", "-v", "error", "-y", "-i", w, "-af", "volume=%.2fdB,aresample=192000,alimiter=limit=0.70:level=0:attack=2:release=60,aresample=48000" % (-15.5 - I), out]); os.remove(w); print("ham", I)
+    I = float(subprocess.run(["ffmpeg", "-hide_banner", "-i", w, "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr.rsplit("I:", 1)[1].split("LUFS")[0]); subprocess.check_call(["ffmpeg", "-v", "error", "-y", "-i", w, "-af", "volume=%.2fdB,aresample=192000,alimiter=limit=0.70:level=0:attack=2:release=60,aresample=48000" % (-17.0 - I), out]); os.remove(w); print("ham", I)
 
 
 if __name__ == "__main__": build(sys.argv[1])
