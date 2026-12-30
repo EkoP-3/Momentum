@@ -43,7 +43,19 @@ def layer(n, t):
         if n == "p_you":                                                           # dükkân kararır, ışık Kubo'da kalır; "You" ile geri gelir
             y = X.at(9, "you"); v = sm(t, X.start(n), X.at(9, "sneakiest") + 0.35) * (1 - 0.55 * sm(t, y - 0.04, y + 0.12)); a = int(205 * v); z = lambda q: skia.Color(8, 8, 22, q)  # noqa: E731
             c.drawRect(skia.Rect(0, 0, W, H), skia.Paint(Shader=skia.GradientShader.MakeRadial((W * 0.42, H * 0.58), 760, [z(0), z(0), z(int(a * .8)), z(a)], [0, .30, .72, 1])))
+        if n == "p_full": arrow(c, t - X.at(10, "full") + 0.10)
     return s.makeImageSnapshot()
+
+
+def arrow(c, u):
+    """Store-sign arrow that drops in and bounces, pointing at the related-video link YouTube shows at the lower left."""
+    if u <= 0: return
+    k = min(1.0, u / 0.22); y = -420 * (1 - k) ** 3 + (26 * abs(math.sin((u - 0.22) * math.pi * 1.9)) * -1 if u > 0.22 else 0); P = skia.Path(); c.save(); c.translate(185, 945 + y)   # ucu (185, 945)
+    for i, q in enumerate([(0, 0), (-105, -118), (-46, -118), (-46, -270), (46, -270), (46, -118), (105, -118)]): (P.lineTo if i else P.moveTo)(*q)
+    P.close(); J = dict(AntiAlias=True, StrokeJoin=skia.Paint.kRound_Join)
+    c.drawPath(P, skia.Paint(Color=skia.Color(0, 0, 0, 110), ImageFilter=skia.ImageFilters.Blur(9, 9), Style=skia.Paint.kStrokeAndFill_Style, StrokeWidth=26, **J))
+    for col, w in ((0xFFFFD52E, 30), (0xFFE0231C, 0)): c.drawPath(P, skia.Paint(Color=col, Style=skia.Paint.kStrokeAndFill_Style, StrokeWidth=w or 1, **J))
+    c.restore()
 
 
 def frame(t):
