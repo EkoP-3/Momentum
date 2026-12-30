@@ -9,7 +9,7 @@ import glob, skia
 import tempo as X
 sys.path.insert(1, MK); C = mod("mkcompose", MK + "/compose.py"); G = C.G
 from paper import W, H, sm, lin, pt, RED, INK, LIN, Page
-import edit_lib as E, sound
+import edit_lib as E, psound
 FPS = 24; FR = ""; _I = {}
 TR = {"p_47": ("whip", .30, "r"), "p_17": ("whip", .26, "l"), "p_fell": ("whip", .30, "r"), "h_hat": ("tag", .60, None), "p_shelf": ("push", .46, "d"), "p_box": ("whip", .30, "r"), "p_beat": ("wipe", .55, None), "p_you": ("cut", 0, None), "p_full": ("whip", .30, "d")}
 STEP = int(os.environ.get("STEP", 1))
@@ -72,7 +72,7 @@ def main():
     FR, work, out = sys.argv[1:4]; fr = work + "/frames"; os.makedirs(fr, exist_ok=True); N = round(X.TOTAL * FPS); only = [round(float(x) * FPS) for x in sys.argv[4].split(",")] if len(sys.argv) > 4 else None; L = only or list(range(N))
     with ProcessPoolExecutor(4) as e: list(e.map(job, [(FR, fr, L[i::4]) for i in range(4)]))
     json.dump([w for l in X.VO for w in l["words"]], open(work + "/words.json", "w"))
-    if not only: sound.build(work + "/voice.wav")
+    if not only: psound.build(work + "/voice.wav")
     subprocess.check_call(["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-t", "%.2f" % (X.TOTAL + 1), work + "/silence.wav"])
     cfg = dict(fps=FPS, duration=N / FPS, speed=1.0, frames=fr, frame_fmt=fr + "/%04d.png", shots=[], words=work + "/words.json", narration=work + "/voice.wav", music=work + "/silence.wav", music_vol=0.0, caption_y=205, caption_size=62, caption_mode="word", caption_case="lower", titles=[], cutaways=[], overlays=[], bubbles=[], hide_captions=[], grades=[], punch=[], flash=[], shake=[], sfx=[])
     tmp = work + "/raw.mp4"; E.render(cfg, None if only else tmp, work, only=only)

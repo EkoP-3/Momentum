@@ -20,14 +20,14 @@ def p_open(s):
 TILL = ((0, 0.2, 16.4, 5.4, 0.1, -0.6, 4.55, 47), ("1", 0.15, 15.0, 5.4, 0.1, -0.6, 4.6, 46.5))
 @shot("checkout")
 def p_47(s):
-    k = kubo(s, 2.45, 1.0, -8); m = boss(s, -1.75, -4.4, 6); a, b = sync(s, 1, "fortyseven"), sync(s, 1, "dollars"); w = dict(la_s=20, ra_s=20, la_b=50, ra_b=50, la_r=26, ra_r=26, tp=-6); u = dict(la_s=34, ra_s=34, la_r=74, ra_r=74, la_b=46, ra_b=46, tp=-10, hn=-6); g = dict(la_s=60, ra_s=60, la_r=88, ra_r=88, la_b=34, ra_b=34, tp=7, hn=6)
+    k = kubo(s, 2.15, 1.0, -8); m = boss(s, -1.75, -4.4, 6); a, b = sync(s, 1, "fortyseven"), sync(s, 1, "dollars"); w = dict(la_s=20, ra_s=20, la_b=50, ra_b=50, la_r=26, ra_r=26, tp=-6); u = dict(la_s=34, ra_s=34, la_r=74, ra_r=74, la_b=46, ra_b=46, tp=-10, hn=-6); g = dict(la_s=60, ra_s=60, la_r=88, ra_r=88, la_b=34, ra_b=34, tp=7, hn=6)
     ky(k, 0, **w); pop(k, a, w, u, k=1.5); pop(k, b, u, g); face(k, (0, "worried"), (a, "shock"), (b + 0.05, "scream")); ky(m, 0, **HIPS); face(m, (0, "joy")); cam(s, *TILL); shake(s, [a + 0.05], 0.3); s.stage_data["on"] = a
 
 
 @shot("checkout")
 def p_17(s):
     """Same picture, second trip: small pile, small number, worried manager."""
-    k = kubo(s, 2.45, 1.0, -8); m = boss(s, -1.75, -4.4, 6); a = sync(s, 2, "not"); ky(k, 0, **IDLE); ky(k, a, **IDLE); pop(k, a, IDLE, dict(IDLE, la_r=26, ra_r=26, tp=-7, hn=-4, hl=6), k=1.6); k.key(a, {"root.z": 0}); k.key(a + 0.18, {"root.z": 0.8}, "out"); k.key(a + 0.38, {"root.z": 0}, "in"); face(k, (0, "grin"), (a, "smug")); ky(m, 0, **IDLE); pop(m, a, IDLE, dict(la_s=50, ra_s=50, la_r=40, ra_r=40, la_b=50, ra_b=50, tp=-9)); face(m, (0, "happy"), (a, "shock")); cam(s, *TILL); s.stage_data["on"] = a
+    k = kubo(s, 2.15, 1.0, -8); m = boss(s, -1.75, -4.4, 6); a = sync(s, 2, "not"); ky(k, 0, **IDLE); ky(k, a, **IDLE); pop(k, a, IDLE, dict(IDLE, la_r=26, ra_r=26, tp=-7, hn=-4, hl=6), k=1.6); k.key(a, {"root.z": 0}); k.key(a + 0.18, {"root.z": 0.8}, "out"); k.key(a + 0.38, {"root.z": 0}, "in"); face(k, (0, "grin"), (a, "smug")); ky(m, 0, **IDLE); pop(m, a, IDLE, dict(la_s=50, ra_s=50, la_r=40, ra_r=40, la_b=50, ra_b=50, tp=-9)); face(m, (0, "happy"), (a, "shock")); cam(s, *TILL); s.stage_data["on"] = a
 
 
 @shot("aisle1")
@@ -40,8 +40,8 @@ def p_fell(s):
 @shot("aisle1")
 def p_shelf(s):
     """One vertical drop: the price at eye level, then the price on the floor."""
-    a, q, d, f, p, z = sync(s, 5, "five"), sync(s, 5, "the"), sync(s, 5, "by"), sync(s, 5, "floor"), sync(s, 5, "two"), s.duration; k = kubo(s, 0.75, -0.5, 104); lo = dict(tp=84, hn=-54, la_s=70, ra_s=70, la_r=30, ra_r=30, ll_s=-6, rl_s=6)
-    up = dict(IDLE, tp=8, hn=2); ky(k, 0, **dict(IDLE)); pop(k, a, IDLE, up); ky(k, d - 0.05, **up); ky(k, d + 0.42, **lo); ky(k, p, **lo); pop(k, p, lo, dict(lo, hl=16, hn=-62)); k.key(d - 0.05, {"root.yaw": 104, "root.x": 0.75}); k.key(d + 0.42, {"root.yaw": 92, "root.x": 1.5}); face(k, (0, "happy"), (a, "love"), (d, "sus"), (p + 0.05, "sparkle"))
+    a, q, d, f, p, z = sync(s, 5, "five"), sync(s, 5, "the"), sync(s, 5, "by"), sync(s, 5, "floor"), sync(s, 5, "two"), s.duration; k = kubo(s, 0.4, -0.5, 104); lo = dict(tp=84, hn=-54, la_s=70, ra_s=70, la_r=30, ra_r=30, ll_s=-6, rl_s=6)
+    up = dict(IDLE, tp=8, hn=2); ky(k, 0, **dict(IDLE)); pop(k, a, IDLE, up); ky(k, d - 0.05, **up); ky(k, d + 0.42, **lo); ky(k, p, **lo); pop(k, p, lo, dict(lo, hl=16, hn=-62)); k.key(d - 0.05, {"root.yaw": 104, "root.x": 0.4}); k.key(d + 0.42, {"root.yaw": 92, "root.x": 1.2}); face(k, (0, "happy"), (a, "love"), (d, "sus"), (p + 0.05, "sparkle"))
     s.stage_data.update(bunny=[-1.15, -1.7], hop=p + 0.1); cam(s, (0, -3.6, 9.4, 5.2, -0.55, -2.5, 4.6, 44), (a, -3.6, 8.8, 5.1, -0.6, -2.5, 4.5, 43), (d - 0.05, -3.6, 8.5, 5.1, -0.65, -2.5, 4.5, 42), (d + 0.40, -3.8, 8.2, 2.4, -0.6, -2.4, 2.35, 42), (z, -3.8, 7.6, 2.3, -0.65, -2.4, 2.25, 41))
 
 
@@ -60,7 +60,7 @@ def p_beat(s):
 @shot("checkout")
 def p_treat(s):
     """His hand walks to the chocolate all by itself."""
-    k = kubo(s, 4.5, 0.7, 12); a, g = sync(s, 8, "almost"), sync(s, 8, "last"); k.key(a - 0.1, {"root.yaw": 12}); k.key(a + 0.2, {"root.yaw": -72}); q = dict(IDLE, tp=-3); r = dict(IDLE, la_s=30, la_b=20, tp=2); ky(k, 0, **q); ky(k, a, **q); ky(k, g - 0.35, **r); pop(k, g, r, dict(IDLE, la_s=78, la_b=10, tp=10)); face(k, (0, "joy"), (a + 0.1, "sus"), (g, "sparkle")); s.stage_data["got"] = g + 0.12
+    k = kubo(s, 4.5, 0.7, 12); a, g = sync(s, 8, "almost"), sync(s, 8, "last"); k.key(a - 0.1, {"root.yaw": 12}); k.key(a + 0.2, {"root.yaw": -42}); q = dict(IDLE, tp=-3); r = dict(IDLE, la_s=30, la_b=20, tp=2); ky(k, 0, **q); ky(k, a, **q); ky(k, g - 0.35, **r); pop(k, g, r, dict(IDLE, la_s=78, la_b=10, tp=10)); face(k, (0, "joy"), (a + 0.1, "sus"), (g, "sparkle")); s.stage_data["got"] = g + 0.12
     cam(s, (0, 6.4, 13.2, 4.9, 5.3, 0.2, 3.75, 43), (a, 7.0, 12.6, 4.8, 5.5, 0.2, 3.75, 42), ("1", 7.8, 11.2, 4.6, 5.6, 0.2, 3.7, 42))
 
 
@@ -69,7 +69,7 @@ def p_you(s):
     """The manager shrugs: not me. Then Kubo looks at his own hand, and at us."""
     k = kubo(s, 2.3, 1.0, 4); m = boss(s, -1.0, -4.2, -4); a, b, c = sync(s, 9, "sneakiest"), sync(s, 9, "store"), sync(s, 9, "you") - 0.04; h = dict(IDLE, la_s=66, la_b=52, la_r=4); d = dict(h, hn=16, ht=22); ky(k, 0, **d); ky(k, b, **d); ky(k, b + 0.2, **dict(h, ht=-30)); ky(k, c - 0.1, **dict(h, ht=-30)); pop(k, c, dict(h, ht=-30), dict(h, hn=2, ht=-2)); face(k, (0, "love"), (a + 0.3, "sus"), (c, "shock"))
     sh = dict(la_s=46, ra_s=46, la_r=44, ra_r=44, la_b=70, ra_b=70, hl=12); ky(m, 0, **IDLE); pop(m, b + 0.05, IDLE, sh); face(m, (0, "happy"), (b, "worried")); 
-    cam(s, (0, 1.6, 13.4, 5.0, 1.2, 0, 4.0, 43), (c - 0.05, 1.5, 12.8, 5.0, 1.15, 0, 4.0, 42), (c + 0.16, 1.7, 10.2, 4.8, 1.75, 0.8, 4.15, 38), ("1", 1.7, 9.8, 4.8, 1.75, 0.8, 4.15, 37))
+    cam(s, (0, 1.6, 13.4, 5.0, 1.2, 0, 4.0, 43), (c - 0.05, 1.5, 12.8, 5.0, 1.15, 0, 4.0, 42), (c + 0.16, 1.3, 10.6, 4.8, 1.3, 0.8, 4.1, 41), ("1", 1.3, 10.2, 4.8, 1.3, 0.8, 4.1, 40))
 
 
 @shot("promo")
