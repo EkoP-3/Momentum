@@ -631,7 +631,7 @@ IT = ["sprinkles", "flour_gold", "flour_plain", "sugar", "eggs", "butter", "milk
 sprite(KP, "kubo_k", "sp_kubo", 13.0); sprite(MP, "morris", "sp_morris", 13.0); sprite(IT, None, "sp_items", 8.0, 24, 1.3)
 REF = lambda f: [("front", f, 0, IDLE), ("side", f, 38, IDLE), ("back", f, 180, IDLE)]      # kapak için karakter referansları
 sprite(REF("epic"), "kubo_k", "ref_kubo", 13.0, 29, 2.75); sprite(REF("grin"), "morris", "ref_morris", 13.0, 29, 2.75)
-PP = [("epic", "epic", 14, dict(IDLE)), ("grin", "grin", 14, dict(IDLE))]
-sprite(PP, "kubo_k", "pp_kubo", 13.0, 11.2, 4.57)                      # kanal profil resmi: yüz ve omuz
+PP = [("epic", "epic", 20, dict(IDLE, hs=0.16, hn=-3)), ("grin", "grin", 20, dict(IDLE, hs=0.16, hn=-3))]
+sprite(PP, "kubo_k", "pp_kubo", 7.0, 22, 4.60)                      # kanal profil resmi: yüz ve omuz
 if __name__ == "__main__":
     print(" ".join(n for n in X.ORDER if n[:2] != "d_" and n not in FN) or "eksik yok"); print(len(FN), "çekim yazıldı"); print("sprites", " ".join(SPR))
