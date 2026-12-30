@@ -44,6 +44,7 @@ fi
 mkdir -p assets/generated/faces
 "$VENV/bin/python" "$HERE/make_snack_art.py"  # cips paketi, tablolar ve yüzler (3 AM Snack)
 "$VENV/bin/python" "$HERE/make_snack_family.py"  # pijamalı anne baba (3 AM Snack)
+"$VENV/bin/python" "$HERE/make_market_cast.py"  # müdür ve gündüz kıyafetli anne (Market Tricks, Frozen Chicken)
 mkdir -p assets/generated && cp "$HERE/avatar/cooper_tv.png" assets/generated/   # son sahnedeki TV görüntüsü
 cp "$HERE"/avatar/smn_*.jpg assets/generated/   # Walter'ın duvarı ve tablosu
 mkdir -p "$HOME/blender_shim"
