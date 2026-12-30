@@ -6,7 +6,7 @@ from scipy.signal import butter, sosfilt
 HERE = os.path.dirname(os.path.abspath(__file__)); sp = importlib.util.spec_from_file_location("snd4", os.path.join(HERE, "..", "quiet-3am", "sound.py")); Q = importlib.util.module_from_spec(sp); sp.loader.exec_module(Q)
 SR, lib, nz, load = Q.SR, Q.lib, Q.nz, Q.load
 ORDER = [("text", 2.75), ("freezer", 3.0), ("dry", 1.75), ("hen", 2.25), ("bonk", 2.25), ("lights", 2.0), ("behind", 2.25), ("knew", 3.75)]
-MUSIC, SCREAM = .24, .15
+MUSIC, SCREAM = .24, .09
 S0, _f = {}, 0
 for n, d in ORDER:
     S0[n] = _f / 24; _f += round(d * 24)
@@ -29,7 +29,7 @@ def build():
     put(lib("door_open_0"), at("freezer", 0), .4); put(lib("wood_knock_1"), at("freezer", .87), .35); put(lib("wood_knock_2"), at("freezer", 1.22), .4); put(web("ice-crack-eff", .62, .9), at("freezer", 1.56), .5); put(lib("bodyfall_1"), at("freezer", 2.05), .6)
     put(dryer(1.12), at("dry", 0), .22); put(web("water-drop-plop"), at("dry", 1.38), .45)
     c = web("chicken-clucks-lovingly", .78, .5); put(c, at("hen", .08), .42); put(c, at("hen", .62), .34); put(lib("cloth_2"), at("hen", 1.22), .35); put(web("water-drop-plop"), at("hen", 1.84), .22)
-    put(lib("whoosh_0"), at("bonk", .22), .3); put(web("big-anvil-hit"), at("bonk", .42), .5); put(lib("metal_heavy_1"), at("bonk", 1.5), .3)
+    put(lib("whoosh_0"), at("bonk", .22), .3); put(web("big-anvil-hit"), at("bonk", .42), .38); put(lib("metal_heavy_1"), at("bonk", 1.5), .3)
     put(web("car-horn-beep", 0, .5), at("lights", .3), .16, .4); put(lib("whoosh_2"), at("lights", 1.05), .25); put(lib("door_open_1"), at("lights", 1.5), .5, .3)
     for i, t in enumerate((.15, .6, 1.0, 1.45, 1.8)): put(web("water-drop-plop"), at("behind", t + .5), .13 + .02 * i, -.3)
     put(lib("whoosh_1"), at("knew", .45), .3); put(lib("ui_confirm_1"), at("knew", .78), .35); put(web("bonk_7zPAD7C"), at("knew", 2.5), .5); put(lib("bodyfall_2"), at("knew", 2.5), .5); put(filt(web("chicken-on-tree-screaming", .72, 1.0), 4800), at("knew", 2.62), SCREAM); put(lib("wood_knock_3"), at("knew", 2.84), .3)
