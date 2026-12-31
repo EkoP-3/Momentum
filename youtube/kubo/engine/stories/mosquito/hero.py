@@ -3,7 +3,8 @@ Birim motorla aynı: Kubo 5 boy, yaw 0 = +y (kamera), +x = ekranın solu, yaw 90
 import math, os, random, sys
 HERE = os.path.dirname(os.path.realpath(__file__)); sys.path[:0] = [HERE, os.path.expanduser("~/town-story-engine/bounce/render")]
 import bpy
-import snack_stage as T, snack_kit as Q, sets as S, facegen as FG
+import snack_stage as T, snack_kit as Q, sets as S
+from PIL import Image
 from snack_stage import Vector, Matrix, Euler, Quaternion, emit_mat, rad, sm
 from snack_kit import P
 V = Vector
@@ -79,7 +80,7 @@ class Kubo:
     """lh/rh: hand targets in chest space (x: + is his right = screen left). lf/rf: soles in root space. pit/rol turn the whole body about the hips."""
     HIP, LEGS, ARMS = 1.95, (0.92, 0.88), (0.92, 0.86)
 
-    def __init__(self, K, keys, faces, mitts=1e9, helmet=1e9, blink=(), print_=None, scale=None, name="k", cols=None, fw=66):
+    def __init__(self, K, keys, faces, mitts=1e9, helmet=1e9, blink=(), print_=None, scale=None, name="k", cols=None, fw=57, av="kubo_k"):
         self.K = K; self.name, self.fw = name, fw; self.tr = Track(KB, keys); rig = K.c["rigs"][name]; sc = K.c["scene"]; sc.frame_set(1); bpy.context.view_layer.update(); self.o = {}
         keep = {}; col = rig["collection"]; joints = rig["joints"]
         for ob in list(col.objects):
@@ -117,7 +118,7 @@ class Kubo:
             fg, th, x = self.o[s + "fg"]
             for i, (e, e2) in enumerate(fg): K.bake(e, lambda t, i=i: dict(rot=(0, -x * self.tr(t)["f" + s] * 88 * (1 if self.tr(t)["f" + s] >= 0 else 0.3), 0) if False else (0, x * self.tr(t)["f" + s] * 88, 0))); K.bake(e2, lambda t: dict(rot=(0, x * max(0, self.tr(t)["f" + s]) * 92, 0)))
             K.bake(th, lambda t: dict(rot=(38 - 30 * self.tr(t)["f" + s], x * self.tr(t)["f" + s] * 58, 0))); K.show(self.bare[s], -1, mitts); K.show(self.mitt[s], mitts)
-        self._face(faces, blink); self.helmet(helmet); self.print = None
+        self.face_av = av; self._face(faces, blink); self.helmet(helmet); self.print = None
         if print_ is not None: self.handprint(print_)
 
     def _solve(self, scale):
@@ -139,13 +140,12 @@ class Kubo:
 
     def _face(self, faces, blink):
         K = self.K; D = os.path.join(os.environ.get("TMPDIR", "/tmp"), "mqface_%s_%s_%d" % (K.a["shot"], self.name, os.getpid())); os.makedirs(D, exist_ok=True)
-        for f, t in K.ts():
-            c = FG.track(t, faces)
-            for b in blink:
-                u = abs(t - b) / 0.09
-                if u < 1: c = dict(c, top=max(c["top"], (1 - u) * 1.0))
-            FG.draw(c).save("%s/f%04d.png" % (D, f))
-        r, n, w, z0, z1 = 0.606, 28, rad(self.fw), -0.08, 1.12; vs, fs, uv = [], [], []
+        A = os.path.join(T.AV if hasattr(T, "AV") else os.path.expanduser("~/town-story-engine/assets/avatars_classic"), self.face_av, "faces"); IM = {}
+        for f, t in K.ts():                                                     # classic Roblox faces, swapped as they are: no drawn or blended expressions
+            n = [k[1] for k in faces if k[0] <= t + 1e-6][-1]
+            if n not in IM: IM[n] = Image.open("%s/%s.png" % (A, n)).convert("RGBA").resize((512, 512), Image.LANCZOS)
+            IM[n].save("%s/f%04d.png" % (D, f), compress_level=1)
+        r, n, w, z0, z1 = 0.606, 28, rad(self.fw), -0.12, 1.08; vs, fs, uv = [], [], []
         for i in range(n + 1): u = i / n; a = (0.5 - u) * 2 * w; vs += [(r * math.sin(a), r * math.cos(a), z0), (r * math.sin(a), r * math.cos(a), z1)]
         for i in range(n): fs.append((2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2)); uv += [(i / n, 0), (i / n, 1), ((i + 1) / n, 1), ((i + 1) / n, 0)]
         me = bpy.data.meshes.new("kface"); me.from_pydata(vs, [], fs); l = me.uv_layers.new(name="UVMap")
