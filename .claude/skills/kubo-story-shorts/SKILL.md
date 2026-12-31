@@ -102,3 +102,7 @@ Konu ararken önce bunları dene. Videodaki "her zaman tutar" sözü o kişinin 
 - **Render:** 8 dakika = 84 çekim, 9 yardımcı oturumla yaklaşık 4 saat. Arka plan komutu 2 saatte kesilir, aynı komut kaldığı yerden sürer. Eksik çekimlerin dışındaki bölümler beklerken birleştirilir.
 - **Yayından sonra:** izlenme grafiğindeki tek en büyük düşüş bulunur, notu sonraki senaryoya girer.
 - Örnek ve araçlar: `youtube/kubo/engine/stories/market-tricks/` (`shots.py` zaman, `story.py` 3D, `pages.py` 2D, `transitions.py` + `compose.py` geçiş ve kurgu, `score.py` + `sound.py` ses, `helper_render.sh` yardımcı oturum).
+
+## Fikir ve izlenme ölçümü
+- Fikir seçerken ham izlenmeye değil, videonun kendi kanalının ortancasını kaç kat geçtiğine bak: `python3 -I youtube/kubo/engine/tools/kanal_tutanlar.py @kanal`. YouTube araması ve Reddit bu ortamda kapalı.
+- Kullanıcı izleyici tutma verisi atarsa tek en büyük düşüşü bul ve bir sonraki videoda yalnız onu düzelt.
