@@ -10,6 +10,7 @@ Kullanıcıyla Türkçe konuş; senaryo İngilizce (global kanal). Sahne kurma, 
 ## Bölüm
 - **Seri:** Kubo olayın içindedir; dışarıdan anlatmaz, yaşar.
 - **Konu:** tek kurallı kurgu kasaba hikâyesi ya da merak uyandıran gerçek olay; tarih şart değil (kullanıcı, 26 Aralık).
+- **Fikir kütüphanesi:** `youtube/kubo/fikirler.md` (31 Aralık araştırması, 34 fikir, tutan kalıpların rakamları). Yeni konu önce buradan seçilir; yapılan işaretlenir.
 - **Sade tut:** tek kural, tek mekân, en çok iki ana karakter. Garbo (iki ülke, 27 casus) kullanıcıya karışık geldi. Kullanıcı Emu Savaşı'nı "saçma" buldu. Kullanılmış konular `youtube/kubo/stories/` altındaki klasör adlarıdır, tekrar etme.
 - **Süre:** 45–55 sn, yaklaşık 900 karakter. Kullanıcı farklı süre isterse o geçerli.
 - **Kubo:** aşağıdaki "Kubo'nun görünüşü" bölümüne bak.
