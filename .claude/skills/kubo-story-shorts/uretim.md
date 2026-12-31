@@ -75,6 +75,8 @@ Kamera (`shots`): `"via": "whip"` / `"fly"`, `"handheld": 0.6-1.0`, `"track": "s
 - 476 kare, bir makine ve 3 yardımcıyla 1 saat 50 dakikada bitti. Bu makine tek işle (`JOBS=1`) kareyi yaklaşık 20 sn'de çiziyor.
 
 ## Eklemli kukla ve süper kahraman savaşı (mosquito)
+- Kullanıcı notu: bu parçalı gövde istediği şey değildi. Ne kastettiği netleşene kadar normal bölümlerde eski Kubo gövdesi kullanılır.
+- Konuşmasız aksiyon Shorts'ta üstte 2-3 kelimelik, hikâyeyle değişen bir başlık olur (`compose.py` içindeki `TITLES`). Önemli hareket yandan ve açıkta gösterilir, karakterin sırtının arkasında kalmaz.
 - `engine/stories/mosquito/hero.py`: motor iskeleti yerine parça parça eklemli kukla (dirsek, diz, parmak), sivrisinek, kumaş pelerin (`Cape`), kamera ve efektler (halka, kıvılcım, tüy, ışın). Dövüş gibi geniş hareketli işlerde bunu kullan.
 - Yüz her zaman klasik Roblox seti, yüz değişimi tek karede. Çizilmiş yeni mimik denendi, kullanıcı reddetti.
 - Sahne içi kamera kesmesini motora bildir (`frames[i]["cut"]`, `hero.camera` yapıyor); yoksa hareket bulanıklığı iki açıyı üst üste bindirir. Poz sıçraması da aynı kareye denk gelmeli.

@@ -45,7 +45,7 @@ def final():
 if __name__ == "__main__":
     dr = sys.argv[1] == "taslak"; out = sys.argv[-1]; wav = out + ".wav"; x = sound.build(); wavfile.write(wav, sound.SR, (x / np.abs(x).max() * 32000).astype("int16"))
     I = float(subprocess.run(["ffmpeg", "-hide_banner", "-i", wav, "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr.rsplit("I:", 1)[1].split("LUFS")[0])
-    p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1080x1920", "-r", str(FPS), "-i", "-", "-i", wav, "-af", "volume=%.2fdB,aresample=176400,alimiter=limit=0.70:level=0:attack=2:release=60,aresample=44100" % (-17 - I), "-vf", "unsharp=5:5:0.3", "-c:v", "libx264", "-crf", "24" if dr else "17", "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "aac", "-aac_coder", "fast", "-b:a", "256k", "-shortest", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
+    p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1080x1920", "-r", str(FPS), "-i", "-", "-i", wav, "-af", "volume=%.2fdB,aresample=176400,alimiter=limit=0.70:level=0:attack=2:release=60,aresample=44100" % (-17 - I), "-vf", "unsharp=5:5:0.3", "-c:v", "libx264", "-crf", "24" if dr else "19", "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "aac", "-aac_coder", "fast", "-b:a", "256k", "-shortest", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
     n = 0
     for a in (draft(sys.argv[2]) if dr else final()): p.stdin.write(dress(LUT[a], n / FPS)); n += 1
     p.stdin.close(); p.wait(); os.remove(wav); print(n, "kare", round(n / FPS, 2), "sn, ham ses", I)
