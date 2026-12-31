@@ -1,0 +1,9 @@
+const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path');
+const [,,out,list,qs='']=process.argv; // list: smack:1,30 or smack:1-108
+(async()=>{const root=__dirname,sv=http.createServer((q,r)=>{const p=path.join(root,decodeURIComponent(q.url.split('?')[0]));if(!p.startsWith(root)||!fs.existsSync(p)||fs.statSync(p).isDirectory()){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':{'.html':'text/html','.js':'text/javascript','.json':'application/json','.png':'image/png'}[path.extname(p)]||'application/octet-stream'});fs.createReadStream(p).pipe(r)}).listen(0,'127.0.0.1');
+await new Promise(r=>sv.on('listening',r));fs.mkdirSync(out,{recursive:true});
+const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']}),p=await b.newPage({viewport:{width:1080,height:1920}});p.setDefaultTimeout(0);p.on('console',m=>{const t=m.text();if(!/GPU stall|GroupMarker/.test(t))console.log('>',t.slice(0,600))});p.on('pageerror',e=>console.log('ERR',e.message));
+const jobs=list.split(';').flatMap(x=>{const[n,r]=x.split(':');return r.split(',').flatMap(y=>{const[a,z]=y.split('-').map(Number);return Array.from({length:(z||a)-a+1},(_,i)=>[n,a+i])})});
+await p.goto(`http://127.0.0.1:${sv.address().port}/index.html?scenes=${[...new Set(jobs.map(j=>j[0]))]}&${qs}`);await p.evaluate(()=>window.ready);let T=0;
+for(const[n,f]of jobs){const o=path.join(out,`${n}_${String(f).padStart(4,'0')}.png`);const w0=Date.now();const r=await p.evaluate(([n,f])=>window.shot(n,f),[n,f]);r.t=Date.now()-w0;fs.writeFileSync(o,Buffer.from(r.url.split(',')[1],'base64'));T+=r.t;console.log(n,f,(r.t/1000).toFixed(1)+'s',r.err||'')}
+console.log('avg',(T/1000/jobs.length).toFixed(2));await b.close();sv.close()})().catch(e=>{console.log('FAIL',e.message);process.exit(1)});
