@@ -73,3 +73,11 @@ Kamera (`shots`): `"via": "whip"` / `"fly"`, `"handheld": 0.6-1.0`, `"track": "s
 - Uzun videonun setleri yeniden kullanılır, sahneler dikey kadraj için ayrıca kurulur. Örnek: `engine/stories/market-promo/` (`preview.sh`, `helper_render.sh`, `compose.py`).
 - Dikeyde yan yana iki eşya ancak x=±2 içinde sığar; ekran ve fişleri Kubo'ya yaklaştır.
 - 476 kare, bir makine ve 3 yardımcıyla 1 saat 50 dakikada bitti. Bu makine tek işle (`JOBS=1`) kareyi yaklaşık 20 sn'de çiziyor.
+
+## Eklemli kukla ve süper kahraman savaşı (mosquito)
+- `engine/stories/mosquito/hero.py`: motor iskeleti yerine parça parça eklemli kukla (dirsek, diz, parmak), sivrisinek, kumaş pelerin (`Cape`), kamera ve efektler (halka, kıvılcım, tüy, ışın). Dövüş gibi geniş hareketli işlerde bunu kullan.
+- Yüz her zaman klasik Roblox seti, yüz değişimi tek karede. Çizilmiş yeni mimik denendi, kullanıcı reddetti.
+- Sahne içi kamera kesmesini motora bildir (`frames[i]["cut"]`, `hero.camera` yapıyor); yoksa hareket bulanıklığı iki açıyı üst üste bindirir. Poz sıçraması da aynı kareye denk gelmeli.
+- Döngü sonunun son karesini ayrıca kontrol et: pelerin son karede başa dönüp leke bırakabiliyor.
+- **Yarıda kalan çizim:** `run.py` yeniden başlayınca biten kareleri siler. Önce kareleri başka klasöre taşı, `SHIM_KEEP=<klasör>` ile başlat. Arka plan işi en fazla 2 saat sürebilir; bir işe 180 kareden fazla verme (yaklaşık 33 sn/kare).
+- Müzik: `mqscore.py` nota listesi → MIDI → fluidsynth (FluidR3). Özgün, telif derdi yok.

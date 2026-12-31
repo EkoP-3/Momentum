@@ -25,7 +25,7 @@ Kullanım: seçilen fikrin yanına `→ yapıldı (klasör)` yaz, yayından sonr
 
 | # | Fikir | İlk kare | Nasıl büyür | Son | Set |
 |---|---|---|---|---|---|
-| A1 | **1 Mosquito vs Me at 3 AM** | Uyuyan Kubo'nun kel kafasında sivrisinek, ŞAK | Işık aç: yok. Kapat: bzzz. Terlik, cibinlik, süpürge; oda harabe | Pes edip kolunu uzatır, sinek üstünü örter. Camda bütün aile çatal bıçakla | Yatak odası var |
+| A1 | **1 Mosquito vs Me at 3 AM** → yapıldı (mosquito) | Uyuyan Kubo'nun kel kafasında sivrisinek, ŞAK | Işık aç: yok. Kapat: bzzz. Terlik, cibinlik, süpürge; oda harabe | Pes edip kolunu uzatır, sinek üstünü örter. Camda bütün aile çatal bıçakla | Yatak odası var |
 | A2 | **1 mm Left vs 1 mm Right** (duş) | Kubo duşta, eli muslukta | Sağa 1 mm: lav. Sola 1 mm: buzul, penguen | Tam ayarı bulur, mutluluk; biri sifonu çeker | Yeni küçük banyo |
 | A3 | **Turning Off The Downstairs Light** | Parmak düğmede, arkası zifiri karanlık | Tık. Merdivende roket gibi koşu, gölgeler uzar | Yatağa dalar, güvende. Canavar yorganın öbür ucunda, o da korkmuş | Koridor + merdiven |
 | A4 | **The Blanket Rule** | Yatağın altından pençe çıkar, ayak açıkta | Ayak içeri: canavar durmak zorunda, kural kitabına bakar. Bir parmak çıkar: yine gelir | Kubo sıcaklar, canavar vantilatör tutar: "bir ayak çıkar" | Yatak odası var |
