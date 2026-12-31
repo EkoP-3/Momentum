@@ -185,6 +185,43 @@ def mom(K):
     camera(K, [(0, [(0, 6.6, 10.6, 5.4, -1.0, -2, 4.1, 48, 0), (a, 6.3, 10.0, 5.3, -.9, -2, 4.2, 47, 0)]), (a, [(a, -2.4, 6.6, 4.6, -5.0, -1.4, 4.1, 34, 0), (b, -1.6, 7.4, 4.6, -4.0, .6, 4.1, 34, 0)]), (b, [(b, 6.3, 8.8, 5.6, 2.1, .6, 5.1, 40, 0), (cl, 6.1, 8.4, 5.6, 2.1, .6, 5.2, 39, 0), (3.6, 6.1, 8.2, 5.7, 2.2, .2, 5.4, 38, 0), (4.5, 5.3, 7.2, 5.9, 2.35, -.6, 5.7, 34, 0)])], shakes=[(cl, .12, .25)], hand=.012, fstop=9)
 
 
+def slipper(K):
+    """House slipper: grip at the heel (origin), toe along -z, sole normal = y."""
+    e = Q.empty("slip"); so, up, wh = P("#1fb8b0", .6), P("#ffd23a", .8), P("#fff6e6", .95)
+    for i, (z, w) in enumerate(((-.05, .62), (-.45, .62), (-.95, .72), (-1.35, .70))): ball("sl%d" % i, .5, so, e, (0, 0, z), (w, .17, .62))
+    rbox("sls", (0, 0, -.7), (.60, .16, 1.2), so, e, .07); [ball("st%d" % i, .5, up, e, (0, .10, -1.05 - .16 * i), (.86, .52, .34)) for i in range(3)]; ball("pom", .19, wh, e, (0, .40, -1.12)); return e
+
+
+def smack(K):
+    """The arch enemy is a crumb. Mom brings a slipper. One hit."""
+    b, c, d, hit = 1.2, 2.2, 3.65, 2.86; day(K); door(K, glow=500); XB = (2.45, -1.2, 1.97); P0, P1 = V((.42, 1.75, 5.45)), V((.92, 1.9, 5.25))
+    k = Kubo(K, [(0, dict(p=XB, yaw=20, ht=-14, tp=8, hip=(0, 0, -.2), lf=(-.7, .5, 0), rf=(.7, -.5, 0), lh=(-.45, 1.25, -.35), rh=(.75, .95, -.45), fl=1, fr=1)), (.5, dict(ht=-16, hn=2)), (b, dict(ht=-18, hn=4, yaw=20)), (c, dict(p=(2.8, -1.2, 1.97), yaw=30, ht=-12, hn=0), "h"), (hit, dict(tp=6, hn=0)), (hit + .06, dict(tp=-10, hn=-10, hq=-.06), "o"), (hit + .3, dict(tp=-3, hn=-4, hq=0)), (4.5, dict(ht=-20))], [(0, "worried"), (.55, "shock"), (c, "worried"), (hit, "pain", .02), (hit + .30, "shock", .05)], helmet=0, mitts=0, blink=[.3])
+    nz = lambda t: (lambda q, w: frame(q, q + w, V((0, 0, 1))))((k.at("lh", t, (0, 0, -.35)) + k.at("rh", t, (0, 0, -.35))) / 2, (k.mat("chest", t).to_3x3() @ V((-.25, 1, .05))).normalized())  # noqa: E731
+    vacuum(K, k, lambda t: k.mat("chest", t), nz); cape(K, k, lambda t: V((0, 0, 0)))
+    jit = lambda t: V((.06 * math.sin(t * 6), .04 * math.sin(t * 9), .06 * math.sin(t * 7.3)))  # noqa: E731
+    mz = [(0, dict(ARMS, size=.16, yaw=-18, lid=.45, hn=0)), (.45, dict(hn=0)), (.6, dict(hn=14), "b"), (.95, dict(hn=-4)), (c - .01, dict(size=.17, yaw=-18)), (c, dict(size=.30, yaw=60, lid=.3, eye=1.0), "h"), (hit - .22, dict(yaw=60, lid=.3)), (hit - .12, dict(yaw=88, lid=-.1), "o"), (hit, dict(size=.30)), (hit + .05, dict(size=.28))]
+    fall = lambda t: P1 + V((3.4 * (t - hit), .6 * (t - hit), 3.0 * (t - hit) - 10 * (t - hit) ** 2))  # noqa: E731
+    mz += [(i / 24, dict(p=tuple((P0 if i / 24 < c else P1) + jit(i / 24) if i / 24 <= hit else fall(i / 24)), pit=0 if i / 24 <= hit else 900 * (i / 24 - hit)), "h" if abs(i / 24 - c) < .03 else "l") for i in range(int(4.5 * 24) + 1)]
+    Mozz(K, mz, cape_on=False)
+    w = steps(b, 2, .30, amp=.4); pM = (-1.0, 2.15, 0)
+    up = dict(lh=(-1.22, .95, .55)); wind = dict(lh=(-1.05, .25, 2.0), tw=6, tp=-8); hitp = dict(lh=(-.55, 1.62, 1.18), tw=-22, tp=12); blow = dict(lh=(-1.50, .85, .0), ht=-14)
+    m = Kubo(K, [(0, dict(STAND, p=(-5.0, -1.2, 0), yaw=-30, lh=(-1.5, .3, -1.1), rh=(1.5, .1, -1.1), el=(-1, -.4, -.2), er=(1, -.4, .3))), (b, dict(p=(-5.0, -1.2, 0), lh=(-1.5, .3, -1.1)))] + w + [(b + .16, dict(lh=(-1.5, .4, -1.0))), (b + .46, up, "b"), (c - .01, dict(p=(-4.45, -.3, 0), yaw=-30, hn=4)), (c - .01, up),
+        (c, dict(p=pM, yaw=-72, lf=(-.45, .55, 0), rf=(.45, -.55, 0), hip=(0, 0, -.12), lfp=0, rfp=0, hn=-6, **wind), "h"), (hit - .14, dict(wind, lh=(-1.05, .32, 1.98), tp=-10)), (hit, hitp, "i"), (hit + .12, dict(lh=(-.45, 1.60, .85), tp=15)), (hit + .5, dict(lh=(-.5, 1.55, .85), tp=8, tw=-14)),
+        (d, dict(p=pM, yaw=-14, lf=(-.42, 0, 0), rf=(.42, 0, 0), hip=(0, 0, 0), tp=0, tw=0, hn=2, **blow), "h"), (d + .22, dict(hn=-8, hq=.03)), (d + .40, dict(hn=7, hq=-.02), "o"), (4.5, dict(hn=3, hq=0, lh=(-1.50, .85, .02)))], [(0, "smug"), (c, "epic"), (d, "smug")], name="m", cols=MOMC, blink=[b + .7, d + .75])
+    sl = slipper(K); gp = lambda t: m.at("lh", t, (0, 0, -.38)); A = val((b, 0), (b + .16, 0), (b + .46, 1, "b")); W = val((c, 0), (hit - .14, 0), (hit, 1, "i"), (hit + .12, 1.12), (d, 1.1))  # noqa: E731
+    def M(t):
+        a = gp(t)
+        if t < c: u = A(t); q = V((-.15, .55 * (1 - u), -1 * (1 - u) + 1.0 * u)); fw = V((.45, 1, .15))
+        elif t < d: u = W(t); aim = (P1 - gp(hit)).normalized(); th = u * 1.0; q = V((-.30, .10, 1)).normalized().lerp(aim, th) if th <= 1 else aim + V((0, 0, -(th - 1) * 2.4)); fw = V((q.z, .35, -q.x))
+        else: q = V((.16, .10, 1)); fw = V((.35, 1, 0))
+        return frame(a, a + q.normalized(), fw)
+    hold(K, sl, M, t0=b)
+    ring(K, hit, P1, "#fff3b0", 2.0, .30, w=.09); ring(K, hit + .04, P1, "#ffffff", 1.2, .22); burst(K, hit, P1, 20, "#ffd23a", 7, .085, .42, seed=5); T.puff(K, hit, tuple(P1), 6, .8, .13, seed=3, up=.1)
+    tip = gp(d + .3) + V((.22, .30, 1.45)); T.puff(K, d + .38, tuple(tip), 5, .55, .10, seed=6, up=.25)
+    light(K, "mk", (1.5, 8, 6.5), "#fff0dc", 260, "AREA", 3, aim=(-1, 2, 4.6))
+    camera(K, [(0, [(0, .5, 7.0, 5.5, 1.35, -.2, 5.25, 40, 0), (b, .55, 6.2, 5.5, 1.25, -.2, 5.28, 39, 0)]), (b, [(b, -2.3, 6.8, 4.7, -5.0, -.7, 4.45, 42, 0), (c, -2.5, 6.1, 4.7, -4.85, -.5, 4.75, 42, 0)]), (c, [(c, .35, 11.4, 5.0, .22, 0, 4.85, 51, 0), (hit, .4, 10.9, 5.0, .3, 0, 4.9, 50, 0), (d, .4, 10.6, 5.0, .35, 0, 4.85, 50, 0)]), (d, [(d, -.75, 8.6, 4.9, -1.35, 2, 4.6, 43, 0), (4.5, -.8, 8.1, 4.9, -1.35, 2, 4.65, 42, 0)])], shakes=[(hit, .22, .32)], hand=.010, fstop=11)
+
+
 def exit(K):
     """The real hero leaves. She has a cape too."""
     a, off = 1.55, 2.15; lit = lambda t: 1.0 if t < off else 0.0  # noqa: E731

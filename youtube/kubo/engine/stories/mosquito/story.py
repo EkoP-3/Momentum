@@ -3,11 +3,11 @@ import importlib.util, os
 HERE = os.path.dirname(os.path.realpath(__file__))
 sp = importlib.util.spec_from_file_location("qt3", os.path.join(HERE, "..", "quiet-3am", "story.py")); Y = importlib.util.module_from_spec(sp); sp.loader.exec_module(Y)
 anim, pose, cam, actor, face = Y.anim, Y.pose, Y.cam, Y.actor, Y.face
-ORDER = [("land", 2.5), ("lamp", 3.0), ("suit", 4.25), ("duel", 3.0), ("slowmo", 4.0), ("hits", 3.25), ("bite", 3.25), ("clash", 5.0), ("mom", 4.5), ("exit", 2.75), ("night", 4.5)]
+ORDER = [("land", 2.5), ("lamp", 3.0), ("suit", 4.25), ("duel", 3.0), ("slowmo", 4.0), ("hits", 3.25), ("bite", 3.25), ("clash", 5.0), ("mom", 1.5), ("smack", 4.5), ("exit", 2.75), ("night", 4.5)]
 TEST = [("test", 1.0)]
 SETS = {n: "mq_room" for n, _ in ORDER + TEST}
 LK = dict(base="hall", exposure=0.0, contrast=0.16, sat=1.08)
-MOM = ("mom", "exit")
+MOM = ("mom", "smack", "exit")
 
 
 def build():

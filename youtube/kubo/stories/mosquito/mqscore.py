@@ -3,7 +3,7 @@ python mqscore.py ÇIKTI.wav"""
 import os, subprocess, sys, tempfile
 import mido
 SF = "/usr/share/sounds/sf2/FluidR3_GM.sf2"
-ORDER = [("land", 2.5), ("lamp", 3.0), ("suit", 4.25), ("duel", 3.0), ("slowmo", 4.0), ("hits", 3.25), ("bite", 3.25), ("clash", 5.0), ("mom", 4.5), ("exit", 2.75), ("night", 4.5)]
+ORDER = [("land", 2.5), ("lamp", 3.0), ("suit", 4.25), ("duel", 3.0), ("slowmo", 4.0), ("hits", 3.25), ("bite", 3.25), ("clash", 5.0), ("mom", 1.5), ("smack", 4.5), ("exit", 2.75), ("night", 4.5)]
 S0, _t = {}, 0.0
 for n, d in ORDER: S0[n] = _t; _t += d
 TOTAL = _t
@@ -61,7 +61,10 @@ def notes():
     for t, d, r in ((1.05, .85, 38), (1.9, .9, 34), (2.8, .9, 41), (3.7, .5, 43), (4.2, .4, 45), (4.6, .38, 46)): n("tuba", (r, r + 7), a + t, d, 104); n("choir", (r + 24, r + 28 if r in (34, 41) else r + 27, r + 31), a + t, d, 104)
     for j, p in enumerate((70, 72, 73, 74, 76, 77, 79, 81)): n("brass", (p - 12, p), a + 3.18 + j * .222, .2, 112 + j)
     # mom: the same theme, two centimetres tall
-    a = at("mom"); theme("box", a + .12, .30, 74, 12, 9, 1.3); n("pizz", 50, a + .12, .3, 52); n("pizz", 57, a + 1.02, .3, 52); n("box", 86, a + 3.22, .6, 70); n("box", (81, 89), a + 3.42, .9, 74); n("harp", (62, 66, 69), a + 3.42, 1.0, 64)
+    a = at("mom"); theme("box", a + .12, .30, 74, 12, 9, 1.3); n("pizz", 50, a + .12, .3, 52); n("pizz", 57, a + 1.02, .3, 52)
+    # smack: she reaches for the slipper, a western sting, one hit, one little ta-da
+    a = at("smack"); n("pizz", (74, 77), a + .55, .25, 56); n("bell", 50, a + 1.22, 1.0, 92); n("whistle", (74, 79), a + 1.5, .22, 84); n("whistle", 74, a + 1.75, .40, 84); n("timp", 38, a + 1.22, .5, 84); n("trem", (50, 57), a + 2.2, .62, 66)
+    roll(a + 2.2, a + 2.8, 40, 84); boom(a + 2.86, 108); n("brass", (50, 57, 62), a + 2.86, .32, 100); n("pizz", (62, 69), a + 3.35, .3, 60); n("harp", (62, 66, 69, 74), a + 3.68, .8, 74); n("box", (81, 86, 89), a + 4.02, .5, 70)
     # exit: she gets the real theme, quietly noble
     a = at("exit"); theme("horn", a, .24, 82, 0, 9); n("strings", (50, 57, 65), a, 1.3, 66); n("strings", (46, 58, 65), a + 1.3, .9, 66); n("timp", 38, a, .5, 60); n("box", 86, a + 2.25, .5, 58)
     # night: lullaby, eyes, league, and back to the first frame

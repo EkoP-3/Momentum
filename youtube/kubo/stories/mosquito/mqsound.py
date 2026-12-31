@@ -47,7 +47,9 @@ def build():
     # clash
     vac = web("vacuum-cleaner-sound-effect", 2.0, 5.0); vac *= np.interp(np.arange(len(vac)) / SR, [0, .7, 5], [.15, 1, .7]); put(vac, at("clash", .15), .26, -.4); put(beamhum(3.92), at("clash", 1.05), .40)
     # mom
-    put(vac[int(2 * SR):int(5 * SR)] * np.interp(T(3.0), [0, .02, 2.4, 2.6, 3.0], [0, 1, 1, 0, 0]), at("mom"), .10, -.4); put(lib("ui_toggle_0"), at("mom", .02), .55, .5); put(buzz(3.0, 780, 760, .04, 9), at("mom"), .035); put(onset(web("clap")), at("mom", 3.02), .95)
+    put(vac[int(2 * SR):int(5 * SR)] * np.interp(T(3.0), [0, .02, 1.9, 2.5, 3.0], [0, 1, .8, 0, 0]), at("mom"), .10, -.4); put(lib("ui_toggle_0"), at("mom", .02), .55, .5); put(buzz(2.6, 780, 760, .04, 9), at("mom"), .05)
+    # smack
+    put(lib("cloth_2"), at("smack", 1.30), .45, .3); put(buzz(.66, 760, 800, .06, 15), at("smack", 2.2), .07); put(whoosh(.26, 400, 2400, 16), at("smack", 2.66), .5); put(onset(web("clap")), at("smack", 2.86), .95); put(lib("punch_2"), at("smack", 2.86), .6); put(buzz(.5, 900, 260, .03, 17), at("smack", 2.92), .10, -.3); put(whoosh(.38, 700, 3000, 18), at("smack", 4.0), .20)
     # exit
     for j in range(4): put(lib("step_carpet_%d" % j), at("exit", .1 + .36 * j), .35, .2)
     put(whoosh(1.2, 150, 600, 12), at("exit", .1), .22); put(lib("ui_toggle_2"), at("exit", 2.15), .6, .4)
