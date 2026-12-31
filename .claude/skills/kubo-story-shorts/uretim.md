@@ -3,6 +3,7 @@
 Kurulum ve dosyalar: `youtube/kubo/engine/README.md`. Son örnek bölüm: `engine/stories/garbo/` (plan) ve `stories/garbo/` (kurgu).
 
 Araçlar (`engine/tools/`): `kokoro_vo.py` (ses), `preview.sh` (sahnelerin küçük önizleme tablosu, `TMPDIR` ver), `lineup.py` (karakter sırası), `unpack_parts.py` (yardımcı oturum mp4'lerini kareye açar, sayıyı denetler), `blend_grade.py`. Kâğıt dünya parçaları: motorun `bounce/render/garbo_kit.py` dosyasındaki `poly()`.
+- Yedek ses: Caramel-2 (`engine/tools/caramel_vo.py`, Apache-2.0, 48 kHz, tonlu). Tek denemede kelime atladı/ekledi: 4 deneme kullan, Whisper ile kontrol et. Kullanıcı seçene kadar varsayılan ses George. Kullanılırsa açıklamaya "Voice: Caramel-2 by Cloudy" yaz.
 
 ## Sıra
 1. `engine/setup.sh` motoru, avatarları ve Blender köprüsünü kurar.
