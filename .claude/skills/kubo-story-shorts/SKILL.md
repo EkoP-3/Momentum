@@ -83,7 +83,7 @@ Konu ararken önce bunları dene. Videodaki "her zaman tutar" sözü o kişinin 
 - Grafik nerede düşüyorsa orası onarılır: başta düşüyorsa kanca, ortada düşüyorsa boşluk ve tekrar, sonda düşüyorsa uzayan final. Her videoda tek şey değiştirilir, sonra grafikler karşılaştırılır.
 - Final şakası biter bitmez kes; son kare mümkünse ilk kareye bağlansın.
 - Aynı anda tek ana ses. Efektin etkisi önündeki ve ardındaki sessizlikten gelir.
-- Yüzler: `kubo_k/faces` içindeki gerçek Roblox seti (worried, shock, laugh, smug, epic, neutral, evil, joy). Yeni çizim yüz ve kafa esnetme yok.
+- Yüzler: `kubo_k/faces` içindeki gerçek Roblox seti (worried, shock, laugh, smug, epic, neutral, evil, joy). Yeni çizim yüz ve kafa esnetme yok; "mimik önemli" ya da "kurallardan kop" dense bile bu değişmez (kullanıcı, 31 Aralık: değişince saçma duruyor). Duygu yüz değiştirerek, kafa ve beden hareketiyle verilir.
 - Karakter genel planda kadraj yüksekliğinin yarısı kadar olsun; kollar yüzü kapatmasın.
 - MyInstants sesleri depoya girmez, `fetch_sounds.sh` ile indirilir. Film ya da dizi müziği kullanma (telif).
 - Mekân gerçek bir yer gibi dursun, dekor gibi değil: kamera duvara dik değil açılı baksın, tavan ve köşe görünsün, yaşanmışlık eşyası olsun (ayakkabı, çamaşır, paspas, kapı).
