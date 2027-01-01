@@ -33,11 +33,27 @@ def button(K, x, y, press, robot=True):
     t0 = press + 0.17 if press is not None else 1e9; K.bake(b, lambda t: dict(loc=(x - 0.72, y, DZ + 0.19 - (0.11 if t0 <= t < t0 + 0.22 else 0))))
 
 
+def glass(name, c, al, rough=0.05):
+    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]; b.inputs["Base Color"].default_value = S.hexc(c) if hasattr(S, "hexc") else (*[((int(c[i:i + 2], 16) / 255) ** 2.2) for i in (1, 3, 5)], 1); b.inputs["Roughness"].default_value = rough; b.inputs["Coat Weight"].default_value = 0.6
+    mx, tr = nt.nodes.new("ShaderNodeMixShader"), nt.nodes.new("ShaderNodeBsdfTransparent"); mx.inputs[0].default_value = al; nt.links.new(tr.outputs[0], mx.inputs[1]); nt.links.new(b.outputs[0], mx.inputs[2]); nt.links.new(mx.outputs[0], nt.nodes["Material Output"].inputs["Surface"]); return m
+
+
+def ball(name, loc, scale, m, par, seg=20):
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=seg, ring_count=seg // 2, radius=1, location=(0, 0, 0)); o = bpy.context.object; o.name = name; o.data.materials.append(m); o.location = loc; o.scale = scale; o.parent = par; [setattr(q, "use_smooth", True) for q in o.data.polygons]; return o
+
+
 def bowl(K, x, y, z, sc=1.0):
-    """Gary'nin akvaryumu; balık yavaşça sağa sola yüzer."""
-    g = Q.empty("gf", (x, y, z)); g.scale = (sc,) * 3; Q.lathe("bw", [(0, 0.02), (0.45, 0.02), (0.66, 0.35), (0.66, 0.62), (0.50, 0.90)], P("#a9dcf2", 0.06, coat=0.8), g, 34); Q.lathe("wt", [(0, 0.78), (0.58, 0.78)], P("#5fb6e0", 0.1), g, 34); f = Q.empty("gfs", parent=g)
-    for q, l, d, c in (("gb", (0, 0.66, 0.5), (0.42, 0.08, 0.24), "#f07f22"), ("gt", (0.28, 0.66, 0.5), (0.16, 0.05, 0.28), "#f5a04a"), ("ge", (-0.12, 0.71, 0.54), (0.05, 0.02, 0.05), "#111111")): o = S.box(q, l, d, P(c, 0.4), bevel=min(d) * 0.4); o.parent = f
-    K.bake(f, lambda t: dict(loc=(0.10 * math.sin(t * 1.5), -0.02, 0.05 * math.sin(t * 2.3)), rot=(0, 5 * math.sin(t * 2.3), 0)))
+    """Gary'nin akvaryumu: saydam cam, çakıl, bitki ve içinde yüzen gerçek biçimli balık; gittiği yöne döner."""
+    g = Q.empty("gf", (x, y, z)); g.scale = (sc,) * 3; prof = [(0.34, 0.0), (0.46, 0.02), (0.64, 0.24), (0.69, 0.46), (0.62, 0.70), (0.47, 0.86), (0.50, 0.92)]
+    Q.lathe("gr", [(0, 0.03), (0.44, 0.03), (0.55, 0.15), (0.30, 0.20), (0, 0.18)], P("#d9b98a", 0.9), g, 30); R_ = random.Random(2)
+    for i in range(16): a, r = i * 2.4, 0.12 + 0.022 * i; ball("pb", (r * math.cos(a), r * math.sin(a), 0.19), (0.05, 0.05, 0.035), P(("#e8d3ac", "#b98f62", "#8fb3c4")[i % 3], 0.7), g, 10)
+    for i, (px, h) in enumerate(((-0.34, 0.42), (-0.27, 0.54), (-0.20, 0.36))): o = S.box("pl", (px, -0.18, 0.17 + h / 2), (0.055, 0.03, h), P("#3f9a5a", 0.6), bevel=0.012); o.parent = g; o.rotation_euler[1] = rad(-8 + 8 * i)
+    Q.lathe("wt", [(0, 0.74), (0.585, 0.74)], glass("wtr", "#bfe6f5", 0.35), g, 34); Q.lathe("bw", prof, glass("gls", "#a8dcf0", 0.20), g, 40); Q.lathe("rim", [(0.47, 0.90), (0.52, 0.90), (0.52, 0.94), (0.47, 0.94)], P("#d9f1fa", 0.1, coat=0.8), g, 40)
+    f = Q.empty("gfs", (0, 0.10, 0.47), g); O_, O2, Wh = P("#f5821f", 0.45), P("#ffab4d", 0.5), P("#fff3e2", 0.5)
+    ball("fb", (0, 0, 0), (0.215, 0.105, 0.145), O_, f); ball("fbl", (-0.02, 0, -0.045), (0.17, 0.095, 0.10), O2, f); tl = Q.empty("gft", (0.19, 0, 0), f)
+    for g_ in (-1, 1): ball("tl%d" % g_, (0.085, 0, 0.065 * g_), (0.105, 0.016, 0.05), O2, tl, 14).rotation_euler = (0, rad(-g_ * 34), 0); ball("ey%d" % g_, (-0.115, 0.078 * g_, 0.035), (0.040, 0.026, 0.040), P("#ffffff", 0.3), f, 14); ball("pu%d" % g_, (-0.124, 0.098 * g_, 0.035), (0.021, 0.014, 0.021), P("#141414", 0.3), f, 12)
+    ball("fd", (0.02, 0, 0.14), (0.10, 0.014, 0.06), O2, f, 14)
+    w = 0.9; K.bake(f, lambda t: dict(loc=(0.17 * math.sin(t * w), 0.10, 0.47 + 0.035 * math.sin(t * 1.7)), rot=(0, 0, 90 + 90 * math.tanh(3.0 * math.cos(t * w)) + 5 * math.sin(t * 7)))); K.bake(tl, lambda t: dict(rot=(0, 0, 20 * math.sin(t * 7))))
 
 
 def mugs(n):

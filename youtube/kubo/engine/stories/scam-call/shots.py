@@ -32,7 +32,7 @@ ORDER = [c[0] for c in CUTS]; PART = [p for n in ORDER for p in n.split("+")]; H
 
 
 def build():
-    st = [max(0.0, round(((at(c[1], None, 1, True) if c[2] == "$" else at(c[1], c[2], c[4] if len(c) > 4 else 1)) - c[3]) * FPS) / FPS) for c in CUTS]; total = round((VO[-1]["end"] + 9.5) * FPS) / FPS; out = {}
+    st = [max(0.0, round(((at(c[1], None, 1, True) if c[2] == "$" else at(c[1], c[2], c[4] if len(c) > 4 else 1)) - c[3]) * FPS) / FPS) for c in CUTS]; total = round((VO[-1]["end"] + 6.5) * FPS) / FPS; out = {}
     for i, n in enumerate(ORDER):
         e = st[i + 1] if i + 1 < len(st) else total; assert e - st[i] >= 0.4, (n, st[i], e); out[n] = (st[i], round(e - st[i], 4))
     return out, total

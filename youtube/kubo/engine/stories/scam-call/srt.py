@@ -5,6 +5,8 @@ def ts(t): m = int(round(t * 1000)); return "%02d:%02d:%02d,%03d" % (m // 360000
 C = []
 for L in VO:
     cur = []; W = [list(w) for w in L["words"]]; T = [x for x in L["text"].split() if re.search(r"\w", x)]
+    for i in range(len(W) - 1, 0, -1):                                                         # "Kubo" + "'s" -> "Kubo's"
+        if W[i][0].startswith("'"): W[i - 1][0] += W[i][0]; W[i - 1][2] = W[i][2]; del W[i]
     if len(T) != len(W): print("kelime sayısı farklı:", L["i"], T, [w[0] for w in W])
     else: [w.__setitem__(0, t) for w, t in zip(W, T)]
     def flush():
@@ -16,7 +18,7 @@ for L in VO:
     flush()
 C.sort()
 for i, c in enumerate(C):
-    nxt = C[i + 1][0] if i + 1 < len(C) else c[1] + 1; c[1] = max(c[1], min(nxt - 0.04, max(c[1] + 0.25, c[0] + 1.0)))
+    nxt = C[i + 1][0] if i + 1 < len(C) else c[1] + 1; c[1] = min(nxt - 0.04, max(c[1] + 0.25, c[0] + 1.0))
 if __name__ == "__main__":
     with open(sys.argv[1], "w") as f:
         for i, (a, b, t) in enumerate(C): f.write("%d\n%s --> %s\n%s\n\n" % (i + 1, ts(a), ts(b), "\n".join(textwrap.wrap(t, 42))))

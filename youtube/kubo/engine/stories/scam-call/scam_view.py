@@ -91,10 +91,16 @@ def card(side, yb, pic, k=0, name="view", emit=1.0, dz=0.0, wide=True):
 
 
 # ------------------------------------------------------------------ pencerede hayat: aynı anda tek yavaş olay
-def figure(name, col, skin="#d9a888", hair="#6b3a22", dim=0.8, s=1.0):
-    e = Q.empty(name); m = lambda c: emit_mat("fg_" + c.strip("#") + str(dim), c, dim)  # noqa: E731
-    for u, v, w, h, c in ((0, -0.45, 0.86, 1.0, col), (0, 0.32, 0.52, 0.54, skin), (0, 0.56, 0.58, 0.14, hair), (-0.30, 0.32, 0.10, 0.20, "#23262d"), (0.30, 0.32, 0.10, 0.20, "#23262d")): o = S.box("fgp", (u * s, 0.01 * (v > 0), v * s), (w * s, 0.03, h * s), m(c), bevel=0); o.parent = e
-    for g in (-1, 1): a = Q.empty(name + "_a%d" % g, (g * 0.50 * s, 0.02, -0.02 * s), e); o = S.box("fga", (0, 0, -0.38 * s), (0.24 * s, 0.03, 0.80 * s), m(col), bevel=0); o.parent = a
+def figure(name, col, skin="#e2b594", hair="#8a4a2a", dim=0.8, s=1.0, tie=None, headset=True):
+    """Uzaktaki Roblox insanı: gerçek oranlar, yumuşak kenar, kollar gövdeye bitişik, yüzü var. Kollar omuzdan döner."""
+    e = Q.empty(name); m = lambda c, k=1.0: emit_mat("fg_" + c.strip("#") + "%.3f" % (dim * k), c, dim * k); hd = Q.empty(name + "_h", (0, 0, 0), e); fc = Q.empty(name + "_f", (0, 0, 0), hd)  # noqa: E731
+    def bx(u, v, w, h, c, d, par, bv=0.04, k=1.0): o = S.box("fgp", (u * s, d, v * s), (w * s, 0.04, h * s), m(c, k), bevel=bv * s); o.parent = par; return o
+    bx(0, -0.52, 0.92, 1.00, col, 0.02, e)
+    if tie: bx(0, -0.34, 0.15, 0.58, tie, 0.05, e, 0.01)
+    bx(0, 0.28, 0.60, 0.58, skin, 0.06, hd, 0.10); [bx(g * 0.31, 0.32, 0.09, 0.34, hair, 0.05, hd, 0.02) for g in (-1, 1)]
+    if headset: bx(0, 0.60, 0.66, 0.06, "#23262d", 0.05, hd, 0.02); [bx(g * 0.37, 0.30, 0.09, 0.20, "#23262d", 0.08, hd, 0.02) for g in (-1, 1)]
+    [bx(g * 0.12, 0.32, 0.07, 0.11, "#1b1b1f", 0.10, fc, 0.02) for g in (-1, 1)]; bx(0, 0.13, 0.17, 0.05, "#1b1b1f", 0.10, fc, 0.01)
+    for g in (-1, 1): a = Q.empty(name + "_a%d" % g, (g * 0.68 * s, 0, -0.06 * s), e); bx(0, -0.24, 0.40, 0.52, col, 0.03, a, 0.04, 0.90); bx(0, -0.70, 0.38, 0.44, skin, 0.03, a, 0.05)
     return e
 
 
@@ -104,10 +110,12 @@ def life(K, n, yb, ev=None, tod="day", until_police=False):
     if tod == "morning":
         B = Batch("rent"); B.box((PX, y + 0.12, z3), (10.0, 0.05, 2.8), emit_mat("rn0", "#39424c", 0.8)); [B.box((PX - 5 + 2.5 * i, y + 0.18, z3), (0.14, 0.05, 2.8), emit_mat("rn1", "#d8ccb8", 0.7)) for i in range(1, 4)]; B.build(shadows=False); Q.quad("rentq", [(PX + 2.9, y + 0.3, z3 - 0.95), (PX - 2.9, y + 0.3, z3 - 0.95), (PX - 2.9, y + 0.3, z3 + 0.95), (PX + 2.9, y + 0.3, z3 + 0.95)], Q.image_mat("rentm", "sc_rent.png", 0.9, 0.8))
     else:
-        g = figure("garyfar", "#e3b84a", dim=dim); t0 = X_t0(n)
-        K.bake(g, lambda t: dict(loc=(PX + 0.8 + 3.0 * math.sin((t + t0) * 0.55 + ph) if n != "h_higary" else PX + 0.6, y + 0.2, z3 - 0.05 + 0.05 * abs(math.sin((t + t0) * 3.2)))))
-        if n == "h_higary":
-            for g_ in (-1, 1): a = bpy.data.objects["garyfar_a%d" % g_]; K.bake(a, lambda t, g_=g_: dict(rot=(0, g_ * (-18 if t < 0.9 else -150), 0)))
+        t0 = X_t0(n); g = figure("garyfar", "#e3b84a", dim=dim, tie="#3c6e8f"); hi = n == "h_higary"; wv = 0.5
+        K.bake(g, lambda t: dict(loc=(PX + 0.8 + (0 if hi else 1.35 * math.sin((t + t0) * wv + ph)), y + 0.27, z3 - 0.05 + 0.04 * abs(math.sin((t + t0) * 3.0))), rot=(0, 0 if hi else 1.5 * math.sin((t + t0) * 3.0), 0)))
+        if not hi: K.bake(bpy.data.objects["garyfar_f"], lambda t: dict(loc=(0.09 * math.tanh(4 * math.cos((t + t0) * wv + ph)), 0, 0)))                # yürüdüğü yöne bakar
+        for g_ in (-1, 1): a = bpy.data.objects["garyfar_a%d" % g_]; K.bake(a, lambda t, g_=g_: dict(rot=(0, g_ * -(6 + 148 * min(1, max(0, (t - 0.9) / 0.25))) if hi else g_ * -4 + 3 * math.sin((t + t0) * 3.0), 0)))
+        for i, (u, c, hr) in enumerate(((-3.4, "#c8742f", "#3a2a22"), (-1.6, "#5b6b86", "#6b3a22"), (3.2, "#8c2b2b", "#2a2320"))): o = figure("crew%d" % i, c, hair=hr, dim=dim * 0.92); o.location = (PX + u, y + 0.24, z3 - 0.16)       # masadaki ekip
+        B = Batch("front3"); tr = emit_mat("fr_t%.2f" % dim, "#dccfbb", dim * 0.86); [B.box((PX - 5 + 2.5 * i, y + 0.42, z3), (0.14, 0.05, 2.8), tr) for i in range(1, 4)]; B.box((PX, y + 0.40, z3 - 1.10), (10.0, 0.05, 0.62), emit_mat("fr_d%.2f" % dim, "#93a396", dim * 0.86)); B.build(shadows=False)     # doğrama ve masalar figürlerin önünde
     if ev == "bird":
         for i in range(2):
             b = Q.empty("bird%d" % i); m = emit_mat("brd", "#4a5568", 0.8); ws = []
@@ -115,8 +123,8 @@ def life(K, n, yb, ev=None, tod="day", until_police=False):
             for g_ in (-1, 1): w = Q.empty("bw%d%d" % (i, g_), (0, 0, 0.05), b); o = S.box("bwq", (0, g_ * 0.30, 0.30), (0.34, 0.05, 0.62), m, bevel=0); o.parent = w; ws.append((w, g_))
             K.bake(b, lambda t, i=i: dict(loc=(PX + 26 - 9.5 * (t + 0.3 * i) - 1.5 * i, y + 14, 15.0 + 0.9 * i + 0.8 * math.sin(t * 1.3 + i)), rot=(0, 6, 0))); [K.bake(w, lambda t, g_=g_, i=i: dict(rot=(g_ * 30 * math.sin(t * 9 + i), 0, 0))) for w, g_ in ws]
     if ev == "water":
-        g = figure("nb", "#7d8fb0", hair="#d8d4cc", dim=dim); x0, zb = 2.1, 13.0 - 0.0; K.bake(g, lambda t: dict(loc=(x0 + 0.9 * math.sin(t * 0.5), y + 1.0, zb), rot=(0, 3 * math.sin(t * 1.1), 0)))
-        a = bpy.data.objects["nb_a-1"]; K.bake(a, lambda t: dict(rot=(0, 62 + 6 * math.sin(t * 1.4), 0))); c = S.box("canw", (0, 0.05, -0.85), (0.5, 0.05, 0.36), emit_mat("cnw", "#4f8f7a", dim), bevel=0); c.parent = a
+        g = figure("nb", "#7d8fb0", hair="#d8d4cc", dim=dim, headset=False); x0, zb = 2.1, 13.0 - 0.0; K.bake(g, lambda t: dict(loc=(x0 + 0.9 * math.sin(t * 0.5), y + 1.0, zb), rot=(0, 3 * math.sin(t * 1.1), 0)))
+        a = bpy.data.objects["nb_a-1"]; K.bake(a, lambda t: dict(rot=(0, 62 + 6 * math.sin(t * 1.4), 0))); c = S.box("canw", (0, 0.08, -0.98), (0.5, 0.05, 0.36), emit_mat("cnw", "#4f8f7a", dim), bevel=0); c.parent = a
     if ev == "light":
         for i, (x, z, w, h) in enumerate(LAMPS): o = S.box("wl%d" % i, (x, y + 0.25, z), (w, 0.03, h), emit_mat("wlm", "#ffd48e", 0.95), bevel=0); K.show(o, 0.5 + 0.9 * i)
 

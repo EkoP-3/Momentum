@@ -42,23 +42,20 @@ def gtorso(jail, mess=0):
 
 
 def ghead(jail, mess=0):
+    """Sade: kel tepe, yanlarda tek parça saç, üstte taranmış tek tutam. Kaş, sakal ve ter yüz resminde zaten var; ayrıca eklenmez."""
     h = P3()
-    for s in (-1, 1):                                                                                              # yanlarda saç, tepe açık
-        h.b((s * 0.625, 0.06, 0.18), (0.12, 0.52, 0.70), "ghair").b((s * 0.67, 0.00, 0.20), (0.06, 0.34, 0.56), "ghair2").b((s * 0.27, 0.335, -0.635), (0.33, 0.085, 0.07), "ghair", rz=-s * 6)
-    h.b((0, 0.06, 0.60), (1.24, 0.56, 0.12), "ghair")
-    for k in range(5): h.b((-0.30 + 0.15 * k, 0.615, 0.02), (0.045, 0.05, 0.96), "ghair2", ry=10, rz=4)                            # taranmış beş tel
-    if mess:                                                                                                       # sakal gölgesi, dağılmış saç
-        for s_ in (-1, 1): h.b((s_ * 0.36, -0.40, -0.618), (0.46, 0.16, 0.03), "stub").b((s_ * 0.60, -0.22, -0.56), (0.05, 0.50, 0.14), "stub")
-        h.b((0, -0.47, -0.618), (0.5, 0.12, 0.03), "stub")
-        for k in range(4 + 3 * mess): h.b((-0.34 + 0.11 * k, 0.72 + 0.05 * (k % 2), 0.10 * (k % 3)), (0.045, 0.24 + 0.05 * (k % 3), 0.05), "ghair2", rz=-28 + 9 * k)
-    if mess == 2:                                                                                                  # kravat alnında
-        h.b((0, 0.44, -0.60), (1.28, 0.15, 0.07), "gtie").b((0, 0.44, 0.60), (1.30, 0.15, 0.07), "gtie").b((0.64, 0.44, 0), (0.06, 0.15, 1.24), "gtie").b((-0.64, 0.44, 0), (0.06, 0.15, 1.24), "gtie").b((0.70, 0.14, 0.34), (0.05, 0.66, 0.20), "gtie2", rx=-12).b((0.70, 0.20, 0.10), (0.05, 0.50, 0.16), "gtie", rx=14)
+    for s in (-1, 1): h.b((s * 0.625, 0.10, 0.16), (0.10, 0.50, 0.74), "ghair")
+    h.b((0, 0.10, 0.60), (1.24, 0.50, 0.10), "ghair")
+    if mess < 2:
+        h.b((-0.02, 0.618, 0.10), (0.62, 0.05, 0.74), "ghair", ry=5)                # yana taranmış tek parça tutam
+    if mess: [h.b((-0.13 + 0.13 * k, 0.70, 0.18), (0.07, 0.24 - 0.05 * (k != 1), 0.07), "ghair", rz=16 - 16 * k) for k in range(3)]      # saatler geçince tepede kalkan tutam
     if not jail:
-        n = 22
+        n = 26
         for k in range(n):
-            a = math.pi * (k + 0.5) / n; x, y = 0.76 * math.cos(a), 0.10 + 0.66 * math.sin(a); h.b((x, y, 0.02), (0.13, 0.06, 0.13), "hs", rz=math.degrees(math.atan2(0.66 * math.cos(a), -0.76 * math.sin(a))))
+            a = math.pi * (k + 0.5) / n; x, y = 0.76 * math.cos(a), 0.10 + 0.66 * math.sin(a); h.b((x, y, 0.02), (0.12, 0.06, 0.13), "hs", rz=math.degrees(math.atan2(0.66 * math.cos(a), -0.76 * math.sin(a))))
         for s in (-1, 1): h.b((s * 0.74, 0.02, 0.02), (0.15, 0.36, 0.34), "hs2").b((s * 0.83, 0.02, 0.02), (0.06, 0.24, 0.22), "hs")
-        h.b((0.72, -0.24, -0.30), (0.05, 0.06, 0.66), "hs", rx=24).b((0.60, -0.37, -0.66), (0.26, 0.06, 0.06), "hs", ry=20).b((0.46, -0.38, -0.72), (0.14, 0.12, 0.12), "hs2")      # mikrofon kolu
+        for k in range(30): u = k / 29; h.b((0.78 - 0.12 * u, -0.10 - 0.24 * u, -0.08 - 0.58 * u), (0.035, 0.035, 0.05), "hs")                   # kesintisiz mikrofon kolu
+        h.b((0.60, -0.35, -0.68), (0.14, 0.10, 0.10), "hs2")
     return h
 
 
