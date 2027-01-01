@@ -14,6 +14,29 @@ def tex(im):
         from PIL import Image as I; I.fromarray((np.clip(a,0,1)*255+.5).astype('uint8')).save(p)
     return n
 def dv(s): v=s.default_value; return [round(float(x),5) for x in v] if hasattr(v,'__len__') else round(float(v),5)
+def over(im,skin,key):
+    """face decal laid over a plain skin colour (linear rgb) -> one opaque picture"""
+    from PIL import Image as I
+    b=tex(im)
+    if not b: return None
+    n='o'+hashlib.md5((b+str([round(x,4) for x in skin])).encode()).hexdigest()[:10]+'.png'; p=OUT+'/tex/'+n
+    if not os.path.exists(p):
+        a=np.asarray(I.open(OUT+'/tex/'+b).convert('RGBA')).astype(np.float32)/255; k=np.array(skin[:3]); k=np.where(k<=.0031308,k*12.92,1.055*np.maximum(k,0)**(1/2.4)-.055); al=a[...,3:]
+        I.fromarray(((a[...,:3]*al+k*(1-al))*255+.5).astype('uint8')).save(p)
+    return n
+def link(d,m,x):
+    if x.type=='TEX_BRICK':
+        I=x.inputs; mp=[n for n in m.node_tree.nodes if n.type=='MAPPING']; k=mp[0].inputs['Scale'].default_value[0] if mp else 1.0
+        d['brick']=[dv(I['Color1'])[:3],dv(I['Color2'])[:3],dv(I['Mortar'])[:3],k,I['Brick Width'].default_value,I['Row Height'].default_value,I['Mortar Size'].default_value]; return
+    if x.type=='MIX':
+        im=[n for n in m.node_tree.nodes if n.type=='TEX_IMAGE' and n.image]; c=[i for i in x.inputs if i.type=='RGBA' and not i.is_linked]
+        if os.environ.get('XDBG'): print('MIX',m.name,x.blend_type,[(i.name,i.type,i.is_linked and (i.links[0].from_node.name,i.links[0].from_socket.name),dv(i) if not i.is_linked else '') for i in x.inputs if i.enabled],[(n.name,n.image.name,n.image.source) for n in im])
+        f=x.inputs[0]
+        if im and f.is_linked and f.links[0].from_node.type=='TEX_IMAGE':
+            y=f.links[0].from_node; A=x.inputs[6]; k=dv(A) if not A.is_linked else dv(A.links[0].from_node.outputs[0]) if A.links[0].from_node.type=='RGB' else (.8,.6,.45,1)
+            d['map']=over(y.image,k,m.name); return
+        if x.blend_type=='COLOR' and c: d['c']=[v*.8 for v in dv(c[-1])[:3]]; return
+    d['map_node']=x.type
 def matstate(m):
     """animated part of a material"""
     d={}
@@ -25,7 +48,9 @@ def matstate(m):
                 if I[k].is_linked:
                     x=I[k].links[0].from_node
                     if x.type=='TEX_IMAGE' and x.image: d[q]=tex(x.image); d['ip']=x.interpolation; d['ex']=x.extension
+                    elif q=='map': link(d,m,x)
                     else: d[q+'_node']=x.type
+            if I['Emission Color'].is_linked and d.get('map') and I['Emission Color'].links[0].from_node.type=='TEX_IMAGE': d['em']=1
             break
         if n.type=='EMISSION': d.update(t='e',e=dv(n.inputs['Color'])[:3],es=dv(n.inputs['Strength'])); 
     for n in m.node_tree.nodes:

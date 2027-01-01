@@ -2,7 +2,7 @@ import * as T from 'three';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
 import {GTAOPass} from 'three/addons/postprocessing/GTAOPass.js';
-const Q=new URLSearchParams(location.search),W=+Q.get('w')||720,H=Math.round(W*16/9),NS=+Q.get('s')||12,AO=Q.get('ao')!=='0',SM=+Q.get('sm')||1024;
+const Q=new URLSearchParams(location.search),W=+Q.get('w')||720,H=+Q.get('h')||Math.round(W*16/9),NS=+Q.get('s')||12,AO=Q.get('ao')!=='0',SM=+Q.get('sm')||1024;
 T.ColorManagement.enabled=true;
 // Blender area lamp: cosine falloff limited by its spread; spot: soft edge.
 T.ShaderChunk.lights_pars_begin=T.ShaderChunk.lights_pars_begin.replace(/float getSpotAttenuation\([^)]*\)\s*\{[^}]*\}/,`float getSpotAttenuation(const in float coneCosine,const in float penumbraCosine,const in float angleCosine){
@@ -21,6 +21,8 @@ function proc(m,info){ // Blender's noise / stripe colour ramps
   m.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vOb;').replace('#include <begin_vertex>','#include <begin_vertex>\nvOb=position;');
    s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vOb;\n'+NOISE).replace('#include <color_fragment>',`{${fac}diffuseColor.rgb=mix(${v3(r[0][1])},${v3(r[1][1])},clamp((fac-${f1(r[0][0])})/${f1(r[1][0]-r[0][0])},0.,1.));}`)};
   m.customProgramCacheKey=()=>JSON.stringify(r)+fac;}
+function brick(m,b){const [a,c,o,k,w,h,t]=b;m.color.set(0xffffff);m.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vOb;').replace('#include <begin_vertex>','#include <begin_vertex>\nvOb=position;');
+  s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vOb;\n'+NOISE).replace('#include <color_fragment>',`{vec2 q=vec2(vOb.x+vOb.y,vOb.z)*${f1(k)};float r=floor(q.y/${f1(h)});q.x+=mod(r,2.)*${f1(w*.5)};float i=floor(q.x/${f1(w)});vec2 e=vec2(q.x-i*${f1(w)},q.y-r*${f1(h)});float d=min(min(e.x,${f1(w)}-e.x),min(e.y,${f1(h)}-e.y));diffuseColor.rgb=mix(${v3(o)},mix(${v3(a)},${v3(c)},h31(vec3(i,r,3.))),smoothstep(${f1(t*.7)},${f1(t*1.3)},d));}`)};m.customProgramCacheKey=()=>'brick'+JSON.stringify(b)}
 const TX={},tl=new T.TextureLoader();
 async function tex(u,alpha){const k=u+alpha;if(!TX[k]){const t=await tl.loadAsync(u);t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=8;TX[k]=t}return TX[k]}
 const pmrem=new T.PMREMGenerator(R);
@@ -32,13 +34,13 @@ async function load(dir){
   for(const k in J.mats){const fs=Object.keys(J.mats[k]).map(Number).sort((a,b)=>a-b),st=J.mats[k][fs[0]];let m;const tp=(st.a??1)<1;
     if(st.t==='e'){m=new T.MeshBasicMaterial({color:col(st.e).multiplyScalar(st.es),transparent:tp,opacity:st.a??1})}
     else{m=new T.MeshPhysicalMaterial({color:col(st.c),roughness:Math.max(.05,st.r),metalness:st.m,emissive:col(st.e),emissiveIntensity:st.es,transparent:tp,opacity:st.a,clearcoat:st.cw,clearcoatRoughness:st.cr,specularIntensity:Math.min(1,st.sp*2)});
-      if(J.info[k])proc(m,J.info[k]);
+      if(st.brick)brick(m,st.brick);else if(J.info[k])proc(m,J.info[k]);
       m.userData.maps={};for(const f of fs){const s=J.mats[k][f];if(s.map)m.userData.maps[f]=await tex(dir+'/tex/'+s.map,!!s.amap)}
-      const f0=Object.keys(m.userData.maps)[0];if(f0){m.map=m.userData.maps[f0];m.color.set(0xffffff);if(st.amap){m.alphaTest=.5}else{ m.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <map_fragment>','diffuseColor.rgb*=texture2D(map,vMapUv).rgb;')};m.customProgramCacheKey=()=>'noalpha'}}}
+      const f0=Object.keys(m.userData.maps)[0];if(f0){m.map=m.userData.maps[f0];m.color.set(0xffffff);if(st.em){m.emissiveMap=m.map;m.emissive.set(0xffffff);m.color.setScalar(.35)}if(st.amap){m.alphaTest=.5}else{ m.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <map_fragment>','diffuseColor.rgb*=texture2D(map,vMapUv).rgb;')};m.customProgramCacheKey=()=>'noalpha'}}}
     if(st.t==='p'){m.envMap=env;m.envMapIntensity=st.m>.3?(+Q.get('me')||.8):(+Q.get('env')||.12)}m.side=T.DoubleSide;if(tp)m.depthWrite=false;m.userData.f=fs;mat[k]=m}
   const def=new T.MeshPhysicalMaterial({color:0xcccccc}),ob=[];
   for(const n in J.objs){const o=J.objs[n],F=o.f,me=new T.Mesh(undefined,o.mats.length?o.mats.map(x=>x?mat[x]:def):[def]);me.matrixAutoUpdate=false;me.frustumCulled=true;const em=o.mats.some(x=>x&&J.mats[x][Object.keys(J.mats[x])[0]].t==='e');me.castShadow=o.sh&&!em;me.receiveShadow=!em;sc.add(me);ob.push([me,F])}
-  const L=[];J.lights[0].forEach((l,i)=>{const s=l.t==='SPOT',ang=s?l.spot/2:Math.min(1.45,l.spread/2),x=new T.SpotLight(col(l.c),0,0,ang,s?l.blend:1,2);x.matrixAutoUpdate=true;x.userData={i,s,ang,tan:Math.tan(ang)};x.castShadow=l.s;x.shadow.mapSize.set(SM,SM);x.shadow.bias=-.0006;x.shadow.normalBias=.03;x.shadow.radius=1.5;x.shadow.camera.near=.4;x.shadow.camera.far=60;sc.add(x,x.target);L.push(x)});
+  const L=[];J.lights[0].forEach((l,i)=>{const s=l.t==='SPOT',ang=s?l.spot/2:Math.min(1.45,l.spread/2),x=new T.SpotLight(col(l.c),0,0,ang,s?l.blend:1,2);x.matrixAutoUpdate=true;x.userData={i,s,ang,tan:Math.tan(ang)};x.castShadow=l.s;x.shadow.mapSize.set(SM,SM);x.shadow.bias=-.0009;x.shadow.normalBias=+Q.get('nb')||.07;x.shadow.radius=1.5;x.shadow.camera.near=.4;x.shadow.camera.far=60;sc.add(x,x.target);L.push(x)});
   return {J,sc,geo,mat,ob,L};
 }
 const halton=(i,b)=>{let f=1,r=0;while(i>0){f/=b;r+=f*(i%b);i=Math.floor(i/b)}return r};

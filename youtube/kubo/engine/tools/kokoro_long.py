@@ -1,11 +1,12 @@
 """Uzun videolar için çok sesli anlatım (Kokoro-82M).
 python kokoro_long.py script.txt çıktı_klasörü [hız=1.1] [parça i/n]  -> her satır için NNN.wav + NNN.json (kelime zamanları)
 python kokoro_long.py script.txt çıktı_klasörü join                  -> vo.wav + vo.json
-script.txt satırı: '# bölüm' ya da 'HARF|metin' (K Kubo, M müdür, F balık, W anne)."""
+script.txt satırı: '# bölüm' ya da 'HARF|metin' (K Kubo, M müdür, F balık, W anne, S dolandırıcı, R robot; robot efekti kurguda verilir)."""
 import sys, os, re, json
 import numpy as np, soundfile as sf
 SR = 24000
-VOICE = {'K': ('bm_george', 1.0, 1.0), 'M': ('am_michael', 0.96, 1.0), 'F': ('am_puck', 0.80, 1.45), 'W': ('af_heart', 0.95, 1.0)}
+VOICE = {'K': ('bm_george', 1.0, 1.0), 'M': ('am_michael', 0.96, 1.0), 'F': ('am_puck', 0.80, 1.45), 'W': ('af_heart', 0.95, 1.0), 'S': ('am_fenrir', 1.06, 1.0), 'R': ('bm_george', 0.92, 1.0)}
+SAY = {'Kubo': lambda v: '[Kubo](/kˈubQ/)' if v[0] == 'b' else '[Kubo](/kˈubO/)', 'MOOOO': lambda v: '[Moo](/mˈuːuːuːuː/)', 'Ahh': lambda v: '[Ah](/ˈɑːɑːɑː/)'}      # yazıldığı gibi okunmayanlar
 GAP, SPEAKER_GAP, SECTION_GAP = 0.20, 0.30, 0.75
 def lines(src):
     sec, out = '', []
@@ -36,7 +37,8 @@ for i, (sec, who, txt) in enumerate(L):
     v, sp, pitch = VOICE[who]
     p = P.setdefault(v[0], None) or KPipeline(lang_code=v[0], repo_id='hexgrad/Kokoro-82M'); P[v[0]] = p
     au, ws, t = [], [], 0.0
-    for r in p(txt, voice=v, speed=speed * sp):
+    for k_, f_ in SAY.items(): txt = re.sub(r'\b' + k_ + r'\b', f_(v), txt)
+    for r in p(txt, voice=v, speed=speed * sp * (0.4 if 'mˈuːuː' in txt else 1)):
         for tok in r.tokens or []:
             if tok.start_ts is not None and re.search(r'\w', tok.text): ws.append([tok.text, t + tok.start_ts, t + tok.end_ts])
         a = r.audio.numpy(); au.append(a); t += len(a) / SR

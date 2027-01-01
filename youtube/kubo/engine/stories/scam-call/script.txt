@@ -88,8 +88,6 @@ K|He taught me that one. It cost me four hundred dollars.
 S|My boss is looking at me, sir. I have a wife. I have a goldfish. Just give me the code!
 R|To speak to a human, please say your full name, and your office address.
 S|FINE! Gary Plunk! Two twelve Harbor Street! Third floor! Above the Burger Planet!
-R|...
-K|...
 S|...Hello?
 K|Hi, Gary.
 # knock
