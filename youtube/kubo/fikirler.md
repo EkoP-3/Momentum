@@ -34,7 +34,7 @@ Kullanım: seçilen fikrin yanına `→ yapıldı (klasör)` yaz, yayından sonr
 | A7 | **Automatic Door Doesn't See Me** | Kapı herkese açılır, Kubo'nun yüzüne kapanır | Zıplar, dans eder, kediye açılır | İçeri girer; bu kez çıkış kapısı görmez | Market var |
 | A8 | **Saying Bye, Then Walking The Same Way** | Vedalaşma, ikisi de aynı yöne döner | Yavaşla, bağcık bağla, çalıya saklan; hep yan yana | Yıllar sonra yaşlı hâlleri, hâlâ aynı yönde | Sokak var |
 | A9 | **The Last Slice** | Kutuda tek dilim, iki el aynı anda | Nezaket savaşı: "sen al" iteklemesi büyür | Köpek yer; ikisi de "sen yedin" bakışı | Mutfak var |
-| A10 | **Group Photo, 10 Seconds** | Zamanlayıcı başladı, Kubo koşuyor | 10 saniyede kadraja girmek için parkur | Her karede var ama hepsi felaket anı; biri kusursuz: gözü kapalı | Salon |
+| A10 | **Group Photo, 10 Seconds** → yapılıyor (group-photo) | Zamanlayıcı başladı, Kubo koşuyor | 10 saniyede kadraja girmek için parkur | Her karede var ama hepsi felaket anı; biri kusursuz: gözü kapalı | Salon |
 | A11 | **USB On The First Try** | USB girmez, çevir, girmez, çevir | Ameliyat masası, mühendisler, dualar | İlk hâliyle girer; bilgisayar kapalıymış | Oda var |
 | A12 | **How The Alarm Clock Works** | Saatin içi: minik işçi uyuyor | 6:59, panik, bütün ekip davula koşar | Çalarlar; dışarıda Kubo eliyle ezer | Küçük yeni set |
 

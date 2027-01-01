@@ -76,7 +76,7 @@ Kamera (`shots`): `"via": "whip"` / `"fly"`, `"handheld": 0.6-1.0`, `"track": "s
 - 476 kare, bir makine ve 3 yardımcıyla 1 saat 50 dakikada bitti. Bu makine tek işle (`JOBS=1`) kareyi yaklaşık 20 sn'de çiziyor.
 
 ## Eklemli kukla ve süper kahraman savaşı (mosquito)
-- Kullanıcı 1 Ocak 2027'de netleştirdi: karakter parçalanmasın, önceki tarzda kalsın. Bütün bölümlerde eski Kubo gövdesi kullanılır.
+- Kullanıcı 1 Ocak 2027'de netleştirdi: karakter parçalanmasın, önceki tarzda kalsın. Bütün bölümlerde eski Kubo gövdesi kullanılır, hareketler telefon videosundaki (`scam-call`) gibi: yumuşak bükülen kol, eşyaya değen el, doğru oturuş.
 - Konuşmasız aksiyon Shorts'ta üstte 2-3 kelimelik, hikâyeyle değişen bir başlık olur (`compose.py` içindeki `TITLES`). Önemli hareket yandan ve açıkta gösterilir, karakterin sırtının arkasında kalmaz.
 - `engine/stories/mosquito/hero.py`: motor iskeleti yerine parça parça eklemli kukla (dirsek, diz, parmak), sivrisinek, kumaş pelerin (`Cape`), kamera ve efektler (halka, kıvılcım, tüy, ışın). Dövüş gibi geniş hareketli işlerde bunu kullan.
 - Yüz her zaman klasik Roblox seti, yüz değişimi tek karede. Çizilmiş yeni mimik denendi, kullanıcı reddetti.
@@ -87,3 +87,5 @@ Kamera (`shots`): `"via": "whip"` / `"fly"`, `"handheld": 0.6-1.0`, `"track": "s
 
 ## Tarayıcıda çizim
 - `engine/web3d/` (three.js) kare başına yaklaşık 12 sn, Blender 33 sn. Kullanıcı 1 Ocak 2027'de görüntüyü yeterli buldu: basit ve kısa bölümlerde son çizim, her bölümde hızlı taslak (360 genişlik, kare başına yaklaşık 1 sn) bununla yapılır. Yeni sette önce birkaç kare Blender ile karşılaştırılır.
+- `group-photo` (10 Second Timer): `engine/stories/group-photo/draw.sh` dikey çizer (24 kare/sn). Önce bütün çekimler, sonra `stories/group-photo/compose.py shot <kareler>` son fotoğrafı makine ekranına yazar ve yalnız `full` yeniden çizilir, en son `compose.py <kareler> çıktı.mp4`.
+- `run.log` satır sayısı çizimin bittiğini göstermez (son çekim sürüyor olabilir): kurgudan önce kare sayısını `shots.SPAN` ile karşılaştır.
