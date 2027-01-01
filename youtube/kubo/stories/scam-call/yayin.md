@@ -5,7 +5,7 @@
 2. He Stole $400 From Me. So I Put Him on Hold.
 3. A Scammer Called Me Back. Big Mistake.
 
-**Küçük resim:** `thumbnail.jpg` (ON HOLD, 03:00:00)
+**Küçük resim:** `thumbnail.jpg` (3 HOURS, iskelet); yedek: `thumbnail_yedek.jpg` (ON HOLD)
 
 **Açıklama**
 
