@@ -1,0 +1,1 @@
+../group-photo/draw.sh
