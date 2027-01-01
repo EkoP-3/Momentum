@@ -46,12 +46,14 @@ def window(tod):
     bn = Batch("bench"); bn.box((WX, YB + 0.95, 0.85), (WW + 1.0, 1.9, 1.7), P("#d5c6a6", 0.55)); bn.box((WX, YB + 1.0, 1.78), (WW + 1.1, 2.05, 0.16), P("#8a5a34", 0.4, coat=0.3))     # pencere önü oturağı
     for i in range(4): bn.box((WX - 3.15 + 2.1 * i, YB + 1.92, 0.88), (1.8, 0.05, 1.2), P("#e0d3b6", 0.5)); bn.box((WX - 3.15 + 2.1 * i, YB + 1.97, 1.15), (0.34, 0.06, 0.08), P("#8d7440", 0.3, 0.9))
     fin(bn, 0.04); cu = Batch("cush"); cu.box((WX, YB + 1.0, 2.04), (WW + 0.6, 1.85, 0.36), P("#8f4f47", 0.95)); fin(cu, 0.15, 4); pl = Batch("pil"); pl.box((WX + 3.2, YB + 0.62, 2.78), (1.25, 0.42, 1.15), P("#d8a955", 0.95), 8); pl.box((WX + 2.1, YB + 0.72, 2.70), (1.05, 0.40, 1.0), P("#5d8791", 0.95), -6); fin(pl, 0.17, 4)
-    ct = Batch("cur"); a, b = P("#b58a4a", 0.95), P("#a87e40", 0.95)
+    ct = Batch("cur"); a, b = P("#ab854c", 0.95), P("#9d7942", 0.95)
     for s in (-1, 1):
         for k in range(6): ct.box((WX + s * (WW / 2 + 0.72 - 0.26 * k), YB + 0.46 + 0.10 * (k % 2), 5.55), (0.30, 0.24, 6.3), a if k % 2 else b)
         ct.box((WX + s * (WW / 2 + 0.10), YB + 0.55, 4.3), (1.72, 0.44, 0.22), P("#8c5d22", 0.9))
     ct.box((WX, YB + 0.5, 8.78), (WW + 2.5, 0.14, 0.14), P("#5d3a20", 0.4)); [ct.box((WX + s * (WW / 2 + 1.3), YB + 0.5, 8.78), (0.28, 0.28, 0.28), P("#5d3a20", 0.4)) for s in (-1, 1)]; fin(ct, 0.06)
-    W.plant(WX - 3.0, YB + 0.85, 1.86, 0.62, 3); V.card("home", YB, "sc_view_home_%s.png" % tod, emit={"day": .72, "gold": .70, "morning": .74, "sunset": .85}.get(tod, 1.0))
+    import scam_stage_data as D1
+    if not D1.data.get("out"): W.plant(WX - 3.0, YB + 0.85, 2.2, 0.62, 3)
+    if os.environ["SHOT"] not in ("h_wait", "h_rule", "h_rule2"): V.card("home", YB, "sc_view_home_%s.png" % (tod if os.environ["SHOT"] != "h_higary" else "night_hi"), emit={"day": .72, "gold": .70, "morning": .74, "sunset": .85}.get(tod, 1.0))
 
 
 def shelf():
@@ -77,7 +79,7 @@ def board(n):
 
 def clock_(n, x=-0.25, z=7.85, r=0.60, y=YB, back="#8a5a34"):
     m = X.clock(n)[0]; e = Q.empty("clk", (x, y + 0.04, z)); o = Q.lathe("cb", [(0, 0), (r, 0), (r * 1.02, 0.10), (r * 0.90, 0.15), (r * 0.88, 0.08), (0, 0.08)], P(back, 0.35, coat=0.3), e, 48); o.rotation_euler = (-math.pi / 2, 0, 0); W.img("cd", 0, 0.085, 0, r * 1.62, r * 1.62, "dial", 1, e)
-    for a, L, t in ((m / 60 * 30, r * 0.42, 0.075), (m % 60 * 6, r * 0.64, 0.05)): a = rad(a); o = S.box("hnd", (-math.sin(a) * L / 2, 0.11, math.cos(a) * L / 2), (t, 0.03, L), P("#2b2f38", 0.4), bevel=0.01); o.rotation_euler = (0, -a, 0); o.parent = e
+    for nm, a, L, t in (("clkh", m / 60 * 30, r * 0.42, 0.075), ("clkm", m % 60 * 6, r * 0.64, 0.05)): v = Q.empty(nm, (0, 0.11, 0), e); o = S.box("hnd", (0, 0, L / 2), (t, 0.03, L), P("#2b2f38", 0.4), bevel=0.01); o.parent = v; v.rotation_euler = (0, -rad(a), 0)
     o = S.box("hc", (0, 0.13, 0), (0.09, 0.03, 0.09), P("#b0322c", 0.4), bevel=0.01); o.parent = e
 
 
@@ -97,6 +99,29 @@ def furniture(n, lamp_on):
     jk = Batch("jkt"); w_, cr = P("#7c2436", 0.9), P("#e7dcc4", 0.9); jk.box((-11.7, -0.6, 4.7), (0.42, 1.55, 2.6), w_); [jk.box((-11.68, -0.6 + s * 0.98, 4.75), (0.44, 0.44, 2.4), cr) for s in (-1, 1)]; jk.box((-11.66, -0.6, 3.48), (0.46, 1.6, 0.22), cr); fin(jk, 0.14, 3)
 
 
+def front():
+    """Kameranın arkasındaki duvar: yalnız ters açılarda kurulur (koltuk, çerçeveler, ayaklı lamba)."""
+    y = 14.0; o = Q.quad("wf", [(-12.3, y, 2.6), (12.3, y, 2.6), (12.3, y, H), (-12.3, y, H)], Q.image_mat("wallp_m", "sc_wallp.png", 0.9)); uv = o.data.uv_layers[0]
+    for i, (x, z) in enumerate(((-12.3, 2.6), (12.3, 2.6), (12.3, H), (-12.3, H))): uv.data[i].uv = (x / 3.4, z / 3.4)
+    B = Batch("fw"); c, c3 = P("#d5c6a6", 0.55), P("#e0d3b6", 0.5); B.box((0, y + 0.1, 1.35), (24.6, 0.24, 2.7), c); B.box((0, y - 0.1, 2.70), (24.6, 0.26, 0.16), c3); B.box((0, y - 0.08, 0.28), (24.6, 0.2, 0.56), c3); B.box((0, y - 0.18, H - 0.2), (24.6, 0.36, 0.4), c3)
+    for x, z, w, h, col in ((1.4, 6.2, 1.9, 2.4, "#5d8791"), (4.0, 6.5, 2.1, 1.6, "#b58a4a"), (6.4, 6.1, 1.6, 2.0, "#8f4f47"), (-6.5, 6.3, 2.6, 1.9, "#7d8b6a")): B.box((x, y - 0.08, z), (w, 0.14, h), P("#6b4226", 0.4)); B.box((x, y - 0.16, z), (w - 0.3, 0.04, h - 0.3), P("#efe6d3", 0.9)); B.box((x, y - 0.19, z), (w - 0.8, 0.03, h - 0.8), P(col, 0.9))
+    fin(B, 0.02); sf = Batch("sofa"); m, m2 = P("#4f6f74", 0.95), P("#5b7d82", 0.95); sf.box((4.0, y - 1.5, 0.95), (6.4, 2.4, 1.2), m); sf.box((4.0, y - 0.6, 2.2), (6.4, 0.8, 2.2), m); [sf.box((4.0 + s * 3.2, y - 1.5, 1.5), (0.7, 2.4, 1.9), m) for s in (-1, 1)]; [sf.box((4.0 + s * 1.4, y - 1.7, 1.72), (2.7, 2.0, 0.44), m2) for s in (-1, 1)]; sf.box((2.0, y - 1.3, 2.5), (1.1, 0.4, 1.0), P("#d8a955", 0.95), 12); fin(sf, 0.14, 3)
+    lp = Q.empty("fl", (-3.2, y - 1.2, 0)); Q.lathe("flb", [(0, 0), (0.6, 0), (0.6, 0.08), (0.06, 0.14), (0.06, 5.0), (0, 5.0)], P("#3a3f4a", 0.35, 0.6), lp, 24); Q.lathe("fls", [(0.85, 4.7), (0.55, 5.9)], emit_mat("fshade", "#ffd59a", 0.9), lp, 30); W.plant(-9.6, y - 1.3, 0, 1.3, 9)
+    Q.aim(Q.lamp_light("fwl", "AREA", (1, 5.5, 9.8), "#ffe2bd", 480, (8, 4), shadow=False), (1, y, 4.5))
+
+
+def facade(tod):
+    """Evin dışı: kamera pencerenin önünden içeri baktığında görünen tuğla cephe ve saksılık."""
+    yo = YB - 0.82; x0, x1, z0, z1 = WX - WW / 2, WX + WW / 2, WZ - WH / 2, WZ + WH / 2; bm = S._brick_mat("fc_b", "#c9a877", "#bb9a6b", "#e2d2b0"); B = Batch("fcd")
+    for a, b, c, d in ((-60, x0, -16, 24), (x1, 40, -16, 24), (x0, x1, z1, 24), (x0, x1, -16, z0)): B.box(((a + b) / 2, yo + 0.1, (c + d) / 2), (b - a, 0.5, d - c), bm)
+    t = P("#efe6d3", 0.6); [B.box((WX + s * (WW / 2 + 0.25), yo - 0.2, WZ), (0.5, 0.24, WH + 1.0), t) for s in (-1, 1)]; B.box((WX, yo - 0.22, z1 + 0.3), (WW + 1.3, 0.34, 0.6), t); B.box((WX, yo - 0.45, z0 - 0.18), (WW + 1.2, 0.9, 0.24), t); B.box((WX, yo - 0.75, z0 + 0.16), (WW - 0.4, 0.6, 0.56), P("#8a5a34", 0.7)); fin(B, 0.03)
+    dt = Batch("fcx"); gl, dk = P("#5f7f95", 0.15, coat=0.6), P("#4a4f55", 0.5, 0.5)                                          # komşu pencere, yağmur borusu, lamba
+    for x, z, w, h in ((15.6, 6.0, 2.6, 4.0), (15.6, 13.2, 2.6, 3.6), (6.1, 13.2, 3.0, 3.6), (-2.6, 13.2, 3.0, 3.6)): dt.box((x, yo - 0.16, z), (w + 0.6, 0.14, h + 0.6), t); dt.box((x, yo - 0.24, z), (w, 0.06, h), gl); dt.box((x, yo - 0.28, z), (0.12, 0.08, h), t); dt.box((x, yo - 0.28, z + h * 0.15), (w, 0.08, 0.10), t); dt.box((x, yo - 0.42, z - h / 2 - 0.36), (w + 0.9, 0.6, 0.18), t)
+    dt.box((12.3, yo - 0.32, 6.0), (0.30, 0.30, 22), dk); [dt.box((12.3, yo - 0.30, z), (0.46, 0.34, 0.14), dk) for z in (1, 5.5, 10)]; dt.box((0, yo - 0.25, 10.2), (42, 0.4, 0.36), t); fin(dt, 0.03)
+    import scam_view as V; V.patch("day").plants(B2 := Batch("fpl"), WX, yo - 0.75, z0 + 0.42, WW - 0.8, random.Random(3)); B2.build()
+    k = dict(day=("#fff0d6", 1250), night=("#7f98e6", 900)).get(tod, ("#fff0d6", 1500)); Q.aim(Q.lamp_light("fcl", "AREA", (16, -24, 15), k[0], k[1], (6, 5)), (WX, yo, 5))
+
+
 def desk_(n):
     """Çalışma masası: iki yanda çekmeceli ayak, ortası açık (bacaklar ve sandalye görünür)."""
     tp = Q.grain("dt", "#a8733f", "#bb8850", "x", 0.35, 0.3); B = Batch("desk"); a, b, g = P("#8a5a34", 0.45, coat=0.2), P("#9a683e", 0.42, coat=0.2), P("#c9a24a", 0.3, 0.9); B.box((0, 2.45, DZ - 0.09), (7.7, 2.75, 0.18), tp)
@@ -111,6 +136,9 @@ def desk_(n):
 
 def build(lk):
     n = os.environ["SHOT"]; tod = X.sky(n); (kc, ke), (wc, we), (fc, fe), le = LIGHT[tod]
-    R.floor_planks("hp", -15, 15, -5.4, 15, [("#8f6239", "#9f7047"), ("#87592f", "#986840"), ("#996b41", "#a8794c")]); wall(); window(tod); shelf(); board(n); clock_(n); furniture(n, le > 0); desk_(n); W.chair(0, 0.05, 0, "#4a2f26", 4.55); R.ceiling(30, 24, H)
-    Q.aim(Q.lamp_light("key", "AREA", (5.0, 10.2, 9.6), kc, ke, (6, 5)), (0, 0, 2.6)); Q.aim(Q.lamp_light("fill", "AREA", (-9, 9, 7.4), fc, fe, (8, 6), shadow=False), (0, 0, 2.6)); Q.aim(Q.lamp_light("rim", "AREA", (5.2, -3.9, 7.4), wc, we, (4, 3)), (-0.4, 0.6, 2.6)); Q.aim(Q.lamp_light("wash", "AREA", (-1, 3.5, 10.2), kc, 300 if le < 100 else 190, (12, 3), shadow=False), (-1, YB, 4.6))
+    R.floor_planks("hp", -15, 15, -5.4, 15, [("#8f6239", "#9f7047"), ("#87592f", "#986840"), ("#996b41", "#a8794c")]); wall(); window(tod); shelf(); board(n); clock_(n); furniture(n, le > 0); desk_(n); import scam_stage_data as D0; cx, cy, cw, ct = D0.data.get("chair") or (0, 0.05, 0, 4.55); W.chair(cx, cy, cw, "#4a2f26", ct); R.ceiling(30, 24, H)
+    Q.aim(Q.lamp_light("key", "AREA", (5.0, 10.2, 9.6), kc, ke, (6, 5)), (0, 0, 2.6)); Q.aim(Q.lamp_light("fill", "AREA", (-9, 9, 7.4), fc, fe, (8, 6), shadow=False), (0, 0, 2.6)); Q.aim(Q.lamp_light("rim", "AREA", (5.2, -3.9, 7.4), wc, we * (0.10 if D0.data.get("out") else 1), (4, 3)), (-0.4, 0.6, 2.6)); Q.aim(Q.lamp_light("wash", "AREA", (-1, 3.5, 10.2), kc, 300 if le < 100 else 190, (12, 3), shadow=False), (-1, YB, 4.6))
+    import scam_stage_data as D
+    if D.data.get("rev") or D.data.get("out"): front()
+    if D.data.get("out"): facade(tod)
     if le: Q.lamp_light("lamp", "POINT", (-3.25, YB + 1.5, 4.1), "#ffbe73", le, 0.5)

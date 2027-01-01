@@ -55,10 +55,17 @@ def part(x, y, w, d=0.0):
 
 def own_desk(n, name):
     B = Batch("desk"); t, l = P("#c6bfa9", 0.5), P("#7f8a92", 0.5, 0.3); B.box((0, 2.45, DZ - 0.09), (7.7, 2.75, 0.18), t); B.box((0, 3.80, DZ - 0.09), (7.72, 0.06, 0.20), P("#8f8a78", 0.6)); [B.box((sx * 3.65, 2.45 + sy * 1.2, (DZ - 0.18) / 2), (0.16, 0.16, DZ - 0.18), l) for sx in (-1, 1) for sy in (-1, 1)]; B.box((2.75, 2.45, 1.12), (1.5, 2.2, 1.9), P("#98a2a8", 0.45, 0.3)); [B.box((2.75, 3.58, 0.52 + 0.62 * i), (1.34, 0.06, 0.54), P("#a9b2b8", 0.4, 0.3)) for i in range(3)]; [B.box((2.75, 3.63, 0.60 + 0.62 * i), (0.4, 0.06, 0.07), P("#4b525a", 0.4)) for i in range(3)]; B.box((0, 1.35, DZ - 0.5), (4.5, 0.08, 0.6), P("#98a2a8", 0.5)); fin(B, 0.025)
-    mon = Q.empty("mon", (-2.95, 2.1, DZ)); mon.rotation_euler = (0, 0, rad(150)); B = Batch("mn"); k = P("#2a2d33", 0.45); B.box((0, 0, 1.10), (2.1, 0.2, 1.38), k); B.box((0, -0.14, 1.05), (1.3, 0.24, 0.9), P("#33373e", 0.5)); B.box((0, -0.05, 0.28), (0.2, 0.2, 0.5), k); B.box((0, 0, 0.03), (0.9, 0.7, 0.06), k); Q.adopt(fin(B, 0.03), mon); W.img("ms", 0, 0.105, 1.10, 1.9, 1.18, "screen", 1, mon, 0.8)
+    mon = Q.empty("mon", (-2.95, 2.1, DZ)); mon.rotation_euler = (0, 0, rad(210)); B = Batch("mn"); k = P("#2a2d33", 0.45); B.box((0, 0, 1.10), (2.1, 0.2, 1.38), k); B.box((0, -0.14, 1.05), (1.3, 0.24, 0.9), P("#33373e", 0.5)); B.box((0, -0.05, 0.28), (0.2, 0.2, 0.5), k); B.box((0, 0, 0.03), (0.9, 0.7, 0.06), k); Q.adopt(fin(B, 0.03), mon); W.img("ms", 0, 0.105, 1.10, 1.9, 1.18, "screen", 1, mon, 0.8)
     for i, (u, v, q) in enumerate(((0.62, 1.38, "sticky0" if name == 0 else "sticky3"), (-0.70, 1.30, "sticky1"), (-0.72, 0.84, "sticky2"))): W.img("nt%d" % i, u, -0.115, v, 0.42, 0.42, q, -1, mon, rough=0.9)
     kb = Batch("kb"); kb.box((0.3, 2.9, DZ + 0.05), (1.9, 0.68, 0.09), P("#2a2e38", 0.5)); kb.box((-0.95, 2.9, DZ + 0.05), (0.26, 0.38, 0.10), P("#2a2e38", 0.5)); fin(kb, 0.02); W.flat("kbf", 0.3, 2.9, DZ + 0.10, 1.82, 0.60, "keys")
     ph = Batch("dph"); ph.box((1.75, 2.0, DZ + 0.12), (0.85, 0.75, 0.22), P("#33373e", 0.5), 12); ph.box((1.97, 2.02, DZ + 0.30), (0.24, 0.80, 0.16), P("#1f2227", 0.5), 12); fin(ph, 0.04); p = Batch("ppr"); [p.box((1.1 + 0.05 * i, 1.75 - 0.03 * i, DZ + 0.02 + 0.025 * i), (0.7, 0.9, 0.02), P("#eeeadd", 0.95), 8 * i) for i in range(4)]; p.build()
+
+
+def front():
+    y = 15.5; B = Batch("fow"); B.box((0, y + 0.2, 7.3), (28, 0.4, 8.2), P("#a7b0a0", 0.92)); B.box((0, y + 0.2, 1.6), (28, 0.4, 3.2), P("#71827a", 0.85)); B.box((0, y - 0.05, 3.22), (28, 0.14, 0.18), P("#56655c", 0.6)); B.box((-8.4, y - 1.0, 3.2), (3.4, 1.8, 6.4), P("#8c3f3c", 0.5)); B.box((-8.2, y - 1.95, 3.9), (2.4, 0.1, 3.8), P("#23282f", 0.3)); r = random.Random(5)
+    for i in range(3):
+        for j in range(4): B.box((-9.0 + 0.55 * j, y - 2.02, 2.9 + 1.1 * i), (0.36, 0.06, 0.6), P(("#d8a955", "#5d8791", "#b8433f", "#7fae7a")[r.randrange(4)], 0.6))
+    B.box((-3.0, y - 0.06, 6.4), (4.4, 0.1, 2.9), P("#b08a58", 0.95)); [B.box((-4.6 + 0.85 * (k % 4), y - 0.13, 7.0 - 1.15 * (k // 4)), (0.62, 0.03, 0.8), P(("#eeeadd", "#fff3a8", "#dcecf5")[k % 3], 0.95)) for k in range(8)]; fin(B, 0.03); Q.aim(Q.lamp_light("fwl", "AREA", (-2, 7, 10.2), "#eef8e8", 620, (10, 4), shadow=False), (-3, y, 4.5))
 
 
 def build(lk):
@@ -69,7 +76,9 @@ def build(lk):
     wc = Q.empty("cooler", (12.2, YB + 1.4, 0)); Q.lathe("wb", [(0.1, 3.0), (0.3, 3.15), (0.62, 3.4), (0.62, 4.6), (0.5, 4.8), (0, 4.8)], P("#86b2cc", 0.15, coat=0.5), wc, 30); B = Batch("wc"); B.box((0, 0, 1.5), (1.3, 1.25, 3.0), P("#d9dcd8", 0.45)); B.box((0, 0.68, 2.2), (0.45, 0.2, 0.25), P("#5b7397", .5)); Q.adopt(fin(B, 0.05), wc)
     W.img("smile", -7.75, YB + 0.05, 6.5, 1.75, 2.25, "smile", rough=0.9); import scam_home as SH; SH.clock_(n, 0.25, 9.35, 0.66, YB, "#3a3f45"); bx = Batch("bxs"); [bx.box((x, y, z), (1.5, 1.3, 1.1), P(c, 0.95), a) for x, y, z, a, c in ((-12.4, -7.6, 0.55, 8, "#a8865a"), (-12.3, -7.5, 1.66, -10, "#b8946a"), (-12.5, -5.8, 0.55, 20, "#b8946a"))]
     [bx.box((x, y, 0.16), (0.42, 0.36, 0.28), P(c, 0.9), a) for x, y, a, c in ((3.2, 4.6, 20, "#b8433f"), (-3.0, 3.6, 50, "#eeeadd"), (-3.6, 4.5, 10, "#eeeadd"), (5.0, -1.4, 70, "#d8b65a"))]; fin(bx, 0.05)
-    own_desk(n, 0 if first else 1); W.chair(0, 0.05, 0, "#2f3944", 4.55); wc_, we = WIN[tod]
+    import scam_stage_data as D2
+    if D2.data.get("rev"): front()
+    own_desk(n, 0 if first else 1); W.chair(*(D2.data.get("chair") or (0, 0.05, 0))[:3], "#2f3944", (D2.data.get("chair") or (0, 0, 0, 4.55))[3]); wc_, we = WIN[tod]
     Q.aim(Q.lamp_light("key", "AREA", (4.6, 9.8, 10.0), "#f6ffe9", 1080, (8, 5)), (0, 0, 2.6)); Q.aim(Q.lamp_light("fill", "AREA", (-10, 8, 8), "#cfe3e6", 430, (8, 6), shadow=False), (0, 0, 2.5)); Q.aim(Q.lamp_light("rim", "AREA", (4.5, -5, 10.6), "#eaffdf" if we > 700 else "#dfe6ff", 560, (9, 3)), (0, 0.5, 2.6)); Q.aim(Q.lamp_light("back", "AREA", (0, -4, 10.8), "#eef8e8", 620, (16, 6), shadow=False), (0, -11, 2)); Q.aim(Q.lamp_light("win", "AREA", (WX, YB + 0.9, 6.4), wc_, we, (7, 4)), (2.0, -3, 1.5))
 
 

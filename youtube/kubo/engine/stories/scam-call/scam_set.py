@@ -142,7 +142,12 @@ def jail(lk):
     for g in range(4):
         for i in range(4): c.box((0.9 - 0.9 * g + 0.17 * i, yb + 0.28, 6.3), (0.05, 0.03, 0.6), w)
         c.box((1.15 - 0.9 * g, yb + 0.285, 6.3), (0.75, 0.03, 0.05), w, 0) if g < 3 else None
-    c.build(); img("jp", 1.0, yb + 0.30, 4.0, 1.9, 2.64, "peach"); Q.aim(Q.lamp_light("key", "AREA", (4, 9, 9), "#fff0d8", 1000, (5, 4)), (0, -1, 3.5)); Q.aim(Q.lamp_light("fill", "AREA", (-8, 8, 7), "#c9d8f0", 420, (7, 6), shadow=False), (0, -1, 3)); Q.aim(Q.lamp_light("rim", "AREA", (4, -3.4, 9.5), "#cfe6ff", 420, (3, 2)), (-0.5, 0, 4))
+    c.build(); img("jp", 1.0, yb + 0.30, 4.0, 1.9, 2.64, "peach");
+    pp = Batch("payph"); dk, sv = P("#2b2f38", 0.4, 0.3), P("#8d959d", 0.35, 0.7); pp.box((3.9, yb + 0.5, 4.2), (1.25, 0.5, 2.0), dk); pp.box((3.9, yb + 0.78, 4.75), (0.85, 0.06, 0.42), sv); [pp.box((3.62 + 0.28 * i, yb + 0.78, 4.28 - 0.26 * j), (0.19, 0.08, 0.17), sv) for i in range(3) for j in range(3)]; pp.box((3.12, yb + 0.62, 4.2), (0.24, 0.3, 1.3), P("#1c1f25", 0.4)); fin(pp, 0.04)   # duvar telefonu
+    img("j1c", 3.9, yb + 0.30, 5.75, 2.3, 0.77, "onecall"); st = Batch("stool"); wd = P("#7a5a3a", 0.7); st.box((3.3, yb + 2.9, 1.55), (1.5, 1.3, 0.16), wd); [st.box((3.3 + sx * 0.58, yb + 2.9 + sy * 0.48, 0.74), (0.14, 0.14, 1.48), wd) for sx in (-1, 1) for sy in (-1, 1)]; fin(st, 0.03)
+    sk = Batch("sink"); wh = P("#dfe3e4", 0.3, 0.3); sk.box((7.6, yb + 0.9, 2.6), (1.9, 1.4, 0.5), wh); sk.box((7.6, yb + 0.4, 3.3), (0.3, 0.3, 1.0), sv); sk.box((7.6, yb + 0.75, 3.75), (0.22, 0.9, 0.18), sv); fin(sk, 0.06)
+    R_ = Batch("rugj"); R_.box((0.4, 0.4, 0.02), (6.4, 3.6, 0.04), P("#6a5148", 0.95)); R_.box((0.4, 0.4, 0.03), (5.8, 3.0, 0.04), P("#7d6256", 0.95)); R_.build()
+    Q.aim(Q.lamp_light("key", "AREA", (4, 9, 9), "#fff0d8", 1000, (5, 4)), (0, -1, 3.5)); Q.aim(Q.lamp_light("fill", "AREA", (-8, 8, 7), "#c9d8f0", 420, (7, 6), shadow=False), (0, -1, 3)); Q.aim(Q.lamp_light("rim", "AREA", (4, -3.4, 9.5), "#cfe6ff", 420, (3, 2)), (-0.5, 0, 4))
 
 
 def view(lk):

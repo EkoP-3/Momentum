@@ -178,6 +178,7 @@ def dial(c, w, h): circ(c, w / 2, h / 2, w / 2, "#fbf7ee"); [line(c, w / 2 + 215
 card("dial", 512, 512, "#fbf7ee", dial)
 card("photo", 500, 400, "#bcd9ea", lambda c, w, h: (rr(c, 0, 250, w, 150, 0, "#7fae7a"), rr(c, 150, 130, 86, 96, 14, "#f0d2b0"), rr(c, 135, 222, 116, 130, 8, "#7c2436"), rr(c, 300, 190, 130, 70, 34, "#e8833a"), circ(c, 405, 215, 8, "#14151a")))
 card("moon", 500, 640, "#e9dfcb", lambda c, w, h: (circ(c, w / 2, 230, 120, "#c98b4a"), rr(c, 60, 400, w - 120, 14, 7, "#8c6a48"), rr(c, 60, 450, w - 200, 14, 7, "#8c6a48")))
+card("rent", 900, 295, "#f7f2e4", lambda c, w, h: (rr(c, 14, 14, w - 28, h - 28, 20, "#b5322e", 12), text(c, "FOR RENT", w / 2, h / 2, 170, "#b5322e", fit=800)))
 # ofis
 card("smile", 700, 900, "#f2d877", lambda c, w, h: (circ(c, w / 2, 330, 200, "#f7f4ec"), circ(c, 280, 280, 24, "#2b2b2b"), circ(c, 420, 280, 24, "#2b2b2b"), c.drawPath((lambda p: (p.addArc(skia.Rect.MakeLTRB(230, 230, 470, 450), 20, 140), p)[1])(skia.Path()), pt("#2b2b2b", stroke=18)), text(c, "SMILE!", w / 2, 640, 130, "#2b2b2b"), text(c, "they can hear it", w / 2, 750, 66, "#6b5a24", fit=600)))
 card("stain", 512, 512, "#c3c8c2", lambda c, w, h: [c.drawOval(skia.Rect.MakeLTRB(256 - a, 256 - b, 256 + a, 256 + b), pt(k)) for a, b, k in ((210, 180, "#a89a78"), (196, 166, "#b9ae92"), (120, 96, "#aa9c7c"), (108, 84, "#b3a78a"))])
@@ -185,6 +186,7 @@ card("fabric", 256, 256, "#77868f", lambda c, w, h: [line(c, x, 0, x, h, 3, "#6f
 for i, (bg, t) in enumerate((("#fff3a8", ("I AM", "STEVE")), ("#ffc9d6", ("rent", "due!!")), ("#c8ecc4", ("FEED", "GOLDFISH")), ("#fff3a8", ("I AM", "KEVIN")))): card("sticky%d" % i, 300, 300, bg, lambda c, w, h, t=t: [text(c, s, w / 2, 110 + 90 * k, 66, "#2b3a55", fit=260, rot=-3) for k, s in enumerate(t)])
 # salon
 for n, a, b in (("h3", "3 HOURS", "from this point"), ("h2", "2 HOURS", "from this point")): card(n, 1100, 382, "#2f5f66", lambda c, w, h, a=a, b=b: (text(c, a, w / 2, 140, 170, "#fff3d8"), text(c, b, w / 2, 290, 78, "#bfe0dc", heavy=False)))
+card("onecall", 900, 300, "#f7f2e4", lambda c, w, h: (rr(c, 12, 12, w - 24, h - 24, 18, "#33435a", 10), text(c, "1 CALL PER DAY", w / 2, h / 2, 130, "#33435a", fit=780)))
 card("nine", 1400, 420, "#dfe9e6", lambda c, w, h: (rr(c, 0, 0, w, 60, 0, "#d8302f"), rr(c, 0, h - 60, w, 60, 0, "#d8302f"), text(c, "900 IN LINE", w / 2, h / 2, 210, "#d8302f", fit=1240)))
 card("news", 700, 500, "#f1ede0", lambda c, w, h: (text(c, "THE DAILY WOOL", w / 2, 70, 70, "#2b2b2b", fit=640), line(c, 30, 120, w - 30, 120, 5, "#2b2b2b"), rr(c, 40, 150, 290, 200, 0, "#b9b3a2"), [rr(c, 360, 155 + 34 * k, 300 - (k * 53) % 120, 14, 4, "#8d8878") for k in range(9)], [rr(c, 40, 375 + 34 * k, 290 - 60 * k, 14, 4, "#8d8878") for k in range(3)]))
 

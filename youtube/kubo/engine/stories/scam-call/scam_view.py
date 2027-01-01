@@ -82,7 +82,53 @@ def street(lk, side, tod, yw, cars=True):
 def view(lk, name): _, side, tod = name.split("_"); street(lk, side, tod, 0.0)
 
 
-def card(side, yb, pic, k=0, name="view", emit=1.0, dz=0.0):
+def card(side, yb, pic, k=0, name="view", emit=1.0, dz=0.0, wide=True):
     """Pencerenin arkasına levha koyar; yb = odanın arka duvarı."""
-    E = EH if side == "home" else EO; z = 4.3 + dz; y = yb - GAP + k; w, h = CARD; tod = pic.split("_")[-1][:-4]; c = dict(day="#a9cfe6", gold="#d9cdb4", sunset="#8d76a0", eve="#3a3560", night="#1b2145", morning="#c3d9e0").get(tod, "#a9cfe6"); Q.quad(name + "b", [(PX + 90, y - 1, z - 60), (PX - 90, y - 1, z - 60), (PX - 90, y - 1, z + 70), (PX + 90, y - 1, z + 70)], emit_mat("vb_" + tod, c, emit * 0.9))
-    return Q.quad(name, [(PX + w / 2, y, z - h / 2), (PX - w / 2, y, z - h / 2), (PX - w / 2, y, z + h / 2), (PX + w / 2, y, z + h / 2)], Q.image_mat(name + "_m", pic, 0.9, emit))
+    E = EH if side == "home" else EO; z = 4.3 + dz; y = yb - GAP + k; w, h = CARD; tod = "night" if "police" in pic else "sunset" if "lapse" in pic else pic.split("_")[-1][:-4].replace("hi", "night"); c = dict(day="#a9cfe6", gold="#d9cdb4", sunset="#8d76a0", eve="#3a3560", night="#1b2145", morning="#c3d9e0").get(tod, "#a9cfe6"); Q.quad(name + "b", [(PX + 130, y - 1, z - 60), (PX - 130, y - 1, z - 60), (PX - 130, y - 1, z + 70), (PX + 130, y - 1, z + 70)], emit_mat("vb_" + tod, c, emit * 0.9))
+    m = Q.image_mat(name + "_m", pic, 0.9, emit)
+    if wide: [Q.quad(name + "_%d" % q, [(PX + q * w + w / 2, y - 0.02, z - h / 2), (PX + q * w - w / 2, y - 0.02, z - h / 2), (PX + q * w - w / 2, y - 0.02, z + h / 2), (PX + q * w + w / 2, y - 0.02, z + h / 2)], m) for q in (-1, 1)]
+    return Q.quad(name, [(PX + w / 2, y, z - h / 2), (PX - w / 2, y, z - h / 2), (PX - w / 2, y, z + h / 2), (PX + w / 2, y, z + h / 2)], m)
+
+
+# ------------------------------------------------------------------ pencerede hayat: aynı anda tek yavaş olay
+def figure(name, col, skin="#d9a888", hair="#6b3a22", dim=0.8, s=1.0):
+    e = Q.empty(name); m = lambda c: emit_mat("fg_" + c.strip("#") + str(dim), c, dim)  # noqa: E731
+    for u, v, w, h, c in ((0, -0.45, 0.86, 1.0, col), (0, 0.32, 0.52, 0.54, skin), (0, 0.56, 0.58, 0.14, hair), (-0.30, 0.32, 0.10, 0.20, "#23262d"), (0.30, 0.32, 0.10, 0.20, "#23262d")): o = S.box("fgp", (u * s, 0.01 * (v > 0), v * s), (w * s, 0.03, h * s), m(c), bevel=0); o.parent = e
+    for g in (-1, 1): a = Q.empty(name + "_a%d" % g, (g * 0.50 * s, 0.02, -0.02 * s), e); o = S.box("fga", (0, 0, -0.38 * s), (0.24 * s, 0.03, 0.80 * s), m(col), bevel=0); o.parent = a
+    return e
+
+
+def life(K, n, yb, ev=None, tod="day", until_police=False):
+    """ev: bird | water | light | rent. Karşı 3. katta biri hep ayakta dolaşır (Gary): sonradan anlam kazanan ipucu."""
+    y = yb - GAP; z3 = 12.25 - EH; ph = sum(map(ord, n)) % 7; dim = {"day": .74, "gold": .72, "sunset": .80, "eve": .85, "night": .9}.get(tod, .7)
+    if tod == "morning":
+        B = Batch("rent"); B.box((PX, y + 0.12, z3), (10.0, 0.05, 2.8), emit_mat("rn0", "#39424c", 0.8)); [B.box((PX - 5 + 2.5 * i, y + 0.18, z3), (0.14, 0.05, 2.8), emit_mat("rn1", "#d8ccb8", 0.7)) for i in range(1, 4)]; B.build(shadows=False); Q.quad("rentq", [(PX + 2.9, y + 0.3, z3 - 0.95), (PX - 2.9, y + 0.3, z3 - 0.95), (PX - 2.9, y + 0.3, z3 + 0.95), (PX + 2.9, y + 0.3, z3 + 0.95)], Q.image_mat("rentm", "sc_rent.png", 0.9, 0.8))
+    else:
+        g = figure("garyfar", "#e3b84a", dim=dim); t0 = X_t0(n)
+        K.bake(g, lambda t: dict(loc=(PX + 0.8 + 3.0 * math.sin((t + t0) * 0.55 + ph) if n != "h_higary" else PX + 0.6, y + 0.2, z3 - 0.05 + 0.05 * abs(math.sin((t + t0) * 3.2)))))
+        if n == "h_higary":
+            for g_ in (-1, 1): a = bpy.data.objects["garyfar_a%d" % g_]; K.bake(a, lambda t, g_=g_: dict(rot=(0, g_ * (-18 if t < 0.9 else -150), 0)))
+    if ev == "bird":
+        for i in range(2):
+            b = Q.empty("bird%d" % i); m = emit_mat("brd", "#4a5568", 0.8); ws = []
+            o = S.box("bb", (0, 0, 0), (0.75, 0.05, 0.22), m, bevel=0); o.parent = b
+            for g_ in (-1, 1): w = Q.empty("bw%d%d" % (i, g_), (0, 0, 0.05), b); o = S.box("bwq", (0, g_ * 0.30, 0.30), (0.34, 0.05, 0.62), m, bevel=0); o.parent = w; ws.append((w, g_))
+            K.bake(b, lambda t, i=i: dict(loc=(PX + 26 - 9.5 * (t + 0.3 * i) - 1.5 * i, y + 14, 15.0 + 0.9 * i + 0.8 * math.sin(t * 1.3 + i)), rot=(0, 6, 0))); [K.bake(w, lambda t, g_=g_, i=i: dict(rot=(g_ * 30 * math.sin(t * 9 + i), 0, 0))) for w, g_ in ws]
+    if ev == "water":
+        g = figure("nb", "#7d8fb0", hair="#d8d4cc", dim=dim); x0, zb = 2.1, 13.0 - 0.0; K.bake(g, lambda t: dict(loc=(x0 + 0.9 * math.sin(t * 0.5), y + 1.0, zb), rot=(0, 3 * math.sin(t * 1.1), 0)))
+        a = bpy.data.objects["nb_a-1"]; K.bake(a, lambda t: dict(rot=(0, 62 + 6 * math.sin(t * 1.4), 0))); c = S.box("canw", (0, 0.05, -0.85), (0.5, 0.05, 0.36), emit_mat("cnw", "#4f8f7a", dim), bevel=0); c.parent = a
+    if ev == "light":
+        for i, (x, z, w, h) in enumerate(LAMPS): o = S.box("wl%d" % i, (x, y + 0.25, z), (w, 0.03, h), emit_mat("wlm", "#ffd48e", 0.95), bevel=0); K.show(o, 0.5 + 0.9 * i)
+
+
+def X_t0(n):
+    import shots; return shots.SPAN[n][0]
+
+
+LAMPS = [(32.1, 9.2, 1.0, 1.9), (24.2, 9.2, 1.0, 1.9), (45.4, 9.0, 1.05, 1.9)]                 # karşı evlerde akşamla yanan pencereler
+
+
+def cycle(K, obs, per=8, hold=2):
+    """Levhaları sırayla gösterir (yavaş yanıp sönen polis ışığı)."""
+    for i, o in enumerate(obs):
+        for f, t in K.ts(): o.hide_render = ((f - 1) // hold) % per != i; o.keyframe_insert("hide_render", frame=f)

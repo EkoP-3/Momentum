@@ -33,6 +33,13 @@ def button(K, x, y, press, robot=True):
     t0 = press if press is not None else 1e9; K.bake(b, lambda t: dict(loc=(x - 0.72, y, DZ + 0.19 - (0.11 if t0 <= t < t0 + 0.22 else 0))))
 
 
+def bowl(K, x, y, z, sc=1.0):
+    """Gary'nin akvaryumu; balık yavaşça sağa sola yüzer."""
+    g = Q.empty("gf", (x, y, z)); g.scale = (sc,) * 3; Q.lathe("bw", [(0, 0.02), (0.45, 0.02), (0.66, 0.35), (0.66, 0.62), (0.50, 0.90)], P("#a9dcf2", 0.06, coat=0.8), g, 34); Q.lathe("wt", [(0, 0.78), (0.58, 0.78)], P("#5fb6e0", 0.1), g, 34); f = Q.empty("gfs", parent=g)
+    for q, l, d, c in (("gb", (0, 0.66, 0.5), (0.42, 0.08, 0.24), "#f07f22"), ("gt", (0.28, 0.66, 0.5), (0.16, 0.05, 0.28), "#f5a04a"), ("ge", (-0.12, 0.71, 0.54), (0.05, 0.02, 0.05), "#111111")): o = S.box(q, l, d, P(c, 0.4), bevel=min(d) * 0.4); o.parent = f
+    K.bake(f, lambda t: dict(loc=(0.10 * math.sin(t * 1.5), -0.02, 0.05 * math.sin(t * 2.3)), rot=(0, 5 * math.sin(t * 2.3), 0)))
+
+
 def mugs(n):
     """Masada biriken boş kupalar: sayı saat tablosundan; kenarlarda, konuşan yüzün önünde değil."""
     R = random.Random(5); cols = ["#efe6d3", "#a8483f", "#4f7a6d", "#d8a955", "#5b7397"]; spots = [(-1.55, 3.25), (-2.10, 3.45), (1.95, 2.0), (-1.70, 1.75), (2.25, 1.60), (-2.30, 2.85), (-3.45, 3.35), (1.60, 1.55), (-2.90, 3.50)]
@@ -52,7 +59,16 @@ def fishhold(K, sing):
 
 
 def st_home(K):
-    a = K.a; rg = a.get("ring")
+    a = K.a; rg = a.get("ring"); import scam_view as V; tod = X.sky(SHOT); YB = -5.2
+    if not a.get("out"): V.life(K, SHOT, YB, a.get("ev"), tod)
+    if SHOT == "h_wait":                                                                     # bekleyiş: gün batar, yelkovan döner
+        for i in range(24): LIVE.append((V.card("home", YB + 0.02 * i, "sc_lapse_home_%02d.png" % i, name="lp%d" % i, emit=0.78, wide=False), i / K.fps))
+        K.bake(bpy.data.objects["clkm"], lambda t: dict(rot=(0, -336 * min(1, t / 1.8), 0))); K.bake(bpy.data.objects["clkh"], lambda t: dict(rot=(0, -180 - 28 * min(1, t / 1.8), 0)))
+    if SHOT in ("h_rule", "h_rule2"): V.cycle(K, [V.card("home", YB, "sc_police_%d.png" % i, name="pl%d" % i) for i in range(8)])
+    if SHOT == "h_police":                                                                   # camdan içeri vuran yumuşak mavi-kırmızı ışık
+        for i, c in enumerate(("#4f7dff", "#ff5a50")):
+            L = Q.aim(Q.lamp_light("pol%d" % i, "AREA", (10 - 9 * i, -13, 2.5), c, 900, (3, 3), shadow=False), (5.4, -3, 4.6))
+            for f, t in K.ts(): L.data.energy = 900 * (0.5 + 0.5 * math.cos(2 * math.pi * (t / 1.33 + 0.5 * i))); L.data.keyframe_insert("energy", frame=f)
     if rg:
         pic = {"bank": "bank", "unknown": "unknown", "jail": "unknown"}[rg]; stand_phone(K, pic, ring=a.get("ringat", 0.0) if rg != "jail" else 99)
     elif a.get("stand"): stand_phone(K, "incall")
@@ -110,7 +126,7 @@ def st_office(K):
     if a.get("pad"): W.flat("pad", -0.95, 3.25, DZ + 0.02, 0.95, 1.2, "pad", 8)
     if a.get("burger"): burger(K, a["burger"])
     gx, gy = (-1.55, 3.0) if a.get("goldfish") else (3.1, 1.75)                              # akvaryum hep masada; karısını ve balığını anlatırken önüne çeker
-    g = Q.empty("gf", (gx, gy, DZ)); g.scale = (1.0 if a.get("goldfish") else 0.85,) * 3; Q.lathe("bw", [(0, 0.02), (0.45, 0.02), (0.66, 0.35), (0.66, 0.62), (0.50, 0.90)], P("#a9dcf2", 0.06, coat=0.8), g, 34); Q.lathe("wt", [(0, 0.78), (0.58, 0.78)], P("#5fb6e0", 0.1), g, 34); o = S.box("gb", (0, 0.66, 0.5), (0.42, 0.08, 0.24), P("#f07f22", 0.4), bevel=0.05); o.parent = g; o = S.box("gt", (0.28, 0.66, 0.5), (0.16, 0.05, 0.28), P("#f5a04a", 0.4), bevel=0.03); o.parent = g; o = S.box("ge", (-0.12, 0.71, 0.54), (0.05, 0.02, 0.05), P("#111", 0.2), bevel=0) if False else S.box("ge", (-0.12, 0.71, 0.54), (0.05, 0.02, 0.05), P("#111111", 0.2), bevel=0); o.parent = g
+    bowl(K, gx, gy, DZ, 1.0 if a.get("goldfish") else 0.85)
     if a.get("sweat"):
         for i in range(5): W.mug("#e9e4d8", -1.9 + 0.5 * i + (1.9 if i > 2 else 0), 3.45 - 0.1 * (i % 2), DZ, 0.66, 50 * i, coffee=False)
     if a.get("hole"):                                                                        # zemin açılır: bekleme salonuna düşer
@@ -159,6 +175,7 @@ def st_queue(K):
 
 
 def st_jail(K):
+    bowl(K, 3.3, -1.7, 1.63, 1.0)                                                            # balık da yanında
     e = phone_small("incall"); H = K.hands("g", "Right Arm", (0, 0, -1.0)); Y = MS.facing(K, "g"); K.bake(e, lambda t: dict(loc=H[int(round(t * K.fps)) + 1].to_translation() + MS.Vector((-0.10, 0.10, 0.28)), quat=MS.Euler((rad(-8), rad(-14), Y[int(round(t * K.fps)) + 1] + rad(74))).to_quaternion()))
 
 
