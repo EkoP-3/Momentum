@@ -1,0 +1,107 @@
+# hook
+S|Sir, please. I have been on hold for three hours. I just want to talk to a human.
+K|This man stole four hundred dollars from me. Yesterday.
+K|Today he called back, to steal the rest.
+K|So I made him a phone menu.
+R|Your call is important to us. You are number, nine hundred, in line.
+S|NO!
+# firstcall
+K|Yesterday. Two p.m. My phone says, My Bank. So I pick up, because I'm an idiot.
+S|Hello sir! This is Steve, from the bank. Someone is stealing your money, right now!
+K|My money?!
+S|All of it, sir!
+K|All four hundred dollars?!
+S|...Yes, sir. All four hundred.
+K|Should I hang up and call the bank?
+S|No no no! Never hang up! Hanging up is how they get you!
+K|Who's they?
+S|Exactly.
+K|That made sense to me. I want you to know that.
+# giftcards
+S|To protect your money, sir, we must move it. Into gift cards.
+K|The bank wants gift cards?
+S|For safety, sir.
+K|What kind?
+S|Do you have a Burger Planet near you?
+K|So I bought four hundred dollars of Burger Planet. And I read him every number. Slowly. I even said, you're welcome.
+S|Thank you, sir. Your money is very safe now.
+K|And then my real bank called. To ask if I like burgers.
+# plan
+K|Here's the thing about people like Steve. Once you fall for it, you go on a list. And they call again.
+K|So I didn't change my number. I made coffee. I bought a keyboard, with a robot button. And I waited.
+# secondcall
+S|Hello sir! This is, uh, Kevin. From the Refund Department. We found your four hundred dollars!
+K|Hi, Steve.
+S|Kevin, sir.
+K|Kevin! Wow. You sound just like a guy who robbed me.
+S|We get that a lot, sir. To return your money, I only need the code we just sent to your phone.
+K|Oh, the code! It says, do not share this code with anyone.
+S|I am not anyone, sir. I am Kevin.
+K|Good point. Okay. Ready? Write this down. Seven.
+S|Seven.
+K|No wait. That's the time.
+# code
+K|Okay, found it. Four.
+S|Four.
+K|Teen.
+S|Fourteen?
+K|No. Four. Teen was a sneeze.
+S|Sir, how many digits do you have?
+K|Ten. Five on each hand.
+S|On the PHONE, sir!
+K|Oh! On the phone I use just the thumb.
+# hold
+K|That was minute four. He had no idea how much coffee I had.
+K|Kevin, I'm going to transfer you to my wallet department.
+S|Your what?
+R|Welcome, to Kubo. For English, press one. For louder English, press two.
+S|Sir, I called YOU!
+R|You pressed, louder English. YOUR CALL IS IMPORTANT TO US.
+S|Ahh!
+R|To hear about our peaches, press three. To hold, please hold. To not hold, please hold.
+K|And then I played him the hold music.
+F|Don't go, don't go, take me home!
+K|That's my singing fish. Nine ninety-nine. Best money I ever spent.
+# verify
+S|Hello? Hello! Is this a person?
+K|Security department, this is Kubo's manager. Nice mustache, by the way.
+S|You can't see me, sir.
+K|I was talking about mine. Before we continue, I must verify you're really Kevin. What was your first pet?
+S|Why would you need my pet?
+K|Someone is stealing your scam, sir. Right now.
+S|...All of it?
+K|All of it, sir! Never hang up. Hanging up is how they get you.
+S|Who's they?
+K|Exactly.
+# captcha
+R|To prove you are not a robot, please moo.
+S|No.
+R|Returning you to number, nine hundred.
+S|Moo.
+R|I'm sorry. I did not get that.
+S|MOOOO!
+K|His whole office stood up. I could hear the chairs.
+R|Thank you. That was a sheep. Please try again.
+# boss
+K|Hour three. He could have hung up at any time. But he'd already spent three hours on me. And that's the trap, isn't it? The more you put in, the harder it is to walk away.
+K|He taught me that one. It cost me four hundred dollars.
+S|My boss is looking at me, sir. I have a wife. I have a goldfish. Just give me the code!
+R|To speak to a human, please say your full name, and your office address.
+S|FINE! Gary Plunk! Two twelve Harbor Street! Third floor! Above the Burger Planet!
+R|...
+K|...
+S|...Hello?
+K|Hi, Gary.
+# knock
+S|Oh no.
+K|Gary, you never give your details to a stranger on the phone. Everybody knows that.
+S|I have to go, sir. Someone is at the door.
+K|Is it the police?
+S|...They're asking if I would like to hold.
+# end
+K|I sent them everything. The name, the address, the moo. The card company froze what was left, and I got a hundred and sixty dollars back. The rest, Gary ate.
+K|So if your bank ever calls, hang up. Turn your card over, and call the number on the back. A real bank won't mind. And it will never, ever, ask for burgers.
+K|And please, don't do what I did. Just hang up. I had a fish.
+K|Oh, hold on. Unknown number.
+S|Hello sir! This is Steve, from the prison.
+R|Welcome, to Kubo.
