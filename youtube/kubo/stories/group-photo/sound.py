@@ -63,7 +63,7 @@ def build():
     put(trim(web("cartoon-slip-up")), at("slip", .60), .60); put(trim(web("body-fall-cartoon")), at("slip", 1.01), .95)
     put(lib("whoosh_1"), at("jump", .50), .75); put(lib("door_close_1"), at("jump", 1.36), .95); put(lib("bodyfall_1"), at("splat", .27), .9); put(rub(), at("splat", .50), .13)
     put(roll(1.25), at("ride", 0), .55); put(lib("whoosh_0"), at("ride", .45), .35)
-    c = at("crash", .12); put(trim(web("cartoon-splat")), c, .95); put(lib("plate_2"), c + .03, .55, .3); put(lib("wood_knock_1"), c, .8); put(web("crowd-screaming", .4, 1.35), at("crash", .25), .16)
+    c = at("crash", .12); put(nz(trim(web("cartoon-splat"))[:int(.85 * SR)].copy(), .9, .002, .25), c, .55); put(lib("plate_2"), c + .03, .55, .3); put(lib("wood_knock_1"), c, .6); put(web("crowd-screaming", .4, 1.2), at("crash", .25), .09)
     for i in range(5): put(lib("step_wood_%d" % (i % 5)), at("sit", .02 + .23 * i), .24)
     put(lib("cloth_2"), at("sit", 1.72), .45); put(lib("cloth_4"), at("sit", 2.45), .35); put(trim(web("audience-aww-deltarune")), at("sit", 2.35), .42)
     put(web("buzzer-error", 0.0, .62), at("full", .75), .40)
