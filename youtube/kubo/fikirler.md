@@ -108,6 +108,8 @@ Tek cümle: Kubo bir sivrisineği yakalamak için kendi odasını yıkar. Ses: m
 Başlıklar: "1 Mosquito vs Me at 3 AM" / "The Mosquito Always Wins" / "POV: You Heard It At 3 AM"
 
 ## G. "I ..." serisi: gerçek birinin başından geçen tek inanılmaz an (1 Ocak 2027)
+> **2 Ocak düzeltmesi (kullanıcı):** bu konular **uzun video** içindir; Shorts sessiz "POV" tarzında kalır. Aşağıdaki süre ve "sonda açıklanır" notu yalnız tanıtım Short'u için geçerli. Yapılan ilk uzun video: FedEx (`last-5000`), tanıtımı `card-game`.
+
 Kullanıcı "başarılı insanların hayatı" nişini seçti, aşağıdaki biçimi onayladı. Kubo o kişinin yerine geçer, "ben" diye anlatır, **kim olduğu sonda açıklanır**. 30-45 sn.
 
 **Kanıt (o günün rakamları):**

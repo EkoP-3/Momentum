@@ -1,0 +1,100 @@
+# 1 open
+K|This is the last of my company's money.
+K|Five thousand dollars.
+D|Place your bet, sir.
+K|I have fourteen jets. I have hundreds of people waiting to get paid.
+K|And on Monday, the fuel company wants twenty-four thousand.
+K|So, yes. I'm playing blackjack.
+K|Let me explain. It gets worse.
+# 2 idea
+K|It starts with a stupid problem. A computer breaks in Boston. The part is in Denver.
+K|And at night, nobody can bring it. Because packages fly with passengers. And at night, passengers sleep.
+K|So I had an idea. My own planes. Only at night. Only boxes.
+K|And every single box goes to Memphis first.
+P|Even if it's going next door?
+K|Even if it's going next door.
+P|That's insane.
+K|Think about telephones. To connect everybody to everybody, you need wires everywhere.
+K|Or, you need one box in the middle.
+P|Huh.
+K|Everyone lands at midnight. We swap the boxes. Everyone flies home.
+K|I wrote a paper about it in college. The legend says I got a C.
+K|Honestly, I don't remember. But I usually got a C.
+# 3 six
+K|So I put in four million dollars of family money. Investors put in a lot more.
+K|We bought little French jets. And one night in March, we tested it.
+K|Six planes landed in Memphis. Everybody ran. Every door opened.
+P|How many packages?
+K|Six.
+P|Six thousand?
+K|Six.
+K|That's one package per plane. Every box had a private jet.
+K|A month later, we opened for real. Fourteen planes. A hundred and eighty-six packages.
+K|Better. But a jet doesn't care if it carries six hundred boxes, or one. It's always thirsty.
+# 4 broke
+K|So every night, money flew out. And not much flew back.
+K|I had to ask people not to cash their paychecks.
+E|For how long?
+K|A few days.
+E|How many is a few?
+K|A few.
+K|And they stayed. I still think about that.
+F|No money, no fuel.
+C|Put it on my card.
+K|That's my pilot. Paying for jet fuel. With his own credit card.
+K|Imagine driving a bus, and also buying the gas.
+# 5 no
+K|There was one big company left that could save us. So I flew to them, and asked.
+I|How much money do you have left?
+K|Five thousand.
+I|Five thousand, a day?
+K|Total.
+I|No.
+# 6 gate
+K|So now I'm at the airport. My flight home is at gate four.
+K|On Monday, I have to tell everyone it's over.
+K|And then, I see gate five.
+K|I want you to know, this was not a strategy. Please, never do this.
+# 7 table
+D|Place your bet, sir.
+K|If I lose, fourteen jets stay on the ground.
+K|If I go home, fourteen jets stay on the ground.
+K|So I push it in.
+D|Card?
+K|Card.
+# 8 monday
+P|Did you sell a plane?
+K|No.
+P|There's thirty-two thousand dollars in the bank.
+K|Yes.
+P|On Friday, there was five.
+K|Yes.
+P|So the investor said yes?
+K|He said no.
+P|Then where did it come from?
+K|Vegas.
+P|You took our last five thousand dollars, to Las Vegas?!
+K|What's the difference? Without fuel, we weren't flying anyway.
+K|Now, here's a funny thing. Years later, I told a newspaper I only took two hundred dollars.
+K|My partner wrote a book. He says it was five thousand.
+K|So one of us is very bad at counting. And we ran a company together.
+# 9 week
+K|You'd think that's the happy ending. It isn't.
+K|Twenty-seven thousand dollars bought us about one week.
+K|Then the price of fuel exploded. By the next summer, we were losing a million dollars. A month.
+K|A magazine wrote that we were taking a nosedive. Which is a rude thing to say to an airline.
+K|So I did the boring thing. I went back to the investors. One door at a time.
+K|Some said no. The others gave us eleven million dollars, and took a big piece of the company.
+K|And every night, the planes kept landing.
+P|How many packages?
+K|Twelve.
+P|Twelve?!
+K|Thousand.
+K|And that winter, for the first time, we made money. Real money.
+K|You can cash the checks now.
+# 10 end
+K|People love the Vegas part. I get it.
+K|But the cards only bought a week. The people who worked without a paycheck bought the rest.
+K|Today, it's about seventeen million packages a day. You've probably opened one.
+K|My name is Fred Smith. My company is FedEx.
+K|So if you only have six packages tonight, keep the planes flying.

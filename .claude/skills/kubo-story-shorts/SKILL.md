@@ -55,8 +55,11 @@ Konu ararken önce bunları dene. Videodaki "her zaman tutar" sözü o kişinin 
 - Gerçek test yapılmadıysa gerçekmiş gibi sunma: ya açıkça kurgu olsun ya da kaynaklı bilgi kullan.
 - Videonun kendi yapısından: söz ilk 2 sn'de verilir, selam ve tanıtım yok; her madde 2-3 sn sürer ve görsel örneğiyle gelir; takip isteği en sonda, tek cümle ve izleyicinin kazancıyla söylenir. (Ekrana yazı bindirmesini alma, bizde bilgi eşyada durur.)
 
-## "I ..." serisi (kullanıcı onayladı, 1 Ocak 2027)
-Gerçek birinin başından geçen tek inanılmaz an, Kubo'nun ağzından "ben" diye, 30-45 sn. İlk cümle olayın en inanılmaz yeri, kim olduğu son cümlede. En fazla üç mekân, tek olay. Kubo kel ve kulaklıklı kalır, yalnız kıyafet değişir. Logo ve gerçek yüz yok. Her sayı en az iki kaynakta aynı olmalı, kaynaklar açıklamaya. Liste ve kanıt: `youtube/kubo/fikirler.md` G bölümü.
+## Hangi biçim nerede (kullanıcı, 2 Ocak 2027)
+- **Uzun video:** başarılı insanların hayatından gerçek olay. Kubo o kişinin yerine geçer, "ben" diye anlatır. Düz biyografi değil: tek soru, tek gerilim (ör. "pazartesiye kadar şirketi kurtar").
+- **Shorts:** konuşmasız, günlük hayattan "POV: ..." kısaları.
+- **Tanıtım:** gerçek olayın 30-45 sn'lik özeti uzun videoya hazır olur, onunla birlikte yayınlanır. `card-game` Short'u FedEx uzun videosunu bekliyor, tek başına yayınlanmaz.
+- Kubo kel ve kulaklıklı kalır, yalnız kıyafet değişir. Logo ve gerçek yüz yok. Her sayı en az iki kaynakta aynı olmalı; kaynaklar çelişiyorsa videoda söylenir. Liste: `youtube/kubo/fikirler.md` G bölümü.
 
 ## Görüntü
 - Her cümlede yeni görüntü ya da yeni kamera açısı. Aksiyonda kesme 1–3 sn, duygusal anda 1.5–2 sn tut.
