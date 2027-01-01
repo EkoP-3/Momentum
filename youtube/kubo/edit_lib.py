@@ -143,7 +143,8 @@ def depth_img(im, depth=6, shade=(28, 22, 40), shadow=0.45):
     return out
 
 
-def block_img(parts, size, max_w=W - 80, line_gap=-6):
+def block_img(parts, size, max_w=None, line_gap=-6):
+    max_w = max_w or W - 80
     lines = [text_img(l, size) for l in wrap_parts(parts, size, max_w)]
     w = max(l.width for l in lines)
     h = sum(l.height for l in lines) + line_gap * (len(lines) - 1)

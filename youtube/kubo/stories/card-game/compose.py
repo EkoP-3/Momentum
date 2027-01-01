@@ -5,6 +5,7 @@ import numpy as np
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [os.path.join(HERE, "..", ".."), os.path.join(HERE, "..", "..", "engine", "stories", "card-game")]
 import edit_lib as E, shots as X  # noqa: E402,E401
+E.W, E.H = 1080, 1920; K = 1.5  # yazı ölçüleri 720 genişliğe göre verilir
 SFX = os.environ.get("TSE_SFX", os.path.expanduser("~/town-story-engine/assets/sfx")); PR = os.path.join(HERE, "..", "pet-rock", "audio"); snd = lambda n: os.path.join(SFX, n + ".wav"); AU = lambda n: os.path.join(HERE, "audio", n + ".wav"); S = X.S0  # noqa: E731,E702
 LUT = np.arange(256) / 255; LUT = (np.clip(LUT + 0.045 * np.sin((LUT - 0.5) * 2 * np.pi) + 0.012, 0, 1) * 255).astype("u1")
 
@@ -39,7 +40,7 @@ def config(src, work):
            (snd("door_close_1"), at("fortune", fx), .6), (snd("wood_knock_1"), at("fortune", fx), .7), (AU("jet"), at("flying", -.15), .75), (AU("bell"), at("package", -.10), .32), (snd("door_open_0"), at("package", .05), .5), (snd("cloth_2"), at("package", X.L("package", "package", 4) - .1), .5),
            (snd("cloth_1"), at("fred", .5), .3), (snd("whoosh_1"), at("fedex", X.L("fedex", "fedex", 2) - .12), .45), (AU("chips_s"), at("fedex", 1.88), .7), (snd("whoosh_0"), at("fedex", 2.0), .4)]
     return dict(fps=24, duration=D, speed=1.0, frames=fq, frame_fmt=os.path.join(fq, "%04d.png"), shots=[], words=os.path.join(HERE, "words.json"), narration=os.path.join(HERE, "audio", "vo.wav"), music=mus, music_start=0.0, music_vol=.38, music_fade=.05, music_out=.12, duck_ratio=1.8,
-                caption_y=205, caption_size=62, caption_mode="word", caption_case="lower", titles=[], cutaways=[dict(start=0, end=999, draw=grade)], overlays=[], bubbles=[], hide_captions=[], grades=[], punch=[X.W("sum", 0)], flash=[], shake=[], sfx=sfx)
+                caption_y=int(205 * K), caption_size=int(62 * K), caption_mode="word", caption_case="lower", titles=[], cutaways=[dict(start=0, end=999, draw=grade)], overlays=[], bubbles=[], hide_captions=[], grades=[], punch=[X.W("sum", 0)], flash=[], shake=[], sfx=sfx)
 
 
 if __name__ == "__main__": src, work, out = sys.argv[1:4]; os.makedirs(work, exist_ok=True); E.render(config(src, work), out, work)

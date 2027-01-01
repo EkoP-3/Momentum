@@ -97,7 +97,7 @@ def monday(s):
 
 
 def sum_(s):
-    H = dict(la_s=58, ra_s=58, la_r=-7, ra_r=-7, la_b=28, ra_b=28); p = partner(s, **H); q = dict(SIT, **H); p.key(s.duration, pose(hn=12, **q)); p.face(0, "shock"); tremble(p, 0.6, s.duration, 0.7, ("larm.swing", "rarm.swing")); cam(s, (0.05, 0.60, 4.6, 0, 2.15, 3.26, 68), (0.0, 0.66, 4.48, 0, 2.15, 3.14, 62)); s.stage_data.update(sheet=1)
+    H = dict(la_s=58, ra_s=58, la_r=-7, ra_r=-7, la_b=28, ra_b=28); p = partner(s, **H); q = dict(SIT, **H); p.key(s.duration, pose(hn=12, **q)); p.face(0, "shock"); tremble(p, 0.6, s.duration, 0.15, ("larm.swing", "rarm.swing")); cam(s, (0.05, 0.60, 4.6, 0, 2.15, 3.26, 68), (0.0, 0.62, 4.54, 0, 2.15, 3.20, 65)); s.stage_data.update(sheet=1)
 
 
 def where(s):

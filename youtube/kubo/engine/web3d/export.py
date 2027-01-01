@@ -69,7 +69,9 @@ def dump(m):
     return r
 def geo(o,me):
     n=len(me.vertices); co=np.empty(n*3,np.float32); me.vertices.foreach_get('co',co)
-    key=hashlib.md5(co.tobytes()+(me.uv_layers.active.name.encode() if me.uv_layers.active else b'')+str(len(me.polygons)).encode()+','.join(s.material.name if s.material else '' for s in o.material_slots).encode()).hexdigest()
+    uv=b''                                                                             # aynı biçimli kol ile bacak kumaşıyla ayrılır
+    if me.uv_layers.active: uu=np.empty(len(me.loops)*2,np.float32); me.uv_layers.active.data.foreach_get('uv',uu); uv=np.round(uu,4).tobytes()
+    key=hashlib.md5(co.tobytes()+uv+str(len(me.polygons)).encode()+','.join(s.material.name if s.material else '' for s in o.material_slots).encode()).hexdigest()
     if key in geos: return key
     me.calc_loop_triangles(); T=me.loop_triangles; k=len(T); L=np.empty(k*3,np.int32); T.foreach_get('loops',L); Vt=np.empty(k*3,np.int32); T.foreach_get('vertices',Vt)
     mi=np.empty(k,np.int32); T.foreach_get('material_index',mi); nr=np.empty(len(me.loops)*3,np.float32); me.corner_normals.foreach_get('vector',nr)

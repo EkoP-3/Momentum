@@ -138,7 +138,7 @@ def st_sweat(K):
 def st_sheet(K, who="p", pic="stmt"):
     H1, H2 = K.hands(who, R_, (0, 0, -1.0)), K.hands(who, L_, (0, 0, -1.0)); F = lambda t: int(round(t * K.fps)) + 1; e = Q.empty("sheet"); w, h = 1.95, 2.35  # noqa: E731
     o = S.box("shb", (0, 0, 0), (w, 0.02, h), P("#dcd3bd", 0.9), bevel=0); o.parent = e; G.img("shf", 0, -0.016, 0, w * 0.985, h * 0.985, pic, e, 0.25, 0.9, -1); G.img("shk", 0, 0.016, 0, 0.9, 0.9 * 0.3, "bank", e, 0.0, 0.9, 1); C = Vector((0.25, 7.1, 4.75)); one = K.a["shot"] == "monday"
-    def fn(t): p = (H1[F(t)].translation + H2[F(t)].translation) / 2 + Vector((0, 0.14, -0.30)); u = bez(t, (0.02, 0.0), (0.42, 1.0)) if one else 1.0; return dict(scale=1.0 if one else 0.5, loc=C + (p + Vector((0, 0, 0 if one else 0.36)) - C) * u, rot=(-22 * u + (1.2 * math.sin(t * 30) if (not one and t > 0.6) else 0), 0, 0))
+    def fn(t): p = (H1[F(t)].translation + H2[F(t)].translation) / 2 + Vector((0, 0.14, -0.30)); u = bez(t, (0.02, 0.0), (0.42, 1.0)) if one else 1.0; return dict(scale=1.0 if one else 0.5, loc=C + (p + Vector((0, 0, 0 if one else 0.36)) - C) * u, rot=(-22 * u + (0.35 * math.sin(t * 9) if (not one and t > 0.6) else 0), 0, 0))
     K.bake(e, fn)
 
 

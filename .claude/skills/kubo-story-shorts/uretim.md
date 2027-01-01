@@ -90,3 +90,5 @@ Kamera (`shots`): `"via": "whip"` / `"fly"`, `"handheld": 0.6-1.0`, `"track": "s
 - `group-photo` (10 Second Timer): `engine/stories/group-photo/draw.sh` dikey çizer (24 kare/sn). Önce bütün çekimler, sonra `stories/group-photo/compose.py shot <kareler>` son fotoğrafı makine ekranına yazar ve yalnız `full` yeniden çizilir, en son `compose.py <kareler> çıktı.mp4`.
 - `run.log` satır sayısı çizimin bittiğini göstermez (son çekim sürüyor olabilir): kurgudan önce kare sayısını `shots.SPAN` ile karşılaştır.
 - Kullanıcı 1 Ocak 2027: konuşmasız kısada üst yazı küçük olsun (1080 genişlikte 54 punto), sayaç kutusu da küçük. "POV: ..." kalıbını kendisi istedi.
+- Son çizimden önce bütün kareleri titreme taramasından geçir ve yüksek çıkan kareleri yan yana büyütüp bak. Card Game'de kol ile bacağın kumaşı bazı karelerde karışmıştı (aktarımda düzeltildi, 1 Ocak 2027).
+- `edit_lib` varsayılanı 720 genişliktir. 1080 çıktı için `stories/card-game/compose.py` gibi `E.W, E.H = 1080, 1920` ver ve yazı ölçülerini 1,5 ile çarp.
