@@ -60,7 +60,7 @@ def board(n):
             y = 240 + i * 120; text(c, s, 420, y, 84, "#1f4fa8" if i == n else "#9aa3b5", fit=520, rot=-1.5)
             if i < n: line(c, 190, y + 6, 650, y - 8, 12, "#d8302f")
             if i == n: line(c, 90, y, 160, y, 14, "#d8302f"); line(c, 132, y - 26, 162, y, 14, "#d8302f"); line(c, 132, y + 26, 162, y, 14, "#d8302f")
-        text(c, "SMILE! THEY CAN HEAR IT", w / 2, 575, 48, "#1f9a63", rot=1)
+        rr(c, 0, 520, w, 120, 0, "#e4e8ee"); text(c, "EARNED TODAY:", 340, 580, 58, "#2b3a55"); text(c, "$400" if n == 0 else "$0", 790, 580, 104, "#1f9a63" if n == 0 else "#d8302f")
     card("board%d" % n, 1000, 640, "#f6f7f9", f)
 board(0); board(1)
 
@@ -105,3 +105,98 @@ def skyline(c, w, h):
             q = R_.randrange(60, 130); t = y0 + R_.randrange(0, 130); rr(c, x, t, q, h - t, 0, col); [rr(c, x + 12 + i * 24, t + 18 + j * 34, 12, 18, 2, "#ffd98a") for i in range((q - 16) // 24) for j in range((h - t) // 34) if R_.random() < 0.35]; x += q + 4
 card("dusk", 1024, 512, "#4a4f86", lambda c, w, h: (rr(c, 0, 0, w, 120, 0, "#3a3f74"), circ(c, 820, 110, 44, "#ffe9b8"), skyline(c, w, h)))
 print("sc art hazır")
+
+
+# ------------------------------------------------------------------ pencere dışı: gök, dağlar, uzak şehir
+def far(tod):
+    import random
+    SK = dict(day=("#8fc3ea", "#dcedf5"), sunset=("#5b5f9e", "#ffc08a"), night=("#141a3a", "#3a4378"))[tod]; M_ = dict(day=("#a9c0d6", "#8fabc4", "#7f9f9c"), sunset=("#a886a8", "#87719c", "#6c5f86"), night=("#2f3a68", "#28315a", "#222a4c"))[tod]; BL = dict(day=("#b9c4cf", "#a3b2c0"), sunset=("#8d749c", "#765f8a"), night=("#252d55", "#1e2547"))[tod]
+    s = skia.Surface(2048, 1024); c = s.getCanvas(); W_, H_ = 2048, 1024; hz = 700
+    c.drawRect(skia.Rect(0, 0, W_, H_), skia.Paint(Shader=skia.GradientShader.MakeLinear([(0, 60), (0, hz)], [skia.Color(*[int(x[i:i + 2], 16) for i in (1, 3, 5)]) for x in SK])))
+    r = random.Random(8); so = skia.Paint(AntiAlias=True, MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 9))
+    if tod == "night": [circ(c, r.uniform(0, W_), r.uniform(0, 520), r.uniform(1.2, 2.6), "#c9d4ff") for _ in range(90)]; circ(c, 1210, 300, 40, "#fdf3d2")
+    else:
+        so.setColor(skia.Color(255, 255, 255, 190 if tod == "day" else 110) if tod == "day" else skia.Color(255, 214, 190, 120))
+        for _ in range(9):
+            x, y = r.uniform(0, W_), r.uniform(200, 520); [c.drawOval(skia.Rect.MakeXYWH(x + d * 46, y - 18 + abs(d) * 9, 120, 46 - abs(d) * 8), so) for d in (-2, -1, 0, 1, 2)]
+    for k, (col, y0, a) in enumerate(((M_[0], 560, 120), (M_[1], 620, 80))):                     # iki sıra dağ
+        p = skia.Path(); p.moveTo(0, H_); x = 0; p.lineTo(0, y0)
+        while x < W_: d = r.uniform(70, 170); x += d; p.lineTo(x, y0 - r.uniform(0.2, 1) * a if k == 0 else y0 - r.uniform(0, 1) * a); x += r.uniform(50, 130); p.lineTo(x, y0 + r.uniform(0, 26))
+        p.lineTo(W_, H_); p.close(); c.drawPath(p, pt(col))
+    for k, col in enumerate(BL):                                                                 # uzak şehir
+        x = 0
+        while x < W_:
+            q = r.randrange(26, 60); t = 690 + 26 * k - r.randrange(10, 74); c.drawRect(skia.Rect(x, t, x + q, H_), pt(col))
+            if tod != "day": [c.drawRect(skia.Rect.MakeXYWH(x + 6 + 10 * i, t + 8 + 14 * j, 4, 6), pt("#ffdc9a")) for i in range((q - 8) // 10) for j in range(5) if r.random() < (0.5 if tod == "night" else 0.25)]
+            x += q + r.randrange(0, 14)
+    c.drawRect(skia.Rect(0, 760, W_, H_), pt(M_[2])); s.makeImageSnapshot().save(OUT + "sc_far_%s.png" % tod, skia.kPNG)
+[far(t) for t in ("day", "sunset", "night")]
+
+
+# ------------------------------------------------------------------ 2. tur: odaların yüzeyleri
+import math, random, sys
+sys.path.insert(0, HERE); import shots as X
+
+
+def sprig(c, x, y, s, col, rot):
+    """Sakin duvar kâğıdı dalı: ince sap, çift sıra yaprak."""
+    c.save(); c.translate(x, y); c.rotate(rot); line(c, 0, s, 0, -s * 0.8, s * 0.05, col)
+    for k in range(4):
+        for d in (-1, 1): c.save(); c.translate(0, s * (0.62 - 0.42 * k)); c.rotate(d * 52); c.drawOval(skia.Rect.MakeXYWH(-s * 0.075, -s * 0.46, s * 0.15, s * 0.44), pt(col)); c.restore()
+    c.drawOval(skia.Rect.MakeXYWH(-s * 0.075, -s * 1.16, s * 0.15, s * 0.42), pt(col)); c.restore()
+def paper_(c, w, h):
+    for i in range(4): rr(c, i * w / 4, 0, w / 8, h, 0, "#3d6070")
+    for i, (x, y) in enumerate(((.125, .25), (.625, .25), (.375, .75), (.875, .75))): sprig(c, x * w, y * h, 92, "#557a88", -8 if i % 2 else 8)
+card("wallp", 1024, 1024, "#416676", paper_)
+
+
+def note(c, x, y, w, h, col, rot, t=(), fs=40, fg="#2b3a55", pin="#d8302f"):
+    c.save(); c.translate(x, y); c.rotate(rot); rr(c, -w / 2 + 6, -h / 2 + 8, w, h, 4, "#8a6236"); rr(c, -w / 2, -h / 2, w, h, 4, col); [text(c, s, 0, -h / 2 + 54 + i * (fs + 14), fs, fg, fit=w - 30) for i, s in enumerate(t)]; circ(c, 0, -h / 2 + 14, 11, pin) if pin else None; c.restore()
+def cork(n):
+    """Mantar pano: 0 boş gibi, 1 menü planı, 2 STEVE = KEVIN?, 3 GARY bulundu."""
+    def f(c, w, h):
+        r = random.Random(2); [circ(c, r.uniform(0, w), r.uniform(0, h), r.uniform(1.5, 4), ("#b98a57", "#d3a873", "#a97c4b")[k % 3]) for k in range(900)]
+        note(c, 1010, 170, 220, 230, "#fff3b8", 4, ("milk", "soup", "fish food"), 42); note(c, 1040, 560, 230, 170, "#dcecf5", -5, ("water", "plant!"), 44)
+        c.save(); c.translate(1000, 790); c.rotate(3); rr(c, -110, -70, 220, 140, 6, "#f7f4ec"); rr(c, -98, -58, 196, 96, 4, "#8fc3e0"); rr(c, -40, -20, 84, 36, 16, "#e8833a"); circ(c, 0, -62, 10, "#2f6fd6"); c.restore()
+        if n >= 1:
+            note(c, 330, 470, 560, 760, "#fbf7ea", -1.5); text(c, "THE PLAN", 330, 170, 74, "#d8302f", rot=-1.5)
+            for y, t, col in ((270, "HELLO", "#2f6fd6"), (400, "PRESS 1", "#2f6fd6"), (530, "PRESS 2", "#2f6fd6"), (700, "HOLD... FOREVER", "#d8302f")): rr(c, 130, y - 42, 400, 84, 16, col); text(c, t, 330, y, 50, "#ffffff", fit=360)
+            for y in (333, 463, 620): line(c, 330, y - 20, 330, y + 14, 9, "#2b3a55"); line(c, 314, y, 330, y + 16, 9, "#2b3a55"); line(c, 346, y, 330, y + 16, 9, "#2b3a55")
+        if n >= 2: note(c, 760, 210, 250, 200, "#ffd9a8", -4, ("STEVE",), 62, "#1f4fa8"); note(c, 770, 560, 250, 200, "#ffd9a8", 5, ("KEVIN?",), 62, "#1f4fa8"); line(c, 760, 128, 770, 470, 7, "#d8302f")
+        if n >= 3: c.drawOval(skia.Rect.MakeLTRB(560, 60, 960, 720), pt("#d8302f", stroke=14)); note(c, 765, 385, 330, 130, "#ffffff", 0, ("GARY!",), 84, "#d8302f")
+    card("cork%d" % n, 1180, 900, "#c79a66", f)
+[cork(i) for i in range(4)]
+
+
+def cal(c, w, h):
+    rr(c, 0, 0, w, 190, 0, "#b5483c"); text(c, "MARCH", w / 2, 100, 110, "#ffffff")
+    for j in range(4):
+        for i in range(5): x, y = 36 + i * 106, 226 + j * 130; rr(c, x, y, 92, 112, 8, "#eee7d8"); d = j * 5 + i + 1; text(c, str(d), x + 46, y + 52, 46, "#6d6457") if d != 12 else None
+    x, y = 36 + 106, 226 + 260; rr(c, x - 12, y - 12, 116, 136, 10, "#d8302f"); text(c, "-$400", x + 46, y + 56, 50, "#ffffff", fit=104)
+card("cal", 600, 760, "#fbf7ee", cal)
+def dial(c, w, h): circ(c, w / 2, h / 2, w / 2, "#fbf7ee"); [line(c, w / 2 + 215 * math.sin(a), h / 2 - 215 * math.cos(a), w / 2 + 240 * math.sin(a), h / 2 - 240 * math.cos(a), 14 if k % 3 == 0 else 6, "#3a3f4a") for k in range(12) for a in [k * math.pi / 6]]
+card("dial", 512, 512, "#fbf7ee", dial)
+card("photo", 500, 400, "#bcd9ea", lambda c, w, h: (rr(c, 0, 250, w, 150, 0, "#7fae7a"), rr(c, 150, 130, 86, 96, 14, "#f0d2b0"), rr(c, 135, 222, 116, 130, 8, "#7c2436"), rr(c, 300, 190, 130, 70, 34, "#e8833a"), circ(c, 405, 215, 8, "#14151a")))
+card("moon", 500, 640, "#e9dfcb", lambda c, w, h: (circ(c, w / 2, 230, 120, "#c98b4a"), rr(c, 60, 400, w - 120, 14, 7, "#8c6a48"), rr(c, 60, 450, w - 200, 14, 7, "#8c6a48")))
+# ofis
+card("smile", 700, 900, "#f2d877", lambda c, w, h: (circ(c, w / 2, 330, 200, "#f7f4ec"), circ(c, 280, 280, 24, "#2b2b2b"), circ(c, 420, 280, 24, "#2b2b2b"), c.drawPath((lambda p: (p.addArc(skia.Rect.MakeLTRB(230, 230, 470, 450), 20, 140), p)[1])(skia.Path()), pt("#2b2b2b", stroke=18)), text(c, "SMILE!", w / 2, 640, 130, "#2b2b2b"), text(c, "they can hear it", w / 2, 750, 66, "#6b5a24", fit=600)))
+card("stain", 512, 512, "#c3c8c2", lambda c, w, h: [c.drawOval(skia.Rect.MakeLTRB(256 - a, 256 - b, 256 + a, 256 + b), pt(k)) for a, b, k in ((210, 180, "#a89a78"), (196, 166, "#b9ae92"), (120, 96, "#aa9c7c"), (108, 84, "#b3a78a"))])
+card("fabric", 256, 256, "#77868f", lambda c, w, h: [line(c, x, 0, x, h, 3, "#6f7e87") for x in range(0, 256, 16)] + [line(c, 0, y, w, y, 3, "#7f8e97") for y in range(0, 256, 16)])
+for i, (bg, t) in enumerate((("#fff3a8", ("I AM", "STEVE")), ("#ffc9d6", ("rent", "due!!")), ("#c8ecc4", ("FEED", "GOLDFISH")), ("#fff3a8", ("I AM", "KEVIN")))): card("sticky%d" % i, 300, 300, bg, lambda c, w, h, t=t: [text(c, s, w / 2, 110 + 90 * k, 66, "#2b3a55", fit=260, rot=-3) for k, s in enumerate(t)])
+# salon
+for n, a, b in (("h3", "3 HOURS", "from this point"), ("h2", "2 HOURS", "from this point")): card(n, 1100, 382, "#2f5f66", lambda c, w, h, a=a, b=b: (text(c, a, w / 2, 140, 170, "#fff3d8"), text(c, b, w / 2, 290, 78, "#bfe0dc", heavy=False)))
+card("nine", 1400, 420, "#dfe9e6", lambda c, w, h: (rr(c, 0, 0, w, 60, 0, "#d8302f"), rr(c, 0, h - 60, w, 60, 0, "#d8302f"), text(c, "900 IN LINE", w / 2, h / 2, 210, "#d8302f", fit=1240)))
+card("news", 700, 500, "#f1ede0", lambda c, w, h: (text(c, "THE DAILY WOOL", w / 2, 70, 70, "#2b2b2b", fit=640), line(c, 30, 120, w - 30, 120, 5, "#2b2b2b"), rr(c, 40, 150, 290, 200, 0, "#b9b3a2"), [rr(c, 360, 155 + 34 * k, 300 - (k * 53) % 120, 14, 4, "#8d8878") for k in range(9)], [rr(c, 40, 375 + 34 * k, 290 - 60 * k, 14, 4, "#8d8878") for k in range(3)]))
+
+
+def timer(n):
+    """Görüşme ekranı: sayaç ve saat çekimin gerçek saatinden, her saniye bir resim."""
+    m, call, _ = X.clock(n)
+    if call is None: return
+    for k in range(int(math.ceil(X.SPAN[n][1])) + 1):
+        q = call + k; mm = int(m + k / 60); tx = "%d:%02d" % ((mm // 60 - 1) % 12 + 1, mm % 60); tt = "%02d:%02d:%02d" % (q // 3600, q // 60 % 60, q % 60); who = ("STEVE", "") if n.startswith("zz") else ("KEVIN", "(Steve)")
+        def f(c, w, h): c.scale(.5, .5); w = 720; status(c, w, tx); text(c, who[0], w / 2, 300, 120, "#ffffff"); text(c, who[1], w / 2, 410, 56, "#9aa3b5", heavy=False); text(c, tt, w / 2, 620, 120, "#7ee0a6"); circ(c, w / 2, 1190, 92, "#e5484d"); handset(c, w / 2, 1180, 42, "#ffffff", 135)
+        card("tm_%s_%d" % (n, k), 360, 720, "#16233d", f)
+[timer(n) for n in X.PART if n[0] in "ho"]
+card("call1", 720, 1440, "#16233d", lambda c, w, h: (status(c, w, "2:04"), text(c, "MY BANK", w / 2, 300, 110, "#ffffff"), text(c, "(not my bank)", w / 2, 410, 50, "#9aa3b5", heavy=False), text(c, "00:04:10", w / 2, 620, 120, "#7ee0a6"), circ(c, w / 2, 1190, 92, "#e5484d"), handset(c, w / 2, 1180, 42, "#ffffff", 135)))
+open(OUT + "sc_art_ok", "w").write("ok")

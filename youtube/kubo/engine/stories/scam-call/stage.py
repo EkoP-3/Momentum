@@ -7,10 +7,21 @@ import scam_set as W, snack_stage as T, snack_kit as Q, sets as S
 from sets import Batch, emit_mat
 from snack_kit import P, fin
 rad = math.radians; HID = dict(loc=(0, 0, -40), scale=0.001)
-DZ = 2.55
+DZ, SHOT = W.DZ, os.environ.get("SHOT", "")
+import shots as X  # noqa: E402
 
 
-def phone_small(pic, w=0.62): return W.phone(pic, w)
+def phone_small(pic, w=None):
+    """Elde ya da ayaklıkta telefon. Görüşme ekranında sayaç çekimin gerçek saatinden, saniye saniye ilerler."""
+    w = w or W.SZ["phone"]; tm = pic == "incall"; on = X.clock(SHOT)[1] is not None
+    if not tm: return W.phone(pic, w)
+    if not on: return W.phone("call1", w)
+    e = W.phone("tm_%s_0" % SHOT, w); n = int(math.ceil(X.SPAN[SHOT][1])) + 1
+    for k in range(1, n): q = Q.empty("tk%d" % k, parent=e); W.img("scr%d" % k, 0, 0.022 * w + 0.004 * k, 0, w, w * 2, "tm_%s_%d" % (SHOT, k), 1, q, 0.9, 0.2); LIVE.append((q, float(k)))
+    return e
+
+
+LIVE = []
 
 
 def button(K, x, y, press, robot=True):
@@ -23,17 +34,17 @@ def button(K, x, y, press, robot=True):
 
 
 def mugs(n):
-    """Masada biriken boş kupalar; kenarda, konuşan yüzün önünde değil."""
-    R = random.Random(5); cols = ["#f4efe4", "#c8553d", "#3f7f6b", "#e0b04a", "#4d6fa8"]; spots = [(-1.35, 3.35), (-1.95, 3.25), (-3.55, 3.3), (3.6, 1.9), (2.2, 2.3), (-3.5, 1.75), (2.35, 3.45), (-1.1, 1.8), (1.85, 3.1)]
-    for i in range(min(n, len(spots))): x, y = spots[i]; W.mug(cols[i % 5], x, y, DZ, 0.95, R.uniform(0, 300), coffee=i % 3 == 0)
+    """Masada biriken boş kupalar: sayı saat tablosundan; kenarlarda, konuşan yüzün önünde değil."""
+    R = random.Random(5); cols = ["#efe6d3", "#a8483f", "#4f7a6d", "#d8a955", "#5b7397"]; spots = [(-1.55, 3.25), (-2.10, 3.45), (1.95, 2.0), (-1.70, 1.75), (2.25, 1.60), (-2.30, 2.85), (-3.45, 3.35), (1.60, 1.55), (-2.90, 3.50)]
+    for i in range(min(n, len(spots))): x, y = spots[i]; W.mug(cols[i % 5], x, y, DZ, None or W.SZ["mug"], R.uniform(0, 300), coffee=i % 3 == 0)
 
 
 def shake_ring(t, t0): return 4.0 * math.sin(t * 70) if t >= t0 and (t - t0) % 0.9 < 0.5 else 0.0
 
 
-def stand_phone(K, pic, x=3.3, y=3.15, yaw=-20, ring=None):
+def stand_phone(K, pic, x=2.75, y=3.10, yaw=-18, ring=None, w=0.56):
     """Küçük ayaklıkta hoparlörde duran telefon."""
-    B = Batch("sd"); B.box((x, y - 0.05, DZ + 0.05), (0.7, 0.55, 0.10), P("#22252c", 0.4)); fin(B, 0.03); e = phone_small(pic, 0.66); K.bake(e, lambda t: dict(loc=(x, y, DZ + 0.80), rot=(10, shake_ring(t, ring) if ring is not None else 0, yaw)))
+    B = Batch("sd"); B.box((x, y - 0.05, DZ + 0.04), (0.62, 0.50, 0.08), P("#22252c", 0.4)); B.box((x, y - 0.20, DZ + 0.32), (0.16, 0.08, 0.5), P("#22252c", 0.4)); fin(B, 0.02); e = phone_small(pic, w); K.bake(e, lambda t: dict(loc=(x, y, DZ + 0.10 + w * 1.02), rot=(10, shake_ring(t, ring) if ring is not None else 0, yaw)))
 
 
 def fishhold(K, sing):
@@ -42,25 +53,23 @@ def fishhold(K, sing):
 
 def st_home(K):
     a = K.a; rg = a.get("ring")
-    if a.get("day") and a.get("noon", 1): W.img("noon", 5.9, -5.2 + 0.05, 6.4, 4.2, 4.6, "sky", 1, emit=1.0)
-    if a.get("day") and not a.get("keyb"): W.mug("#c8553d", -1.45, 3.3, DZ, 0.95, 40)
     if rg:
         pic = {"bank": "bank", "unknown": "unknown", "jail": "unknown"}[rg]; stand_phone(K, pic, ring=a.get("ringat", 0.0) if rg != "jail" else 99)
     elif a.get("stand"): stand_phone(K, "incall")
     if a.get("ear") is not None:
-        t0 = a["ear"]; e = phone_small("incall", 0.60); H = K.hands("k", "Right Arm", (0, 0, -1.0)); Y = MS.facing(K, "k"); rest = dict(loc=(-1.2, 2.9, DZ + 0.06), rot=(-90, 0, 12), scale=1.0)
+        t0 = a["ear"]; e = phone_small("incall"); H = K.hands("k", "Right Arm", (0, 0, -1.0)); Y = MS.facing(K, "k"); rest = dict(loc=(-1.2, 2.9, DZ + 0.06), rot=(-90, 0, 12), scale=1.0)
         def fn(t):
             f = int(round(t * K.fps)) + 1
             if t < t0: return dict(loc=rest["loc"], quat=MS.Euler([rad(v) for v in rest["rot"]]).to_quaternion(), scale=1.0)
             return dict(loc=H[f].to_translation() + MS.Vector((-0.10, 0.10, 0.28)), quat=MS.Euler((rad(-8), rad(-14), Y[f] + rad(74))).to_quaternion(), scale=1.0)
         K.bake(e, fn)
-    if a.get("keyb"): button(K, 0.35, 3.15, a.get("press", a.get("robot") or None))
-    if a.get("mugs"): mugs(a["mugs"])
-    if a.get("mug"): m = W.mug("#c8553d", s=1.0); MS.onehand(K, m, "k", "Right Arm", (-0.05, 0.38, -0.16), yaw=150)
+    if a.get("keyb"): button(K, 0.30, 2.95, a.get("press", a.get("robot") or None))
+    if not a.get("pic"): mugs(X.mugs(SHOT) - int(bool(a.get("mug"))))
+    if a.get("mug"): m = W.mug("#a8483f", s=0.78); MS.onehand(K, m, "k", "Right Arm", (-0.05, 0.38, -0.16), yaw=150)
     h = a.get("hold")
     if h == "gift":
         for i in range(5): c = MS.Q.empty("fan%d" % i); W.img("fc%d" % i, 0, 0, 0, 1.15, 0.72, "gift", 1, c, 0.0, 0.4); o = S.box("fb", (0, -0.02, 0), (1.17, 0.02, 0.74), P("#a31d22", 0.5), bevel=0); o.parent = c; MS.mid(K, "k", c, (0.46 * (i - 2), 0.42 + 0.03 * i, 0.42 - 0.07 * abs(i - 2)), tilt=-6); c.rotation_euler = (0, 0, 0)
-    if h == "code": e = phone_small("code", 0.78); MS.mid(K, "k", e, (0, 0.20, 0.16), yaw=174, tilt=16)
+    if h == "code": e = phone_small("code", 0.66); MS.mid(K, "k", e, (0, 0.20, 0.16), yaw=174, tilt=16)
     if a.get("pile"):
         R = random.Random(2)
         for i in range(4): W.flat("gp%d" % i, 1.5 + 0.25 * R.uniform(-1, 1) + 0.5 * (i % 2), 3.0 + 0.2 * R.uniform(-1, 1), DZ + 0.02 + 0.02 * i, 0.95, 0.6, "gift", 160 + R.uniform(-25, 25))
@@ -92,18 +101,18 @@ def front_card(e):
 # ------------------------------------------------------------------ ofis
 def st_office(K):
     a = K.a; n = a.get("board", 1); B = Batch("wb"); B.box((-3.4, -12.8, 6.9), (5.3, 0.16, 3.5), P("#c3c8cf", 0.4, 0.6)); fin(B, 0.04); W.img("wbi", -3.4, -12.70, 6.9, 5.0, 3.2, "board%d" % n)
-    o = S.box("np", (2.15, 3.45, DZ + 0.24), (1.75, 0.14, 0.48), P("#3b2a20", 0.35, coat=0.4), bevel=0.03); o.rotation_euler = (rad(-10), 0, 0); Q.text("STEVE" if n == 0 else "KEVIN", 0.33, P("#f2d27a", 0.3, 0.8), None, (2.15, 3.555, DZ + 0.25), 0.008, rot=(math.pi / 2 - rad(10), 0, math.pi))
-    if n == 1: t = S.box("tp", (2.15, 3.55, DZ + 0.245), (1.5, 0.012, 0.38), P("#f4efe4", 0.9), bevel=0); t.rotation_euler = (rad(-10), 0, 0); Q.text("KEVIN", 0.30, P("#1f4fa8", 0.7), None, (2.15, 3.575, DZ + 0.25), 0.004, rot=(math.pi / 2 - rad(10), 0, math.pi))
-    W.mug("#e9e4d8", 3.35, 2.6, DZ, 0.95, 60)
-    if a.get("mic") == 0: e = phone_small("incall", 0.60); H = K.hands("g", "Right Arm", (0, 0, -1.0)); Y = MS.facing(K, "g"); K.bake(e, lambda t: dict(loc=H[int(round(t * K.fps)) + 1].to_translation() + MS.Vector((-0.10, 0.10, 0.28)), quat=MS.Euler((rad(-8), rad(-14), Y[int(round(t * K.fps)) + 1] + rad(74))).to_quaternion()))
+    o = S.box("np", (1.95, 3.50, DZ + 0.20), (1.45, 0.12, 0.40), P("#3b2a20", 0.35, coat=0.4), bevel=0.03); o.rotation_euler = (rad(-10), 0, 0); Q.text("STEVE" if n == 0 else "KEVIN", 0.28, P("#f2d27a", 0.3, 0.8), None, (1.95, 3.59, DZ + 0.205), 0.008, rot=(math.pi / 2 - rad(10), 0, math.pi))
+    if n == 1: t = S.box("tp", (1.95, 3.585, DZ + 0.205), (1.25, 0.012, 0.31), P("#f4efe4", 0.9), bevel=0); t.rotation_euler = (rad(-10), 0, 0); Q.text("KEVIN", 0.25, P("#1f4fa8", 0.7), None, (1.95, 3.61, DZ + 0.21), 0.004, rot=(math.pi / 2 - rad(10), 0, math.pi))
+    W.mug("#d9d2bf", 0.95, 2.05, DZ, None or W.SZ["mug"], 60)
+    if a.get("mic") == 0: e = phone_small("incall"); H = K.hands("g", "Right Arm", (0, 0, -1.0)); Y = MS.facing(K, "g"); K.bake(e, lambda t: dict(loc=H[int(round(t * K.fps)) + 1].to_translation() + MS.Vector((-0.10, 0.10, 0.28)), quat=MS.Euler((rad(-8), rad(-14), Y[int(round(t * K.fps)) + 1] + rad(74))).to_quaternion()))
     if a.get("cards"):
         for i in range(3): W.flat("gp%d" % i, 1.0 + 0.35 * i, 3.05 - 0.1 * i, DZ + 0.13 + 0.02 * i, 0.95, 0.6, "gift", 165 + 14 * i)
     if a.get("pad"): W.flat("pad", -0.95, 3.25, DZ + 0.02, 0.95, 1.2, "pad", 8)
     if a.get("burger"): burger(K, a["burger"])
-    if a.get("goldfish"):
-        g = Q.empty("gf", (-1.55, 3.0, DZ)); Q.lathe("bw", [(0, 0.02), (0.45, 0.02), (0.66, 0.35), (0.66, 0.62), (0.50, 0.90)], P("#a9dcf2", 0.06, coat=0.8), g, 34); Q.lathe("wt", [(0, 0.78), (0.58, 0.78)], P("#5fb6e0", 0.1), g, 34); o = S.box("gb", (0, 0.66, 0.5), (0.42, 0.08, 0.24), P("#f07f22", 0.4), bevel=0.05); o.parent = g; o = S.box("gt", (0.28, 0.66, 0.5), (0.16, 0.05, 0.28), P("#f5a04a", 0.4), bevel=0.03); o.parent = g; o = S.box("ge", (-0.12, 0.71, 0.54), (0.05, 0.02, 0.05), P("#111", 0.2), bevel=0) if False else S.box("ge", (-0.12, 0.71, 0.54), (0.05, 0.02, 0.05), P("#111111", 0.2), bevel=0); o.parent = g
+    gx, gy = (-1.55, 3.0) if a.get("goldfish") else (3.1, 1.75)                              # akvaryum hep masada; karısını ve balığını anlatırken önüne çeker
+    g = Q.empty("gf", (gx, gy, DZ)); g.scale = (1.0 if a.get("goldfish") else 0.85,) * 3; Q.lathe("bw", [(0, 0.02), (0.45, 0.02), (0.66, 0.35), (0.66, 0.62), (0.50, 0.90)], P("#a9dcf2", 0.06, coat=0.8), g, 34); Q.lathe("wt", [(0, 0.78), (0.58, 0.78)], P("#5fb6e0", 0.1), g, 34); o = S.box("gb", (0, 0.66, 0.5), (0.42, 0.08, 0.24), P("#f07f22", 0.4), bevel=0.05); o.parent = g; o = S.box("gt", (0.28, 0.66, 0.5), (0.16, 0.05, 0.28), P("#f5a04a", 0.4), bevel=0.03); o.parent = g; o = S.box("ge", (-0.12, 0.71, 0.54), (0.05, 0.02, 0.05), P("#111", 0.2), bevel=0) if False else S.box("ge", (-0.12, 0.71, 0.54), (0.05, 0.02, 0.05), P("#111111", 0.2), bevel=0); o.parent = g
     if a.get("sweat"):
-        for i in range(5): W.mug("#e9e4d8", -1.9 + 0.5 * i + (1.9 if i > 2 else 0), 3.45 - 0.1 * (i % 2), DZ, 0.8, 50 * i, coffee=False)
+        for i in range(5): W.mug("#e9e4d8", -1.9 + 0.5 * i + (1.9 if i > 2 else 0), 3.45 - 0.1 * (i % 2), DZ, 0.66, 50 * i, coffee=False)
     if a.get("hole"):                                                                        # zemin açılır: bekleme salonuna düşer
         t0 = a["hole"]; d = Q.lathe("hl", [(0, 0), (1.9, 0)], emit_mat("hk", "#0b0d12", 0.2), None, 40); K.bake(d, lambda t: dict(loc=(0, -0.2, 0.03), scale=max(0.001, min(1, (t - t0) / 0.14))))
 
@@ -150,7 +159,11 @@ def st_queue(K):
 
 
 def st_jail(K):
-    e = phone_small("incall", 0.60); H = K.hands("g", "Right Arm", (0, 0, -1.0)); Y = MS.facing(K, "g"); K.bake(e, lambda t: dict(loc=H[int(round(t * K.fps)) + 1].to_translation() + MS.Vector((-0.10, 0.10, 0.28)), quat=MS.Euler((rad(-8), rad(-14), Y[int(round(t * K.fps)) + 1] + rad(74))).to_quaternion()))
+    e = phone_small("incall"); H = K.hands("g", "Right Arm", (0, 0, -1.0)); Y = MS.facing(K, "g"); K.bake(e, lambda t: dict(loc=H[int(round(t * K.fps)) + 1].to_translation() + MS.Vector((-0.10, 0.10, 0.28)), quat=MS.Euler((rad(-8), rad(-14), Y[int(round(t * K.fps)) + 1] + rad(74))).to_quaternion()))
 
 
-def stage(ctx): K = T.Kit(ctx); globals()["st_" + ctx["args"]["zone"]](K)
+def st_view(K): pass
+
+
+def stage(ctx):
+    K = T.Kit(ctx); LIVE.clear(); globals()["st_" + ctx["args"]["zone"]](K); [K.show(q, t) for q, t in LIVE]

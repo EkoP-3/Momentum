@@ -39,6 +39,40 @@ def build():
 
 
 T, TOTAL = build(); SPAN = {p: T[n] for n in T for p in n.split("+")}
+# ------------------------------------------------------------------ hikâyenin saati: pencere, duvar saati, telefon ve kupalar buradan okur
+CALL = 18 * 60 + 57                                                                            # ikinci arama 18:57'de başlar; 21:57 = 3. saat
+# (bu çekimden itibaren, saat (dk), bir sonraki satıra kadar geçen dakika)
+CLOCK = [("q_open", CALL + 180, 1), ("h_couch", 14 * 60, 12), ("o_move", 14 * 60 + 15, 4), ("h_cards", 15 * 60 + 20, 10), ("p_real", 16 * 60 + 10, 2), ("h_people", 17 * 60 + 20, 4), ("h_coffee", 17 * 60 + 40, 10), ("h_wait", 18 * 60, 56), ("o_kevin", CALL, 2), ("h_code", CALL + 3, 1), ("h_mugs", CALL + 4, 2), ("q_land", CALL + 12, 6),
+         ("h_play", CALL + 35, 3), ("o_tired", CALL + 70, 12), ("q_moo", CALL + 120, 15), ("o_hour3", CALL + 180, 2), ("o_boss", CALL + 183, 3), ("q_speak", CALL + 190, 4), ("o_knock", CALL + 208, 4), ("h_sent", 9 * 60 + 5, 2), ("p_refund", 9 * 60 + 12, 1), ("o_ate", 16 * 60 + 30, 0), ("h_bank", 9 * 60 + 20, 15), ("p_unknown", 9 * 60 + 41, 3)]
+MUGS = [("h_couch", 1), ("h_people", 1), ("h_keyb", 2), ("h_wait", 3), ("h_mugs", 4), ("h_play", 5), ("h_stache", 6), ("h_chairs", 7), ("h_trap", 9), ("h_sent", 0), ("h_bank", 1)]
+
+
+def _row(tab, n): k = next(o for o in ORDER if n in o.split("+")); i = ORDER.index(k); return [r for r in tab if next(j for j, o in enumerate(ORDER) if r[0] in o.split("+")) <= i][-1]
+
+
+def clock(n):
+    """Çekimin saati: (gün içi dakika, görüşmenin saniyesi ya da None, dün mü)."""
+    r = _row(CLOCK, n); i = CLOCK.index(r); t0 = SPAN[r[0]][0]; t1 = SPAN[CLOCK[i + 1][0]][0] if i + 1 < len(CLOCK) else TOTAL; m = r[1] + r[2] * (SPAN[n][0] - t0) / (t1 - t0); q = ORDER.index(next(o for o in ORDER if n in o.split("+"))); call = m - CALL
+    on = q < ORDER.index("h_couch") or ORDER.index("o_kevin") <= q < ORDER.index("h_sent"); return m, (round(call * 60) if on else None), ORDER.index("h_couch") <= q < ORDER.index("h_people") or n == "o_ate"
+
+
+def mugs(n): return 9 if ORDER.index(next(o for o in ORDER if n in o.split("+"))) < ORDER.index("h_couch") else _row(MUGS, n)[1]
+def sky(n): m = clock(n)[0]; return "morning" if m < 12 * 60 else "day" if m < 17 * 60 else "gold" if m < 18.5 * 60 else "sunset" if m < CALL + 30 else "eve" if m < CALL + 110 else "night"
+
+
+VIEWS = ["v_%s_%s" % (a, b) for a in ("home", "office") for b in ("day", "sunset", "night")]; SPAN.update({v: (0.0, round(1 / FPS, 4)) for v in VIEWS})
+DZ, SEATZ = 2.30, 0.05                                                                       # masa üstü; oturan karakterin root.z'si (ayak yerde, kucak masanın altında)
+# pencere dışı levhalar (scam_view.py): oda zemininin sokaktan yüksekliği, pencereden karşı cepheye uzaklık, karşıdaki evin ortası, levhanın boyu
+EH, EO, GAP, PX, CARD = 4.0, 10.4, 42.0, 17.5, (78.0, 39.0)
+
+
+def plate_cam(side):
+    """Odadaki kameranın uzaklığından karşı cepheye dik bakış."""
+    z = (EH if side == "home" else EO) + 4.3; D = GAP + (16.8 if side == "home" else 24.6); return PX, D - GAP, z, PX, -GAP, z, D
+
+
 if __name__ == "__main__":
     for n, (s, d) in T.items(): print("%-18s %6.2f %5.2f" % (n, s, d))
     print("toplam %.1f sn, %d kesme, %d çekim, %d kare" % (TOTAL, len(T), len(PART), sum(round(SPAN[p][1] * FPS) * (0.5 if p in HALF else 1) for p in PART)))
+    import sys
+    if "clock" in sys.argv: [print("%-9s %02d:%02d %-8s %-8s kupa %d" % (p, *divmod(int(clock(p)[0]), 60), clock(p)[1], sky(p), mugs(p))) for p in PART]

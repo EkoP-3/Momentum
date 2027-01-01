@@ -81,7 +81,7 @@ def geo(o,me):
     for m in sorted(set(mi.tolist())): w=np.where(mi==m)[0]; g.append([int(w[0])*3,len(w)*3,int(m)])
     lo,hi=co.reshape(-1,3).min(0),co.reshape(-1,3).max(0)
     geos[key]=dict(p=put(W[:,:3].copy()),n=put(W[:,3:6].copy()),u=put(W[:,6:8].copy()) if U is not None else None,i=put(inv.ravel().astype(np.uint32)),g=g,bb=[lo.tolist(),hi.tolist()]); return key
-t0=time.time()
+t0=time.time(); O_K={}
 for f in range(1,NF+1):
     scene.frame_set(f); dg=bpy.context.evaluated_depsgraph_get(); seen=collections.Counter()
     for i in dg.object_instances:
@@ -91,9 +91,11 @@ for f in range(1,NF+1):
         M=[round(x,5) for r in i.matrix_world for x in r]
         O=objs.get(nm)
         if O is None: O=objs[nm]=dict(f={},mats=[s.material.name if s.material else None for s in o.material_slots],sh=bool(o.visible_shadow),cam=bool(o.visible_camera))
+        og=o.original; still=nm in O_K and og.type=='MESH' and not og.data.shape_keys and not og.data.animation_data and all(m.type in('BEVEL','SUBSURF','SOLIDIFY','WEIGHTED_NORMAL') for m in og.modifiers)
+        if still: O['f'][f]=[O_K[nm],M]; continue                                     # biçimi değişmeyen eşya: yalnız yeri okunur
         me=o.to_mesh()
         if me is None or not len(me.polygons): o.to_mesh_clear(); continue
-        O['f'][f]=[geo(o,me),M]; o.to_mesh_clear()
+        O['f'][f]=[geo(o,me),M]; O_K[nm]=O['f'][f][0]; o.to_mesh_clear()
         for s in o.material_slots:
             m=s.material
             if m is None: continue

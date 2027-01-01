@@ -4,8 +4,8 @@ HERE = os.path.dirname(os.path.realpath(__file__)); sys.path.insert(0, HERE)
 sp = importlib.util.spec_from_file_location("snk3", os.path.join(HERE, "..", "snack-3am", "story.py")); Z = importlib.util.module_from_spec(sp); sp.loader.exec_module(Z)
 import shots as X  # noqa: E402
 anim, pose, actor, breathe = Z.anim, Z.pose, Z.actor, Z.breathe
-DOF = [[16.0, 0.0], [10.0, 1.6], [5.5, 3.4]]
-LOOK = dict(home=dict(base="hall", exposure=0.05, contrast=0.12, sat=1.12, dof=DOF), office=dict(base="hall", exposure=-0.15, contrast=0.14, sat=1.05, dof=DOF), queue=dict(base="hall", exposure=-0.25, contrast=0.14, sat=1.12, dof=DOF), jail=dict(base="hall", exposure=0.25, contrast=0.12, sat=1.0, dof=DOF))
+DOF = [[16.0, 0.3], [10.0, 1.2], [5.5, 2.6]]
+LOOK = dict(home=dict(base="hall", exposure=0.05, contrast=0.12, sat=1.12, dof=DOF), office=dict(base="hall", exposure=-0.15, contrast=0.14, sat=1.05, dof=DOF), queue=dict(base="hall", exposure=-0.35, contrast=0.14, sat=1.12, dof=DOF), jail=dict(base="hall", exposure=0.25, contrast=0.12, sat=1.0, dof=DOF), view=dict(base="hall", exposure=0.0, contrast=0.05, sat=0.95, dof=[[0.0, 0.0]]))
 FN = {}
 SEAT = dict(ll_s=88, rl_s=88, ll_b=86, rl_b=86)
 
@@ -78,19 +78,25 @@ def cam(s, a, push=0.5, dx=0.0, shake=(), amp=0.28, to=None):
 
 # oda ve ofis için kadrajlar (oyuncu 0,0'da, masa önünde)
 MED, CLS, WID = (1.0, 11.6, 5.1, 0.25, 0.8, 4.3, 38), (0.5, 9.0, 5.0, 0, 0.5, 4.6, 33), (-2.6, 15.6, 6.4, 0.2, 0, 4.1, 50)
-LFT, RGT, LOW = (5.4, 9.6, 5.0, 0.3, 0.5, 4.35, 37), (-4.9, 10.0, 5.2, -0.1, 0.5, 4.4, 37), (1.6, 9.6, 3.35, 0, 0.4, 4.7, 40)
+LFT, RGT, LOW = (5.4, 9.6, 5.0, 0.3, 0.5, 4.35, 37), (-4.9, 10.0, 5.2, -0.1, 0.5, 4.4, 37), (1.6, 9.2, 4.25, 0, 0.4, 4.75, 40)
 TOP, XCL = (0.8, 9.0, 10.2, 0, 1.0, 3.5, 42), (0.2, 7.4, 4.95, 0, 0.4, 4.85, 28)
 HLF = (0.6, 11.0, 5.0, 0.1, 0.6, 4.35, 45)                                                     # bölünmüş ekran: ortadaki yarı kullanılır
 
 
-def dn(C, z=0.5): return (*C[:2], C[2] - z, *C[3:5], C[5] - z + 0.1, C[6])
+def dn(C, z=1.40): return (*C[:2], C[2] - z, *C[3:5], C[5] - z + 0.28, C[6])                    # oturan karakterin göz hizası
 
 
 def H(name, C, P, who="kubo_k", push=0.5, voice="KRF", yaw=0, **D):
     def f(s):
-        k = person(s, "k", who, 0, 0, yaw, 1.28, voice); seq(k, [(w(s, *t) if isinstance(t, tuple) else t, p, q) for t, p, q in P]); D2 = {a: (w(s, *v) if isinstance(v, tuple) else v) for a, v in D.items() if a not in ("shake",)}
+        k = person(s, "k", who, 0, 0, yaw, X.SEATZ, voice); seq(k, [(w(s, *t) if isinstance(t, tuple) else t, p, q) for t, p, q in P]); D2 = {a: (w(s, *v) if isinstance(v, tuple) else v) for a, v in D.items() if a not in ("shake",)}
         s.stage_data.update(zone="home", **D2); cam(s, dn(C), push, shake=[w(s, *t) if isinstance(t, tuple) else t for t in D.get("shake", ())])
     FN[name] = f
+
+
+def gary(n):
+    """Gary saatler geçtikçe dağılır: 2 = gevşek kravat ve sakal gölgesi, 3 = kravat alnında."""
+    o = [q for k in X.ORDER for q in k.split("+")]; i = o.index(n)
+    return "plunk" if n in ("o_dial", "o_ate") else "plunk_3" if i < o.index("h_couch") or i >= o.index("o_hour3") else "plunk" if i < o.index("o_tired") else "plunk_2"
 
 
 CREW = [("ben", 6.3, -4.6), ("tess", -6.3, -4.6), ("kai", 1.9, -8.6), ("clerk", -2.9, -8.6), ("dex", 7.4, -9.0), ("nora", -7.6, -9.0)]
@@ -100,17 +106,17 @@ def crew(s, look=None, stand=None, skip=()):
     """Arkadaki çalışanlar: telefonda konuşur; look anında Gary'ye döner, stand anında ayağa kalkar."""
     for i, (who, x, y) in enumerate(CREW):
         if i in skip: continue
-        a = person(s, "c%d" % i, who, x, y, 0, 1.28, None, 1.3); p = S_(la_s=46, la_b=40, ra_s=46, ra_b=40, tp=8, hn=6); a.key(0, pose(**p)); a.face(0, ("happy", "neutral", "talk", "grin", "happy", "neutral")[i] if i < 9 else "neutral")
+        a = person(s, "c%d" % i, who, x, y, 0, X.SEATZ, None, 1.3); p = S_(la_s=46, la_b=40, ra_s=46, ra_b=40, tp=8, hn=6); a.key(0, pose(**p)); a.face(0, ("happy", "neutral", "talk", "grin", "happy", "neutral")[i] if i < 9 else "neutral")
         a.layer(lambda _, t, i=i: {"head.nod": 4 * math.sin(t * (5 + i * 0.7) + i), "head.turn": 7 * math.sin(t * (1.1 + 0.2 * i) + 2 * i)} if (look is None or t < look) else {})
         yw = math.degrees(math.atan2(-(0 - x), 0 - y)); tw = max(-60, min(60, yw))
         if look is not None and stand is None: t = look + 0.07 * i; a.key(t, pose(**p)); a.key(t + 0.2, pose(**dict(p, ht=tw, hn=-4, tp=-2)), "out"); a.face(t + 0.05, "shock")
         if stand is not None:
-            t = stand + 0.06 * i; q = dict(ST, ht=tw * 0.6, tp=-3); a.key(t, pose(**p)); a.key(t + 0.24, pose(**dict(q, sq=0.08)), "out"); a.key(t + 0.42, pose(**q)); a.key(t, {"root.z": 1.28, "root.y": y}); a.key(t + 0.22, {"root.z": 2.0, "root.y": y + 0.15}, "out"); a.face(t, "shock")
+            t = stand + 0.06 * i; q = dict(ST, ht=tw * 0.6, tp=-3); a.key(t, pose(**p)); a.key(t + 0.24, pose(**dict(q, sq=0.08)), "out"); a.key(t + 0.42, pose(**q)); a.key(t, {"root.z": X.SEATZ, "root.y": y}); a.key(t + 0.22, {"root.z": 0.9, "root.y": y + 0.10}, "out"); a.face(t, "shock")
 
 
-def O(name, C, P, push=0.5, voice="S", board=1, look=None, stand=None, seat=1.28, x=0, y=0, yaw=0, extra=None, **D):
+def O(name, C, P, push=0.5, voice="S", board=1, look=None, stand=None, seat=X.SEATZ, x=0, y=0, yaw=0, extra=None, **D):
     def f(s):
-        g = person(s, "g", "plunk", x, y, yaw, seat, voice); seq(g, [(w(s, *t) if isinstance(t, tuple) else t, p, q) for t, p, q in P]); crew(s, w(s, *look) if isinstance(look, tuple) else look, w(s, *stand) if isinstance(stand, tuple) else stand)
+        g = person(s, "g", gary(name), x, y, yaw, seat, voice); seq(g, [(w(s, *t) if isinstance(t, tuple) else t, p, q) for t, p, q in P]); crew(s, w(s, *look) if isinstance(look, tuple) else look, w(s, *stand) if isinstance(stand, tuple) else stand)
         D2 = {a: (w(s, *v) if isinstance(v, tuple) else v) for a, v in D.items() if a != "shake"}; s.stage_data.update(zone="office", board=board, **D2); cam(s, dn(C), push, shake=[w(s, *t) if isinstance(t, tuple) else t for t in D.get("shake", ())])
         if extra: extra(s, g)
     FN[name] = f
@@ -183,7 +189,7 @@ O("o_what", XCL, [(0, dict(REST, tp=8), "sus"), (0.3, dict(REST, tp=14), "shock"
 
 
 def fall(s, g):
-    g.key(0.10, {"root.z": 1.28}); g.key(0.24, {"root.z": 2.5}, "out"); g.key(0.62, {"root.z": -7.0}, "in"); s.stage_data.update(hole=0.05, drop=0.24)
+    g.key(0.10, {"root.z": X.SEATZ}); g.key(0.24, {"root.z": 1.3}, "out"); g.key(0.62, {"root.z": -7.0}, "in"); s.stage_data.update(hole=0.05, drop=0.24)
 O("o_drop", (0.6, 13.4, 6.8, 0, 0, 3.4, 44), [(0, REST, "shock"), (0.1, CHEER, "terror")], extra=fall, shake=(0.06,))
 
 
@@ -192,7 +198,7 @@ def Q(name, C, gx=-20, gy=0, gyaw=-90, P=(), bot=None, push=0.6, to=None, extra=
     """Gary sırada (gx), bot: robot Kubo'nun pozları (gişede). lane: koyun sırası; skip: Gary'nin yeri."""
     def f(s):
         T = lambda t: w(s, *t) if isinstance(t, tuple) and (len(t) == 1 or isinstance(t[1], str)) else t  # noqa: E731
-        if P: g = person(s, "g", "plunk", gx, gy, gyaw, seat, voice); seq(g, [(T(t), p, q) for t, p, q in P])
+        if P: g = person(s, "g", gary(name), gx, gy, gyaw, seat, voice); seq(g, [(T(t), p, q) for t, p, q in P])
         if bot: b = person(s, "b", "kubo_bot", 17, -0.9, 32, None, "R"); b.key(0, {"root.z": 0.9}); seq(b, [(T(t), p, q) for t, p, q in bot])
         s.stage_data.update(zone="queue", gx=gx if P else 999, booth=bool(bot), **{a: T(v) for a, v in D.items() if a != "shake"}); cam(s, C, push, shake=[T(t) for t in D.get("shake", ())], to=to)
         if extra: extra(s, locals().get("g"), locals().get("b"))
@@ -252,7 +258,7 @@ H("h_they2", HLF, [(0, LEAN, "sus"), ((66,), dict(LEAN, tp=8), "evil")], who="ku
 O("o_they2", HLF, [(0, LEAN, "sus"), ((66,), LEAN, "terror")])
 # ------------------------------------------------------------------ möö
 O("o_moo1", CLS, [(0, dict(REST, ht=40), "sus"), (0.5, dict(REST, ht=-40), "sus"), ((70,), dict(CHIN, tp=18), "blushing")])
-O("o_moo2", (1.8, 11.4, 3.6, 0, -1, 4.9, 50), [(0, LEAN, "furious"), ((72,), dict(UP, tp=-14, hn=-16), "scream")], seat=1.28, look=(72,), shake=(1.0, 1.5), push=1.6)
+O("o_moo2", (1.8, 11.4, 3.6, 0, -1, 4.9, 50), [(0, LEAN, "furious"), ((72,), dict(UP, tp=-14, hn=-16), "scream")], look=(72,), shake=(1.0, 1.5), push=1.6)
 O("o_stand", (-2.4, 13.4, 6.6, 0.4, -4, 4.2, 54), [(0, dict(UP, la_s=120, ra_s=120), "shock"), ((73, "stood"), dict(REST, hn=14, tp=8), "blushing")], stand=0.35, push=1.0)
 H("h_chairs", MED, [(0, dict(CHIN, ra_s=84, ra_b=124, ra_r=26), "laugh")], stand=1, incall=1, mugs=6, keyb=1)
 # ------------------------------------------------------------------ üçüncü saat
@@ -295,7 +301,7 @@ H("h_press", MED, [(0, dict(REST, tp=6), "shock"), (0.7, dict(REST, ht=0), "evil
 def P_(name, pic, kind="phone", blur=True, back=None, turn=None, **D):
     """Masada duran ekran ya da kart yakından; arkada bulanık Kubo."""
     def f(s):
-        k = person(s, "k", "kubo_k", -1.5, -0.4, -8, 1.28, "KRF"); seq(k, [(0, D.get("pose", dict(REST, hn=6)), D.get("face", "neutral"))]); s.stage_data.update(zone="home", pic=pic, kind=kind, back=back, turn=w(s, *turn) if turn else None, keyb=0, day=1, noon=int(name in ("p_bank", "p_gift", "p_real")), **{a: (w(s, *v) if isinstance(v, tuple) else v) for a, v in D.items() if a not in ("pose", "face", "C")})
+        k = person(s, "k", "kubo_k", -1.5, -0.4, -8, X.SEATZ, "KRF"); seq(k, [(0, D.get("pose", dict(REST, hn=6)), D.get("face", "neutral"))]); s.stage_data.update(zone="home", pic=pic, kind=kind, back=back, turn=w(s, *turn) if turn else None, keyb=0, day=1, noon=int(name in ("p_bank", "p_gift", "p_real")), **{a: (w(s, *v) if isinstance(v, tuple) else v) for a, v in D.items() if a not in ("pose", "face", "C")})
         cam(s, D.get("C", (1.15, 8.8, 4.6, 0.55, 2.6, 4.0, 40) if kind == "phone" else (1.0, 8.2, 4.5, 0.45, 2.6, 3.75, 40)), 0.9)
     FN[name] = f
 
@@ -307,7 +313,14 @@ P_("p_list", "list", "paper", face="sad"); P_("p_refund", "refund", face="joy", 
 def j_steve(s):
     a = person(s, "g", "plunk_jail", -0.6, -0.8, 8, None, "S"); seq(a, [(0, dict(PHN), "joy"), (w(s, 91, "prison"), dict(PHN, tp=10, la_s=50, la_b=60), "grin")]); s.stage_data.update(zone="jail"); cam(s, (0.6, 12.4, 4.9, -0.3, -0.6, 3.9, 38), 1.0)
 FN["j_steve"] = j_steve
-ZONE = {"h": "home", "p": "home", "o": "office", "q": "queue", "j": "jail"}
+
+
+def V_(name):
+    def f(s):
+        x, y, z, tx, ty, tz, D = X.plate_cam(name.split("_")[1]); a = math.degrees(2 * math.atan(X.CARD[1] / 2 / D)); s.stage_data.update(zone="view"); s.cam = anim.PathCamera([[0, x, y, z, tx, ty, tz, a, 0], [1.0, x, y, z, tx, ty, tz, a, 0]])
+    FN[name] = f
+[V_(v) for v in X.VIEWS]
+ZONE = {"h": "home", "p": "home", "o": "office", "q": "queue", "j": "jail", "v": "view"}
 
 
 def build():
