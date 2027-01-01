@@ -158,7 +158,7 @@ Paranın 160 doları kurtulur, kalanını Gary yemiş. Tek cümlelik gerçek tav
 - **Robot sesli Kubo:** Welcome, to Kubo.
 
 ## Gerçek olan kısımlar
-Kaynaklar arama özetlerinden okundu, açıklama metnine girmeden önce sayfaların kendisi açılacak.
+Sayfalar otomatik ziyareti reddediyor; içerikler 1 Ocak 2027'de arama alıntılarından doğrulandı.
 - "Paranı koruyalım, taşı" her zaman dolandırıcılıktır: https://consumer.ftc.gov/consumer-alerts/2024/03/never-move-your-money-protect-it-thats-scam
 - Doğrulama kodu kimseye verilmez: https://consumer.ftc.gov/consumer-alerts/2024/03/whats-verification-code-why-would-someone-ask-me-it
 - Hediye kartıyla ödeme yalnız dolandırıcıdan istenir, kart şirketi bazen parayı dondurur: https://consumer.ftc.gov/articles/avoiding-and-reporting-gift-card-scams
