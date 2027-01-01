@@ -1,7 +1,7 @@
-# Yayın metinleri: "10 Second Timer"
+# Yayın metinleri: "POV: trying to take a photo"
 
 **Başlıklar**
-1. 10 seconds is never enough 📸 (önerilen)
+1. POV: trying to take one family photo 📸 (önerilen)
 2. He had 4 photos left
 3. Family photo gone wrong
 

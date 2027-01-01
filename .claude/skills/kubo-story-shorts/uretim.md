@@ -89,3 +89,4 @@ Kamera (`shots`): `"via": "whip"` / `"fly"`, `"handheld": 0.6-1.0`, `"track": "s
 - `engine/web3d/` (three.js) kare başına yaklaşık 12 sn, Blender 33 sn. Kullanıcı 1 Ocak 2027'de görüntüyü yeterli buldu: basit ve kısa bölümlerde son çizim, her bölümde hızlı taslak (360 genişlik, kare başına yaklaşık 1 sn) bununla yapılır. Yeni sette önce birkaç kare Blender ile karşılaştırılır.
 - `group-photo` (10 Second Timer): `engine/stories/group-photo/draw.sh` dikey çizer (24 kare/sn). Önce bütün çekimler, sonra `stories/group-photo/compose.py shot <kareler>` son fotoğrafı makine ekranına yazar ve yalnız `full` yeniden çizilir, en son `compose.py <kareler> çıktı.mp4`.
 - `run.log` satır sayısı çizimin bittiğini göstermez (son çekim sürüyor olabilir): kurgudan önce kare sayısını `shots.SPAN` ile karşılaştır.
+- Kullanıcı 1 Ocak 2027: konuşmasız kısada üst yazı küçük olsun (1080 genişlikte 54 punto), sayaç kutusu da küçük. "POV: ..." kalıbını kendisi istedi.

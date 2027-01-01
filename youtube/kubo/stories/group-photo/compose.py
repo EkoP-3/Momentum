@@ -16,7 +16,7 @@ def prev(i):
 
 class Cut:
     def __init__(s, root, W):
-        s.r, s.W, s.H, s.k = root, W, W * 16 // 9, W / 1080; F = lambda n: ImageFont.truetype(TTF, int(n * s.k)); s.ft, s.fn = F(84), F(112); s.hud = {}; s.c = {}  # noqa: E731
+        s.r, s.W, s.H, s.k = root, W, W * 16 // 9, W / 1080; F = lambda n: ImageFont.truetype(TTF, int(n * s.k)); s.ft, s.fn = F(54), F(74); s.hud = {}; s.c = {}  # noqa: E731
 
     def frame(s, n, i): return Image.fromarray(LUT[np.asarray(Image.open("%s/%s_%04d.png" % (s.r, n, i)).convert("RGB").resize((s.W, s.H), 3))])
 
@@ -34,7 +34,7 @@ class Cut:
         """Üst yazı, kırmızı sayaç, dört hak."""
         c = sound.count(t); left = 4 - sum(t >= q for q in sound.SHOT); key = (c, left)
         if key not in s.hud:
-            o = Image.new("RGBA", (s.W, s.H)); d = ImageDraw.Draw(o); k = s.k; X = s.W / 2; d.text((X, 190 * k), "10 SECOND TIMER", font=s.ft, fill="white", anchor="mm", stroke_width=int(10 * k), stroke_fill="#0b0b12"); y = 325 * k
+            o = Image.new("RGBA", (s.W, s.H)); d = ImageDraw.Draw(o); k = s.k; X = s.W / 2; d.text((X, 190 * k), "POV: trying to take a photo", font=s.ft, fill="white", anchor="mm", stroke_width=int(7 * k), stroke_fill="#0b0b12"); y = 276 * k; k *= .66
             d.rounded_rectangle((X - 210 * k, y - 68 * k, X + 210 * k, y + 68 * k), int(26 * k), fill="#14161d", outline="#3a3f4b", width=max(1, int(5 * k))); d.text((X - 110 * k, y - 2 * k), str(c) if c else "0" if any(0 <= t - q < 1 for q in sound.SHOT) else "10", font=s.fn, fill="#ff3b30" if c else "#7a2a28", anchor="mm")
             for i in range(4): x = X + (12 + 46 * i) * k; on = i < left; d.rounded_rectangle((x, y - 27 * k, x + 37 * k, y + 27 * k), int(5 * k), fill="#f6f3ea" if on else None, outline="#f6f3ea" if on else "#565c69", width=max(1, int(4 * k))); on and d.rectangle((x + 6 * k, y - 20 * k, x + 31 * k, y + 10 * k), fill="#7fb3d8")
             s.hud[key] = o
