@@ -44,10 +44,12 @@ def gtorso(jail, mess=0):
 def ghead(jail, mess=0):
     """Sade: kel tepe, yanlarda tek parça saç, üstte taranmış tek tutam. Kaş, sakal ve ter yüz resminde zaten var; ayrıca eklenmez."""
     h = P3()
-    for s in (-1, 1): h.b((s * 0.625, 0.10, 0.16), (0.10, 0.50, 0.74), "ghair")
-    h.b((0, 0.10, 0.60), (1.24, 0.50, 0.10), "ghair")
+    f = lambda a: (0.60 * np.sign(np.cos(a)) * abs(np.cos(a)) ** 0.72, 0.60 * np.sign(np.sin(a)) * abs(np.sin(a)) ** 0.72)  # noqa: E731
+    K_ = 40
+    for k in range(K_):                                                                                            # kulaktan enseye, kafanın yuvarlağını izleyen tek saç bandı
+        a0, a1 = [-0.30 + (math.pi + 0.60) * (k + d) / K_ for d in (0, 1)]; (x0, z0), (x1, z1) = f(a0), f(a1); L_ = math.hypot(x1 - x0, z1 - z0); h.b(((x0 + x1) / 2, 0.08, (z0 + z1) / 2), (L_ + 0.05, 0.50, 0.09), "ghair", ry=-math.degrees(math.atan2(z1 - z0, x1 - x0)))
     if mess < 2:
-        h.b((-0.02, 0.618, 0.10), (0.62, 0.05, 0.74), "ghair", ry=5)                # yana taranmış tek parça tutam
+        [h.b((-0.02, 0.615, 0.08), (0.60 - 0.16 * q, 0.045, 0.50 + 0.14 * q), "ghair", ry=5) for q in range(2)]                # yana taranmış tek parça tutam
     if mess: [h.b((-0.13 + 0.13 * k, 0.70, 0.18), (0.07, 0.24 - 0.05 * (k != 1), 0.07), "ghair", rz=16 - 16 * k) for k in range(3)]      # saatler geçince tepede kalkan tutam
     if not jail:
         n = 26
