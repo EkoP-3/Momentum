@@ -80,6 +80,9 @@ Kanıt: 1 Ocak 2027, yt-dlp ile kanalların son ~90 uzun videosu, kendi kanal or
 - **F2 The Free Trial That Won't Die:** Kubo ücretsiz denemeyi iptal etmeye çalışır, iptal düğmesi bir labirentin sonunda. Kanıt: Infographics Show "Adobe... Subscription Traps" 8,6x.
 - **F3 One gerçek garip olay, uzun anlatım:** Zack D. Films 5 dk "Ohio's 1986 Balloon Disaster" 4,4x (21M). Bizim aday: E4 İsveç'in bir sabahta trafiği sağa geçirmesi.
 
+- **F4 I Answered a Scam Call** (yeni öneri): dolandırıcı Kubo'yu arar, Kubo kanar; numaraları öğrenip ikinci turda dolandırıcıyı bitmeyen bir telefon labirentine sokar. Kanıt: Trends, YouTube araması (dünya, göreli): scams 64, cheap flights 5; free trial 60 (scams 64 iken), scam call son yıl 13, son 3 ay 19. Kanallar: Jim Browning 30x (45M), Kitboga "Impossible Password Game" 6,3x, "Impossible Captchas" 6,0x, "Impossible Maze" 4,0x.
+- Trends'e göre F1'in aranması zayıf (airline fees 0, cheap flights 5). F2'de "free trial" yüksek ama arayanların çoğu muhtemelen bir ürün denemesi istiyor.
+
 ## Sıra önerisi
 A1 → A3 → A2 → B6 → A4. Aynı türü birkaç kez denemek, neyin tuttuğunu ölçmenin en temiz yolu. Tutarsa C1 ile bir uzun hikâye denenir.
 Reklamlı tanıtım Short'u tutmadı (kullanıcı, 31 Aralık): tanıtım ayrı video olmaz, uzun videoya yönlendirme gerekiyorsa sevilen bir bölümün "İlgili video" alanından yapılır.
