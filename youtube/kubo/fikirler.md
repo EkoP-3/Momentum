@@ -106,3 +106,22 @@ Tek cümle: Kubo bir sivrisineği yakalamak için kendi odasını yıkar. Ses: m
 
 İpucu: ikinci sahnede camın dışında iki minik göz görünür. Set: `quiet-3am` yatak odası; yeni: sivrisinek kuklası, cibinlik, süpürge, harap oda.
 Başlıklar: "1 Mosquito vs Me at 3 AM" / "The Mosquito Always Wins" / "POV: You Heard It At 3 AM"
+
+## G. "I ..." serisi: gerçek birinin başından geçen tek inanılmaz an (1 Ocak 2027)
+Kullanıcı "başarılı insanların hayatı" nişini seçti, aşağıdaki biçimi onayladı. Kubo o kişinin yerine geçer, "ben" diye anlatır, **kim olduğu sonda açıklanır**. 30-45 sn.
+
+**Kanıt (o günün rakamları):**
+- Tutan: Seven Story (Mart 2025'te açılmış, Roblox, gerçek olay, "ben" dili, 29-55 sn): 188 videoda 155,9M, Shorts ortancası 483 bin. En iyileri tuhaf olaylar ("My Phone RECORDED My Surgery" 5,9M); Ronaldo'ya hamburger veren çalışan 458 bin. Short'larını birleştirip 25 dk video yapıyor: 3,65M.
+- Tutan uzun: ends "Could You Become a Billionaire If You Woke Up in 1920?" 6,2M (16 dk); Hypothetically "POV: You're a Trillionaire" 3,2M, kanal ortancasının 9 katı.
+- Tutmayan: küçük kanalda düz biyografi. StickmanFortunes Shorts ortancası 1.500, uzun video ortancası 22. Midas Motion'ın 5,2M'si süper kahramanlardan, milyarder Short'ları 877-1.500.
+- Trends: "billionaire" YouTube'da 5 yılda 22 → 76, ama birlikte arananlar hep kısa dizi ("billionaire husband", "secret billionaire"); kanıt sayma. Kişi adları yatay: başlıkta isim değil olay.
+
+| # | Başlık | Olay | Kaynak |
+|---|---|---|---|
+| G1 | **I Bet My Company On A Card Game** → yapılıyor (card-game) | Kargo kurucusu, 24 bin $ yakıt borcu, kasada 5 bin; Vegas'ta 27 bin kazanır | Roger Frock'un kitabı, birçok haber |
+| G2 | **I Gave Away $8 Billion In Secret** | Chuck Feeney | Ana olay sağlam; 15 $'lık saat doğrulanmadı |
+| G3 | **I Gave Free Burgers To A Hungry Kid** | Paula Leça ve çocuk Ronaldo | Kendi röportajı (DN, Renascença). Seven Story yaptı, başka açı gerek |
+| G4 | **I Sold 10% For $800** | Ronald Wayne | Fortune; 12 gün ve "satış" sözü tartışmalı, kişi hayatta |
+| G5 | Açık | 2 Ocak vidIQ aramasıyla seçilecek | |
+
+**Karar:** 5 bölümden sonra ortanca, önceki 5 Short'la karşılaştırılır. Daha iyiyse sürer ve uzun videoda birleşir.
