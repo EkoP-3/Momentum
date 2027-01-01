@@ -71,7 +71,7 @@ def person(s, n, who, x, y, yaw=0, seat=None, voice=None, br=1.0):
     return a
 
 
-def cam(s, a, push=0.5, dx=0.0, shake=(), amp=0.28, to=None):
+def cam(s, a, push=0.5, dx=0.0, shake=(), amp=0.10, to=None):
     """a = (x, y, z, hedef x, y, z, fov): çekim boyunca hedefe yavaş yaklaşır; to verilirse oraya gider."""
     x, y, z, tx, ty, tz, f = a; L = math.dist((x, y, z), (tx, ty, tz)); q = push / L; b = to or (x + (tx - x) * q + dx, y + (ty - y) * q, z + (tz - z) * q, tx, ty, tz, f); s.cam = anim.PathCamera([[0, *a, 0], [s.duration, *b, 0]])
     if shake: Z.quake(s.cam, shake, amp, 0.3)

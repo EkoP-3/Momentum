@@ -124,7 +124,7 @@ def facade(tod):
 
 def desk_(n):
     """Çalışma masası: iki yanda çekmeceli ayak, ortası açık (bacaklar ve sandalye görünür)."""
-    tp = Q.grain("dt", "#a8733f", "#bb8850", "x", 0.35, 0.3); B = Batch("desk"); a, b, g = P("#8a5a34", 0.45, coat=0.2), P("#9a683e", 0.42, coat=0.2), P("#c9a24a", 0.3, 0.9); B.box((0, 2.45, DZ - 0.09), (7.7, 2.75, 0.18), tp)
+    tp = Q.grain("dt", "#a8733f", "#bb8850", "x", 0.62, 0.04); B = Batch("desk"); a, b, g = P("#8a5a34", 0.45, coat=0.2), P("#9a683e", 0.42, coat=0.2), P("#c9a24a", 0.3, 0.9); B.box((0, 2.45, DZ - 0.09), (7.7, 2.75, 0.18), tp)
     for s in (-1, 1):
         x = s * 2.85; B.box((x, 2.45, (DZ - 0.18) / 2 + 0.06), (1.72, 2.4, DZ - 0.30), a); B.box((x, 2.45, 0.08), (1.6, 2.2, 0.16), P("#5f3a1f", 0.6))
         for i in range(3): z = 0.50 + 0.62 * i; B.box((x, 3.67, z), (1.50, 0.07, 0.54), b); B.box((x, 3.73, z + 0.04), (0.46, 0.08, 0.07), g)
