@@ -74,6 +74,12 @@ Kullanım: seçilen fikrin yanına `→ yapıldı (klasör)` yaz, yayından sonr
 - **E3** Doğu Almanya'dan balonla kaçan aileler.
 - **E4** İsveç'in bir sabah bütün trafiği soldan sağa geçirmesi (1967).
 
+## F. Uzun video, market videosunun tarzında (6-9 dk, yatay)
+Kanıt: 1 Ocak 2027, yt-dlp ile kanalların son ~90 uzun videosu, kendi kanal ortancasına göre. Bilgiler senaryodan önce kaynakla doğrulanacak.
+- **F1 $29 Flight, $214 Bill** (önerilen): Kubo en ucuz bileti alır, her adımda yeni ücret çıkar; ikinci turda aynı uçuşu ucuza alır. Kanıt: Half as Interesting havayolu davası 6,7x, Modern MBA "Rigged Economics of Airlines" 3,2x, Two Cents "Why Did Airlines Get So Stingy?" 3,0x. Havalimanı ve kabin setleri forever-ticket'ta var.
+- **F2 The Free Trial That Won't Die:** Kubo ücretsiz denemeyi iptal etmeye çalışır, iptal düğmesi bir labirentin sonunda. Kanıt: Infographics Show "Adobe... Subscription Traps" 8,6x.
+- **F3 One gerçek garip olay, uzun anlatım:** Zack D. Films 5 dk "Ohio's 1986 Balloon Disaster" 4,4x (21M). Bizim aday: E4 İsveç'in bir sabahta trafiği sağa geçirmesi.
+
 ## Sıra önerisi
 A1 → A3 → A2 → B6 → A4. Aynı türü birkaç kez denemek, neyin tuttuğunu ölçmenin en temiz yolu. Tutarsa C1 ile bir uzun hikâye denenir.
 Reklamlı tanıtım Short'u tutmadı (kullanıcı, 31 Aralık): tanıtım ayrı video olmaz, uzun videoya yönlendirme gerekiyorsa sevilen bir bölümün "İlgili video" alanından yapılır.

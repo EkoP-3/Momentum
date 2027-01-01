@@ -84,3 +84,6 @@ Kamera (`shots`): `"via": "whip"` / `"fly"`, `"handheld": 0.6-1.0`, `"track": "s
 - Döngü sonunun son karesini ayrıca kontrol et: pelerin son karede başa dönüp leke bırakabiliyor.
 - **Yarıda kalan çizim:** `run.py` yeniden başlayınca biten kareleri siler. Önce kareleri başka klasöre taşı, `SHIM_KEEP=<klasör>` ile başlat. Arka plan işi en fazla 2 saat sürebilir; bir işe 180 kareden fazla verme (yaklaşık 33 sn/kare).
 - Müzik: `mqscore.py` nota listesi → MIDI → fluidsynth (FluidR3). Özgün, telif derdi yok.
+
+## Tarayıcıda çizim
+- `engine/web3d/` (three.js) kare başına yaklaşık 12 sn, Blender 33 sn. Kullanıcı 1 Ocak 2027'de görüntüyü yeterli buldu: basit ve kısa bölümlerde son çizim, her bölümde hızlı taslak (360 genişlik, kare başına yaklaşık 1 sn) bununla yapılır. Yeni sette önce birkaç kare Blender ile karşılaştırılır.
