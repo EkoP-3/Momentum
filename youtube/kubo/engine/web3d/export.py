@@ -92,7 +92,13 @@ for f in range(1,NF+1):
         O=objs.get(nm)
         if O is None: O=objs[nm]=dict(f={},mats=[s.material.name if s.material else None for s in o.material_slots],sh=bool(o.visible_shadow),cam=bool(o.visible_camera))
         og=o.original; still=nm in O_K and og.type=='MESH' and not og.data.shape_keys and not og.data.animation_data and all(m.type in('BEVEL','SUBSURF','SOLIDIFY','WEIGHTED_NORMAL') for m in og.modifiers)
-        if still: O['f'][f]=[O_K[nm],M]; continue                                     # biçimi değişmeyen eşya: yalnız yeri okunur
+        if still:                                                                      # biçimi değişmeyen eşya: yeri ve canlanan malzemesi (yüz) okunur
+            O['f'][f]=[O_K[nm],M]
+            for s in o.material_slots:
+                m=s.material
+                if m is None or f in mats[m.name]: continue
+                mats[m.name][f]=matstate(m)                                            # yüz resmi kare başında elle değişir, anahtarı yoktur
+            continue
         me=o.to_mesh()
         if me is None or not len(me.polygons): o.to_mesh_clear(); continue
         O['f'][f]=[geo(o,me),M]; O_K[nm]=O['f'][f][0]; o.to_mesh_clear()

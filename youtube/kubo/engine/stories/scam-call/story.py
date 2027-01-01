@@ -11,22 +11,23 @@ SEAT = dict(ll_s=88, rl_s=88, ll_b=86, rl_b=86)
 
 
 def S_(**k): return dict(SEAT, **k)
-REST = S_(la_s=44, ra_s=44, la_b=46, ra_b=46, la_t=18, ra_t=18, tp=4)                     # eller masada
+REST = S_(la_s=50, ra_s=50, la_b=54, ra_b=54, la_t=18, ra_t=18, tp=4)                     # eller masada
 CROSS = S_(la_s=44, ra_s=24, la_b=96, ra_b=94, la_t=76, ra_t=76, tp=-4)
-EAR = S_(la_s=44, la_b=46, la_t=18, ra_s=62, ra_b=128, ra_r=34, ra_t=0, tp=2)              # sağ elde telefon kulakta
+EAR = S_(la_s=50, la_b=54, la_t=18, ra_s=62, ra_b=128, ra_r=34, ra_t=0, tp=2)              # sağ elde telefon kulakta
 EARUP = dict(EAR, la_s=70, la_r=34, la_b=60, tp=-6)
 SHRUG = S_(la_s=34, ra_s=34, la_r=42, ra_r=42, la_b=78, ra_b=78, tp=-3)
-POINT = S_(la_s=44, la_b=46, la_t=18, ra_s=74, ra_b=70, ra_r=12, tp=6)
-UPFIN = S_(la_s=44, la_b=46, la_t=18, ra_s=78, ra_b=104, ra_r=18, tp=0)
+POINT = S_(la_s=50, la_b=54, la_t=18, ra_s=74, ra_b=70, ra_r=12, tp=6)
+UPFIN = S_(la_s=50, la_b=54, la_t=18, ra_s=78, ra_b=104, ra_r=18, tp=0)
 HEAD = S_(la_s=112, ra_s=112, la_b=112, ra_b=112, la_r=22, ra_r=22, tp=8, hn=10)           # eller kafada
 CHEER = S_(la_s=150, ra_s=150, la_r=24, ra_r=24, la_b=18, ra_b=18, tp=-8)
 LEAN = S_(la_s=52, ra_s=52, la_b=62, ra_b=62, la_t=26, ra_t=26, tp=20, hn=-10)
-TYPE = S_(la_s=48, ra_s=48, la_b=34, ra_b=34, la_t=8, ra_t=8, tp=12, hn=6)
-MUGP = S_(la_s=44, la_b=46, la_t=18, ra_s=58, ra_b=84, ra_t=16, tp=-4)
-SIP = S_(la_s=44, la_b=46, la_t=18, ra_s=78, ra_b=108, ra_t=26, tp=-9, hn=-10)
+TYPE = S_(la_s=60, ra_s=60, la_b=44, ra_b=44, la_t=8, ra_t=8, tp=12, hn=6)
+PRESS = S_(ra_s=50, ra_b=54, ra_t=18, la_s=108, la_b=0, la_t=34, tp=35, hn=-22)              # sol elini düğmeye uzatır (ölçüldü: el ucu düğmenin üstünde)
+MUGP = S_(la_s=50, la_b=54, la_t=18, ra_s=58, ra_b=84, ra_t=16, tp=-4)
+SIP = S_(la_s=50, la_b=54, la_t=18, ra_s=78, ra_b=108, ra_t=26, tp=-9, hn=-10)
 BOTH = S_(la_s=50, ra_s=50, la_b=52, ra_b=52, la_t=14, ra_t=14, tp=0)                      # iki elle bir şey tutar
 SLAM = S_(la_s=40, ra_s=40, la_b=10, ra_b=10, tp=22, hn=-6)
-CHIN = S_(la_s=44, la_b=46, la_t=40, ra_s=66, ra_b=118, ra_t=28, tp=10, hn=4)
+CHIN = S_(la_s=50, la_b=54, la_t=40, ra_s=66, ra_b=118, ra_t=28, tp=10, hn=4)
 FLAT = S_(la_s=78, ra_s=78, la_b=30, ra_b=30, la_r=24, ra_r=24, tp=44, hn=30)               # masaya yığılmış
 ST = dict(la_s=4, ra_s=4, la_r=5, ra_r=5, la_b=12, ra_b=12)
 UP = dict(la_s=152, ra_s=152, la_r=26, ra_r=26, la_b=16, ra_b=16, tp=-7)
@@ -129,7 +130,7 @@ def O(name, C, P, push=0.5, voice="S", board=1, look=None, stand=None, seat=X.SE
 
 # ------------------------------------------------------------------ giriş
 H("h_stole", MED, [(0, CROSS, "furious"), ((1, "me"), POINT, "angry"), ((1, "Yesterday"), CROSS, "angry")], stand=1, incall=1)
-H("h_menu", LFT, [(0, REST, "evil"), ((3, "menu"), dict(REST, ra_s=58, ra_b=20, tp=10), "evil")], stand=1, incall=1, press=(3, "menu"), keyb=1)
+H("h_menu", LFT, [(0, REST, "evil"), ((3, "menu"), PRESS, "evil")], stand=1, incall=1, press=(3, "menu"), keyb=1)
 O("o_dial", RGT, [(0, EAR, "grin"), ((2, "steal"), dict(EAR, tp=14, hn=-6), "evil")], mic=0, cards=1)
 # ------------------------------------------------------------------ ilk arama
 H("h_couch", (15.0, -24, 8.6, 5.4, -5, 5.5, 33), [(0, U(MUGP), "happy"), (0.45, dict(U(MUGP), ht=40, tp=-4), "shock")], at=(4.8, -2.6, 172, None), mug=1, ring="bank", out=1, raw=True, to=(9.4, -14.2, 6.4, 4.9, -2.6, 5.0, 34))
@@ -173,7 +174,7 @@ H("h_wow", LFT, [(0, CHIN, "sus"), ((30, "robbed"), LEAN, "evil")], stand=1, inc
 O("o_lot", CLS, [(0, REST, "worried"), (0.4, SHRUG, "happy")])
 O("o_code", (-1.55, 5.3, 4.15, 0.25, 0, 3.8, 46), [(0, dict(LEAN, ht=26), "grin"), ((31, "code"), dict(LEAN, tp=28, ht=26), "evil")], keyb=1, pad=1, raw=True, push=0.7)
 H("h_code", (1.9, -2.3, 6.7, -0.05, 2.2, 2.7, 40), [(0, dict(REST, tp=10), "shock"), ((32, "code"), dict(BOTH, hn=12), "happy")], stand=1, incall=1, keyb=1, hold="code", rev=1, raw=True, push=1.0, chair=[0, 0.05, 0, 3.2])
-O("o_anyone", (9.8, 3.4, 4.6, 0.3, 0, 3.6, 36), [(0, S_(ra_s=44, ra_b=46, ra_t=18, la_s=70, la_b=70, la_t=20), "neutral"), ((33, "Kevin"), dict(REST, tp=-5), "smug")], raw=True, to=(6.6, 7.4, 4.2, 0.1, 0.2, 3.6, 34))
+O("o_anyone", (9.8, 3.4, 4.6, 0.3, 0, 3.6, 36), [(0, S_(ra_s=50, ra_b=54, ra_t=18, la_s=70, la_b=70, la_t=20), "neutral"), ((33, "Kevin"), dict(REST, tp=-5), "smug")], raw=True, to=(6.6, 7.4, 4.2, 0.1, 0.2, 3.6, 34))
 H("h_ready", RGT, [(0, dict(BOTH, hn=10), "happy"), ((34, "Seven"), dict(BOTH, hn=-4), "joy")], stand=1, incall=1, keyb=1, hold="code", ev="light")
 O("o_seven", TOP, [(0, TYPE, "neutral"), ((35,), dict(TYPE, tp=18), "grin")], pad=1, write=1)
 H("h_time", MED, [(0, dict(BOTH, hn=14), "sus"), ((36, "time"), SHRUG, "happy")], stand=1, incall=1, keyb=1)
@@ -189,7 +190,7 @@ H("h_thumb", (5.0, 6.9, 3.15, 0.9, 0.2, 3.75, 40), [(0, SHRUG, "shock"), ((45, "
 # ------------------------------------------------------------------ bekletme
 H("h_mugs", (-8.9, 5.4, 5.3, 0.2, 0.5, 3.4, 35), [(0, MUGP, "smug"), ((46, "idea"), MUGP, "evil")], stand=1, incall=1, mug=1, keyb=1, raw=True, to=(-5.0, 9.2, 4.7, 0, 0.5, 3.45, 34))
 H("h_coffee2", CLS, [(0, MUGP, "smug"), (0.35, SIP, "evil")], stand=1, incall=1, mug=1, keyb=1)
-H("h_transfer", RGT, [(0, REST, "neutral"), ((47, "transfer"), dict(REST, ra_s=70, ra_b=40), "happy"), ((47, "wallet"), dict(TYPE, ra_s=52, ra_b=16, tp=14), "evil")], stand=1, incall=1, keyb=1, press=(47, "department"), robot=0)
+H("h_transfer", RGT, [(0, REST, "neutral"), ((47, "transfer"), dict(REST, ra_s=70, ra_b=40), "happy"), ((47, "department"), PRESS, "evil")], stand=1, incall=1, keyb=1, press=(47, "department"), robot=0)
 O("o_what", XCL, [(0, dict(REST, tp=8), "sus"), (0.3, dict(REST, tp=14), "shock")])
 
 
@@ -265,7 +266,7 @@ O("o_they2", HLF, [(0, LEAN, "sus"), ((66,), LEAN, "terror")])
 O("o_moo1", CLS, [(0, dict(REST, ht=40), "sus"), (0.5, dict(REST, ht=-40), "sus"), ((70,), dict(CHIN, tp=18), "blushing")])
 O("o_moo2", (1.8, 11.4, 3.6, 0, -1, 4.9, 50), [(0, LEAN, "furious"), ((72,), dict(UP, tp=-14, hn=-16), "scream")], look=(72,), shake=(1.0, 1.5), push=1.6)
 O("o_stand", (-2.4, 13.4, 6.6, 0.4, -4, 4.2, 54), [(0, dict(UP, la_s=120, ra_s=120), "shock"), ((73, "stood"), dict(REST, hn=14, tp=8), "blushing")], stand=0.35, push=1.0)
-H("h_chairs", (4.9, 6.6, 3.05, 1.0, 0.2, 3.8, 42), [(0, dict(CHIN, ra_s=44, ra_b=46, ra_t=18, la_s=80, la_b=122, la_r=30, la_t=0, ht=-10), "joy")], stand=1, incall=1, keyb=1, raw=True)
+H("h_chairs", (4.9, 6.6, 3.05, 1.0, 0.2, 3.8, 42), [(0, dict(CHIN, ra_s=50, ra_b=54, ra_t=18, la_s=80, la_b=122, la_r=30, la_t=0, ht=-10), "joy")], stand=1, incall=1, keyb=1, raw=True)
 # ------------------------------------------------------------------ üçüncü saat
 O("o_hour3", TOP, [(0, FLAT, "dizzy"), ((75, "hung"), dict(FLAT, tp=36, hn=14, ht=20), "pain")], sweat=1, push=1.2)
 H("h_trap", (0.1, 4.6, 11.0, 0.0, 1.7, 2.5, 46), [(0, MUGP, "neutral"), ((75, "trap"), dict(REST, tp=6, hn=-30), "neutral")], stand=1, incall=1, keyb=1, raw=True, push=2.0)
@@ -300,7 +301,7 @@ O("o_ate", (1.0, 9.6, 4.9, 0, 0.6, 4.3, 35), [(0, dict(SIP, hn=4), "joy"), (0.7,
 H("h_bank", MED, [(0, POINT, "neutral"), ((88, "hang"), dict(POINT, tp=12), "angry")], ring="bank", stand=1, push=1.0)
 H("h_burgers", (3.4, 6.2, 5.9, 5.7, -4.5, 5.0, 38), [(0, CROSS, "neutral"), ((88, "burgers"), dict(CROSS, tp=8), "sus")], at=(4.9, -3.5, 0, 1.38), raw=True, push=1.0)
 H("h_please", RGT, [(0, dict(BOTH, tp=4), "neutral"), ((89, "hang"), BOTH, "neutral"), ((89, "fish"), dict(BOTH, ra_t=26, la_t=26), "love")], fishhold=1, sing=(89, "fish"), push=1.0)
-H("h_press", MED, [(0, dict(REST, tp=6), "shock"), (0.7, dict(REST, ht=0), "evil"), (1.5, dict(TYPE, ra_s=52, ra_b=16, tp=14), "evil")], stand=1, ring="jail", keyb=1, press=1.7, push=2.0)
+H("h_press", MED, [(0, dict(REST, tp=6), "shock"), (0.7, dict(REST, ht=0), "evil"), (1.5, PRESS, "evil")], stand=1, ring="jail", keyb=1, press=1.5, push=2.0)
 
 
 def P_(name, pic, kind="phone", blur=True, back=None, turn=None, **D):

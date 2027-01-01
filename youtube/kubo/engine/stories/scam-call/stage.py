@@ -30,7 +30,7 @@ def button(K, x, y, press, robot=True):
     for i in range(6):
         for j in range(3): B.box((x + 0.82 - 0.24 * i, y - 0.28 + 0.27 * j, DZ + 0.16), (0.20, 0.22, 0.10), k)
     B.box((x - 0.72, y, DZ + 0.15), (0.56, 0.60, 0.08), P("#2a2e38", 0.5)); fin(B, 0.02); b = Q.lathe("rb", [(0, 0), (0.21, 0), (0.21, 0.10), (0.16, 0.17), (0, 0.18)], P("#e5322d", 0.25, coat=0.6), None, 30)
-    t0 = press if press is not None else 1e9; K.bake(b, lambda t: dict(loc=(x - 0.72, y, DZ + 0.19 - (0.11 if t0 <= t < t0 + 0.22 else 0))))
+    t0 = press + 0.17 if press is not None else 1e9; K.bake(b, lambda t: dict(loc=(x - 0.72, y, DZ + 0.19 - (0.11 if t0 <= t < t0 + 0.22 else 0))))
 
 
 def bowl(K, x, y, z, sc=1.0):
@@ -79,7 +79,7 @@ def st_home(K):
             if t < t0: return dict(loc=rest["loc"], quat=MS.Euler([rad(v) for v in rest["rot"]]).to_quaternion(), scale=1.0)
             return dict(loc=H[f].to_translation() + MS.Vector((-0.10, 0.10, 0.28)), quat=MS.Euler((rad(-8), rad(-14), Y[f] + rad(74))).to_quaternion(), scale=1.0)
         K.bake(e, fn)
-    if a.get("keyb"): button(K, 0.30, 2.95, a.get("press", a.get("robot") or None))
+    if a.get("keyb"): button(K, 0.15, 2.60, a.get("press", a.get("robot") or None))
     if not a.get("pic"): mugs(X.mugs(SHOT) - int(bool(a.get("mug"))))
     if a.get("mug"): m = W.mug("#a8483f", s=0.78); MS.onehand(K, m, "k", "Right Arm", (-0.05, 0.38, -0.16), yaw=150)
     h = a.get("hold")
