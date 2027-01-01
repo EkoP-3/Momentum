@@ -64,7 +64,7 @@ def ask(s):
 
 def no(s):
     h = X.L("no", "no", 2) + 0.06; v = actor(s, "v", "investor", x=0, y=0, yaw=0); B = dict(SIT, la_s=34, la_b=60, la_t=10); v.key(0, {"root.z": 1.2, "root.pivot": 1}); v.key(0, pose(**dict(B, ra_s=100, ra_b=40, tp=2))); v.key(h - 0.14, pose(**dict(B, ra_s=136, ra_b=30, tp=-4, sq=0.03)), "out"); v.key(h, pose(**dict(B, ra_s=50, ra_b=8, tp=16, hn=-6, sq=-0.04)), "in"); v.key(h + 0.20, pose(**dict(B, ra_s=50, ra_b=8, tp=16, hn=-6))); v.key(h + 0.38, pose(**dict(B, ra_s=92, ra_b=50, ra_r=24, tp=4)), "out"); v.key(s.duration, pose(**dict(B, ra_s=90, ra_b=52, ra_r=26, tp=3))); v.face(0, "neutral"); v.face(h, "sus")
-    cam(s, (-0.5, 7.6, 6.3, 0.1, 1.5, 3.0, 46), (-0.3, 6.8, 5.9, 0.1, 1.9, 2.75, 42), (h,), 0.42); s.stage_data.update(stamp=h)
+    cam(s, (-0.5, 8.3, 6.2, 0.1, 1.2, 3.62, 53), (-0.3, 7.5, 5.9, 0.1, 1.3, 3.55, 52), (h,), 0.42); s.stage_data.update(stamp=h)
 
 
 def home(s):
@@ -97,7 +97,7 @@ def monday(s):
 
 
 def sum_(s):
-    H = dict(la_s=58, ra_s=58, la_r=-7, ra_r=-7, la_b=28, ra_b=28); p = partner(s, **H); q = dict(SIT, **H); p.key(s.duration, pose(hn=12, **q)); p.face(0, "shock"); tremble(p, 0.6, s.duration, 0.7, ("larm.swing", "rarm.swing")); cam(s, (0.05, 0.72, 4.6, 0, 2.15, 3.22, 64), (0.0, 0.85, 4.42, 0, 2.15, 3.06, 56)); s.stage_data.update(sheet=1)
+    H = dict(la_s=58, ra_s=58, la_r=-7, ra_r=-7, la_b=28, ra_b=28); p = partner(s, **H); q = dict(SIT, **H); p.key(s.duration, pose(hn=12, **q)); p.face(0, "shock"); tremble(p, 0.6, s.duration, 0.7, ("larm.swing", "rarm.swing")); cam(s, (0.05, 0.60, 4.6, 0, 2.15, 3.26, 68), (0.0, 0.66, 4.48, 0, 2.15, 3.14, 62)); s.stage_data.update(sheet=1)
 
 
 def where(s):

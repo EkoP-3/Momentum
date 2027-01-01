@@ -23,8 +23,8 @@ def loan():
 
 def stmt():
     im = Image.new("RGB", (1000, 1250), "#fbf8ee"); d = ImageDraw.Draw(im); d.rectangle((0, 0, 1000, 190), fill="#2e5a50"); d.text((500, 98), "BANK BALANCE", font=F(100), fill="#fbf8ee", anchor="mm")
-    for i, (a, b) in enumerate((("MON", "$9,100"), ("WED", "$7,400"), ("FRI", "$5,000"))): y = 300 + 130 * i; d.text((90, y), a, font=F(70), fill="#8b8678", anchor="lm"); d.text((910, y), b, font=F(70), fill="#8b8678", anchor="rm"); d.line((80, y + 64, 920, y + 64), fill="#ddd6c4", width=4)
-    d.text((500, 760), "TODAY", font=F(90), fill=INK, anchor="mm"); d.text((500, 950), "$32,000", font=F(226), fill="#1f7a45", anchor="mm"); im.save(G + "stmt.png"); d.ellipse((30, 800, 970, 1100), outline="#d2302c", width=14); im.save(G + "stmt2.png")
+    for i, (a, b) in enumerate((("FRIDAY", "$5,000"),)): y = 360; d.text((90, y), a, font=F(70), fill="#8b8678", anchor="lm"); d.text((910, y), b, font=F(70), fill="#8b8678", anchor="rm"); d.line((80, y + 64, 920, y + 64), fill="#ddd6c4", width=4)
+    d.text((500, 640), "MONDAY", font=F(96), fill=INK, anchor="mm"); d.text((500, 860), "$32,000", font=F(226), fill="#1f7a45", anchor="mm"); im.save(G + "stmt.png"); d.ellipse((30, 800, 970, 1100), outline="#d2302c", width=14); im.save(G + "stmt2.png")
 
 
 def pip(d, s, x, y, r, c):
@@ -70,7 +70,7 @@ def skies():
     for _ in range(11):
         x, y, w = r.randrange(2048), r.randint(330, 860), r.randint(160, 420)
         for k in range(9): a = x + r.randint(-w // 2, w // 2); b = r.randint(50, 110); e.ellipse((a - b, y - b * .22 + r.randint(-10, 10), a + b, y + b * .22), fill=(255, 238, 214, 150))
-    d = d.filter(ImageFilter.GaussianBlur(7)); im.paste(d, (0, 0), d); im.save(G + "dawn.png")
+    a_ = d.getchannel("A").filter(ImageFilter.GaussianBlur(9)); im.paste(Image.new("RGB", d.size, "#fff8ec"), (0, 0), a_); im.save(G + "dawn.png")
 
 
 def strip():
