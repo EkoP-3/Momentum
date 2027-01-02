@@ -5,6 +5,8 @@ HERE = os.path.dirname(os.path.realpath(__file__)); sys.path.insert(0, HERE)
 sp = importlib.util.spec_from_file_location("snk5", os.path.join(HERE, "..", "snack-3am", "story.py")); Z = importlib.util.module_from_spec(sp); sp.loader.exec_module(Z)
 sys.modules.pop("shots", None)
 import shots as X  # noqa: E402
+import cine  # noqa: E402
+CN = os.environ.get("CINE", "1") != "0"
 anim, pose, actor, breathe, tremble, quake = Z.anim, Z.pose, Z.actor, Z.breathe, Z.tremble, Z.quake
 DOF = [[16.0, 0.3], [10.0, 1.2], [5.5, 2.6]]; LK = dict(base="hall", exposure=0.05, contrast=0.12, sat=1.10, dof=DOF); EXP = {"ramp": 0.12, "office": -0.14, "invest": 0.28, "key": 0.0, "cabin": 0.05}
 LEG = dict(ll_s=88, rl_s=88, ll_b=86, rl_b=86); FN = {}; SZ = 1.2
@@ -32,6 +34,7 @@ def talk(a, s, who, amp=1.0):
 
 
 def seq(a, s, P):
+    if CN: return cine.flow(a, s, P, tm, pose)
     prev = None
     for t, p, f in P:
         t = tm(s, t)
@@ -44,17 +47,18 @@ def seq(a, s, P):
 AV = dict(k="kubo_boss", p="partner", d="dealer", f="fueler", v="investor", wa="wk_a", wb="wk_b", wc="wk_c", pl="captain"); VOI = dict(k="K", p="P", d="D", f="F", v="I", wa="E", pl="C")
 
 
-def A(n, x, y, yaw, P, seat=None, go=None, br=.7, av=None, z=0):
+def A(n, x, y, yaw, P, seat=None, go=None, br=.7, av=None, z=0, calm=1.0):
     """go = (t0, t1, x1, y1[, koşu]): yürüyerek ya da koşarak oraya gider; poz yalnız kollarda ve gövdede kalır."""
-    return dict(n=n, x=x, y=y, yaw=yaw, P=P, seat=seat, go=go, br=br, av=av, z=z)
+    return dict(n=n, x=x, y=y, yaw=yaw, P=P, seat=seat, go=go, br=br, av=av, z=z, calm=calm)
 
 
 CLS = dict(neutral="sus", cute="grin", angry="sus")                                     # klasik yüzlerde bu adlar "ω" ağızlıdır
 def add(s, q):
     n = q["n"]; q = dict(q, P=[(t, p, CLS.get(f, f) if n in ("k", "p", "wa", "wb", "pl") else f) for t, p, f in q["P"]]); a = actor(s, n, q["av"] or AV[n], x=q["x"], y=q["y"], yaw=q["yaw"]); breathe(a, q["br"])
+    if CN and not q["go"]: cine.body(a, bool(q["seat"]), q["calm"] * (.6 if q["z"] else 1.0))
     if q["seat"]: a.key(0, {"root.z": q["seat"], "root.pivot": 1})
     if q["z"]: a.key(0, {"root.z": 0.3}); a.key(.22, {"root.z": q["z"] + .5}, "out"); a.key(.4, {"root.z": q["z"]})
-    if n in VOI: talk(a, s, VOI[n])
+    if n in VOI: cine.talk(a, s, X.VO, VOI[n]) if CN else talk(a, s, VOI[n])
     if q["go"]:
         t0, t1, x1, y1, *run = q["go"]; t0, t1 = tm(s, t0), tm(s, t1); G_, dt = (RN, .17) if run else (W_, .25); p = q["P"][0][1]; keep = {k: v for k, v in p.items() if k[:2] in ("la", "ra") and p is not ST}; i, t = 0, t0
         a.key(t0, {"root.x": q["x"], "root.y": q["y"]}); a.key(t1, {"root.x": x1, "root.y": y1}, "linear")
@@ -72,7 +76,7 @@ def add(s, q):
 def C(name, c, who=(), push=.5, to=None, mid=(), shake=(), amp=.1, turn=(), shiver=(), **D):
     """c = (x, y, z, hedef x, y, z, fov). turn = (oyuncu, an, yaw): o anda döner."""
     def f(s):
-        R = {q["n"]: add(s, q) for q in who}; x, y, z, tx, ty, tz, fv = c; L = math.dist((x, y, z), (tx, ty, tz)); q = push / L; b = to or (x + (tx - x) * q, y + (ty - y) * q, z + (tz - z) * q, tx, ty, tz, fv); s.cam = anim.PathCamera([[0, *c, 0], *[[tm(s, t), *m, 0] for t, m in mid], [s.duration, *b, 0]])
+        R = {q["n"]: add(s, q) for q in who}; x, y, z, tx, ty, tz, fv = c[:7]; L = math.dist((x, y, z), (tx, ty, tz)); q = push / L; b = to or (x + (tx - x) * q, y + (ty - y) * q, z + (tz - z) * q, tx, ty, tz, fv); kk = lambda t, v: [t, *v[:7], v[7] if len(v) > 7 else 0]; K_ = [kk(0, c), *[kk(tm(s, t), m) for t, m in mid], kk(s.duration, b)]; ld = who[0]["n"] if who else None; s.cam = cine.camera(anim.PathCamera, K_, R[ld] if ld and not who[0]["go"] else None, name) if CN else anim.PathCamera(K_)
         for n, t, yw in turn: t = tm(s, t); a0 = next(q["yaw"] for q in who if q["n"] == n); pr = [v for v in turn if v[0] == n and tm(s, v[1]) < t]; a0 = pr[-1][2] if pr else a0; R[n].key(t, {"root.yaw": a0}); R[n].key(t + .22, {"root.yaw": yw}, "out")
         for n, a, b, am in shiver: tremble(R[n], tm(s, a), tm(s, b), am, ("larm.raise", "rarm.raise", "torso.roll"))
         if shake: quake(s.cam, [tm(s, t) for t in shake], amp, .3)
@@ -184,6 +188,18 @@ C("h_people", (1.0, 13.6, 4.4, 0, 0, 3.3, 48), [A("wa", 2.6, -9.0, 0, [(0, H2, "
 C("e_door", (.2, 7.4, 4.5, .1, -2, 3.75, 38), [A("k", 0, -2.5, 0, [(0, H2, "happy"), ((87, "probably"), dict(H2, la_s=78, ra_s=78, la_b=6, ra_b=6, tp=12, hn=-8), "grin")])], push=2.0)
 C("e_fred", (-1.3, 5.0, 4.6, 0, -1.7, 3.85, 44), [A("k", 0, -1.9, -6, [(0, ST, "happy"), ((88, "Fred"), dict(ST, ra_s=92, ra_r=10, ra_b=92, tp=-2, hl=-5), "smug"), ((88, "FedEx"), dict(ST, la_s=36, ra_s=36, la_r=70, ra_r=70, tp=-5), "epic")])], push=.4)
 C("a_end", (1.0, 11.6, 4.5, 1.2, 2.0, 3.6, 46), [A("k", 1.4, 2.4, 0, [(0, dict(ST, ht=10), "neutral"), ((89, "six"), dict(PT, ra_r=46, ra_s=40), "happy"), ((89, "keep"), dict(ST, hn=-10), "happy"), (5.2, dict(ST, hn=-22, ht=6), "happy")])], mid=[((89, "keep"), (.9, 11.3, 4.5, 1.0, 2.0, 3.7, 46)), (6.4, (.0, 14.6, 5.0, -.9, -6, 5.6, 54))], to=(-.2, 15.2, 5.1, -1.1, -6, 5.9, 54))
+
+
+# ------------------------------------------------------------------ sinematik sürümler: kamera çekimin içinde yer değiştirir (CINE=0 iken eskisi kalır)
+if CN:
+    C("c_cash", (3.1, 5.3, 3.5, .95, .1, 3.35, 46, 3), [A("k", *KX, [(0, dict(TAB, tp=14, hn=10), "worried"), (.42, dict(TAB, tp=18, hn=14, ra_s=62, ra_b=10, ra_r=2), "sad"), (1.25, dict(TAB, tp=6, hn=0, ra_s=92, ra_b=34, ra_r=2), "worried"), ((0, "money"), dict(TAB, tp=16, hn=6, ra_s=66, ra_b=6, ra_r=-12), None)], calm=.25)],
+      mid=[(.55, (2.7, 5.3, 3.65, .9, .0, 3.4, 46, 2)), (1.5, (1.2, 5.0, 3.9, .7, -.3, 3.75, 46, 0))], to=(-.5, 4.9, 4.1, .15, -.6, 3.75, 43, -1.5))
+    C("c_jets", (2.5, 5.2, 3.6, -.1, -.3, 3.95, 46, 4), [A("k", *KX, [(0, dict(TAB, la_s=74, la_b=52, la_r=8, tp=2), "epic"), ((3, "jets"), dict(TAB, la_s=92, la_b=48, la_r=14, tp=-3, hl=-8), "happy")], calm=.7)], to=(-1.9, 5.0, 4.2, -.1, -.3, 4.1, 42, -3))
+    C("m_took", (-2.5, 7.2, 3.9, 1.25, .6, 3.9, 42, -4), [A("p", 0, .0, -28, [(0, dict(ST, tp=20), "scream"), ((67, "five"), dict(ST, la_s=150, ra_s=150, la_r=30, ra_r=30, tp=-10), "scream"), ((67, "Vegas"), dict(ST, ra_s=96, ra_b=4, tp=20, tr=-6), "scream")], calm=1.3),
+      A("k", 3.9, 1.6, 58, [(0, dict(SH), "grin"), ((67, "took"), dict(ST, tp=-16, hn=-4, tr=5, la_s=70, ra_s=70, la_b=70, ra_b=70), "shock"), ((67, "Vegas"), dict(ST, tp=-24, hn=6, la_s=80, ra_s=80, la_b=90, ra_b=90, la_r=14, ra_r=14), "worried")])],
+      mid=[((67, "our"), (-2.0, 7.4, 3.9, 1.3, .6, 3.95, 42, -3)), ((67, "five"), (-.2, 9.6, 4.2, 1.3, .5, 3.9, 47, 0)), ((67, "to"), (.6, 9.0, 4.3, 1.8, .7, 3.8, 46, 1))], to=(.3, 7.8, 4.4, 2.2, 1.0, 3.95, 42, 3), shake=((67, "took"), (67, "Vegas")), amp=.10)
+    C("h_flew", (.2, 6.6, 4.3, 2.5, .9, 3.9, 42, 2), [A("k", 2.9, .9, 40, [(0, dict(ST, la_s=40, tp=10), "shock"), ((30, "money"), dict(CH, tp=-12), "scream"), (1.7, dict(CH, hl=12, tr=8), "scream"), (2.15, dict(CH, hl=-12, tr=-8), "scream"), ((30, "much"), dict(SAG, tp=18, hn=26), "sad")], calm=1.2)],
+      mid=[((30, "money"), (.0, 6.9, 3.6, 2.2, .8, 3.7, 46, 0)), (1.7, (-.3, 7.6, 1.3, 1.9, .6, 4.7, 56, -4)), (2.5, (-.6, 7.4, 1.7, 2.1, .7, 4.6, 54, -3))], to=(.5, 5.9, 3.1, 2.8, .9, 3.75, 42, 2), shiver=[("k", 1.0, 2.1, 2)])
 
 
 # ------------------------------------------------------------------ kâğıt sayfaların kesme figürleri (yeşil fon, kare başına bir poz)
