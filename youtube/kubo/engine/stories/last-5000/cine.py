@@ -3,7 +3,8 @@
 - asılı duruş: poz tutulurken bile ağırlık bir ayaktan ötekine geçer, hiçbir kare donmaz
 - omuz kamerası: karakteri gecikmeyle izler, hedefin çevresinde yay çizer, her kesmeye yavaşlayarak girer, elde tutulur gibi salınır"""
 import math, random
-import importlib
+import importlib, json, os
+MATCH = {} if os.environ.get("NOMATCH") else json.load(open(os.path.join(os.path.dirname(os.path.realpath(__file__)), "match.json")))   # cutaudit.py yazar: kesmede göz aynı yerde kalsın
 A_ = {"torso": (.30, .52), "head": (.27, .46), "larm": (.34, .42), "rarm": (.34, .42), "root.z": (.24, .5), "root.yaw": (.34, .62), "lleg": (.24, .6), "rleg": (.24, .6)}
 LAG = dict(root=0.0, torso=0.0, head=-.045, larm=.045, rarm=.03, lleg=0.0, rleg=0.0)
 SKIP = ("root.x", "root.y", "root.z", "root.ground", "root.pivot")
@@ -69,5 +70,8 @@ def camera(Path, keys, lead=None, name="", arc=None, hand=1.0, follow=.22, settl
             a = math.radians(ang) * (min(1, t / D) - .5); dx, dy = P[0] - T[0], P[1] - T[1]; P[0], P[1] = T[0] + dx * math.cos(a) - dy * math.sin(a), T[1] + dx * math.sin(a) + dy * math.cos(a)
             e = settle * (1 - min(1, t / .55)) ** 3; P = [P[k] + (P[k] - T[k]) * e for k in range(3)]      # kesmeye yavaşlayarak girer
             d = math.dist(P, T) / 8; n = [wave(q, t * 1.25) for q in N]; T = [T[0] + .085 * hand * d * n[0], T[1], T[2] + .065 * hand * d * n[2]]; P[2] += .05 * hand * n[1]
+            if name in MATCH and t < .7:                                              # önceki çekimde karakterin durduğu yerden açılır, kendi kadrajına süzülür
+                u = t / .7; w = 1 - u * u * (3 - 2 * u); mx, my = MATCH[name]; F = [T[k] - P[k] for k in range(3)]; L = math.hypot(*F[:2]) or 1; G = math.dist(P, T) * 2 * math.tan(math.radians(v["fov"]) / 2)
+                q = -mx * w * G; T = [T[0] + F[1] / L * q, T[1] - F[0] / L * q, T[2] + my * w * G * 9 / 16]
             return dict(v, pos=tuple(P), target=tuple(T), roll=v["roll"] + .55 * hand * n[3])
     return Cine(keys)

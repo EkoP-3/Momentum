@@ -329,7 +329,7 @@ st_i_carry = st_i_from = st_i_how; st_i_grow = st_i_six = lambda K: None
 def podium(x, y):
     B = Batch("pod"); B.box((x, y, 1.45), (2.6, 1.1, 2.9), P("#35586a", 0.5)); B.box((x, y, 2.95), (2.9, 1.4, 0.16), P("#a87c48", 0.4, coat=0.4)); B.box((x, y + 0.57, 1.9), (2.0, 0.05, 0.8), P("#f2b53a", 0.5)); B.box((x + 0.75, y + 0.1, 3.5), (0.07, 0.07, 1.0), P("#23262e", 0.5)); B.box((x + 0.75, y - 0.05, 4.0), (0.2, 0.34, 0.2), P("#23262e", 0.5)); fin(B, 0.05); Q.text("GATE 5", 0.46, P("#26272d", 0.5), None, (x, y + 0.61, 1.9), 0.01)
 def st_g_call(K): podium(-5.0, .8)
-def st_g_hold(K): podium(-5.6, .8); K.carry(cbox(1, None, 0)[0], "k", L_, (0, 0, -2.25), (0, 0, 90), True)
+def st_g_hold(K): podium(-5.6, .8)
 def st_j_strat(K):
     e, l = cbox(0, None, 0); K.bake(e, lambda t: dict(loc=(-3.0, 0.3, 2.37 + .015 * math.sin(5 * t)), rot=(0, .8 * math.sin(2.3 * t), 6))); B = Batch("bl2"); B.box((0, 0.62, 1.9), (2.2, 0.06, 0.2), P("#2b2f38", 0.6)); B.box((0, 0.66, 1.9), (0.34, 0.08, 0.3), P("#c9ced6", 0.2, 0.9)); fin(B, 0.02)
 

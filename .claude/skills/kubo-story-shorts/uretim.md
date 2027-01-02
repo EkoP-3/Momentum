@@ -92,3 +92,12 @@ Kamera (`shots`): `"via": "whip"` / `"fly"`, `"handheld": 0.6-1.0`, `"track": "s
 - Kullanıcı 1 Ocak 2027: konuşmasız kısada üst yazı küçük olsun (1080 genişlikte 54 punto), sayaç kutusu da küçük. "POV: ..." kalıbını kendisi istedi.
 - Son çizimden önce bütün kareleri titreme taramasından geçir ve yüksek çıkan kareleri yan yana büyütüp bak. Card Game'de kol ile bacağın kumaşı bazı karelerde karışmıştı (aktarımda düzeltildi, 1 Ocak 2027).
 - `edit_lib` varsayılanı 720 genişliktir. 1080 çıktı için `stories/card-game/compose.py` gibi `E.W, E.H = 1080, 1920` ver ve yazı ölçülerini 1,5 ile çarp.
+
+## Çekim ve kesme denetimi (uzun videolar)
+- Sıra: bütün sahneler `NOMATCH=1` ile pişirilir → `T3=... python3 cutaudit.py write` → `match.json` oluşur → sahneler yeniden çizilir. Geçişli kesmeler (`compose.py` `Q`) kaydırılmaz.
+- Hızlı ve yavaş çekimler dönüşümlü olsun: üç hızlı çekimden sonra bir nefes. Büyük andan hemen önce ya da sonra bir bekleyiş.
+- Aynı kişinin iki ardışık çekimi en az 30 derece ya da bir tam ölçek farklı olsun, yoksa sıçrama gibi durur.
+- Kamera yüksekliği gücü anlatır: güçlü olana alttan, kaybedene üstten.
+- Siluet testi: karakteri siyaha boyayınca ne yaptığı anlaşılmalı; kol gövdenin önünde kaybolmasın, kafa hedefe baksın.
+- Saniyede en çok 3 tam ekran parlama.
+- Ses kelimesine bağlı hareketler ses metni değişince bozulur: taslaktan önce bütün `.log` dosyalarında `KeyError` aranır.

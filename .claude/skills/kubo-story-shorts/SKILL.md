@@ -99,6 +99,7 @@ Konu ararken önce bunları dene. Videodaki "her zaman tutar" sözü o kişinin 
 - **Senaryo:** her cümlenin yanında "ekranda ne var" satırı, her bölümün sonunda "nasıl bağlanıyor" satırı. 20-30 saniyede bir yeni mekân ya da yeni numara. Bilgi, Kubo'nun başına gelen olayla anlatılır.
 - **Giriş:** kim, ne kadar para, ne olacak ve neden burada soruları ilk 30 saniyede, her cümlede yeni görüntüyle yanıtlanır (kullanıcı, 2 Ocak 2027: ilk FedEx girişi "yeterince açıklayıcı değil").
 - **Hareket:** `engine/stories/last-5000/cine.py`: hazırlık, yumuşak yay, asılı duruş, yay çizen ve takip eden kamera. Saniyede 24 kare.
+- **Kesme denetimi** (`last-5000/cutaudit.py`, fikir: SyphoDev roblox-cutscene): kesmede bakılan karakter ekranda aynı yerde kalır. Ekran eninin 0,25'inden fazla zıplıyorsa sonraki çekim öncekinin kadrajından açılıp kayar (`match.json`); iki karakter sağ-sol yer değiştirmez. Ayrıntı: `uretim.md`.
 - **Görüntü:** hikâye 3D (24 kare/sn), açıklama kesme kâğıt 2D (render gerekmez, sürenin üçte biri).
 - **Geçiş:** mekândan mekâna düz kesme yok. Etikete dalma, sayfa çevirme, araba ya da raf direği süpürmesi, kapı, fiş şeridi, yuvarlaktan yuvarlağa. Aynısı arka arkaya gelmez, iki yakası aynı yönde akar, hepsi kare kare kontrol edilir. Reyon içi şakada sert kesme serbest.
 - **Ses:** müzik kodla bestelenir (`score.py`), her bölümde havası değişir. Gömülü altyazı yok, `.srt` ayrı verilir.

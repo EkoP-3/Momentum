@@ -130,7 +130,7 @@ C("a_doors", (10.4, 11.0, 4.6, 6.9, -1.5, 4.2, 44), [A("wb", 4.9, -.1, 200, [(0,
 BK, BP = (2.1, .95, 14), (-2.1, .95, -14)
 C("b_how", (-.4, 11.4, 5.4, 0, 1.4, 3.35, 46), [A("k", *BK, [(0, dict(ST), "neutral")]), A("p", *BP, [(0, dict(CHK, la_s=60, la_b=60), "happy"), ((23, "packages"), dict(CHK, la_s=60, la_b=60, hn=10), "sus")])], push=.7)
 C("b_six", (2.9, 7.6, 4.8, 1.6, .9, 4.15, 40), [A("k", *BK, [(0, ST, "neutral"), ((24, "Six"), dict(ST, hn=8), "sad")]), A("p", *BP, [(0, CHK, "sus")])], push=.35)
-C("b_thou", (-2.9, 7.6, 4.8, -1.6, .9, 4.15, 40), [A("k", *BK, [(0, ST, "sad")]), A("p", *BP, [(0, CHK, "happy"), ((25, "thousand"), dict(CHK, tp=8, hn=-6), "epic")])], push=.35)
+C("b_thou", (-2.9, 7.6, 4.8, -1.6, .9, 4.15, 40), [A("k", *BK, [(0, ST, "sad")]), A("p", *BP, [(0, CHK, "happy"), ((25, "hundred"), dict(CHK, tp=8, hn=-6), "epic")])], push=.35)
 C("b_six2", (-1.5, 17.5, 7.4, .6, 1.8, 2.6, 52), [A("k", *BK, [(0, ST, "sad"), ((26, "Six"), dict(ST, ht=-22, hn=16), "sad")]), A("p", *BP, [(0, CHK, "shock"), ((26, "Six"), dict(CHK, ht=24, hn=14), "shock")])], push=.5)
 C("j_jet", (-2.7, 7.3, 4.1, -.5, -.5, 2.95, 46), [], to=(.9, 6.6, 4.2, -.3, -.5, 2.95, 44))
 C("a_open", (0, 15.5, 6.6, 0, -10, 3.6, 54), [A("k", -1.2, 3.0, 10, [(0, ST, "neutral"), ((28, "Fourteen"), dict(ST, la_s=40, ra_s=40, la_r=68, ra_r=68, tp=-5), "happy"), ((28, "hundred"), dict(ST, hn=8, ht=34), "sus")]), A("wb", 16.1, 4.2, 90, [(0, dict(H2), "worried")], go=((28, "Fourteen"), (28, "hundred"), 6.4, 4.2))], push=2.0)
@@ -164,7 +164,7 @@ C("g_five", (1.9, 8.8, 4.5, .0, 1.0, 4.5, 46), [A("k", .6, 2.2, -14, [(0, SAG, "
 C("g_strat", (.3, 7.5, 4.6, .4, 2.2, 4.0, 40), [A("k", .6, 2.2, 8, [(0, ST, "grin"), ((50, "want"), UPF, "sus"), ((50, "strategy"), dict(ST, ra_s=36, ra_r=46, ra_b=62, hl=8), "worried")])], push=.45)
 C("v_wing", (-3, 19, 6.5, 1.0, -14, 1.2, 50), [], to=(-7, 17, 9.5, -3.2, -16, -1.0, 50))
 # ------------------------------------------------------------------ 7 masa
-C("t_bet", (3.1, -5.6, 4.6, .1, 3.2, 3.75, 44, 3) if CN else (-3.0, -4.9, 6.3, 0, 3.6, 3.6, 42), [A("k", *KX, [(0, dict(TAB, tp=10), "worried")]), A("d", 0, 4.75, 180, [(0, DL, "neutral"), ((51, "bet"), dict(DL, ra_s=70, ra_b=10, tp=8), "smug")])], to=(1.9, -3.5, 4.7, 0, 4.2, 3.85, 41, 0) if CN else None)
+C("t_bet", (4.3, -5.4, 5.0, .5, 3.0, 3.75, 44, 3) if CN else (-3.0, -4.9, 6.3, 0, 3.6, 3.6, 42), [A("k", *KX, [(0, dict(TAB, tp=10), "worried")]), A("d", 0, 4.75, 180, [(0, DL, "neutral"), ((51, "bet"), dict(DL, ra_s=70, ra_b=10, tp=8), "smug")])], to=(3.7, -4.5, 5.05, .5, 3.9, 3.8, 41, 0) if CN else None)
 C("t_lose", (1.3, 6.1, 4.5, .1, -.4, 3.8, 42), [A("k", *KX, [(0, TAB, "worried"), ((52, "fourteen"), dict(TAB, tp=12, ht=14), "sus"), ((52, "ground"), dict(TAB, tp=16, hn=10), "sad")])], push=.7)
 C("t_home", (-1.5, 6.5, 4.7, .5, -.3, 3.55, 44), [A("k", *KX, [(0, dict(TAB, ht=-16), "sus"), ((53, "fourteen"), dict(TAB, tp=12, ht=14), "sus"), ((53, "ground"), dict(TAB, la_r=30, ra_r=30, la_b=74, ra_b=74, tp=0), "neutral")])], push=.7)
 C("t_push", (.9, 6.5, 5.7, 0, .3, 3.15, 46), [A("k", *KX, [(0, dict(TAB, la_r=-4, ra_r=-4, la_s=42, ra_s=42, la_b=20, ra_b=20), "epic"), ((54, "push"), dict(tp=26, hn=-14, la_s=64, ra_s=64, la_r=-4, ra_r=-4, la_b=8, ra_b=8), "epic")])], push=.5, shake=(1.25,), amp=.06)
@@ -261,7 +261,7 @@ if CN:
     C("t_24", (1.5, -1.6, 4.6, 0, 4.7, 4.0, 46, 3), [A("d", 0, 4.75, 180, [(0, dict(DL, ra_s=72, ra_b=10, tp=8), "sus"), ((141, "lose"), dict(DL, tp=-3, ht=12), "smug")])], to=(.6, -.6, 4.5, 0, 4.7, 4.1, 42, 0))
     C("t_down", (2.5, 5.6, 3.5, .4, .1, 3.5, 46, 3), [A("k", *KX, [(0, dict(TAB, hn=-8), "shock"), (.44, dict(TAB, tp=18, hn=16), "sad")])], to=(1.5, 5.3, 3.8, .2, -.1, 3.55, 43, 0), shake=(.42,), amp=.08)
     C("t_20", (-1.9, 5.4, 6.5, 0, .3, 2.9, 44, -5), [A("k", *KX, [(0, dict(TAB, tp=16, hn=4), "terror"), ((143, "win"), dict(TAB, tp=-4, hn=-6), "epic")])], to=(-.8, 5.3, 5.7, 0, -.1, 3.2, 42, -1))
-    C("t_yay", (.3, 7.4, 2.9, 0, -.2, 4.0, 48, 2), [A("k", *KX, [(0, dict(TAB, la_s=60, ra_s=60), "epic"), (.14, dict(CH, tp=-4, la_s=136, ra_s=136, la_r=52, ra_r=52), "joy")])], to=(0, 6.5, 3.1, 0, -.3, 4.3, 47, 0))
+    C("t_yay", (.3, 7.4, 2.9, 0, -.2, 4.0, 48, 2), [A("k", *KX, [(0, dict(TAB, la_s=60, ra_s=60), "epic"), (.14, dict(SH, tp=-6, hn=-6, la_s=46, ra_s=46, la_r=58, ra_r=58), "joy")])], to=(0, 6.5, 3.1, 0, -.3, 4.3, 47, 0))
     C("t_sweat", (-2.0, -.9, 4.5, 0, 4.7, 4.0, 43, -3), [A("d", 0, 4.75, 180, [(0, dict(DL, ra_s=84, ra_b=52, ra_r=8, hl=-8), "sus"), ((145, "sweating"), dict(DL, ra_s=92, ra_b=46, ra_r=12, tp=-4, ht=-12), "sad")])], to=(-.8, -.1, 4.4, 0, 4.7, 4.1, 40, 1))
     DK = lambda x, f="shock", yw=190, t=.55: A("k", x, 1.1, yw, [(0, dict(ST, la_s=40, ra_s=40), None), (t, dict(ST, tp=-14, la_r=46, ra_r=46), f)])  # noqa: E731
     C("d_no1", (5.2, 7.6, 3.7, 9.1, -.9, 3.9, 47, -3), [DK(10.9, "shock", 118), A("e8", 7.6, -3.3, -14, [(0, dict(ST), "sus"), ((146, "No"), dict(ST, tp=6, hn=10), "sus")])], push=.35, shake=(.8,), amp=.1)
