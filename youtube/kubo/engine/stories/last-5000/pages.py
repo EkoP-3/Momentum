@@ -199,7 +199,7 @@ def p_bus(P, t, D, w):
 def p_news(P, t, D, w):
     P.bg("#5b4634"); c = P.c; [c.drawLine(0, 60 + 130 * i, W, 66 + 130 * i, pt("#4d3a2a", 255, 6)) for i in range(6)]; a = w(69, "newspaper"); g = w(69, "two"); u = 1 - (1 - lin(t, .5, .95)) ** 3
     if t < .6: P.spr("left", 330, 712, 520); P.txt(820, 330, "FUNNY THING", 10, "#5b4634")
-    c.save(); c.translate(640, lerp(1100, 372, u)); c.rotate(-3 + 300 * (1 - u)); c.scale(.3 + .7 * u, .3 + .7 * u); P.rect(0, 0, 940, 640, "#efe8d6", 4); P.txt(0, -266, "THE DAILY PAPER", 62, INK); c.drawLine(-440, -222, 440, -222, pt(INK, 255, 5)); c.drawLine(-440, -212, 440, -212, pt(INK, 255, 2)); k = lin(t, g - .05, g + .1); P.txt(-10, -160, "“I TOOK", 62, INK) if k <= 0 else P.txt(0, -160, "“I TOOK $200”", 82, INK)
+    c.save(); c.translate(640, lerp(1100, 372, u)); c.rotate(-3 + 300 * (1 - u)); c.scale(.3 + .7 * u, .3 + .7 * u); P.rect(0, 0, 940, 640, "#efe8d6", 4); P.txt(0, -266, "THE DAILY PAPER", 62, INK); c.drawLine(-440, -222, 440, -222, pt(INK, 255, 5)); c.drawLine(-440, -212, 440, -212, pt(INK, 255, 2)); k = lin(t, g - .05, g + .1); P.txt(0, -160, "“I TOOK $???”", 82, INK) if k <= 0 else P.txt(0, -160, "“I TOOK $200”", 82, INK)
     P.rect(-250, 90, 380, 350, "#cfc6b0", 2, sh=None); c.save(); c.clipRect(skia.Rect(-440, -85, -60, 265)); c.saveLayer(None, skia.Paint(ColorFilter=skia.ColorFilters.Matrix([.33, .5, .17, 0, 0] * 1 + [.33, .5, .17, 0, 0] + [.30, .46, .16, 0, 0] + [0, 0, 0, 1, 0]))); P.spr("shrug", -250, 590, 640); c.restore(); c.restore(); art5.lines(c, 0, 430, -70, 12, 30, "#8d8676", 170, random.Random(2), 9); c.restore()
     if t > g + .35: P.bundle(1060, 560, 190, 14, pop(t, g + .35))
 
