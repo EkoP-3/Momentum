@@ -97,7 +97,9 @@ Konu ararken önce bunları dene. Videodaki "her zaman tutar" sözü o kişinin 
 ## Uzun video (16:9, 8 dakika civarı; Shorts kuralları yerine bunlar)
 - **İlk 15 saniye:** tıklanan başlığı doğrula, soruyu aç, cevabın geleceğini göster. Kanal tanıtımı yok. Beş kanca yaz, puanla, en iyisini kullan.
 - **Senaryo:** her cümlenin yanında "ekranda ne var" satırı, her bölümün sonunda "nasıl bağlanıyor" satırı. 20-30 saniyede bir yeni mekân ya da yeni numara. Bilgi, Kubo'nun başına gelen olayla anlatılır.
-- **Görüntü:** hikâye 3D (12 kare/sn, hızlı kamera hareketinde 24), açıklama kesme kâğıt 2D (render gerekmez, sürenin üçte biri).
+- **Giriş:** kim, ne kadar para, ne olacak ve neden burada soruları ilk 30 saniyede, her cümlede yeni görüntüyle yanıtlanır (kullanıcı, 2 Ocak 2027: ilk FedEx girişi "yeterince açıklayıcı değil").
+- **Hareket:** `engine/stories/last-5000/cine.py`: hazırlık, yumuşak yay, asılı duruş, yay çizen ve takip eden kamera. Saniyede 24 kare.
+- **Görüntü:** hikâye 3D (24 kare/sn), açıklama kesme kâğıt 2D (render gerekmez, sürenin üçte biri).
 - **Geçiş:** mekândan mekâna düz kesme yok. Etikete dalma, sayfa çevirme, araba ya da raf direği süpürmesi, kapı, fiş şeridi, yuvarlaktan yuvarlağa. Aynısı arka arkaya gelmez, iki yakası aynı yönde akar, hepsi kare kare kontrol edilir. Reyon içi şakada sert kesme serbest.
 - **Ses:** müzik kodla bestelenir (`score.py`), her bölümde havası değişir. Gömülü altyazı yok, `.srt` ayrı verilir.
 - **Bilgi:** her iddianın okunmuş kaynağı olur; kaynağı zayıfsa cümle "can" ya da "it depends" ile yumuşar, bulunamazsa çıkar.
