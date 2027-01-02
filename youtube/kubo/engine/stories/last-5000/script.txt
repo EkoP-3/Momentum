@@ -1,100 +1,137 @@
-# 1 open
-K|This is the last of my company's money.
-K|Five thousand dollars.
-D|Place your bet, sir.
-K|I have fourteen jets. I have hundreds of people waiting to get paid.
-K|And on Monday, the fuel company wants twenty-four thousand.
-K|So, yes. I'm playing blackjack.
-K|Let me explain. It gets worse.
-# 2 idea
-K|It starts with a stupid problem. A computer breaks in Boston. The part is in Denver.
-K|And at night, nobody can bring it. Because packages fly with passengers. And at night, passengers sleep.
-K|So I had an idea. My own planes. Only at night. Only boxes.
-K|And every single box goes to Memphis first.
-P|Even if it's going next door?
-K|Even if it's going next door.
-P|That's insane.
-K|Think about telephones. To connect everybody to everybody, you need wires everywhere.
-K|Or, you need one box in the middle.
-P|Huh.
-K|Everyone lands at midnight. We swap the boxes. Everyone flies home.
-K|I wrote a paper about it in college. The legend says I got a C.
-K|Honestly, I don't remember. But I usually got a C.
-# 3 six
-K|So I put in four million dollars of family money. Investors put in a lot more.
-K|We bought little French jets. And one night in March, we tested it.
-K|Six planes landed in Memphis. Everybody ran. Every door opened.
-P|How many packages?
-K|Six.
-P|Six thousand?
-K|Six.
-K|That's one package per plane. Every box had a private jet.
-K|A month later, we opened for real. Fourteen planes. A hundred and eighty-six packages.
-K|Better. But a jet doesn't care if it carries six hundred boxes, or one. It's always thirsty.
-# 4 broke
-K|So every night, money flew out. And not much flew back.
-K|I had to ask people not to cash their paychecks.
-E|For how long?
-K|A few days.
-E|How many is a few?
-K|A few.
-K|And they stayed. I still think about that.
-F|No money, no fuel.
-C|Put it on my card.
-K|That's my pilot. Paying for jet fuel. With his own credit card.
-K|Imagine driving a bus, and also buying the gas.
-# 5 no
-K|There was one big company left that could save us. So I flew to them, and asked.
-I|How much money do you have left?
-K|Five thousand.
-I|Five thousand, a day?
-K|Total.
-I|No.
-# 6 gate
-K|So now I'm at the airport. My flight home is at gate four.
-K|On Monday, I have to tell everyone it's over.
-K|And then, I see gate five.
-K|I want you to know, this was not a strategy. Please, never do this.
-# 7 table
-D|Place your bet, sir.
-K|If I lose, fourteen jets stay on the ground.
-K|If I go home, fourteen jets stay on the ground.
-K|So I push it in.
-D|Card?
-K|Card.
-# 8 monday
-P|Did you sell a plane?
-K|No.
-P|There's thirty-two thousand dollars in the bank.
-K|Yes.
-P|On Friday, there was five.
-K|Yes.
-P|So the investor said yes?
-K|He said no.
-P|Then where did it come from?
-K|Vegas.
-P|You took our last five thousand dollars, to Las Vegas?!
-K|What's the difference? Without fuel, we weren't flying anyway.
-K|Now, here's a funny thing. Years later, I told a newspaper I only took two hundred dollars.
-K|My partner wrote a book. He says it was five thousand.
-K|So one of us is very bad at counting. And we ran a company together.
-# 9 week
-K|You'd think that's the happy ending. It isn't.
-K|Twenty-seven thousand dollars bought us about one week.
-K|Then the price of fuel exploded. By the next summer, we were losing a million dollars. A month.
-K|A magazine wrote that we were taking a nosedive. Which is a rude thing to say to an airline.
-K|So I did the boring thing. I went back to the investors. One door at a time.
-K|Some said no. The others gave us eleven million dollars, and took a big piece of the company.
-K|And every night, the planes kept landing.
-P|How many packages?
-K|Twelve.
-P|Twelve?!
-K|Thousand.
-K|And that winter, for the first time, we made money. Real money.
-K|You can cash the checks now.
-# 10 end
-K|People love the Vegas part. I get it.
-K|But the cards only bought a week. The people who worked without a paycheck bought the rest.
-K|Today, it's about seventeen million packages a day. You've probably opened one.
-K|My name is Fred Smith. My company is FedEx.
-K|So if you only have six packages tonight, keep the planes flying.
+# 1 Masa
+100:D|Last bets, sir.
+101:K|Okay. Quick explanation.
+104:K|This is my company's last five thousand dollars.
+102:K|I own an airline. We don't fly people. We fly packages. At night.
+105:K|On Monday, I owe twenty-four thousand. For fuel.
+106:K|No fuel, no planes. No planes, no company. And almost four hundred people lose their jobs.
+107:K|I asked for help. They said no.
+108:K|So I flew to Las Vegas.
+109:D|Sir. How much?
+110:K|All of it.
+111:D|All of it?!
+112:K|I should probably explain how we got here.
+# 2 Küçük parça
+113:K|Before the airline, I had a repair shop. For planes.
+114:K|One day I needed one tiny part. This big.
+115:P|It's in the mail.
+116:K|So the plane waited. The owner waited. I waited.
+117:P|Still in the mail.
+118:K|I could fix a whole jet. But I couldn't fix the mail.
+7:K|And it wasn't just me. A computer breaks in Boston. The part is in Denver.
+8:K|And at night, nobody can bring it. Because packages fly with passengers. And at night, passengers sleep.
+9:K|So I had an idea. My own planes. Only at night. Only boxes.
+10:K|And every single box goes to Memphis first.
+11:P|Even if it's going next door?
+12:K|Even if it's going next door.
+13:P|That's insane.
+14:K|Think about telephones. To connect everybody to everybody, you need wires everywhere.
+15:K|Or, you need one box in the middle.
+16:P|Huh.
+17:K|Everyone lands at midnight. We swap the boxes. Everyone flies home.
+18:K|I wrote a paper about it in college. The legend says I got a C.
+19:K|Honestly, I don't remember. But I usually got a C.
+# 3 Altı paket
+20:K|So I put in four million dollars of family money. Investors put in a lot more.
+120:K|We bought little French jets. We hired almost four hundred people.
+121:K|And one night in March, we tested it.
+122:P|How many packages are coming?
+123:K|Sales said three hundred. Maybe more.
+124:K|So everybody got ready for three hundred.
+126:K|Midnight. And then... lights.
+22:K|Six planes landed in Memphis. Everybody ran. Every door opened.
+23:P|How many packages?
+24:K|Six.
+25:P|Six hundred?
+26:K|Six.
+27:K|That's one package per plane. Every box had a private jet.
+28:K|A month later, we opened for real. Fourteen planes. A hundred and eighty-six packages.
+29:K|Better. But a jet doesn't care if it carries six hundred boxes, or one. It's always thirsty.
+# 4 Para bitiyor
+30:K|So every night, money flew out. And not much flew back.
+31:K|I had to ask people not to cash their paychecks.
+32:E|For how long?
+33:K|A few days.
+34:E|How many is a few?
+35:K|A few.
+36:K|And they stayed. I still think about that.
+128:K|One of our drivers ran out of gas. He had no money either. So he pawned his own watch.
+129:K|He delivered everything. He just didn't know what time it was.
+37:F|No money, no fuel.
+38:C|Put it on my card.
+39:K|That's my pilot. Paying for jet fuel. With his own credit card.
+40:K|Imagine driving a bus, and also buying the gas.
+130:F|Monday. Twenty-four thousand. Or I close the pump.
+# 5 Hayır
+41:K|There was one big company left that could save us. So I flew to them, and asked.
+131:I|How many packages do you carry?
+132:K|It's growing.
+133:I|From what?
+134:K|Six.
+42:I|How much money do you have left?
+43:K|Five thousand.
+44:I|Five thousand, a day?
+45:K|Total.
+46:I|No.
+# 6 İki kapı
+47:K|So now I'm at the airport. My flight home is at gate four.
+48:K|On Monday, I have to tell everyone it's over.
+49:K|And then, I see gate five.
+135:E|Final call. Las Vegas.
+136:K|Hold the door!
+50:K|I want you to know, this was not a strategy. Please, never do this.
+# 7 Masa
+51:D|Place your bet, sir.
+137:K|I don't know anything about gambling. I know one thing.
+138:K|Get close to twenty-one, you win. Go over, you lose everything.
+139:D|Nineteen. You win.
+140:K|One plane flies.
+141:D|Twenty-four. You lose.
+142:K|No planes fly.
+143:D|Twenty. You win.
+144:K|Planes!
+145:D|Sir. You're sweating on the cards.
+52:K|If I lose, fourteen jets stay on the ground.
+53:K|If I go home, fourteen jets stay on the ground.
+54:K|So I push it in.
+55:D|Card?
+56:K|Card.
+# 8 Pazartesi
+57:P|Did you sell a plane?
+58:K|No.
+59:P|There's thirty-two thousand dollars in the bank.
+60:K|Yes.
+61:P|On Friday, there was five.
+62:K|Yes.
+63:P|So the investor said yes?
+64:K|He said no.
+65:P|Then where did it come from?
+66:K|Vegas.
+67:P|You took our last five thousand dollars, to Las Vegas?!
+68:K|What's the difference? Without fuel, we weren't flying anyway.
+69:K|Now, here's a funny thing. Years later, I told a newspaper I only took two hundred dollars.
+70:K|My partner wrote a book. He says it was five thousand.
+71:K|So one of us is very bad at counting. And we ran a company together.
+# 9 Bir hafta
+72:K|You'd think that's the happy ending. It isn't.
+73:K|Twenty-seven thousand dollars bought us about one week.
+74:K|Then the price of fuel exploded. By the next summer, we were losing a million dollars. A month.
+75:K|A magazine wrote that we were taking a nosedive. Which is a rude thing to say to an airline.
+76:K|So I did the boring thing. I went back to the investors. One door at a time.
+146:I|No.
+147:E|No, thank you.
+148:F|Who let you in?
+77:K|Some said no. The others gave us eleven million dollars, and took a big piece of the company.
+78:K|And every night, the planes kept landing.
+79:P|How many packages?
+80:K|Twelve.
+81:P|Twelve?!
+82:K|Thousand.
+83:K|And that winter, for the first time, we made money. Real money.
+84:K|You can cash the checks now.
+# 10 Son
+85:K|People love the Vegas part. I get it.
+86:K|But the cards only bought a week. The people who worked without a paycheck bought the rest.
+87:K|Today, it's about seventeen million packages a day. You've probably opened one.
+88:K|My name is Fred Smith. My company is FedEx.
+89:K|So if you only have six packages tonight, keep the planes flying.

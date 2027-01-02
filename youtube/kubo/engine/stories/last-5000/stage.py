@@ -61,7 +61,7 @@ def landing(K, n=2, gap=3.0, x0=46, v=34, y=-34, s=1.0, td=0.5, seed=0):
 
 # ------------------------------------------------------------------ 1 açılış ve 7 masa
 def st_c_cash(K):
-    e, l = cbox(0); e.location = (1.75, 0.55, TZ); e.rotation_euler = (0, 0, rad(-14)); K.bake(l, lambda t: dict(rot=(bez(t, (0.10, 0), (0.48, 112), (0.62, 105)), 0, 0))); b = C.bundle(); H = K.hands("k", R_, (0, 0, -1.12)); a, r = 0.95, w(0, "money") + 0.05
+    e, l = cbox(0); e.location = (1.75, 0.55, TZ); e.rotation_euler = (0, 0, rad(-14)); K.bake(l, lambda t: dict(rot=(bez(t, (0.10, 0), (0.48, 112), (0.62, 105)), 0, 0))); b = C.bundle(); H = K.hands("k", R_, (0, 0, -1.12)); a, r = 0.80, w(104, "five") + 0.05
     K.bake(b, lambda t: dict(loc=(1.75, 0.55, TZ + 0.2) if t < a else H[F(K, t)].translation + Vector((0, 0.12, -0.10)) if t < r else H[F(K, r)].translation.lerp(Vector((-0.55, 1.45, TZ)), min(1, (t - r) / 0.16)), rot=(0, 0, 90 if t < a else -6)))
 def st_c_five(K):
     e, l = cbox(0); e.location = (2.85, 0.45, TZ); e.rotation_euler = (0, 0, rad(-22)); b = C.bundle(); a = w(1, "thousand"); K.bake(b, lambda t: dict(loc=(-0.25, bez(t, (a - .1, 1.15), (a + 0.3, 2.0)), TZ), rot=(0, 0, -6)))
@@ -228,6 +228,36 @@ def st_g_home(K): K.carry(cbox(1, None, 0)[0], "k", L_, (0, 0, -2.25), (0, 0, 90
 def st_g_monday(K): pass
 st_g_five = st_g_strat = st_g_home
 def st_v_fly(K): C.st_vegas(K)
+st_v_wing = st_v_fly
+
+
+# ------------------------------------------------------------------ yeni açılış
+st_c_open = st_c_quick = st_c_how = st_c_deal
+def st_a_air(K): park([(-15, -15, 62)]); landing(K, 2, 0.75, td=0.25)
+def st_j_seats(K):
+    """Her koltukta emniyet kemerli bir koli."""
+    for i, (x, k) in enumerate(((-6.6, 2), (0, 0), (6.6, 1))):
+        o = Q.empty("vip"); G.parcel(0, 0, 0, (1.5, 1.75, 1.35)[i], 0, o, k); B = Batch("bt"); B.box((0, 0.90, 0.62), (2.2, 0.06, 0.2), P("#2b2f38", 0.6)); B.box((0, 0.95, 0.62), (0.34, 0.08, 0.3), P("#c9ced6", 0.2, 0.9)); Q.adopt(fin(B, 0.02), o); K.bake(o, lambda t, x=x, i=i: dict(loc=(x, -0.45, 1.56 + .03 * math.sin(t * 5 + i)), rot=(0, 1.6 * math.sin(t * 2.3 + i), 0)))
+def st_a_fly(K):
+    """Jet pistten kalkar, kameranın üstünden geçer."""
+    park([(-19, -20, 62)]); e = Q.empty("tk"); G.plane((0, 0, 0), 1.15, 90, e); K.bake(e, lambda t: (lambda u: dict(loc=(3.5 - 5 * u, -46 + 54 * u, .4 + 15 * max(0, u - .18) ** 1.3), rot=(14 * min(1, 4 * max(0, u - .14)), 0, 4)))(t / max(D, .5)))
+def st_f_drip(K):
+    """Hortumdan tek damla düşer."""
+    nozzle(K); H = K.hands("f", R_, (0, 0, -2.05)); t0 = .62; d = Q.lathe("dr", [(0, -0.13), (0.085, -0.10), (0.115, -0.03), (0.085, 0.055), (0.03, 0.16), (0, 0.21)], P("#f2b53a", 0.08, coat=0.9), None, 18); p = H[F(K, t0)].translation
+    K.bake(d, lambda t: dict(loc=H[F(K, t)].translation, scale=max(.001, min(1, (t - .15) / .4))) if t < t0 else dict(loc=(p.x, p.y, p.z - 11 * (t - t0) ** 2), scale=1))
+def st_a_dark(K):
+    """Boş apron: yerde duran jetler, önlerinden yuvarlanan kuru çalı."""
+    park([(7, -13, 118), (-8, -19, 62), (17, -25, 120)]); e = Q.empty("tw"); B = Batch("tb"); r = random.Random(3); m = P("#a98a55", 1.0)
+    for i in range(84):
+        a, b, R_0 = r.uniform(0, 6.28), math.acos(r.uniform(-1, 1)), r.uniform(.7, 1.05); B.box((R_0 * math.sin(b) * math.cos(a), R_0 * math.sin(b) * math.sin(a), R_0 * math.cos(b)), [(0.95, 0.06, 0.06), (0.06, 0.06, 0.95), (0.06, 0.95, 0.06)][i % 3], m, r.uniform(0, 180))
+    Q.adopt(fin(B, 0.0), e); K.bake(e, lambda t: dict(loc=(6.5 - 5.2 * t, 1.2, 1.0 + .55 * abs(math.sin(t * 5))), rot=(0, -260 * t, 20)))
+st_i_nope = lambda K: None
+def wrench(h=1.5):
+    e = Q.empty("wr"); B = Batch("wr"); m = P("#c9ced6", 0.25, 0.9); B.box((0, 0, 0), (0.16, 0.1, h), m); [B.box((s * 0.17, 0, h / 2 + 0.12), (0.13, 0.12, 0.34), m) for s in (-1, 1)]; B.box((0, 0, h / 2 - 0.04), (0.46, 0.12, 0.16), m); Q.adopt(fin(B, 0.02), e); return e
+def st_h_shop(K): C.st_planes(K); K.carry(wrench(), "k", R_, (0, 0.1, -1.35), (0, 0, 0), True)
+def st_c_all(K): b = C.bundle(); a = w(110, "All"); K.bake(b, lambda t: dict(loc=(0, bez(t, (a - .05, 1.0), (a + 0.42, 2.05)), TZ), rot=(0, 0, 0), scale=1.15)); e, l = cbox(0); e.location = (2.85, 0.45, TZ); e.rotation_euler = (0, 0, rad(-22))
+def st_c_what(K): b = C.bundle(); b.location = (0, 2.6, TZ)
+
 def st_e_door(K): K.a.update(swing=(0.05, 0.50), box=1); C.st_door(K)
 def st_e_fred(K): K.a.update(swing=(-1, -0.5)); C.st_door(K)
 

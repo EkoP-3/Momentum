@@ -1,9 +1,9 @@
 """Çekim listesi: (ad, satır, kelime | None = satır başı | "$" = satır sonu, önden kesme payı sn, kelimenin kaçıncısı). p_ ile başlayanlar 2B kâğıt sayfa (pages.py), diğerleri 3B (story.py)."""
 import json, os, re
-HERE = os.path.dirname(os.path.realpath(__file__)); VO = json.load(open(os.path.join(HERE, "../../../stories/last-5000/audio/vo.json"))); FPS = 12; TAIL = 8.5
+HERE = os.path.dirname(os.path.realpath(__file__)); VO = json.load(open(os.path.join(HERE, "../../../stories/last-5000/audio/vo.json"))); BY = {L["i"]: L for L in VO}; FPS = 24; TAIL = 8.5
 def norm(w): return re.sub(r"[^a-z0-9]", "", w.lower())
 def at(line, word=None, nth=1, end=False):
-    L = VO[line]
+    L = BY[line]
     if word is None: return L["end"] if end else L["start"]
     k = 0
     for w, a, b in L["words"]:
@@ -15,17 +15,18 @@ def at(line, word=None, nth=1, end=False):
 
 CUTS = [
     # 1 açılış
-    ("c_cash", 0, None, 9), ("c_five", 1, None, .12), ("c_deal", 2, None, .12), ("c_jets", 3, None, .1), ("h_paid", 3, "hundreds", .25), ("f_bill", 4, None, .1), ("c_so", 5, None, .2), ("c_card", 6, None, .35),
+    ("c_open", 100, None, 9), ("c_quick", 101, None, .22), ("c_cash", 104, None, .15), ("a_air", 102, None, .1), ("j_seats", 102, "We", .1), ("a_fly", 102, "At", .12), ("f_bill", 105, None, .1), ("f_drip", 106, None, .12), ("a_dark", 106, "No", .08, 3), ("h_paid", 106, "And", .12), ("i_nope", 107, None, .12),
+    ("v_fly", 108, None, .3), ("c_how", 109, None, .2), ("c_all", 110, None, .4), ("c_what", 111, None, .25), ("c_card", 112, None, .35),
     # 2 fikir
-    ("p_break", 7, None, .1), ("p_sleep", 8, None, .1), ("p_mine", 9, None, .1), ("p_mem", 10, None, .1), ("o_next", 11, None, .1), ("o_even", 12, None, .1), ("o_insane", 13, None, .1), ("p_wires", 14, None, .1), ("p_box", 15, None, .1), ("o_huh", 16, None, .45), ("p_swap", 17, None, .1), ("p_essay", 18, None, .1), ("o_usual", 19, None, .1),
+    ("h_shop", 113, None, .35), ("p_break", 7, None, .1), ("p_sleep", 8, None, .1), ("p_mine", 9, None, .1), ("p_mem", 10, None, .1), ("o_next", 11, None, .1), ("o_even", 12, None, .1), ("o_insane", 13, None, .1), ("p_wires", 14, None, .1), ("p_box", 15, None, .1), ("o_huh", 16, None, .45), ("p_swap", 17, None, .1), ("p_essay", 18, None, .1), ("o_usual", 19, None, .1),
     # 3 altı paket
-    ("h_money", 20, None, .5), ("h_jets", 21, None, .1), ("a_night", 21, "And", .1), ("a_land", 22, None, .1), ("a_run", 22, "Everybody", .1), ("a_doors", 22, "Every", .1), ("b_how", 23, None, .15), ("b_six", 24, None, .4), ("b_thou", 25, None, .15), ("b_six2", 26, None, .4), ("j_jet", 27, None, .15), ("a_open", 28, None, .1), ("a_drink", 29, None, .1),
+    ("h_money", 20, None, .5), ("h_jets", 120, None, .1), ("a_night", 121, None, .1), ("a_land", 22, None, .1), ("a_run", 22, "Everybody", .1), ("a_doors", 22, "Every", .1), ("b_how", 23, None, .15), ("b_six", 24, None, .4), ("b_thou", 25, None, .15), ("b_six2", 26, None, .4), ("j_jet", 27, None, .15), ("a_open", 28, None, .1), ("a_drink", 29, None, .1),
     # 4 para bitiyor
     ("h_flew", 30, None, .4), ("h_ask", 31, None, .1), ("h_long", 32, None, .1), ("h_few", 33, None, .1), ("h_many", 34, None, .1), ("h_afew", 35, None, .35), ("h_stay", 36, None, .25), ("f_no", 37, None, .2), ("f_card", 38, None, .25), ("f_pilot", 39, None, .1), ("p_bus", 40, None, .1),
     # 5 hayır
     ("i_fly", 41, None, .45), ("i_how", 42, None, .15), ("i_five", 43, None, .1), ("i_day", 44, None, .35), ("i_total", 45, None, .3), ("i_no", 46, None, .4),
     # 6 kapılar
-    ("g_home", 47, None, .4), ("g_monday", 48, None, .1), ("g_five", 49, None, .35), ("g_strat", 50, None, .45), ("v_fly", 50, "Please", .15),
+    ("g_home", 47, None, .4), ("g_monday", 48, None, .1), ("g_five", 49, None, .35), ("g_strat", 50, None, .45), ("v_wing", 50, "Please", .15),
     # 7 masa
     ("t_bet", 51, None, .35), ("t_lose", 52, None, .1), ("t_home", 53, None, .1), ("t_push", 54, None, .3), ("t_card", 55, None, .45), ("t_k", 56, None, .5),
     # 8 pazartesi

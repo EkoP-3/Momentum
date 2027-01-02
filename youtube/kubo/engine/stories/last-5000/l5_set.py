@@ -34,7 +34,7 @@ def tower(x, y, yaw=0):
 
 def ramp(lk):
     """Gece yarısı apron: aydınlık merkez binası, pist ışıkları, park etmiş jetler. Uçan ve koşan her şey stage.py'de."""
-    G.concrete("#565d70", "#50576a", 60, -70, 30); G.sky("night", -110, 300, 150, 40, 1.0); ye, wh = P("#e0a93a", 0.7), P("#d9dbe2", 0.8); M = Batch("nl")
+    G.concrete("#565d70", "#50576a", 60, -70, 30); G.sky("night", -110, 520, 190, 60, 1.0); ye, wh = P("#e0a93a", 0.7), P("#d9dbe2", 0.8); M = Batch("nl")
     M.box((0, -34, 0.012), (200, 13, 0.03), P("#3c4254", 0.95)); [M.box((-90 + 9 * i, -34, 0.035), (4.6, 0.5, 0.02), wh) for i in range(21)]; [M.box((x, -8, 0.012), (0.3, 36, 0.02), ye) for x in (-12, 12)]; M.build(shadows=False); E = Batch("nle")
     for i in range(27):
         for y in (-27, -41): E.box((-91 + 7 * i, y, 0.3), (0.34, 0.34, 0.4), emit_mat("rl%d" % (i % 2), ("#8fc7ff", "#ffd27a")[i % 2], 3.4))

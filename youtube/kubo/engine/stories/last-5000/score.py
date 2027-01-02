@@ -25,11 +25,11 @@ def warm(t0, t1, bpm=84, k=53, seed=31, v=1.0, full=False):
 
 def build():
     S = X.start if hasattr(X, "start") else (lambda n: X.T[n][0]); a = X.at
-    tense(.0, S("c_card"), 92, 45, .9); sneak(S("c_card") - .05, S("p_mine"), 104, 48, 1, marimba); stroll(S("p_mine"), S("o_next"), 112, 55, 3)
+    tense(.0, S("a_air") + .02, 96, 45, .95); groove(S("a_air"), S("f_bill"), 126, 50, 9, .95); tense(S("f_bill") - .03, S("h_paid"), 108, 43, 1.0); sad(S("h_paid") - .05, S("v_fly") + .1, 74, 55, 1.05); bossa(S("v_fly"), S("c_all") + .1, 128, 50, 12, v=1.05); heart(S("c_all"), S("c_card") + .05, 92, 38, .9); sneak(S("c_card") - .05, S("p_mine"), 104, 48, 1, marimba); stroll(S("p_mine"), S("o_next"), 112, 55, 3)
     bossa(S("o_next"), S("p_swap"), 118, 53, 2); stroll(S("p_swap"), S("h_money"), 110, 57, 13, pizz)
     sneak(S("h_money"), S("a_night"), 104, 50, 14, marimba, 2); groove(S("a_night"), S("b_how"), 120, 50, 9); sneak(S("b_how"), S("j_jet"), 84, 47, 15); waltz(S("j_jet"), S("a_open"), 128, 53, 5); stroll(S("a_open"), S("h_flew"), 116, 55, 6, marimba, 1.0, True)
     sad(S("h_flew"), S("f_no"), 70, 57); sneak(S("f_no"), S("p_bus"), 98, 45, 17); stroll(S("p_bus"), S("i_fly"), 126, 58, 16, marimba, 1.05, True)
-    tense(S("i_fly"), S("i_no"), 84, 45, .9); sad(S("i_no") + .05, S("g_five"), 62, 55, 1.05); sneak(S("g_five"), S("v_fly") + .1, 92, 47, 19, vibes); bossa(S("v_fly") + .1, S("t_bet"), 124, 50, 12)
+    tense(S("i_fly"), S("i_no"), 84, 45, .9); sad(S("i_no") + .05, S("g_five"), 62, 55, 1.05); sneak(S("g_five"), S("v_wing") + .1, 92, 47, 19, vibes); bossa(S("v_wing") + .1, S("t_bet"), 124, 50, 12)
     tense(S("t_bet"), S("t_push"), 96, 44); heart(S("t_push"), S("m_sell") - .1)
     sneak(S("m_sell"), S("m_sheet"), 78, 50, 7); cha(S("m_sheet"), S("m_where"), 112, 57, 4); sneak(S("m_where"), S("m_took"), 84, 45, 15); cha(S("m_took"), S("p_news"), 122, 57, 24); bossa(S("p_news"), S("h_happy"), 118, 55, 22)
     stroll(S("h_happy"), S("p_fuel"), 120, 57, 3, marimba, 1.05, True); tense(S("p_fuel"), S("p_mag"), 104, 43); waltz(S("p_mag"), S("d_boring"), 132, 50, 5); stroll(S("d_boring"), S("a_keep"), 112, 55, 8, pizz, 1.0, True)

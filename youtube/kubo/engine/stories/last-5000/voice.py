@@ -6,8 +6,8 @@ HERE = os.path.dirname(os.path.realpath(__file__)); OUT = sys.argv[1]; ONLY = se
 V = {"K": ("bm_george", 1.12), "P": ("am_michael", 1.12), "D": ("af_heart", 1.0), "E": ("af_sarah", 1.08), "F": ("am_onyx", 1.05), "C": ("am_fenrir", 1.05), "I": ("bm_lewis", 1.0)}
 SLOW = {"Six.": 0.92, "Total.": 0.92, "No.": 0.95, "Vegas.": 0.9, "Thousand.": 0.92, "Card.": 0.95, "A few.": 0.95, "Yes.": 1.0, "Huh.": 0.95}
 P = {c: KPipeline(lang_code=c, repo_id="hexgrad/Kokoro-82M") for c in "ab"}
-L = [l.strip().split("|", 1) for l in open(HERE + "/script.txt") if l.strip() and l[0] != "#"]
-for i, (w, txt) in enumerate(L):
+L = [(int(l.split(":", 1)[0]), *l.split(":", 1)[1].strip().split("|", 1)) for l in open(HERE + "/script.txt") if l.strip() and l[0] != "#"]                       # kimlik:kişi|cümle
+for i, w, txt in L:
     if ONLY and i not in ONLY: continue
     v, sp = V[w]; a, W, off = [], [], 0.0; say = txt.replace("Vegas", "[Vegas](/vˈAɡəs/)") if v[0] == "b" else txt      # İngiliz sözlüğü "Viigas" okuyor
     for r in P[v[0]](say, voice=v, speed=SLOW.get(txt, sp)):
