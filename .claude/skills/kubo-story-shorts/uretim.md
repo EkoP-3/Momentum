@@ -109,3 +109,7 @@ Kamera (`shots`): `"via": "whip"` / `"fly"`, `"handheld": 0.6-1.0`, `"track": "s
 - Siluet testi: karakteri siyaha boyayınca ne yaptığı anlaşılmalı; kol gövdenin önünde kaybolmasın, kafa hedefe baksın.
 - Saniyede en çok 3 tam ekran parlama.
 - Ses kelimesine bağlı hareketler ses metni değişince bozulur: taslaktan önce bütün `.log` dosyalarında `KeyError` aranır.
+
+## Son çizim ve kapak (three.js)
+- `last-5000/render_final.sh "<çekimler>"` boş makinede motoru, dokuları ve three.js'i kurar, 1920x1080 mp4 parçaları üretir. Yardımcılara dağıtmadan önce boş bir `HOME` ile birkaç kısa çekimde dene: elle üretilmiş doku ya da yüz klasörü eksikse orada çıkar.
+- Kapak: `thumbnail.sh`. `web3d` seçenekleri: `cam=` kamera, `only=` nesne seçimi, `mask=1` maske. Böylece karakter tam kesilir, yazı arkasına girer.

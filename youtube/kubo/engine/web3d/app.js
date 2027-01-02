@@ -39,7 +39,7 @@ async function load(dir){
       const f0=Object.keys(m.userData.maps)[0];if(f0){m.map=m.userData.maps[f0];m.color.set(0xffffff);if(st.em){m.emissiveMap=m.map;m.emissive.set(0xffffff);m.color.setScalar(.35)}if(st.amap){m.alphaTest=.5}else{ m.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <map_fragment>','diffuseColor.rgb*=texture2D(map,vMapUv).rgb;')};m.customProgramCacheKey=()=>'noalpha'}}}
     if(st.t==='p'){m.envMap=env;m.envMapIntensity=st.m>.3?(+Q.get('me')||.8):(+Q.get('env')||.12)}m.side=T.DoubleSide;if(tp)m.depthWrite=false;m.userData.f=fs;mat[k]=m}
   const def=new T.MeshPhysicalMaterial({color:0xcccccc}),ob=[];
-  for(const n in J.objs){const o=J.objs[n],F=o.f,me=new T.Mesh(undefined,o.mats.length?o.mats.map(x=>x?mat[x]:def):[def]);me.matrixAutoUpdate=false;me.frustumCulled=true;const em=o.mats.some(x=>x&&J.mats[x][Object.keys(J.mats[x])[0]].t==='e');me.castShadow=o.sh&&!em;me.receiveShadow=!em;sc.add(me);ob.push([me,F])}
+  for(const n in J.objs){const o=J.objs[n],F=o.f,me=new T.Mesh(undefined,o.mats.length?o.mats.map(x=>x?mat[x]:def):[def]);me.matrixAutoUpdate=false;me.frustumCulled=true;const em=o.mats.some(x=>x&&J.mats[x][Object.keys(J.mats[x])[0]].t==='e');me.castShadow=o.sh&&!em;me.receiveShadow=!em;me.name=n;sc.add(me);ob.push([me,F])}
   const L=[];J.lights[0].forEach((l,i)=>{const s=l.t==='SPOT',ang=s?l.spot/2:Math.min(1.45,l.spread/2),x=new T.SpotLight(col(l.c),0,0,ang,s?l.blend:1,2);x.matrixAutoUpdate=true;x.userData={i,s,ang,tan:Math.tan(ang)};x.castShadow=l.s;x.shadow.mapSize.set(SM,SM);x.shadow.bias=-.0009;x.shadow.normalBias=+Q.get('nb')||.07;x.shadow.radius=1.5;x.shadow.camera.near=.4;x.shadow.camera.far=60;sc.add(x,x.target);L.push(x)});
   return {J,sc,geo,mat,ob,L};
 }
@@ -57,10 +57,10 @@ const pass=(m,tg)=>{fs.material=m;R.setRenderTarget(tg);R.render(fsS,oc)};
 const bloom=new UnrealBloomPass(new T.Vector2(W,H),+Q.get('bl')||.07,.35,1.0);bloom.setSize(W,H);
 let ao=null;const M=new T.Matrix4(),M2=new T.Matrix4(),N0=new T.Matrix4();
 const lerpM=(a,b,u,o)=>{for(let i=0;i<16;i++)o.elements[i]=a.elements[i]*(1-u)+b.elements[i]*u;return o};const rm=(a,o)=>o.set(...a);
-function draw(S,f){const{J,sc}=S,t0=performance.now(),C=J.cams[f-1],nx=J.cams[f],hold=!nx||nx.cut!==C.cut;
+function draw(S,f){const{J,sc}=S;if(MASK){sc.overrideMaterial=new T.MeshBasicMaterial({color:0xffffff,side:T.DoubleSide});sc.background=new T.Color(0)}const t0=performance.now(),C=CAM?{...J.cams[f-1],...CAM}:J.cams[f-1],nx=J.cams[f],hold=!nx||nx.cut!==C.cut;
   for(const k in S.mat){const m=S.mat[k],q=m.userData.maps;if(q){let b=null;for(const g in q)if(+g<=f)b=q[g];if(b&&m.map!==b)m.map=b}
     const g=m.userData.f.filter(x=>x<=f).pop();if(g&&m.userData.f.length>1&&J.mats[k][g].t==='e'){m.color.copy(col(J.mats[k][g].e)).multiplyScalar(J.mats[k][g].es);m.opacity=J.mats[k][g].a??1}}
-  for(const[me,F]of S.ob){const q=F[f];me.visible=!!q;if(q)me.geometry=S.geo[q[0]]}
+  for(const[me,F]of S.ob){const q=F[f];me.visible=!!q&&(!ONLY||ONLY.test(me.name));if(q)me.geometry=S.geo[q[0]]}
   R.setRenderTarget(acc);R.setClearColor(0,1);R.clear();R.autoClear=true;
   for(let s=0;s<NS;s++){const u=hold?0:(s+.5)/NS*J_blur;
     for(const[me,F]of S.ob){const q=F[f],p=F[f+1];if(!q)continue;rm(q[1],M);if(u&&p){rm(p[1],M2);const dx=Math.hypot(M2.elements[12]-M.elements[12],M2.elements[13]-M.elements[13],M2.elements[14]-M.elements[14]);if(dx<3)lerpM(M,M2,u,M)}me.matrix.copy(M);me.matrixWorldNeedsUpdate=true}
@@ -73,7 +73,10 @@ function draw(S,f){const{J,sc}=S,t0=performance.now(),C=J.cams[f-1],nx=J.cams[f]
     R.setRenderTarget(rt);R.setClearColor(0,1);R.render(sc,cam);R.autoClear=false;pass(add,acc);R.autoClear=true}
   if(AO){if(!ao){ao=new GTAOPass(sc,cam,W,H);ao.output=GTAOPass.OUTPUT.Denoise;ao.updateGtaoMaterial({radius:.9,distanceExponent:1,thickness:1,scale:1,samples:12});}ao.scene=sc;ao.camera=cam;cam.clearViewOffset();cam.updateProjectionMatrix();ao.renderToScreen=false;ao.render(R,post,acc,0,false);aoU.a.value=ao.pdRenderTarget.texture;aoU.on.value=+Q.get('aok')||.75}
   pass(cp,post);bloom.renderToScreen=false;bloom.render(R,null,post,0,false);
-  grU.sat.value=J.look.sat;grU.con.value=J.look.contrast;pass(gr,null);R.getContext().finish();return performance.now()-t0}
-let J_blur=.25;const SC={};
+  grU.sat.value=MASK?1:J.look.sat;grU.con.value=MASK?0:J.look.contrast;pass(gr,null);R.getContext().finish();return performance.now()-t0}
+// Kapak için: only=<nesne adı deseni> yalnız o nesneleri çizer, cam=x,y,z,hx,hy,hz,açı kamerayı değiştirir, mb=0 hareket bulanıklığını kapatır
+const ONLY=Q.get('only')?new RegExp(Q.get('only')):null,CAM=(()=>{const q=Q.get('cam');if(!q)return null;const[x,y,z,a,b,c,v]=q.split(',').map(Number),m=new T.Matrix4().lookAt(new T.Vector3(x,y,z),new T.Vector3(a,b,c),new T.Vector3(0,0,1)).setPosition(x,y,z);return{m:m.clone().transpose().elements.slice(),fov:v*Math.PI/180,fd:Math.hypot(x-a,y-b,z-c),dof:true}})();
+const MASK=Q.get('mask')==='1'; // mask=1: seçili nesneler beyaz, gerisi siyah
+let J_blur=Q.get('mb')==='0'?0:.25;const SC={};
 window.ready=(async()=>{for(const n of(Q.get('scenes')||'smack').split(',')){SC[n]=await load('ex/'+n);SC[n].k=+Q.get('ak')||1.0}})();
 window.shot=async(n,f)=>{const t=draw(SC[n],f);return{t,url:R.domElement.toDataURL('image/png'),err:R.getContext().getError()}};
