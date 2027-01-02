@@ -13,10 +13,31 @@ def casino(lk): G.casino(lk)
 
 
 def hangar(lk):
-    G.SHOT = lambda: ""; o = G.belt; G.belt = o if os.environ.get("SHOT") == "h_jets" else lambda: None; G.hangar(lk); G.belt = o
+    G.SHOT = lambda: ""; o = G.belt; G.belt = o if os.environ.get("SHOT") == "h_jets" else lambda: None; pc = G.parcel; G.parcel = (lambda *a, **k: None) if os.environ.get("SHOT") in SHOP else pc; G.hangar(lk); G.belt, G.parcel = o, pc; SHOP_ = os.environ.get("SHOT") in SHOP
+    if SHOP_: tools()
 
 
-def office(lk): G.SHOT = lambda: "monday"; G.office(lk)
+SHOP = ("h_shop", "h_part", "h_mail", "h_mail2", "h_w1", "h_w2", "h_w3", "h_fix")
+def tools():
+    """Tamirhane: alet dolapları, lastikler, merdiven, iş tezgâhı."""
+    r = random.Random(6); rd, st, k, wd = P("#b8433f", 0.35, coat=0.4), P("#c9ced6", 0.3, 0.8), P("#1c1e23", 0.85), P("#9a754a", 0.85)
+    for x, y, h in ((-9.2, -2.6, 4.2), (-11.6, -2.8, 3.2), (9.6, -2.6, 3.8)):
+        B = Batch("tc"); B.box((x, y, h / 2 + .2), (2.1, 1.3, h), rd); n = int(h / .62); [(B.box((x, y + 0.68, 0.62 + 0.6 * i), (1.86, 0.06, 0.5), P("#c9544e", 0.35, coat=0.4)), B.box((x, y + 0.74, 0.72 + 0.6 * i), (1.0, 0.07, 0.08), st)) for i in range(n)]; [B.box((x + a, y, .1), (.2, 1.0, .2), k) for a in (-.8, .8)]; fin(B, 0.04)
+    for x, y, n in ((11.9, -1.4, 3), (7.6, -3.6, 2)):
+        for i in range(n): Q.lathe("tyr", [(0.42, 0), (0.95, 0), (1.05, 0.14), (1.05, 0.42), (0.95, 0.56), (0.42, 0.56)], k, None, 28, (x + r.uniform(-.06, .06), y, 0.58 * i))
+    B = Batch("lad"); [B.box((-5.6 + s * 0.55, -8.2 + 0.05, 3.1), (0.14, 0.2, 6.4), P("#e0a93a", 0.5)) for s in (-1, 1)]; [B.box((-5.6, -8.2, 0.7 + 0.72 * i), (1.1, 0.16, 0.1), P("#e0a93a", 0.5)) for i in range(8)]; fin(B, 0.03)
+    B = Batch("bn"); B.box((6.6, -6.6, 2.3), (4.4, 1.6, 0.2), wd); [B.box((6.6 + a, -6.6, 1.1), (0.2, 1.3, 2.2), wd) for a in (-2, 2)]; [B.box((5.0 + 0.6 * i, -6.4, 2.5), (r.uniform(.2, .45), .4, r.uniform(.15, .5)), P(("#35586a", "#c8963a", "#b8433f", "#5b6470")[i % 4], 0.5), 20 * i) for i in range(6)]; fin(B, 0.03)
+
+
+def office(lk):
+    """Pencereden havalimanı: pist, kule, hangarlar, yakıt kamyonu, çit."""
+    G.SHOT = lambda: "monday"; G.office(lk); z = -3.2
+    for o in bpy.data.objects:
+        if o.type == "LIGHT": o.data.energy *= .74
+    B = Batch("apw"); w, r, k = P("#efe7d2", 0.8), P("#b8433f", 0.6), P("#4a5866", 0.7)
+    B.box((-14, -64, z + 3.2), (20, 8, 6.4), P("#8fa0ab", 0.8)); B.box((-14, -59.8, z + 2.6), (14, 0.3, 5.0), k); B.box((-14, -64, z + 6.7), (21, 9, 0.5), r); B.box((6, -72, z + 2.4), (14, 7, 4.8), P("#c9b489", 0.8)); B.box((6, -72, z + 5.0), (15, 8, 0.5), r)
+    B.box((-1.5, -66, z + 6), (2.4, 2.4, 12), w); B.box((-1.5, -66, z + 13), (4.6, 4.6, 2.2), P("#3b5568", 0.2, coat=0.5)); B.box((-1.5, -66, z + 14.4), (5.2, 5.2, 0.5), r); [B.box((-40 + 5 * i, -50, z + 0.03), (2.8, 0.4, 0.04), w) for i in range(14)]; B.box((0, -44.5, z + 0.03), (80, 0.2, 0.04), P("#e0a93a", 0.7))
+    x, y = 1.2, -27; B.box((x, y, z + 1.5), (4.2, 1.8, 1.7), P("#c9ced6", 0.3, 0.6)); B.box((x + 3, y, z + 1.3), (1.5, 1.8, 2.0), r); B.box((x, y, z + .5), (7, 1.5, .3), k); fin(B, 0.06)
 
 
 def gate(lk):
@@ -120,6 +141,28 @@ def cabin(lk):
         B = Batch("seat"); B.box((x, -0.55, 1.15), (2.9, 2.5, 0.8), b); B.box((x, -1.75, 2.9), (2.9, 0.7, 3.6), b); B.box((x, -1.38, 4.35), (1.9, 0.25, 0.8), P("#f1ede2", 0.8)); [B.box((x + s * 1.62, -0.5, 1.9), (0.5, 2.3, 0.5), b) for s in (-1, 1)]; [B.box((x + s * 1.62, -0.5, 2.18), (0.52, 2.1, 0.1), P("#8a5f3c", 0.4, coat=0.4)) for s in (-1, 1)]; B.box((x, -0.5, 0.4), (1.5, 1.5, 0.8), P("#c9ced6", 0.3, 0.7)); fin(B, 0.14, 3)
     B = Batch("tb"); B.box((-3.0, 0.3, 2.3), (1.7, 1.5, 0.12), P("#8a5f3c", 0.3, coat=0.5)); B.box((-3.0, 0.3, 1.15), (0.2, 0.2, 2.3), P("#c9ced6", 0.3, 0.7)); fin(B, 0.04)
     L_("key", (-4, 8, 7.2), "#ffe8c8", 700, (5, 4), (0, -0.6, 2.4)); L_("fill", (6, 8, 5), "#b9c6ff", 300, (6, 5), (0, -0.6, 2.4), False); L_("cl", (0, 0.5, 7.7), "#ffe2b0", 380, (20, 2), (0, -1.5, 2), False)
+
+
+def street(lk):
+    """Gece sokağı: rehinci vitrini, kapalı dükkânlar, sokak lambası, ayaklı saat."""
+    G.concrete("#474b5a", "#434756", 60, 0, 30); SW = Batch("sw"); [SW.box((i * 3, -2.4, 0.1), (2.94, 4.6, 0.2), P(("#8d8c94", "#868590")[i % 2], 0.9)) for i in range(-16, 17)]; SW.box((0, 0.0, 0.1), (100, 0.3, 0.24), P("#a9a8ae", 0.9)); SW.build(shadows=False); ln = Batch("rl"); [ln.box((-48 + 6 * i, 7.5, 0.012), (3.2, 0.3, 0.02), P("#d9b45a", 0.8)) for i in range(17)]; ln.build(shadows=False)
+    G.sky("night", -60, 260, 110, 34, 1.0); G.skyline(-34, 30, 7, 7); tr, go, dk = P("#efe3c8", 0.6), P("#c8963a", 0.3, 0.8), P("#23262e", 0.7); y = -4.8; r = random.Random(3)
+    for x0, x1, c, h, kind in ((-30, -17, "#6a4a5c", 13, 0), (-17, -7.5, "#4f6272", 11, 1), (-7.5, 2.5, "#8a4a3e", 12.5, 2), (2.5, 12, "#5c6a58", 11.5, 1), (12, 24, "#7a5a44", 14, 0)):
+        m = P(c, 0.9); cx, W_ = (x0 + x1) / 2, x1 - x0; B = Batch("bl")
+        if kind == 2:                                                                       # rehinci: açık tezgâh penceresi x -6..-1, z 2.3..6.4
+            for a, b, e, f in ((x0, -6.2, 0, h), (-0.6, x1, 0, h), (-6.2, -0.6, 0, 2.2), (-6.2, -0.6, 6.5, h)): B.box(((a + b) / 2, y, (e + f) / 2), (b - a, 0.6, f - e), m)
+            B.box((-3.4, y + 0.3, 2.25), (6.0, 1.5, 0.22), P("#a87c48", 0.4, coat=0.4)); [B.box((-3.4 + s_ * 2.9, y + 0.1, 4.4), (0.3, 0.8, 4.4), tr) for s_ in (-1, 1)]; B.box((-3.4, y + 0.1, 6.6), (6.1, 0.8, 0.34), tr); B.box((-3.4, y - 3.6, 4), (8, 0.3, 8), P("#c9a46a", 0.9)); [B.box((-3.4, y - 3.3, z), (6.6, 0.7, 0.14), P("#7a5230", 0.6)) for z in (3.4, 4.9, 6.3)]
+            for z in (3.5, 5.0): [B.box((-6.2 + 0.95 * i, y - 3.2, z + q / 2), (0.55, 0.4, q), P(r.choice(("#c8963a", "#35586a", "#b8433f", "#efe3c8", "#4f8a6a")), 0.5)) for i in range(7) for q in (r.uniform(.5, 1.1),)]
+            B.box((1.0, y + 0.35, 3.3), (1.9, 0.14, 6.4), P("#3a2a20", 0.6)); B.box((1.0, y + 0.42, 4.3), (1.4, 0.06, 3.4), P("#8fb0c0", 0.2, coat=0.5))
+            for i in range(9): B.box((-6.1 + 0.68 * i, y + 1.05, 7.2), (0.68, 1.5, 0.12), P(("#b8433f", "#f4ead2")[i % 2], 0.8))
+        else:
+            B.box((cx, y, h / 2), (W_, 0.6, h), m); B.box((cx, y + 0.35, 2.9), (W_ - 1.6, 0.16, 5.2), P("#59616b" if kind else "#3a2a20", 0.6, 0.3)); [B.box((cx, y + 0.46, 0.6 + 0.46 * i), (W_ - 1.7, 0.08, 0.1), dk) for i in range(11)] if kind else None; B.box((cx, y + 0.5, 6.2), (W_ - 1.2, 0.5, 0.9), P(("#35586a", "#74283a")[int(cx) % 2], 0.6))
+        B.box((cx, y + 0.1, h + 0.1), (W_ + 0.3, 1.0, 0.4), tr); fin(B, 0.04); E = Batch("wl"); [E.box((x0 + 1.6 + 2.3 * i, y + 0.34, 9.2), (1.2, 0.08, 1.7), emit_mat("wy%d" % (r.random() < .45), "#ffcf86", 1.3) if r.random() < .5 else P("#28304a", 0.3)) for i in range(int(W_ / 2.3))]; E.build(shadows=False)
+    e = Q.empty("ps", (-3.4, y + 0.55, 8.35)); B = Batch("psg"); B.box((0, 0, 0), (5.4, 0.3, 1.3), P("#2a1630", 0.6)); Q.adopt(fin(B, 0.05), e); Q.text("PAWN", 0.95, emit_mat("pwn", "#ffcf5a", 2.6), e, (0, 0.18, 0), 0.03)
+    for i, (a, b) in enumerate(((-0.42, 0), (0.42, 0), (0, -0.62))): Q.lathe("gb", [(0.3 * math.sin(math.pi * q / 12), -0.3 * math.cos(math.pi * q / 12)) for q in range(13)], go, None, 20, (1.0 + a, y + 1.1, 8.2 + b))
+    def lampp(x): B = Batch("slp"); B.box((x, -0.9, 4.2), (0.24, 0.24, 8.4), dk); B.box((x, -0.9, 0.3), (0.6, 0.6, 0.6), dk); B.box((x, -0.3, 8.4), (0.24, 1.6, 0.2), dk); fin(B, 0.04); Q.lathe("slh", [(0, 0), (0.55, 0), (0.25, 0.4), (0, 0.45)], emit_mat("slh", "#ffe2a6", 4), None, 20, (x, 0.3, 8.0)); L_("sl%d" % x, (x, 0.6, 7.7), "#ffdc9a", 420, (1.5, 1.5), (x, 0.8, 0), False)
+    [lampp(x) for x in (4.0, -10.5, 15.5)]; B = Batch("ckp"); B.box((9.0, -1.3, 2.6), (0.34, 0.34, 5.2), P("#2f5a4a", 0.4, coat=0.4)); B.box((9.0, -1.3, 0.35), (1.0, 1.0, 0.7), P("#2f5a4a", 0.4, coat=0.4)); B.box((9.0, -1.3, 6.5), (2.8, 0.8, 2.8), P("#2f5a4a", 0.4, coat=0.4)); fin(B, 0.1, 3); o = Q.lathe("ckf", [(0, 0), (1.2, 0), (1.2, 0.06), (0, 0.06)], emit_mat("ckf", "#fff6dc", 1.5), None, 40, (9.0, -0.88, 6.5)); o.rotation_euler = (rad(-90), 0, 0); B = Batch("ckt"); [B.box((9.0 + 1.0 * math.sin(a), -0.80, 6.5 + 1.0 * math.cos(a)), (0.09, 0.03, 0.09), dk) for a in [i * math.pi / 6 for i in range(12)]]; B.build()
+    L_("key", (5, 10, 11), "#dfe4ff", 1050, (7, 6), (0, -1, 3)); L_("fill", (-9, 9, 8), "#ffcfa0", 620, (8, 6), (0, -1, 3), False); L_("rim", (-5, -3.6, 11), "#8fa6ff", 700, (12, 3), (0, 0, 3)); L_("shop", (-3.4, y - 1.4, 7.0), "#ffd28a", 420, (4, 1.5), (-3.4, y - 1.6, 3), False); L_("sh2", (-3.4, y + 1.6, 6.6), "#ffcf86", 180, (4, 1), (-3, -2, 2), False)
 
 
 def key(lk):

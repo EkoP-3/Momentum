@@ -228,6 +228,19 @@ def p_fuel(P, t, D, w):
 
 
 
+def p_rule(P, t, D, w):
+    """21 kuralı: pistte sayılar; uçak 21'e yaklaşır, geçerse uçurumdan düşer."""
+    c = P.c; P.bg("#2f7a56", "check", "#338059"); a, b, o, l = w(138, "Get") , w(138, "win"), w(138, "over"), w(138, "lose"); X0 = lambda n: 90 + 132 * (n - 15); e = X0(21) + 74  # noqa: E731
+    [PP.A.cloud(c, (180 + 430 * i + 26 * t) % 1500 - 60, 110 + 70 * (i % 2), 46, "#e9f1e2") for i in range(3)]
+    P.poly([(-40, 470), (e, 470), (e - 46, 760), (-40, 760)], "#8a5f3c", sh=(8, 12)); c.drawRect(skia.Rect(-40, 470, e, 506), pt("#4a4f58")); [c.drawRect(skia.Rect(-20 + 96 * i, 485, 30 + 96 * i, 491), pt("#f1e6cc")) for i in range(int((e - 40) / 96))]
+    for n in range(15, 22): k = pop(t, .05 + .05 * (n - 15)); q = n == 21; P.circ(X0(n), 585, (54 if q else 40) * k, YEL if q else "#fffdf2"); k > .3 and P.txt(X0(n), 585, str(n), (54 if q else 38) * k, RED if q else INK)
+    P.spr("think" if t < b - .1 else "cheer" if t < o else "shock", 1130, 716, 400, 0) if t < l else P.spr("sad", 1130, 716, 400, 0)
+    u = 1 - (1 - lin(t, .1, b)) ** 2.2; x = lerp(-180, X0(20) + 10, u); y = 408; rot = 0
+    if b - .05 < t < o: z = pop(t, b - .05); [P.star(X0(20) + 170 * math.cos(q) * z, 300 + 120 * math.sin(q) * z, 24 * z, YEL, 60 * t) for q in (-2.6, -2.0, -1.4, -.8)]
+    if t > o - .1: v = max(0, t - o + .1); x += min(250, 420 * v ** 1.3) + 60 * max(0, v - .45); f = max(0, v - .42); y += 900 * f * f; rot = min(78, 190 * f); [P.bundle(x - 60 - 70 * i + 30 * math.sin(4 * t + i), y - 190 - 80 * i - 60 * f, 92, 200 * t + 60 * i) for i in range(4) if f > .06 + .05 * i]
+    P.jet(x, y, 300, rot)
+
+
 def p_lose(P, t, D, w):
     """Her ay bir milyon dolar deliğe düşer."""
     P.bg("#35466e"); c = P.c; g = w(74, "million"); m = w(74, "month"); P.c.drawOval(skia.Rect(330, 560, 950, 690), pt("#141a30")); P.c.drawOval(skia.Rect(330, 556, 950, 686), pt("#8fa6d8", 255, 6))
