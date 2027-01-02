@@ -48,7 +48,10 @@ def build():
     return out
 
 
-T = build(); N3 = [n for n in ORDER if n[0] != "p"]
+T = build()
+COVER = dict(p_tower="i_fly", p_hub="p_swap", p_thirst="a_drink")          # 3B çekimin üstüne giren 2B planlar
+T["p_tower"] = (T["i_fly"][0], round(at(41, "and") - .02 - T["i_fly"][0], 4)); T["p_hub"] = (at(17, "We") - .08, round(at(17, "Everyone", 2) - .05 - at(17, "We") + .08, 4)); T["p_thirst"] = (at(29, "But") - .05, round(at(29, "Its") - .1 - at(29, "But") + .05, 4))
+N3 = [n for n in ORDER if n[0] != "p"]
 if __name__ == "__main__":
     for n in ORDER: print("%-9s %7.2f %5.2f %3d" % (n, *T[n], round(T[n][1] * FPS)))
     print(len(ORDER), "çekim,", len(N3), "3B,", sum(round(T[n][1] * FPS) for n in N3), "kare,", TOTAL, "sn")

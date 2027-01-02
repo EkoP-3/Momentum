@@ -15,7 +15,27 @@ def steps(n, dt=.13): return norm(sum(np.pad(box(i) * (.7 + .3 * (i % 2)), ((int
 def chips(n=5): return norm(sum(np.pad(norm(st(sum(np.sin(6.283 * f * T(.09)) for f in (3100 + 170 * i, 4700)) * np.exp(-T(.09) * 70)), .5), ((int(i * .06 * R), int((n - i) * .06 * R)), (0, 0))) for i in range(n)), .5)
 
 
+MI = os.environ.get("MI", "/tmp/claude-0/s/413832936471/scratchpad/mi3")                 # MyInstants efektleri (fetch_sounds.sh), depoda yok
+def mi(f, d=9, p=.6, skip=0):
+    """Baştaki sessizlik atılır, d saniyede sönerek biter."""
+    x = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", "%s/%s.mp3" % (MI, f), "-ac", "2", "-ar", str(R), "-f", "f32le", "-"], capture_output=True, check=True).stdout, dtype="float32").reshape(-1, 2).astype(float); i = int(np.argmax(np.abs(x).max(1) > .05 * np.abs(x).max())) + int(skip * R); x = x[i:i + int(d * R)].copy(); k = min(len(x), int(.12 * R)); x[-k:] *= np.linspace(1, 0, k)[:, None]; return norm(x, p)
+
+
+def signs():
+    """Levhalar: düşüşte zincir + tahta, tabelada tıkırtı, işaretlerde kısa onay/ret. Hepsi konuşmanın altında kalır."""
+    import signs as SG
+    ch, ck, ok, no = mi("chain-hit", .55), mi("typewriterclick", .07), mi("correct-ding-ding", .9), mi("wrong-answer-buzzer", .28); last = -9
+    for b in sorted(SG.L, key=lambda b: b["hit"]):
+        t = b["hit"]; k = b["kind"]
+        if not b.get("hung") and k != "stamp": g = .6 if t - last < .5 else 1; cue(t - .02, ch, .085 * g); cue(t - .02, clunk(k in ("wood", "paper", "tag")), .16 * g); last = t
+        for q in ([t] if k == "flap" and not b.get("hung") else []) + [SG.gt(b["shot"], a) for a, _ in b.get("to", ())]: [cue(q + .055 * i, ck, .10 - .008 * i) for i in range(7)]
+        if b.get("ic"): cue(SG.gt(b["shot"], b["ic_at"]) if b.get("ic_at") else t + .22, ok if b["ic"] == "ok" else no, .09 if b["ic"] == "ok" else .05)
+        if b.get("flip"): cue(SG.gt(b["shot"], b["flip"][0]) - .1, mi("whoosh-clean", .4), .16); cue(SG.gt(b["shot"], b["flip"][0]) + .2, clunk(True), .22)
+    cue(S("c_card") - .12, mi("record-scratch-clean", .6), .13); cue(S("h_w1") + .2, mi("crickets-chirping", 3.3), .12); cue(at(26, end=True) + .05, mi("sad-trombone-short", 2.2), .10); cue(at(36, "stayed", end=False) + .3, mi("awww-crowd", 1.8), .08); cue(sum(X.T["p_tower"]) - .5, mi("elevator-ding", 1.6), .12); cue(at(83, "money") + .05, mi("confetti-pop-sound", .8), .16)
+
+
 def cues():
+    signs()
     for n, (kd, d, o, a) in TR.items():
         if kd == "page": cue(a, paper(d + .1), .17)
         elif kd in ("iris", "whip"): cue(a - .02, swish(d + .08, True, 14), .13)

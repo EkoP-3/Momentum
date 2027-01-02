@@ -102,7 +102,8 @@ Konu ararken önce bunları dene. Videodaki "her zaman tutar" sözü o kişinin 
 - **Kesme denetimi** (`last-5000/cutaudit.py`, fikir: SyphoDev roblox-cutscene): kesmede bakılan karakter ekranda aynı yerde kalır. Ekran eninin 0,25'inden fazla zıplıyorsa sonraki çekim öncekinin kadrajından açılıp kayar (`match.json`); iki karakter sağ-sol yer değiştirmez. Ayrıntı: `uretim.md`.
 - **Görüntü:** hikâye 3D (24 kare/sn), açıklama kesme kâğıt 2D (render gerekmez, sürenin üçte biri).
 - **Geçiş:** mekândan mekâna düz kesme yok. Etikete dalma, sayfa çevirme, araba ya da raf direği süpürmesi, kapı, fiş şeridi, yuvarlaktan yuvarlağa. Aynısı arka arkaya gelmez, iki yakası aynı yönde akar, hepsi kare kare kontrol edilir. Reyon içi şakada sert kesme serbest.
-- **Ses:** müzik kodla bestelenir (`score.py`), her bölümde havası değişir. Gömülü altyazı yok, `.srt` ayrı verilir.
+- **Ses:** müzik kodla bestelenir (`score.py`), her bölümde havası değişir. Videonun altında gömülü altyazı var (kullanıcı, 2 Ocak 2027): tek satır, söylenen kelime renkli (Kubo sarı, diğerleri mavi). `.srt` de ayrıca verilir.
+- **Levhalar ve 2B planlar (uzun video, kullanıcı 2 Ocak 2027):** önemli isim, sayı ve karar yukarıdan düşen tabelayla gösterilir; yüzü kapatmaz, gerekirse kafayı takip eder. Uzun süren çekimin arasına ayrıntılı 2B plan girer (bina kesiti, kuşbakışı plan, harita). "Ekrana yazı bindirme" kuralı uzun videoda bu levhalar için geçerli değil, Shorts'ta sürer.
 - **Bilgi:** her iddianın okunmuş kaynağı olur; kaynağı zayıfsa cümle "can" ya da "it depends" ile yumuşar, bulunamazsa çıkar.
 - **Teslim:** video, 60 karakterden kısa 3 başlık, en çok 3 kelimelik ve başlığı tekrar etmeyen küçük resim, kaynaklı açıklama, bölüm zamanları, ayrıca render edilen 1 dikey tanıtım.
 - **İlk kare gerçek mekân olsun:** açılışta çizim değil 3D market göründü ve konu ilk cümlede söylendi; kullanıcı eski açılışı "çizgi film gibi, ne izlediğim belli değil" diye bulmuştu.

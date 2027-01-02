@@ -69,7 +69,7 @@ def pos(n): return ll(*CT[n])
 
 def usmap(P, col="#e9cf93", bg=SKY, grid=True):
     P.bg(bg); c = P.c; [c.drawLine(0, 60 + 120 * i, W, 60 + 120 * i, pt("#ffffff", 46, 2)) for i in range(6)]; [c.drawLine(80 + 160 * i, 0, 80 + 160 * i, H, pt("#ffffff", 46, 2)) for i in range(8)]; P.blob([ll(*q) for q in US], col, sh=(8, 12), stroke=("#fff8e6", 6))
-    if grid: r = random.Random(8); [c.drawPath(tri(r.choice([(330, 300), (380, 350), (350, 400), (420, 280), (900, 380), (930, 340)]), 16 + 8 * r.random(), r), pt("#cfae6a", 190)) for _ in range(14)]
+    G_ = globals(); G_['decor_map'](P, not grid)
 
 
 def tri(q, a, r): x, y = q[0] + r.uniform(-60, 60), q[1] + r.uniform(-50, 50); p = skia.Path(); p.moveTo(x, y - a); p.lineTo(x + a, y + a * .6); p.lineTo(x - a, y + a * .6); p.close(); return p
@@ -126,7 +126,7 @@ def headp(P, x, y, r, i, shut):
 
 
 def p_mine(P, t, D, w):
-    a, b, e = w(9, "planes"), w(9, "night"), w(9, "boxes"); P.bg(NAVY); P.stars(70, 560); P.moon(1120, 120, 58); c = P.c; c.drawRect(skia.Rect(0, 610, W, H), pt("#2c3550")); [c.drawCircle(60 + 110 * i, 640, 6, pt("#ffd27a")) for i in range(12)]
+    a, b, e = w(9, "planes"), w(9, "night"), w(9, "boxes"); P.bg(NAVY); P.stars(70, 560); P.moon(1120, 120, 58); c = P.c; decor_night(P, t)
     P.spr("up", 235, 690, 430 * pop(t, .02), k=1)
     P.circ(300 + 4 * math.sin(3 * t), 150, 62 * pop(t, w(9, "idea") - .05), YEL) if t < a else None; P.txt(300, 150, "!", 84 * pop(t, w(9, "idea")), INK) if t < a else None
     for i, (x, y, L) in enumerate(((760, 200, 420), (980, 360, 400), (700, 500, 440))):
@@ -145,7 +145,7 @@ def p_mem(P, t, D, w):
     if f: P.circ(x, y, 1250 * f ** 2, YEL, sh=None)
 
 
-RING = [(640 + 430 * math.cos(math.radians(a)), 350 + 262 * math.sin(math.radians(a))) for a in range(-90, 270, 36)]; PC = ["#c8403a", "#e0a93a", "#3f8a5b", "#35586a", "#8a4f9a"]
+RING = [(640 + 430 * math.cos(math.radians(a)), 312 + 222 * math.sin(math.radians(a))) for a in range(-90, 270, 36)]; PC = ["#c8403a", "#e0a93a", "#3f8a5b", "#35586a", "#8a4f9a"]
 def phones(P, t, t0=-9): [P.phone(x, y, 96, PC[i % 5], pop(t, t0 + .05 * i), 5 * math.sin(9 * t + i) * (t > .9)) for i, (x, y) in enumerate(RING)]
 
 
@@ -155,14 +155,14 @@ def p_wires(P, t, D, w):
         t0 = a + (b - a) * (k / len(L)) ** .8; u = lin(t, t0, t0 + .35); bx, by = r.uniform(-110, 110), r.uniform(-90, 90); c1 = r.choice(("#2b2620", "#8a2c34", "#35586a", "#6a4a2a"))
         if u > 0: p = skia.Path(); p.moveTo(*RING[i]); p.quadTo((RING[i][0] + RING[j][0]) / 2 + bx, (RING[i][1] + RING[j][1]) / 2 + by, *RING[j]); m = skia.PathMeasure(p, False); d = skia.Path(); m.getSegment(0, m.getLength() * u, d, True); P.c.drawPath(d, pt("#000000", 40, 8)); P.c.drawPath(d, pt(c1, 255, 5))
     phones(P, t, .05)
-    if t > w(14, "everywhere") - .2: P.spr("shock", 640, 590, 330 * pop(t, w(14, "everywhere") - .2))
+    if t > w(14, "everywhere") - .2: P.spr("shock", 640, 545, 320 * pop(t, w(14, "everywhere") - .2))
 
 
 def p_box(P, t, D, w):
     P.bg("#f3e6c8", "dots", "#e2cd9a"); m = w(15, "box"); q = pop(t, m - .05)
-    for i, a in enumerate(RING): u = lin(t, m + .05 + .03 * i, m + .25 + .03 * i); u and P.c.drawLine(*a, lerp(a[0], 640, u), lerp(a[1], 350, u), pt(MAR, 255, 8))
+    for i, a in enumerate(RING): u = lin(t, m + .05 + .03 * i, m + .25 + .03 * i); u and P.c.drawLine(*a, lerp(a[0], 640, u), lerp(a[1], 312, u), pt(MAR, 255, 8))
     if t < .3: r = random.Random(3); [P.c.drawLine(*RING[i], *RING[j], pt("#2b2620", int(255 * (1 - t / .3)), 5)) for i in range(10) for j in range(i + 3, 10, 2)]
-    phones(P, t); P.box(640, 350, 170, 2 * math.sin(3 * t), q, ((.5 * math.sin(3 * t), 0), 0))
+    phones(P, t); P.box(640, 312, 170, 2 * math.sin(3 * t), q, ((.5 * math.sin(3 * t), 0), 0))
 
 
 def p_swap(P, t, D, w):
@@ -176,7 +176,7 @@ def p_swap(P, t, D, w):
 
 
 def p_essay(P, t, D, w):
-    P.bg("#8a5f3c"); c = P.c; [c.drawLine(0, 90 + 120 * i, W, 84 + 120 * i, pt("#7a5232", 255, 5)) for i in range(6)]; g = w(18, "C"); u = 1 - (1 - lin(t, 0, .35)) ** 3; P.cg("essay", lerp(1500, 760, u), 372, 520, -5 + 20 * (1 - u)); P.spr("think" if t < g else "shock", 260, 712, 500, -3)
+    P.bg("#8a5f3c"); c = P.c; [c.drawLine(0, 90 + 120 * i, W, 84 + 120 * i, pt("#7a5232", 255, 5)) for i in range(6)]; decor_desk(P); g = w(18, "C"); u = 1 - (1 - lin(t, 0, .35)) ** 3; P.cg("essay", lerp(1500, 760, u), 372, 520, -5 + 20 * (1 - u)); P.spr("think" if t < g else "shock", 260, 712, 500, -3)
     pen = lin(t, .4, 1.5); c.save(); c.translate(1130, 560); c.rotate(-30); P.rect(0, 0, 250, 22, YEL, 6); P.poly([(125, -11), (160, 0), (125, 11)], "#f2d8b0", sh=None); c.restore(); P.circ(1120, 150, 64, "#fffdf6"); c.drawCircle(1120, 150, 46, pt("#5a3a22"))
     if t > g - .06:
         z = 1 + 1.6 * (1 - lin(t, g - .06, g + .08)); c.save(); c.translate(905, 210); c.rotate(-12); c.scale(z, z); c.drawCircle(0, 0, 92, pt(RED, 255, 13)); P.txt(0, 0, "C", 130, RED); c.restore()
@@ -243,7 +243,7 @@ def p_rule(P, t, D, w):
 
 def p_lose(P, t, D, w):
     """Her ay bir milyon dolar deliğe düşer."""
-    P.bg("#35466e"); c = P.c; g = w(74, "million"); m = w(74, "month"); P.c.drawOval(skia.Rect(330, 560, 950, 690), pt("#141a30")); P.c.drawOval(skia.Rect(330, 556, 950, 686), pt("#8fa6d8", 255, 6))
+    P.bg("#35466e"); decor_chart(P, t); c = P.c; g = w(74, "million"); m = w(74, "month"); P.c.drawOval(skia.Rect(330, 560, 950, 690), pt("#141a30")); P.c.drawOval(skia.Rect(330, 556, 950, 686), pt("#8fa6d8", 255, 6))
     for i in range(16):
         t0 = .15 + .19 * i; u = lin(t, t0, t0 + .62)
         if 0 < u < 1: c.save(); cl = skia.Path(); cl.addRect(skia.Rect(0, 0, W, 622)); cl.addOval(skia.Rect(330, 560, 950, 686)); c.clipPath(cl, skia.ClipOp.kIntersect, True); P.bundle(640 + 190 * math.sin(i * 2.4), -60 + 760 * u ** 1.7, 170, 220 * u * (1 if i % 2 else -1)); c.restore()
@@ -252,8 +252,12 @@ def p_lose(P, t, D, w):
 
 
 def p_mag(P, t, D, w):
-    P.bg("#b9c7d2", "rays", "#cfdae3"); n = w(75, "nosedive"); u = 1 - (1 - lin(t, 0, .4)) ** 3; P.cg("mag", lerp(-400, 640, u), 372, 540, -4 * u - 14 * (1 - u)); v = lin(t, n - .05, n + .8)
+    P.bg("#b9c7d2", "rays", "#cfdae3"); n = w(75, "nosedive"); u = 1 - (1 - lin(t, 0, .4)) ** 3; P.cg("mag", lerp(-400, 640, u), 316, 462, -4 * u - 14 * (1 - u)); v = lin(t, n - .05, n + .8)
     if t > n - .1: P.jet(lerp(300, 1120, v), lerp(-90, 980, v ** 1.6), 420, lerp(18, 62, v)); [P.c.drawCircle(lerp(300, 1120, v - .05 * i) - 90, lerp(-90, 980, max(0, v - .05 * i) ** 1.6) - 130, 20 - 2 * i, pt("#5d5a66", 130)) for i in range(1, 7) if v > .05 * i]
+
+
+import plans  # noqa: E402
+plans.install(globals())
 
 
 def draw(n, t, K=1.0):

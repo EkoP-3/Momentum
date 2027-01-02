@@ -5,6 +5,7 @@ from concurrent.futures import ProcessPoolExecutor
 import skia
 import shots as X
 import pages as PG
+import signs as SG
 K = float(os.environ.get("SC", "1")); W, H, FPS = 1280, 720, 24; FR = ""; LIN = skia.SamplingOptions(skia.FilterMode.kLinear, skia.MipmapMode.kLinear); CUB = skia.SamplingOptions(skia.CubicResampler.Mitchell()); _I = {}; ALL = skia.Rect(0, 0, W, H)
 def hx(c, a=255): c = c.lstrip("#"); return skia.Color(int(c[:2], 16), int(c[2:4], 16), int(c[4:6], 16), a)
 def io(u): u = min(1, max(0, u)); return u * u * (3 - 2 * u)
@@ -15,14 +16,14 @@ def surf(): s = skia.Surface(round(W * K), round(H * K)); s.getCanvas().scale(K,
 
 def layer(n, t):
     """Bir çekimin t anındaki karesi; geçişte süresi dışına taşarsa ilk/son karede durur."""
-    s, d = X.T[n]; N = max(1, round(d * X.FPS)); i = max(1, min(N, int((t - s) * X.FPS + 1e-4) + 1)); k = (n, i)
+    n = n.rstrip("@"); s, d = X.T[n]; N = max(1, round(d * X.FPS)); i = max(1, min(N, int((t - s) * X.FPS + 1e-4) + 1)); k = (n, i)
     if k not in _I:
         for o in list(_I)[:-6]: _I.pop(o)
         if n[0] == "p": _I[k] = PG.draw(n, (i - 1) / X.FPS, K)
         else:
             j = i; f = "%s/%s_%04d.png" % (FR, n, j)
             while not os.path.exists(f) and j > 1: j -= 1; f = "%s/%s_%04d.png" % (FR, n, j)
-            q = surf(); q.getCanvas().clear(hx("#20242c")); os.path.exists(f) and q.getCanvas().drawImageRect(skia.Image.open(f), ALL, CUB); _I[k] = q.makeImageSnapshot()
+            q = surf(); q.getCanvas().clear(hx("#20242c")); os.path.exists(f) and q.getCanvas().drawImageRect(skia.Image.open(f), ALL, CUB); SG.draw(q.getCanvas(), n, s + (i - 1) / X.FPS); _I[k] = q.makeImageSnapshot()
     return _I[k]
 
 
@@ -82,13 +83,17 @@ def t_hold(c, A, B, u, k): im(c, A)
 
 # çekim: (geçiş, süre, ayar); "at": 0.5 kesmenin ortasında, 1 kesmeden önce biter, 0 kesmede başlar
 Q = {"a_air": ("plane", .5, {}), "j_seats": ("iris", .36, {"a": (640, 400)}), "a_fly": ("whip", .3, {"d": "u"}), "f_bill": ("plane", .46, {}), "a_dark": ("whip", .3, {"d": "r"}), "h_paid": ("doors", .5, {}), "i_nope": ("doors", .5, {"wood": 1}), "v_fly": ("plane", .6, {}), "c_how": ("iris", .46, {"a": (640, 330), "c": "#e8b53a"}), "h_shop": ("deal", .5, {"at": 1}), "p_break": ("box", .55, {}), "p_sleep": ("page", .42, {}), "p_mine": ("page", .42, {}), "p_mem": ("page", .42, {}), "h_mail": ("iris", .36, {"a": (640, 300), "c": "#e0a93a"}), "h_w1": ("page", .36, {}), "b_switch": ("doors", .6, {}), "b_sales": ("whip", .3, {"d": "r"}), "s_gas": ("plane", .6, {}) if 0 else ("doors", .7, {}), "s_pawn": ("iris", .4, {"a": (560, 330), "c": "#ffcf5a"}), "s_go": ("whip", .3, {"d": "r"}), "f_no": ("doors", .6, {}), "f_mon": ("iris", .4, {"a": (900, 330), "c": "#b8433f"}), "g_call": ("whip", .3, {"d": "r"}), "j_strat": ("iris", .45, {"a": (640, 330)}), "p_rule": ("deal", .5, {"at": 1}), "t_19": ("card", .45, {}), "d_no2": ("whip", .28, {"d": "r"}), "d_no3": ("whip", .28, {"d": "r"}), "o_next": ("iris", .45, {"at": 0, "a": (755, 436), "c": "#fff1b8"}), "p_wires": ("iris", .5, {"a": (640, 360), "c": "#c8403a"}), "o_huh": ("iris", .45, {"a": (640, 350), "c": "#c49a66"}), "p_swap": ("iris", .5, {"a": (560, 190)}), "p_essay": ("page", .42, {}), "o_usual": ("page", .42, {}),
-     "h_money": ("doors", .8, {}), "a_night": ("doors", .7, {}), "b_how": ("whip", .36, {"d": "r"}), "j_jet": ("iris", .5, {"a": (640, 400), "c": "#c49a66"}), "a_open": ("plane", .6, {}), "h_flew": ("doors", .8, {}), "p_bus": ("page", .42, {}), "i_fly": ("plane", .7, {}), "g_home": ("doors", .8, {"wood": 1}), "v_wing": ("plane", .6, {}), "t_bet": ("iris", .5, {"a": (640, 470), "c": "#e8b53a"}), "m_sell": ("card", .6, {}), "p_news": ("page", .42, {}), "p_book": ("page", .42, {}), "m_us": ("page", .42, {}),
+     "h_money": ("doors", .8, {}), "a_night": ("doors", .7, {}), "b_how": ("whip", .36, {"d": "r"}), "j_jet": ("iris", .5, {"a": (640, 400), "c": "#c49a66"}), "a_open": ("plane", .6, {}), "h_flew": ("doors", .8, {}), "p_bus": ("page", .42, {}), "i_fly@": ("iris", .5, {"a": (640, 150), "c": "#7a4a2c"}), "p_hub": ("iris", .42, {"a": (640, 400), "c": "#fff6df"}), "p_thirst": ("page", .4, {}), "a_drink@": ("page", .4, {}), "p_tower": ("plane", .7, {}), "g_home": ("doors", .8, {"wood": 1}), "v_wing": ("plane", .6, {}), "t_bet": ("iris", .5, {"a": (640, 470), "c": "#e8b53a"}), "m_sell": ("card", .6, {}), "p_news": ("page", .42, {}), "p_book": ("page", .42, {}), "m_us": ("page", .42, {}),
      "h_happy": ("doors", .8, {}), "p_week": ("page", .42, {}), "p_fuel": ("page", .36, {}), "p_lose": ("whip", .36, {"d": "d"}), "p_mag": ("page", .42, {}), "m_rude": ("iris", .42, {"a": (640, 420)}), "d_boring": ("doors", .7, {"wood": 1}), "a_keep": ("plane", .6, {}), "b_how2": ("whip", .36, {"d": "r"}), "h_made": ("box", .6, {}), "c_vegas": ("card", .5, {}), "h_people": ("card", .5, {}), "e_door": ("box", .6, {}), "a_end": ("plane", .65, {})}
-TR = {n: (k, d, o, X.T[n][0] - d * o.get("at", .5)) for n, (k, d, o) in Q.items()}
+# 3B çekimin arasına giren 2B planlar: (sayfa, altındaki çekim, başı, sonu); altta kalan çekim kaldığı yerden sürer ("ad@")
+SEG = [(n, X.T[n][0]) for n in X.ORDER]
+for pg, sh in X.COVER.items():
+    a0, a1 = X.T[pg][0], sum(X.T[pg]); j0 = [q for q, _ in SEG].index(sh); SEG[j0:j0 + 1] = ([] if a0 <= X.T[sh][0] + .01 else [(sh, X.T[sh][0])]) + [(pg, a0)] + ([] if a1 >= sum(X.T[sh]) - .01 else [(sh + "@", a1)])
+ST = dict(SEG); TR = {n: (k, d, o, ST[n] - d * o.get("at", .5)) for n, (k, d, o) in Q.items()}
 
 
 def frame(t):
-    O = X.ORDER; i = max([j for j, n in enumerate(O) if X.T[n][0] <= t + 1e-6] or [0])
+    O = [n for n, _ in SEG]; i = max([j for j, n in enumerate(O) if ST[n] <= t + 1e-6] or [0])
     for j in (i, i + 1):
         if 0 < j < len(O) and O[j] in TR:
             kd, d, o, a = TR[O[j]]

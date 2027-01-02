@@ -93,6 +93,14 @@ Kamera (`shots`): `"via": "whip"` / `"fly"`, `"handheld": 0.6-1.0`, `"track": "s
 - Son çizimden önce bütün kareleri titreme taramasından geçir ve yüksek çıkan kareleri yan yana büyütüp bak. Card Game'de kol ile bacağın kumaşı bazı karelerde karışmıştı (aktarımda düzeltildi, 1 Ocak 2027).
 - `edit_lib` varsayılanı 720 genişliktir. 1080 çıktı için `stories/card-game/compose.py` gibi `E.W, E.H = 1080, 1920` ver ve yazı ölçülerini 1,5 ile çarp.
 
+## Altyazı, levha ve 2B plan (uzun videolar, örnek: last-5000)
+- **Altyazı:** `subs_time.py` (sherpa-onnx, kelime zamanı → `words.json`) → `subs.py çıktı.ass` → `ffmpeg -vf ass=çıktı.ass:fontsdir=fonts`. Yazı tipleri google/fonts'tan, lisansları `fonts/` içinde. Satırlar zamanda çakışırsa libass ikinciyi yukarı iter: önceki satır sonraki başlamadan biter.
+- **Levha:** `board.py` içinde `B(çekim, an, tür, x, y, genişlik, yazılar)`; çizim ve fizik `signs.py`. Kafa takibi için önce `heads.py`. Denetim: `signsheet.py <kareler> <çıktı.jpg> <saniyeler>`.
+- **2B plan:** `plans.py` sayfası, `shots.py` içindeki `COVER` ile 3B çekimin üstüne girer; 3B yeniden çizilmez.
+- 2B sayfalarda y > 610 altyazıya ayrılır, önemli çizim oraya konmaz.
+- Küçük düzeltmede tüm kurguyu yenileme: `compose.py <kareler> <parça.mp4> t0 t1` ile parçayı çıkar, son ffmpeg adımında `overlay` ile yerine koy.
+- Levha sesleri MyInstants'tan (`fetch_sounds.sh <klasör>`, `MI` değişkeni), mp3'ler depoya girmez.
+
 ## Çekim ve kesme denetimi (uzun videolar)
 - Sıra: bütün sahneler `NOMATCH=1` ile pişirilir → `T3=... python3 cutaudit.py write` → `match.json` oluşur → sahneler yeniden çizilir. Geçişli kesmeler (`compose.py` `Q`) kaydırılmaz.
 - Hızlı ve yavaş çekimler dönüşümlü olsun: üç hızlı çekimden sonra bir nefes. Büyük andan hemen önce ya da sonra bir bekleyiş.
