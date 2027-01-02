@@ -6,7 +6,7 @@ import skia
 import shots as X
 import pages as PG
 import signs as SG
-K = float(os.environ.get("SC", "1")); W, H, FPS = 1280, 720, 24; FR = ""; LIN = skia.SamplingOptions(skia.FilterMode.kLinear, skia.MipmapMode.kLinear); CUB = skia.SamplingOptions(skia.CubicResampler.Mitchell()); _I = {}; ALL = skia.Rect(0, 0, W, H)
+K = float(os.environ.get("SC", "1")); W, H, FPS = 1280, 720, 24; FR = ""; EXT = os.environ.get("EXT", "png"); LIN = skia.SamplingOptions(skia.FilterMode.kLinear, skia.MipmapMode.kLinear); CUB = skia.SamplingOptions(skia.CubicResampler.Mitchell()); _I = {}; ALL = skia.Rect(0, 0, W, H)
 def hx(c, a=255): c = c.lstrip("#"); return skia.Color(int(c[:2], 16), int(c[2:4], 16), int(c[4:6], 16), a)
 def io(u): u = min(1, max(0, u)); return u * u * (3 - 2 * u)
 def io5(u): u = min(1, max(0, u)); return u ** 3 * (u * (6 * u - 15) + 10)
@@ -21,8 +21,8 @@ def layer(n, t):
         for o in list(_I)[:-6]: _I.pop(o)
         if n[0] == "p": _I[k] = PG.draw(n, (i - 1) / X.FPS, K)
         else:
-            j = i; f = "%s/%s_%04d.png" % (FR, n, j)
-            while not os.path.exists(f) and j > 1: j -= 1; f = "%s/%s_%04d.png" % (FR, n, j)
+            j = i; f = "%s/%s_%04d.%s" % (FR, n, j, EXT)
+            while not os.path.exists(f) and j > 1: j -= 1; f = "%s/%s_%04d.%s" % (FR, n, j, EXT)
             q = surf(); q.getCanvas().clear(hx("#20242c")); os.path.exists(f) and q.getCanvas().drawImageRect(skia.Image.open(f), ALL, CUB); SG.draw(q.getCanvas(), n, s + (i - 1) / X.FPS); _I[k] = q.makeImageSnapshot()
     return _I[k]
 
