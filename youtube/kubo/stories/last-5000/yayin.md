@@ -43,7 +43,12 @@ Dialogue is dramatized. The story of the courier who pawned his watch comes from
 
 Five thousand dollars left, twenty-four thousand due Monday. What would YOU do?
 
+**Etiketler**
+
+true story animated, business story, startup story, las vegas story, blackjack story, airline story, company history, entrepreneur story, roblox animation, kubo
+
 **Yükleme notları**
+- Saat: 18:00-20:00 (Türkiye), yani ABD'nin doğusunda öğle öncesi. Kanalın kendi verisi değil, genel öneri.
 - Bitiş ekranı: son 9 saniye, sağ taraf boş.
 - Altyazı videoya gömülü. `last_5000_en.srt` dosyasını da yükle: arama ve otomatik çeviri için yarar.
 - Yayından önce açıklamadaki bağlantılara bir kez tıkla.
