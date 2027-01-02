@@ -83,7 +83,7 @@ def C(name, c, who=(), push=.5, to=None, mid=(), shake=(), amp=.1, turn=(), shiv
 # ------------------------------------------------------------------ 1 açılış: masa
 KX = (0, -.95, 0)
 C("c_cash", (-.1, 6.5, 5.1, .22, .2, 3.35, 50), [A("k", *KX, [(0, dict(TAB, tp=14, hn=10), "worried"), (.42, dict(TAB, tp=18, hn=14, ra_s=62, ra_b=10, ra_r=2), "sad"), (1.25, dict(TAB, tp=6, hn=0, ra_s=92, ra_b=34, ra_r=2), "worried"), ((0, "money"), dict(TAB, tp=16, hn=6, ra_s=66, ra_b=6, ra_r=-12), None)])], push=.7)
-C("c_five", (.5, 5.2, 4.2, -.1, .9, 2.95, 44), [A("k", *KX, [(0, dict(TAB, tp=14, ra_s=58, ra_b=8, ra_r=-12), "worried"), ((1, "thousand"), dict(TAB, tp=22, hn=-8, ra_s=68, ra_b=4, ra_r=-12), None)])], push=.35)
+C("c_five", (.5, 5.9, 4.4, -.1, .9, 3.3, 46), [A("k", *KX, [(0, dict(TAB, tp=14, ra_s=58, ra_b=8, ra_r=-12), "worried"), ((1, "thousand"), dict(TAB, tp=22, hn=-8, ra_s=68, ra_b=4, ra_r=-12), None)])], push=.35)
 C("c_deal", (-3.3, -5.4, 7.1, -.1, 2.6, 3.2, 46), [A("k", *KX, [(0, dict(TAB, tp=10), "worried")]), A("d", 0, 4.75, 180, [(0, DL, "neutral"), ((2, "bet"), dict(DL, ra_s=70, ra_b=10, tp=8), "smug")])], push=.5)
 C("c_jets", (1.7, 6.6, 4.7, .1, -.3, 3.95, 44), [A("k", *KX, [(0, dict(TAB, la_s=74, la_b=52, la_r=8, tp=2), "epic"), ((3, "jets"), dict(TAB, la_s=92, la_b=48, la_r=14, tp=-3), "happy")])], push=.5)
 Q4 = [("wa", -1.0), ("wb", -3.3), ("wc", -5.6), ("pl", -7.9)]

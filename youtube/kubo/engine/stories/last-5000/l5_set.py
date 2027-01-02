@@ -19,7 +19,10 @@ def hangar(lk):
 def office(lk): G.SHOT = lambda: "monday"; G.office(lk)
 
 
-def gate(lk): G.gate(lk)
+def gate(lk):
+    G.gate(lk)                                                                             # kapı numaraları: 4 ev, 5 Las Vegas
+    for n, x in (("4", 4.55), ("5", -4.55)):
+        e = Q.empty("gn", (x, -1.6, 7.6)); B = Batch("gn"); B.box((0, 0, 0), (1.3, 0.24, 1.34), P("#f2b53a", 0.5)); B.box((0, 0, 2.0), (0.08, 0.08, 2.7), P("#c9ced6", 0.35, 0.7)); Q.adopt(fin(B, 0.05), e); Q.text(n, 1.05, emit_mat("gnt", "#26272d", 0.2), e, (0, 0.14, 0.0), 0.01)
 def sky(lk): G.sky_(lk)
 def door(lk): G.door(lk)
 
@@ -58,10 +61,32 @@ def hub(lk):
     L_("bt", (0, 8.5, 9.5), "#ffe8c6", 620, (14, 3), (0, BY, 2), False)
 
 
+WALL = 12.7
+def library():
+    """İki uçtaki duvar: kitaplık, çerçeveli tablo ve duvar lambası."""
+    r = random.Random(5); wd, bk = P("#57331f", 0.9), P("#2c1810", 0.95); C = [P(c, 0.9) for c in ("#74283a", "#35586a", "#c8963a", "#4f6a4a", "#8a5a3a", "#d9cba8", "#4a3a5c")]
+    for s in (-1, 1):
+        X_ = s * (WALL - 0.55); B = Batch("lib"); B.box((X_ + s * 0.3, 0.9, 4.4), (0.1, 7.4, 8.8), bk); [B.box((X_, 0.9 + q * 3.7, 4.4), (0.9, 0.2, 8.8), wd) for q in (-1, 0, 1)]; [B.box((X_, 0.9, z), (0.95, 7.5, 0.18), wd) for z in (0.3, 2.3, 4.1, 5.9, 7.7, 8.8)]
+        for z in (2.4, 4.2, 6.0):
+            for q in (-1, 0):
+                y = 0.9 + q * 3.7 + 0.22
+                while y < 0.9 + q * 3.7 + 3.35:
+                    t, h = r.uniform(0.16, 0.34), r.uniform(0.95, 1.45)
+                    if r.random() < 0.10: y += 0.5; continue
+                    B.box((X_ - s * 0.1, y + t / 2, z + h / 2), (0.6, t - 0.02, h), r.choice(C)); y += t
+        fin(B, 0.02)
+
+
 def invest(lk):
     """Yatırımcının ofisi: iki ucunda birer kişi oturan, anlamsızca uzun masa (x boyunca)."""
     G.SHOT = lambda: "ask"; a, b, c = G.desk, G.chair, G.dlamp; G.desk = G.chair = lambda *k, **q: None; G.dlamp = lambda *k, **q: None; bx = Batch.box
     G.office(lk); G.desk, G.chair, G.dlamp = a, b, c; [bpy.data.objects.remove(o) for o in list(bpy.data.objects) if o.name.startswith("fr")]; S.box("cei", (0, 4.5, 11.65), (28, 21, 0.3), P("#6a4a34", 0.95), bevel=0)
+    for m in bpy.data.materials:                                                           # parlak duvarlarda beyaz ışık noktası kalmasın
+        b = m.node_tree.nodes.get("Principled BSDF") if m.use_nodes else None
+        if b and not b.inputs["Roughness"].is_linked: b.inputs["Roughness"].default_value = max(0.85, b.inputs["Roughness"].default_value); "Coat Weight" in b.inputs and setattr(b.inputs["Coat Weight"], "default_value", 0)
+    for o in bpy.data.objects:                                                             # yan duvarlar kitaplığa yer açar
+        if o.name.startswith(("s-1", "s1")): o.location.x += (-1 if o.name.startswith("s-1") else 1) * 2.4
+    library()
     w, d = P("#4a2a1c", 0.25, coat=0.6), P("#3a2016", 0.4, coat=0.3); B = Batch("lt"); B.box((0, 0.9, 2.2), (15.4, 2.5, 0.22), w); B.box((0, 0.9, 2.02), (14.8, 2.1, 0.16), d)
     for x in (-6, -2, 2, 6): B.box((x, 0.9, 1.0), (0.7, 1.3, 1.9), d); B.box((x, 0.9, 0.12), (1.1, 1.7, 0.2), d)
     fin(B, 0.05)

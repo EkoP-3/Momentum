@@ -9,8 +9,8 @@ P = {c: KPipeline(lang_code=c, repo_id="hexgrad/Kokoro-82M") for c in "ab"}
 L = [l.strip().split("|", 1) for l in open(HERE + "/script.txt") if l.strip() and l[0] != "#"]
 for i, (w, txt) in enumerate(L):
     if ONLY and i not in ONLY: continue
-    v, sp = V[w]; a, W, off = [], [], 0.0
-    for r in P[v[0]](txt, voice=v, speed=SLOW.get(txt, sp)):
+    v, sp = V[w]; a, W, off = [], [], 0.0; say = txt.replace("Vegas", "[Vegas](/vˈAɡəs/)") if v[0] == "b" else txt      # İngiliz sözlüğü "Viigas" okuyor
+    for r in P[v[0]](say, voice=v, speed=SLOW.get(txt, sp)):
         x = r.audio.numpy()
         for k in r.tokens:
             if k.start_ts is None or (W and not k.text[0].isalnum()): continue

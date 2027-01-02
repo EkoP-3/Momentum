@@ -3,6 +3,10 @@ import os, sys
 HERE = os.path.dirname(os.path.realpath(__file__)); sys.path.insert(0, HERE); src = open(os.path.join(HERE, "..", "market-tricks", "score.py")).read(); i = src.index("def build():"); j = src.index('if __name__ == "__main__":'); exec(src[:i])
 
 
+_g = groove
+def groove(t0, t1, bpm=112, k=50, seed=9, v=1.0): _g(t0, t1, bpm, k, seed, v, (-4, -3, -2, -1))                    # yavaşlama yok
+
+
 def heart(t0, t1, bpm=70, k=38, v=1.0):
     """Kart açılmadan önceki an: kalp gibi vuran bas ve tek nota."""
     s = Sec(t0, t1, bpm)

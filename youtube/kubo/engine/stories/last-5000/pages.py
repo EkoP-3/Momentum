@@ -83,6 +83,7 @@ def arc(a, b, u, h=90): x = lerp(a[0], b[0], u); return x, lerp(a[1], b[1], u) -
 # ------------------------------------------------------------------ sayfalar; w(kelime) yerel an
 def p_break(P, t, D, w):
     u = lin(t, 0, .18); v = lin(t, .18, .42); usmap(P); b, d = w(7, "Boston"), w(7, "Denver"); k = pop(t, .5); pt_ = w(7, "part") - .05; x, y = pos("BOSTON"); brk = w(7, "breaks"); sh = 7 * math.sin(t * 60) * (brk < t < brk + .5)
+    P.jet(-120 + 250 * t, 640 - 34 * t, 150, -6)                                            # haritanın altından geçen uçak
     pin(P, "BOSTON", "BOSTON", pop(t, b - .05), dy=-46); pin(P, "DENVER", "DENVER", pop(t, d - .05), dy=92)
     if k > .01:
         c = P.c; c.save(); c.translate(x - 150 + sh, y + 170); c.scale(k, k); P.rect(0, 46, 150, 26, "#b9b2a2", 6); P.rect(0, -30, 200, 150, "#ddd5c2", 14); c.drawRoundRect(skia.Rect(-80, -88, 80, 22), 10, 10, pt("#1d2a33" if t > brk else "#2f5a4a")); P.eyes(0, -40, 15, (0, .3), 0) if t < brk else [c.drawLine(g * 34 - 13, -48 - s_ * 13, g * 34 + 13, -48 + s_ * 13, pt("#ff8a7a", 255, 7)) for g in (-1, 1) for s_ in (-1, 1)]; c.drawArc(skia.Rect(-22, -18, 22, 12), 200 if t > brk else 20, 140, False, pt("#ff8a7a" if t > brk else "#bfe8c8", 255, 6)); c.restore()
